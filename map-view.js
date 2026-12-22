@@ -26,7 +26,7 @@ export function routeLegs(t,stops=[]){
  const legs=[];
  for(const [i,date] of Object.keys(t.days||{}).sort().entries()){
   const base=t.dayMeta?.[date]?.base||'Day '+(i+1),prev=legs.at(-1);
-  if(prev?.base===base){prev.dates.push(date);prev.lastDay=i+1;continue}
+  if(prev&&normalizePlace(prev.base)===normalizePlace(base)){prev.dates.push(date);prev.lastDay=i+1;continue}
   legs.push({base,dates:[date],firstDay:i+1,lastDay:i+1,index:legs.length});
  }
  for(const l of legs){
@@ -37,6 +37,10 @@ export function routeLegs(t,stops=[]){
   const point=match?.stop||exact||all.find(validCoord);
   if(point){l.lat=point.lat;l.lng=point.lng;l.anchorName=point.name;l.anchorKind=match||exact?'base':'recorded stop';}
  }
+ // A later visit to the same normalized base can reuse an already recorded anchor from this very trip.
+ // Do not transfer coordinates from another country or use a nearby but different destination.
+ const anchors=new Map();for(const l of legs){if(validCoord(l)&&!anchors.has(normalizePlace(l.base)))anchors.set(normalizePlace(l.base),l);}
+ for(const l of legs){if(validCoord(l))continue;const a=anchors.get(normalizePlace(l.base));if(a)Object.assign(l,{lat:a.lat,lng:a.lng,anchorName:a.anchorName,anchorKind:a.anchorKind,anchorReused:true});}
  return legs;
 }
 export function readerMapTrip(t,stops=[],overview=null){
@@ -61,14 +65,19 @@ function leafletLibrary(){if(window.L)return Promise.resolve(window.L);if(!libra
  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='anonymous';document.head.append(css);
  const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';let timer=setTimeout(()=>reject(Error('Map service unavailable')),5000);script.onload=()=>{clearTimeout(timer);window.L?resolve(window.L):reject(Error('Map unavailable'))};script.onerror=()=>{clearTimeout(timer);reject(Error('Map library unavailable'))};document.head.append(script);
  }).catch(error=>{libraryPromise=null;throw error});return libraryPromise;}
+export function displayMapPoints(model){
+ if(!model.routeOverview)return model.points;
+ const groups=new Map();for(const p of model.points){const key=p.lat+'|'+p.lng;const group=groups.get(key)||[];group.push(p);groups.set(key,group);}
+ return [...groups.values()].map(group=>group.length===1?group[0]:{...group[0],number:group.map(p=>p.number).join('/'),name:group.map(p=>p.name+' (leg '+p.number+')').join(' · '),groupedLegs:group});
+}
 export async function mountRealMap(host,model,onStop,current,onTileError,viewport=null,onTileLoad=()=>{}){
  let map;
  try{
   const L=await leafletLibrary();if(!current()||!host.isConnected)return null;
   map=L.map(host,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});let loaded=false,errors=0;tiles.on('tileload',()=>{if(!loaded&&current())onTileLoad();loaded=true});tiles.on('tileerror',()=>{if(!loaded&&++errors>=4&&current())onTileError();});tiles.addTo(map);
-  for(const s of model.segments)L.polyline(s.map(p=>[p.lat,p.lng]),{color:'#1d3d55',weight:3,dashArray:'5 7',opacity:.75,interactive:false}).addTo(map);
-  for(const p of model.points){const pin=document.createElement('span');pin.textContent=String(p.number);const marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,icon:L.divIcon({className:'hn-map-marker',html:pin,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);const label=document.createElement('span');label.textContent=p.number+'. '+p.name;marker.bindTooltip(label,{direction:'top'});marker.on('click',()=>onStop(p));}
+  for(const s of model.segments){const line=s.map(p=>[p.lat,p.lng]);if(model.routeOverview)L.polyline(line,{color:'#fff',weight:7,opacity:.93,interactive:false}).addTo(map);L.polyline(line,{color:'#1d3d55',weight:model.routeOverview?4:3,dashArray:model.routeOverview?'9 6':'5 7',opacity:model.routeOverview ? .96 : .75,interactive:false}).addTo(map);}
+  for(const p of displayMapPoints(model)){const pin=document.createElement('span');pin.textContent=String(p.number);const marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,icon:L.divIcon({className:'hn-map-marker'+(p.groupedLegs?' hn-map-marker-group':''),html:pin,iconSize:[p.groupedLegs?44:28,28],iconAnchor:[p.groupedLegs?22:14,14]})}).addTo(map);const label=document.createElement('span');label.textContent=p.number+'. '+p.name;marker.bindTooltip(label,{direction:'top'});marker.on('click',()=>onStop(p));}
   const fit=()=>{const ll=model.points.map(p=>[p.lat,p.lng]);if(model.routeOverview&&ll.length)map.fitBounds(ll,{padding:[22,22],maxZoom:7});else if(ll.length===1)map.setView(ll[0],14);else if(ll.length)map.fitBounds(ll,{padding:[24,24],maxZoom:15});else if(model.overview?.bounds)map.fitBounds(model.overview.bounds,{padding:[24,24],maxZoom:12});else if(model.overview?.center)map.setView(model.overview.center,model.overview.zoom||5);};if(viewport&&Array.isArray(viewport.center)&&Number.isFinite(viewport.zoom))map.setView(viewport.center,viewport.zoom);else fit();return {remove(){map.remove()},fit,view(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()}}};
  }catch(e){if(map)try{map.remove()}catch{}return null;}
 }
