@@ -40,3 +40,6 @@ Restored the original ten city fieldbook overview cards and 80 route checkpoints
 
 ### Community pathways restored
 Country and program circles share the original proposal types and date-poll input validation. Guest read, separate local approval, membership before composing, user-created local discussion/proposal/reply/vote, intent and group-message preview, private inbox/requests. No sample public posts, fake profiles, real recipients or counters. Server access rules and synchronization still require integration and authenticated staging tests.
+
+### Restored Pesach search and distinct layouts
+Reuses actual original Pesach filters, party-specific room matching, currency-grouped price ordering, and the original program card/drawer CSS in Hamsa blue. 228 source-linked snapshot prices across the existing directory; private operator correspondence and current availability are not copied. `/app/` is phone-sized at every viewport; the root has a wider desktop navigation and grid. Five original Sri Lanka blog photographs are preserved locally; uncertain exact attraction pins are removed.
