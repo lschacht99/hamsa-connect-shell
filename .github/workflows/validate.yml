@@ -34,6 +34,7 @@ jobs:
           node site-chrome.test.mjs
           node planner-journal.test.mjs
           node social-discovery.test.mjs
+          node review-inbox.test.mjs
       - name: Test actual Chrome browser load
         run: |
           set -euo pipefail

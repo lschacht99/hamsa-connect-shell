@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {inboxView,inboxMessage} from './review-inbox.js';
+const choices=[{id:'route:japan',title:'Japan',href:'read/japan',kind:'Itinerary'}];
+assert.equal(inboxMessage('', 'private:secret',choices),null);
+const message=inboxMessage('hello','route:japan',choices,'2027-01-01T00:00:00Z');
+assert.deepEqual(message.attachment,choices[0]);
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ctx={esc,link:(n,p)=>'<a href="#'+p+'">'+n+'</a>',btn:(n,a)=>'<button data-action="'+a+'">'+n+'</button>',groups:[],choices,socialPanel:()=>'<p>Empty</p>'};
+const state={messages:[message,inboxMessage('<script>','unknown',choices)],circleMessages:{}};
+const list=inboxView(state,'',ctx);assert.match(list,/Search messages/);assert.match(list,/Local example conversation/);assert.match(list,/No connected accounts/);
+const thread=inboxView(state,'local',ctx);assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/no recipient receives it/);
+assert.match(inboxView(state,'requests',ctx),/Requests/);
+console.log('Original-source Inbox local view and canonical attachment protections passed');
