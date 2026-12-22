@@ -25,3 +25,6 @@ Do not add backend credentials, private records, internal links or production da
 
 ### Editorial convergence
 Explore and the itinerary reader reuse the previous editorial card/day reader selectors and four original public-facing routes (Sri Lanka, Japan, Vietnam, Thailand). Published-guide place and day descriptions, available credited photos and source links are retained; map coordinates are approximate. The review shell does not claim exact parity with the protected historical preview, and no live private accounts, records, bookings or emails are connected.
+
+### Shared Hamsa blue and /app entry
+The rendered editorial stylesheet uses the current Hamsa Flow navy, light blue and white palette. `/app/` loads the same scripts and CSS as the root (no second application). The recovered original desktop/mobile stylesheet and its companion are retained unmounted in `design-reference/` as the design reference for future desktop refinement.

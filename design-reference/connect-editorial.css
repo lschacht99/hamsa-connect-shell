@@ -1,0 +1,25 @@
+/* Shared by Explore, My Trips, Community and the program directory only. */
+:root{
+  --connect-pine:#285342;
+  --connect-ink:#243f35;
+  --connect-paper:#faf8f2;
+  --connect-rule:#dedfd5;
+  --connect-muted:#52665c;
+  --connect-serif:Georgia,'Times New Roman',serif;
+}
+:is(#guideRoot,#app,#sheet,#main) :is(a,button,summary,input,textarea,select):focus-visible{
+ outline:3px solid #986023;outline-offset:2px;box-shadow:0 0 0 2px white;
+}
+/* The transparent edge is part of the hit target. */
+#guideRoot .g-reader-actions .g-use-itinerary,
+.hn-connect-workspace #app :is(.home-heading,.hn-community-home,[data-form=create],[data-form=editorial-copy],.day-end-actions) :is(.primary,.together-primary),
+#sheet.activity-sheet .g-reader-actions .primary,
+#main .pp-search-row .pp-btn-ink{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+ flex:0 1 auto;width:fit-content;max-width:100%;min-width:44px;min-height:44px;
+ justify-self:start;padding:7px 15px;border:3px solid transparent;border-radius:13px;
+ background:var(--connect-pine) padding-box;color:white!important;box-shadow:none;
+ font:600 14px/1.35 system-ui,sans-serif;letter-spacing:0;white-space:normal;text-align:center;
+}
+#guideRoot .g-reader-actions .g-use-itinerary:hover,
+.hn-connect-workspace #app .primary:hover,#main .pp-search-row .pp-btn-ink:hover{background-color:#183f32}
