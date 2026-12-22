@@ -37,3 +37,6 @@ Reused the original known-coordinate projection and day reducer. Open Maps uses 
 
 ### City Quest convergence
 Restored the original ten city fieldbook overview cards and 80 route checkpoints from existing source. Original research/field-test caveats remain visible. Guest can open full overviews and original quest links; demo members can bookmark, mark a checkpoint visited locally, and add a bookmarked walk to an itinerary day by reference. Local visit progress is not puzzle completion or attendance verification. The original interactive puzzle/audio runtime remains a separate source integration.
+
+### Community pathways restored
+Country and program circles share the original proposal types and date-poll input validation. Guest read, separate local approval, membership before composing, user-created local discussion/proposal/reply/vote, intent and group-message preview, private inbox/requests. No sample public posts, fake profiles, real recipients or counters. Server access rules and synchronization still require integration and authenticated staging tests.

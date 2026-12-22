@@ -29,6 +29,7 @@ jobs:
           node state.test.mjs
           node render.test.mjs
           node map.test.mjs
+          node circle.test.mjs
       - name: Test actual Chrome browser load
         run: |
           set -euo pipefail
