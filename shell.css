@@ -150,34 +150,70 @@
 .hn-original-home .hn-home-inline-link{display:inline-block;margin:9px}
 .hn-original-home .hn-contact{border-top:1px solid #dce6ee;padding-top:20px}
 .hn-original-home .hn-home-contact-actions{display:flex;gap:8px;flex-wrap:wrap}
-.hn-app .hn-original-home{gap:17px}
-.hn-app .hn-original-home .hn-public-hero{min-height:570px;align-items:flex-end;padding:230px 15px 50px;border-radius:14px}
-.hn-app .hn-original-home .hn-public-hero::after{background:linear-gradient(180deg,rgba(255,255,255,.02) 5%,rgba(255,255,255,.15) 25%,rgba(255,255,255,.95) 58%,#fff 88%)}
-.hn-app .hn-original-home .hero-art{object-position:58% 10%;height:76%}
-.hn-app .hn-original-home .hero-inner{gap:10px}
-.hn-app .hn-original-home .hn-public-hero h1{font-size:clamp(39px,10vw,49px);line-height:.98}
-.hn-app .hn-original-home .hero-copy{font-size:.94rem;margin:0}
-.hn-app .hn-original-home .hero-actions{display:grid;gap:6px;grid-template-columns:1fr}
-.hn-app .hn-original-home .hero-actions .button{min-height:42px}
-.hn-app .hn-original-home .hero-scroll{bottom:5px}
-.hn-app .hn-original-home .gn-home-promo-inner,.hn-app .hn-original-home .featured-browser-head{align-items:flex-start;flex-direction:column}
-.hn-app .hn-original-home .gn-home-promo{padding:16px}
-.hn-app .hn-original-home .featured-browser-layout,.hn-app .hn-original-home .hn-growth-promos,.hn-app .hn-original-home .hn-press-grid,.hn-app .hn-original-home .trip-help-card{grid-template-columns:1fr}
-.hn-app .hn-original-home .featured-card{min-height:335px}
-.hn-app .hn-original-home .featured-copy{padding:16px}
-.hn-app .hn-original-home .featured-copy h2{font-size:36px}
-.hn-app .hn-original-home .featured-next-previews{display:grid;grid-template-columns:1fr 1fr}
-.hn-app .hn-original-home .featured-mini{padding:11px}
-.hn-app .hn-original-home .featured-mini strong{font-size:20px}
-.hn-app .hn-original-home .hn-growth-copy{padding:16px}
-.hn-app .hn-original-home .hn-growth-media-fallback,.hn-app .hn-original-home .hn-trip-destinations{height:190px}
-.hn-app .hn-original-home h2{font-size:29px}
-.hn-app .hn-original-home .hn-press-grid,.hn-app .hn-original-home .trip-help-card{padding:15px;gap:12px}
-.hn-app .hn-original-home .region-rail{grid-template-columns:repeat(7,minmax(150px,48vw))}
-.hn-app .hn-original-home .region-card{min-height:145px}
-.hn-app .hn-original-home .past{padding:15px}
-.hn-app .hn-original-home .photo-collage figure{flex:0 0 82%;height:230px}
-.hn-app .hn-original-home .trip-help-route{padding:17px}
+/* Phone homepage tracks must shrink below the intrinsic width of the scroll rails. */
+.hn-app main:has(.hn-original-home){width:100%;min-width:0;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.hn-app .hn-original-home{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0;gap:15px;overflow:visible}
+.hn-app .hn-original-home>*,.hn-app .hn-original-home .section-head>*,.hn-app .hn-original-home .hero-inner,.hn-app .hn-original-home .hero-actions,.hn-app .hn-original-home .gn-home-promo-inner>*,.hn-app .hn-original-home .featured-browser-layout>*,.hn-app .hn-original-home .hn-growth-card,.hn-app .hn-original-home .hn-growth-copy,.hn-app .hn-original-home .hn-press-grid>*,.hn-app .hn-original-home .trip-help-card>*,.hn-app .hn-original-home .memory-carousel,.hn-app .hn-original-home .past-grid{min-width:0;max-width:100%}
+.hn-app .hn-original-home .section{padding:4px 0}
+.hn-app .hn-original-home .section-head{align-items:flex-start;gap:8px;margin-bottom:11px}
+.hn-app .hn-original-home h2{font-size:clamp(24px,6.5vw,29px);line-height:1.12;margin-bottom:7px;overflow-wrap:anywhere}
+.hn-app .hn-original-home p{font-size:.9rem;line-height:1.48}
+.hn-app .hn-original-home .hn-public-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;align-items:start;padding:0;gap:0;border-radius:15px;border:1px solid #dce6ee;background:#fff;overflow:hidden}
+.hn-app .hn-original-home .hn-public-hero::after{display:none}
+.hn-app .hn-original-home .hero-art{position:relative;inset:auto;display:block;z-index:auto;width:100%;max-width:100%;height:clamp(160px,47vw,208px);object-fit:cover;object-position:56% 53%}
+.hn-app .hn-original-home .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;padding:13px 14px 14px;gap:9px}
+.hn-app .hn-original-home .hero-kicker{min-width:0;max-width:100%;padding:5px 8px;font-size:.67rem;line-height:1.25}
+.hn-app .hn-original-home .hero-kicker::before{flex:0 0 7px;height:7px;margin-right:6px}
+.hn-app .hn-original-home .hn-public-hero h1{font-size:clamp(32px,9.2vw,41px);line-height:1.01;margin:0;max-width:100%;text-wrap:balance}
+.hn-app .hn-original-home .hero-copy{font-size:.9rem;margin:0;line-height:1.44;max-width:100%}
+.hn-app .hn-original-home .hero-actions{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hn-app .hn-original-home .hero-actions .button{min-height:44px;min-width:0;padding:8px 7px;font-size:.77rem;line-height:1.22;overflow-wrap:anywhere}
+.hn-app .hn-original-home .hero-actions .button.primary{order:0}
+.hn-app .hn-original-home .hero-actions .button.secondary{order:1}
+.hn-app .hn-original-home .hero-actions .button.whatsapp{order:2;grid-column:1/-1;background:transparent;color:#24483b;border:0;text-decoration:underline;text-underline-offset:3px;min-height:35px;padding:5px 3px}
+.hn-app .hn-original-home .hero-scroll{display:none}
+.hn-app .hn-original-home .gn-home-promo-inner,.hn-app .hn-original-home .featured-browser-head{align-items:flex-start;flex-direction:column;gap:7px}
+.hn-app .hn-original-home .gn-home-promo{padding:14px}
+.hn-app .hn-original-home .gn-home-promo a{min-height:40px;font-size:.78rem}
+.hn-app .hn-original-home .featured-browser-layout,.hn-app .hn-original-home .hn-growth-promos,.hn-app .hn-original-home .hn-press-grid,.hn-app .hn-original-home .trip-help-card{grid-template-columns:minmax(0,1fr)}
+.hn-app .hn-original-home .featured-card{min-height:315px;width:100%}
+.hn-app .hn-original-home .featured-copy{padding:14px;min-width:0}
+.hn-app .hn-original-home .featured-copy h2{font-size:clamp(29px,8vw,34px)}
+.hn-app .hn-original-home .featured-copy p{font-size:.85rem}
+.hn-app .hn-original-home .featured-copy .eyebrow,.hn-app .hn-original-home .meta{font-size:.72rem}
+.hn-app .hn-original-home .featured-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hn-app .hn-original-home .featured-actions .button{min-width:0;min-height:44px;font-size:.74rem;padding:8px 6px;overflow-wrap:anywhere}
+.hn-app .hn-original-home .stamp{width:57px;height:57px;top:11px;right:11px;font-size:.51rem}
+.hn-app .hn-original-home .featured-next-previews{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hn-app .hn-original-home .featured-mini{padding:10px;gap:4px}
+.hn-app .hn-original-home .featured-mini strong{font-size:19px;overflow-wrap:anywhere}
+.hn-app .hn-original-home .featured-mini small{font-size:.76rem}
+.hn-app .hn-original-home .hn-community-note{padding:13px;gap:7px}
+.hn-app .hn-original-home .hn-community-note>div{flex-basis:100%}
+.hn-app .hn-original-home .hn-growth-promos{gap:12px}
+.hn-app .hn-original-home .hn-growth-copy{padding:14px}
+.hn-app .hn-original-home .hn-growth-media{min-height:0}
+.hn-app .hn-original-home .hn-growth-media-fallback,.hn-app .hn-original-home .hn-trip-destinations{height:174px}
+.hn-app .hn-original-home .hn-growth-desc{font-size:.9rem}
+.hn-app .hn-original-home .hn-growth-actions{gap:8px}
+.hn-app .hn-original-home .hn-growth-primary{font-size:.78rem;min-height:42px;padding:8px 12px}
+.hn-app .hn-original-home .hn-press-inner{padding:12px 0}
+.hn-app .hn-original-home .hn-press-topline{flex-wrap:wrap;gap:6px}
+.hn-app .hn-original-home .hn-press-grid,.hn-app .hn-original-home .trip-help-card{padding:13px;gap:11px}
+.hn-app .hn-original-home .hn-press-quote{padding:15px}
+.hn-app .hn-original-home .region-rail{width:100%;max-width:100%;min-width:0;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(135px,46%);padding:2px 0 7px;gap:8px}
+.hn-app .hn-original-home .region-card{min-height:137px;padding:10px}
+.hn-app .hn-original-home .region-card span{font-size:1.04rem}
+.hn-app .hn-original-home .past{padding:14px;min-width:0}
+.hn-app .hn-original-home .memory-filters,.hn-app .hn-original-home .photo-collage{width:100%;max-width:100%;min-width:0}
+.hn-app .hn-original-home .photo-collage figure{flex:0 0 82%;min-width:0;height:200px}
+.hn-app .hn-original-home .memory-carousel-hint{max-width:55%;font-size:.7rem}
+.hn-app .hn-original-home .memory-carousel-actions{flex-shrink:0}
+.hn-app .hn-original-home .trip-help-route{padding:15px}
+.hn-app .hn-original-home .trip-help-route strong{font-size:25px}
+.hn-app .hn-original-home .trip-help-cta,.hn-app .hn-original-home .hn-home-contact-actions .button{min-height:44px;font-size:.78rem;padding:8px 10px}
+.hn-app .hn-original-home .hn-contact{padding-top:14px}
+.hn-app .hn-original-home .hn-home-contact-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 .hn-app .hn-original-home #hn-home-featured{scroll-margin-top:75px}
 @media(max-width:900px){.hn-web .hn-original-home .featured-browser-layout{grid-template-columns:minmax(0,1fr) 190px}.hn-web .hn-original-home .region-rail{grid-template-columns:repeat(7,150px)}}
 @media(prefers-reduced-motion:reduce){.hn-original-home *{scroll-behavior:auto!important}}
