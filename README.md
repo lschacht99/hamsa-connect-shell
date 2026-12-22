@@ -21,3 +21,7 @@ The two itinerary examples use published guide highlights and approximate geogra
 Run `node state.test.mjs` for state, privacy and route contracts; `node render.test.mjs` for 14 markup smoke checks. A lightweight public GitHub Actions workflow runs these checks and Chrome desktop/mobile-sized render smoke tests; also runs a dependency-free Chrome interaction test for guest/member save, private editing, share preview, simulated profile/circle, inbox, sign-out and application demo. No test artifacts are retained. Existing actual account authentication, approved membership, live messages, cross-device sync, bookings, event emails, real tour schedules and full destination catalog are separate integrations; nothing here claims that they work through this prototype. Public links to existing functionality remain labeled.
 
 Do not add backend credentials, private records, internal links or production data to this public repository.
+
+
+### Editorial convergence
+Explore and the itinerary reader reuse the previous editorial card/day reader selectors and four original public-facing routes (Sri Lanka, Japan, Vietnam, Thailand). Published-guide place and day descriptions, available credited photos and source links are retained; map coordinates are approximate. The review shell does not claim exact parity with the protected historical preview, and no live private accounts, records, bookings or emails are connected.
