@@ -18,6 +18,6 @@ The two itinerary examples use published guide highlights and approximate geogra
 
 ## Tests and next phase
 
-Run `node state.test.mjs` for state, privacy and route contracts; `node render.test.mjs` for 14 markup smoke checks. A lightweight public GitHub Actions workflow runs these checks and Chrome desktop/mobile-sized render smoke tests; full interactive browser QA remains required. Existing actual account authentication, approved membership, live messages, cross-device sync, bookings, event emails, real tour schedules and full destination catalog are separate integrations; nothing here claims that they work through this prototype. Public links to existing functionality remain labeled.
+Run `node state.test.mjs` for state, privacy and route contracts; `node render.test.mjs` for 14 markup smoke checks. A lightweight public GitHub Actions workflow runs these checks and Chrome desktop/mobile-sized render smoke tests; also runs a dependency-free Chrome interaction test for guest/member save, private editing, share preview, simulated profile/circle, inbox, sign-out and application demo. No test artifacts are retained. Existing actual account authentication, approved membership, live messages, cross-device sync, bookings, event emails, real tour schedules and full destination catalog are separate integrations; nothing here claims that they work through this prototype. Public links to existing functionality remain labeled.
 
 Do not add backend credentials, private records, internal links or production data to this public repository.

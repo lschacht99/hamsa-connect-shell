@@ -17,7 +17,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -43,3 +43,4 @@ jobs:
           timeout 35s "$chrome" --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=3000 --window-size=390,844 --dump-dom 'http://127.0.0.1:8765/#explore' > /tmp/hn-mobile-dom.html
           grep -q 'Find your next journey' /tmp/hn-mobile-dom.html
           grep -q 'Tokyo, Kyoto' /tmp/hn-mobile-dom.html
+          HN_QA_URL=http://127.0.0.1:8765/ CHROME_BIN="$chrome" timeout 120s node browser.test.mjs
