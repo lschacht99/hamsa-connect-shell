@@ -1,5 +1,5 @@
 // Original circle post and poll input validators, no network service or sample user data.
-export const circlePostTypes=Object.freeze({discussion:'Discussion',companions:'Find travel companions',activity:'Propose an activity',trip:'Propose a trip',local_event:'Local event suggestion'});
+export const circlePostTypes=Object.freeze({discussion:'Discussion',companions:'Find travel companions',activity:'Propose an activity',shabbos:'Shabbos or meal',trip:'Propose a trip',local_event:'Local event suggestion'});
 const dateValid=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 export function proposalPayload(raw={}){
  const kind=raw.kind??'discussion';

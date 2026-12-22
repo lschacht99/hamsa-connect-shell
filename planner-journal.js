@@ -1,0 +1,83 @@
+// Source-derived local adapter of exact Vercel planner.js journalView (raw SHA-1 3c81cb8e00c3ea05ea39814a9647947212685c2f).
+// Storage remains the portable shell's private device-local trip schema; no calls to original auth/RPC.
+const journalPaths={
+  note:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/>',
+  jewish:'<path d="m12 3 8 14H4Zm0 18L4 7h16Z"/>',
+  heart:'<path d="M20.8 8.6c0 4.5-8.8 9.4-8.8 9.4S3.2 13.1 3.2 8.6C3.2 3.6 9 2.6 12 6c3-3.4 8.8-2.4 8.8 2.6Z"/>',
+  chevron:'<path d="m9 18 6-6-6-6"/>',
+  pin:'<path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  food:'<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 3-3 6-3 9h5M19 3v18"/>',
+  nature:'<path d="m2 20 7-12 4 6 3-4 6 10zM7 20h10"/><circle cx="18" cy="5" r="2"/>',
+  culture:'<path d="m3 9 9-6 9 6H3m2 2v7m5-7v7m4-7v7m5-7v7M3 21h18"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.8 5.2L8 16l2.8-5.2z"/>',
+  bed:'<path d="M3 19V6M21 19v-7H3m0 4h18M6 12V8h5v4"/>',
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  route:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v5a5 5 0 0 0 5 5h5"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h2m-2 6h2m-2 6h2"/>',
+  photos:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 5"/>',
+  focus:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/>',
+  maximize:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+  minimize:'<path d="M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3"/>',
+  users:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 13a5 5 0 0 1 4 5v2"/>'
+};
+function journalIcon(name){return '<svg class="tab-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(journalPaths[name]||'')+'</svg>';}
+
+export function journalPrefs(t){
+ const days=Object.keys(t?.days||{}).sort(),selected=days.includes(t.selectedDay)?t.selectedDay:days[0],raw=t.journal||{};
+ return {layout:raw.layout==='photos'?'photos':'compact',legs:raw.legs===true,expanded:Array.isArray(raw.expanded)?raw.expanded.filter(d=>days.includes(d)):[selected],selected};
+}
+export function holidayBadge(date,t){
+ if(t.jewish===false)return '';
+ const weekday=new Date(date+'T12:00:00Z').getUTCDay();
+ if(weekday===6)return 'Shabbos';
+ if(t.sourceProgram&&date==='2027-04-21')return 'Erev Pesach';
+ if(t.sourceProgram&&['2027-04-22','2027-04-23','2027-04-28','2027-04-29'].includes(date))return 'Yom Tov';
+ return weekday===5?'Erev Shabbos':'';
+}
+export function journalLocked(stop){return !!(stop?.packageId||stop?.routeLocked||stop?.shabbosWalk)}
+export function journalBase(t,d){return t.dayMeta?.[d]?.base||t.country||'Unassigned destination'}
+const jp=(x)=>typeof x?.lat==='number'&&typeof x?.lng==='number'&&Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180;
+function journalDistance(a,b){if(!jp(a)||!jp(b))return null;const rad=Math.PI/180,dy=(b.lat-a.lat)*rad,dx=(b.lng-a.lng)*rad;return 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.sin(dy/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dx/2)**2)));}
+function journalCategory(r){const x=String(r.category||'').toLowerCase();return /nature|outdoor|park|adventure/.test(x)?'nature':/heritage|culture|museum/.test(x)?'culture':/food|meal|dining/.test(x)?'food':/jewish|shabbos/.test(x)?'jewish':/hotel|lodging|stay/.test(x)?'bed':'pin';}
+const journalDuration=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':''):n+'m';
+export function journalView(t,helpers){
+ const {esc,photo,formatDate,hasUndo}=helpers,all=Object.keys(t.days||{}).sort(),p=journalPrefs(t),every=all.every(d=>p.expanded.includes(d));
+ const button=(html,action,id='',cls='',label='',extra='')=>'<button type="button" class="'+cls+'" data-action="'+esc(action)+'" data-id="'+esc(id)+'" '+(label?'aria-label="'+esc(label)+'" title="'+esc(label)+'" ':'')+extra+'>'+html+'</button>';
+ let n=0;const numbers=new Map();for(const d of all)for(const r of t.days[d])if(jp(r))numbers.set(d+'|'+r.id,++n);
+ const jump='<label class="journal-jump-compact"><select id="editDay" data-journal-jump aria-label="Jump to day">'+all.map((d,i)=>'<option value="'+esc(d)+'" '+(d===p.selected?'selected':'')+'>'+esc(formatDate(d))+' · Day '+(i+1)+'</option>').join('')+'</select></label>';
+ const toolbar='<div class="journal-toolbar"><div class="journal-toolbar-start">'+jump+button(journalIcon(every?'up':'down')+'<span>'+(every?'Collapse':'Expand')+'</span>','journalExpand','','quiet journal-expand-all',every?'Collapse all days':'Expand all days')+'</div><div class="journal-tools">'+button(journalIcon('undo'),'journalUndo','','quiet journal-tool','Undo last itinerary change',hasUndo?'':'disabled')+button(journalIcon('route'),'journalLegs','','quiet journal-tool','Show travel links','aria-pressed="'+p.legs+'"')+'<div class="journal-view-toggle" role="group" aria-label="Itinerary layout">'+button(journalIcon('list'),'journalLayout','compact','quiet','Compact view','aria-pressed="'+(p.layout==='compact')+'"')+button(journalIcon('photos'),'journalLayout','photos','quiet','Photo view','aria-pressed="'+(p.layout==='photos')+'"')+'</div></div></div>';
+ return '<section class="trip-journal journal-layout-'+p.layout+'" aria-label="Trip itinerary">'+toolbar+all.map((date,i)=>{
+  const rows=t.days[date]||[],base=journalBase(t,date),open=p.expanded.includes(date),badge=holidayBadge(date,t),notes=t.dayNotes?.[date]||'',detail=t.dayMeta?.[date]||{},body='journal-body-'+date;
+  const head='<div class="journal-day-head">'+button('<span class="journal-day-label"><small>'+esc(formatDate(date))+' · Day '+(i+1)+'</small><strong title="'+esc(base)+'">'+esc(base)+'</strong></span><span class="journal-badge-slot">'+(badge?'<span class="journal-holiday">'+esc(badge)+'</span>':'')+'</span><span class="journal-count">'+(open?'':rows.length+' '+(rows.length===1?'stop':'stops'))+'</span>'+journalIcon(open?'up':'down'),'journalDay',date,'quiet journal-day-toggle',(open?'Collapse':'Expand')+' day '+(i+1)+', '+base,'aria-expanded="'+open+'" aria-controls="'+body+'"')+button(journalIcon('note')+((notes||detail.title||detail.description)?'<span class="note-dot"></span>':''),'journalNote',date,'journal-note-button','Day '+(i+1)+' notes')+'</div>';
+  const stays=t.stays||[],checkout=stays.filter(s=>s.checkout===date),checkin=stays.filter(s=>s.checkin===date),ongoing=stays.some(s=>s.checkin<=date&&s.checkout>date);
+  const stayRow=(s,status)=>button('<span class="journal-category kind-bed">'+journalIcon('bed')+'</span><span class="journal-stop-copy"><strong>'+esc(s.name)+'</strong><small>'+status+' · '+esc(s.status||'considering')+'</small></span>'+journalIcon('chevron'),'journalStay',s.id,'quiet journal-stay-row',status+' '+s.name);
+  const acts=rows.map((r,k)=>{
+   const locked=journalLocked(r),symbol=journalCategory(r),num=numbers.get(date+'|'+r.id),prior=rows[k-1],distance=prior&&journalDistance(prior,r),leg=p.legs&&distance!==null&&distance>0.01?'<div class="journal-leg">'+journalIcon('route')+'<a href="https://www.google.com/maps/dir/?api=1&amp;origin='+encodeURIComponent(prior.lat+','+prior.lng)+'&amp;destination='+encodeURIComponent(r.lat+','+r.lng)+'&amp;travelmode='+(badge==='Shabbos'?'walking':'driving')+'" target="_blank" rel="noopener noreferrer">'+distance.toFixed(1)+' km apart · Directions ↗</a><small>straight-line</small></div>':'';
+   return leg+'<article class="journal-card stop" data-journal-stop="'+esc(r.id)+'" data-index="'+k+'" data-date="'+esc(date)+'" draggable="'+(!locked)+'">'+(p.layout==='photos'?'<div class="journal-media kind-'+symbol+'">'+(r.photo?photo(r.photo,r.name):journalIcon(symbol))+'</div>':'')+button((p.layout==='compact'?'<span class="journal-category kind-'+symbol+'">'+journalIcon(symbol)+'</span>':'')+'<span class="journal-stop-copy"><h3>'+esc(r.name)+'</h3><small>'+esc([r.time,r.minutes?journalDuration(Number(r.minutes)):''].filter(Boolean).join(' · '))+'</small></span>'+(num?'<span class="journal-map-number" aria-label="Map stop '+num+'">'+num+'</span>':''),'journalStop',date+'|'+r.id,'journal-card-open','View '+r.name)+(!locked?'<button type="button" class="journal-grip" data-journal-grip data-action="journalStop" data-id="'+esc(date+'|'+r.id)+'" aria-label="Drag or move '+esc(r.name)+'">⠿</button>':'')+'</article>';
+  }).join('');
+  const add=button('<span aria-hidden="true">+</span><small>Add activity</small>','journalAdd',date,'journal-add','Add activity to day '+(i+1));
+  const find=!ongoing&&!checkout.length&&!checkin.length&&(i===0||journalBase(t,all[i-1])!==base)?button('<span class="journal-category kind-bed">'+journalIcon('bed')+'</span><span class="journal-stop-copy"><strong>Find a stay</strong></span>'+journalIcon('chevron'),'journalHotel',date,'quiet journal-stay-row journal-hotel-ideas','Find a stay for day '+(i+1)):'';
+  return '<section id="journal-'+esc(date)+'" data-editor-day="'+esc(date)+'" data-journal-day="'+esc(date)+'" class="journal-day'+(badge==='Shabbos'||badge==='Yom Tov'?' journal-restricted':'')+(!rows.length?' journal-empty':'')+(open?' journal-open':' journal-collapsed')+(date===p.selected?' is-selected journal-selected':'')+'">'+head+'<div id="'+body+'" class="journal-day-body"'+(open?'':' hidden')+'><div class="journal-rail" data-journal-rail="'+esc(date)+'" aria-label="Day '+(i+1)+' activities">'+checkout.map(s=>stayRow(s,'Check-out')).join('')+acts+checkin.map(s=>stayRow(s,'Check-in')).join('')+(p.layout==='photos'?'<div class="journal-end-tools">'+add+find+'</div>':find+add)+'</div></div></section>';
+ }).join('')+'</section>';
+}
+// Source-derived pointer / drag affordances. Only validated, unlocked existing local stops are moved.
+export function wireJournalDrag(root,getTrip,move){
+ let drag=null,touch=null,frame=0;
+ const source=row=>{const t=getTrip(),d=row?.dataset.date,id=row?.dataset.journalStop,r=t?.days[d]?.find(s=>s.id===id);return r&&!journalLocked(r)?{trip:t.id,date:d,id}:null};
+ const target=el=>{const t=getTrip(),row=el?.closest('[data-journal-stop]'),section=el?.closest('[data-journal-day]');return row?{date:row.dataset.date,index:Number(row.dataset.index)}:section?{date:section.dataset.journalDay,index:(t?.days[section.dataset.journalDay]||[]).length}:null};
+ const clear=()=>root.querySelectorAll('.journal-drop-target,.journal-drop-before').forEach(el=>el.classList.remove('journal-drop-target','journal-drop-before'));
+ const paint=(from,el)=>{clear();const dest=target(el),t=getTrip();if(!from||!dest||from.trip!==t?.id||!t.days[dest.date])return false;el?.closest('[data-journal-day]')?.classList.add('journal-drop-target');el?.closest('[data-journal-stop]')?.classList.add('journal-drop-before');return true};
+ root.addEventListener('dragstart',e=>{drag=source(e.target.closest('[data-journal-stop]'));if(!drag){e.preventDefault();return}e.dataTransfer.setData('text/plain','itinerary activity');e.dataTransfer.effectAllowed='move'});
+ root.addEventListener('dragover',e=>{if(drag&&paint(drag,e.target)){e.preventDefault();e.dataTransfer.dropEffect='move'}});
+ root.addEventListener('drop',e=>{if(!drag)return;const to=target(e.target),from=drag;drag=null;clear();if(to){e.preventDefault();move(from,to)}});
+ root.addEventListener('dragend',()=>{drag=null;clear()});
+ function tick(){if(!touch)return;const y=touch.y;if(y<95)window.scrollBy(0,-10);else if(y>innerHeight-80)window.scrollBy(0,10);paint(touch.from,document.elementFromPoint(touch.x,y));frame=requestAnimationFrame(tick)}
+ root.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const grip=e.target.closest('[data-journal-grip]'),from=grip&&source(grip.closest('[data-journal-stop]'));if(!from)return;e.preventDefault();grip.setPointerCapture(e.pointerId);touch={from,pointer:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};frame=requestAnimationFrame(tick)});
+ root.addEventListener('pointermove',e=>{if(touch?.pointer===e.pointerId){touch.x=e.clientX;touch.y=e.clientY}});
+ function finish(e,apply){if(touch?.pointer!==e.pointerId)return;const from=touch.from,to=target(document.elementFromPoint(e.clientX,e.clientY)),moved=Math.hypot(e.clientX-touch.startX,e.clientY-touch.startY)>8;touch=null;cancelAnimationFrame(frame);clear();if(apply&&moved&&to)move(from,to)}
+ root.addEventListener('pointerup',e=>finish(e,true));root.addEventListener('pointercancel',e=>finish(e,false));
+}
