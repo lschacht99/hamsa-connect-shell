@@ -1,5 +1,5 @@
-import {KEY,blank,load,route,featuredEvent,filterTrips,request,cancel,finish,signOut,dates,changeTripDates,sharePreview,createTrip,publishStory,unpublishStory,addLocalStay} from './state.js';
-import {editItineraryDays} from './itinerary-edits.js';
+import {KEY,blank,load,route,featuredEvent,filterTrips,request,cancel,finish,signOut,dates,changeTripDates,sharePreview,createTrip,publishStory,unpublishStory,addLocalStay} from './state.js?v=20261222-search2';
+import {editItineraryDays} from './itinerary-edits.js?v=20261222-search2';
 const icons = {
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
@@ -15,12 +15,12 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics} from './public-content.js';
-import {guides,programs,independent,details} from './catalog-data.js';
-import {mapModel,mountRealMap} from './map-view.js';
-import {questsCatalog} from './quest-catalog.js';
-import {circlePostTypes,eligible,createLocalPost,replyLocalPost,voteLocalPost} from './circle-model.js';
-import {defaultPesachFilters,makePesachSearch} from './pesach-search.js';
+import {example,events,links,topics} from './public-content.js?v=20261222-search2';
+import {guides,programs,independent,details} from './catalog-data.js?v=20261222-search2';
+import {mapModel,mountRealMap} from './map-view.js?v=20261222-search2';
+import {questsCatalog} from './quest-catalog.js?v=20261222-search2';
+import {circlePostTypes,eligible,createLocalPost,replyLocalPost,voteLocalPost} from './circle-model.js?v=20261222-search2';
+import {defaultPesachFilters,makePesachSearch} from './pesach-search.js?v=20261222-search2';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID?.()||'demo-'+Date.now()+'-'+Math.random().toString(36).slice(2);
 let state;try{state=load(localStorage.getItem(KEY))}catch{state=blank()}

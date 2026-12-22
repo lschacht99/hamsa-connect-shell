@@ -43,3 +43,5 @@ Country and program circles share the original proposal types and date-poll inpu
 
 ### Restored Pesach search and distinct layouts
 Reuses actual original Pesach filters, party-specific room matching, currency-grouped price ordering, and the original program card/drawer CSS in Hamsa blue. 228 source-linked snapshot prices across the existing directory; private operator correspondence and current availability are not copied. `/app/` is phone-sized at every viewport; the root has a wider desktop navigation and grid. Five original Sri Lanka blog photographs are preserved locally; uncertain exact attraction pins are removed.
+
+Release assets are versioned in both entry HTML files and shell imports to prevent previously cached JS/CSS from serving the earlier UI after a Pages deployment. Bump the asset revision when changing runtime modules.
