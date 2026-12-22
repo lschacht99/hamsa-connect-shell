@@ -31,3 +31,6 @@ The rendered editorial stylesheet uses the current Hamsa Flow navy, light blue a
 
 ### Original public catalog restored
 92 guide cards and country links; 9 independent Pesach destination leads; 135 original public-facing program directory listings (historical snapshot, not inventory or current pricing). Local save handoffs and shortlist share one demo account; no private research, contact details, correspondence, or quote records moved. Catalog sections reuse the same Hamsa visual system. No synthetic public posts.
+
+### Planner and map convergence
+Reused the original known-coordinate projection and day reducer. Open Maps uses integrity-pinned Leaflet 1.9.4 with on-demand real OpenStreetMap tiles and attribution; no schematic substitute, prefetch, or paid API. If unavailable, fall back to the public OSM embed and local stop details. The in-map detail drawer does not remount the map. Saved places, date-bound private accommodation, chronological check-in/out, move/duplicate and timing fields are local review features; nothing is booked or shared remotely.

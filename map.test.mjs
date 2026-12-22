@@ -1,0 +1,2 @@
+import {mapModel} from './map-view.js';import assert from 'node:assert/strict';
+const t={days:{'2027-01-01':[{name:'A',lat:1,lng:2},{name:'B',lat:1.2,lng:2.3},{name:'Unknown'},{name:'C',lat:1.5,lng:2.6}],'2027-01-02':[{name:'D',lat:4,lng:5}]}};const model=mapModel(t);assert.equal(model.points.length,4);assert.equal(model.segments.length,1);assert.equal(model.missing,1);assert.equal(mapModel(t,'2027-01-02').points[0].number,5);assert.equal(mapModel(t,'2027-01-02').segments.length,0);console.log('Mapped-stop selection, order, missing locations and day boundaries passed');
