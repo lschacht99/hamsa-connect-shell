@@ -10,7 +10,7 @@ Serve this directory with any static web server (for example `python -m http.ser
 
 - Guest event-first home, public example itinerary feed, filters, full day-by-day reader, real OpenStreetMap view on request, links to public guides and official events.
 - Join/save/cancel retains context, bookmark and follow are distinct, use an itinerary creates a private local copy.
-- Member Travel Home, create trip, date ranges, day activities, personal notes, optional shareable tips, costs and ratings, private share preview, saved and followed trips.
+- Member Travel Home, create a named trip with destination and dates, day activities, personal notes, optional shareable tips, costs and ratings, private share preview, explicit local-only shared-story feed publication and revocation, saved and followed trips. Shared stories exclude original itinerary dates and private notes.
 - Optional traveler profile, country interests, simulated pending/approved community views, local circle joins, private inbox example, city quest bookmarks, Pesach shortlist and guest/member example application.
 - Real public Winter Adventures event stays interest-only, with an explicit link to the official source. Demo applications never submit, charge or send email.
 
