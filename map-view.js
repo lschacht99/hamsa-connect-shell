@@ -5,12 +5,56 @@ export function mappedStops(stops){
     typeof stop.lng==='number'&&Number.isFinite(stop.lng)&&Math.abs(stop.lng)<=180);
 }
 
+// Existing guide records are canonical for exact-name, same-country matches.
+const validCoord=r=>mappedStops([r]).length===1;
+const normalizePlace=name=>String(name||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
+export function matchGuideStop(stops,name){
+ const matching=stops.map((stop,index)=>({stop,index})).filter(({stop})=>normalizePlace(stop.name)===normalizePlace(name)&&validCoord(stop));
+ return matching.length===1?matching[0]:null;
+}
+export function enrichGuideStops(trip,guideId,stops=[]){
+ for(const rows of Object.values(trip.days||{})) for(const row of rows){
+  const match=matchGuideStop(stops,row.name);
+  if(!match)continue;
+  // Preserve itinerary-specific content and pre-existing coordinates that disagree.
+  if(validCoord(row)&&(row.lat!==match.stop.lat||row.lng!==match.stop.lng))continue;
+  Object.assign(row,{lat:match.stop.lat,lng:match.stop.lng,guidePlaceId:'guide:'+guideId+':'+match.index});
+ }
+ return trip;
+}
+export function routeLegs(t,stops=[]){
+ const legs=[];
+ for(const [i,date] of Object.keys(t.days||{}).sort().entries()){
+  const base=t.dayMeta?.[date]?.base||'Day '+(i+1),prev=legs.at(-1);
+  if(prev?.base===base){prev.dates.push(date);prev.lastDay=i+1;continue}
+  legs.push({base,dates:[date],firstDay:i+1,lastDay:i+1,index:legs.length});
+ }
+ for(const l of legs){
+  const match=matchGuideStop(stops,l.base);
+  const all=l.dates.flatMap(d=>t.days[d]||[]);
+  const exact=all.find(r=>normalizePlace(r.name)===normalizePlace(l.base)&&validCoord(r));
+  // No asserted city centroid: use the earliest recorded stop as a labeled proxy if no base pin exists.
+  const point=match?.stop||exact||all.find(validCoord);
+  if(point){l.lat=point.lat;l.lng=point.lng;l.anchorName=point.name;l.anchorKind=match||exact?'base':'recorded stop';}
+ }
+ return legs;
+}
+export function readerMapTrip(t,stops=[],overview=null){
+ return {...t,mapMode:'reader',overview,routeLegs:routeLegs(t,stops)};
+}
 export function mapModel(t,selected='all'){
+ if(t.mapMode==='reader'&&selected==='all'){
+  const legs=t.routeLegs||[],points=mappedStops(legs.map(l=>({...l,name:l.base,number:l.index+1,dayNumber:l.firstDay,date:l.dates[0],legKey:'leg-'+l.index})));
+  const segments=[];let last=null;for(const leg of legs){const p=points.find(x=>x.index===leg.index);if(last&&p)segments.push([last,p]);last=p||null;}
+  const rows=Object.values(t.days||{}).flat();
+  return {points,segments,missing:rows.filter(r=>!validCoord(r)).length,missingLegs:legs.length-points.length,overview:t.overview||null,routeOverview:true,legs};
+ }
  const dates=Object.keys(t.days||{}).sort(),all=dates.flatMap((date,i)=>(t.days[date]||[]).map((stop,stopIndex)=>({...stop,date,dayNumber:i+1,stopIndex})));
- const rows=selected==='all'?all:all.filter(x=>x.date===selected),offset=selected==='all'?0:all.filter(x=>x.date<selected).length;
+ const leg=t.mapMode==='reader'&&selected.startsWith('leg-')?t.routeLegs[Number(selected.slice(4))]:null,dayLeg=t.mapMode==='reader'&&selected!=='all'?t.routeLegs.find(l=>l.dates.includes(selected)):null;
+ const rows=selected==='all'?all:leg?all.filter(x=>leg.dates.includes(x.date)):all.filter(x=>x.date===selected),offset=selected==='all'?0:all.filter(x=>x.date<(leg?.dates[0]||selected)).length;
  const points=mappedStops(rows).map(p=>({...p,number:offset+p.index+1})),segments=[],byIndex=new Map(points.map(p=>[p.index,p]));let previous=null;
  rows.forEach((r,i)=>{const point=byIndex.get(i);if(t.mapMode!=='discovery'&&point&&previous&&previous.date===r.date)segments.push([previous,point]);previous=point||null});
- return {points,segments,missing:rows.length-points.length,overview:t.overview||null};
+ return {points,segments,missing:rows.length-points.length,unmapped:rows.filter(r=>!validCoord(r)),overview:(leg||dayLeg)&&validCoord(leg||dayLeg)?{center:[(leg||dayLeg).lat,(leg||dayLeg).lng],zoom:10}:t.overview||null};
 }
 let libraryPromise;
 function leafletLibrary(){if(window.L)return Promise.resolve(window.L);if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{
@@ -25,6 +69,6 @@ export async function mountRealMap(host,model,onStop,current,onTileError,viewpor
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});let loaded=false,errors=0;tiles.on('tileload',()=>{if(!loaded&&current())onTileLoad();loaded=true});tiles.on('tileerror',()=>{if(!loaded&&++errors>=4&&current())onTileError();});tiles.addTo(map);
   for(const s of model.segments)L.polyline(s.map(p=>[p.lat,p.lng]),{color:'#1d3d55',weight:3,dashArray:'5 7',opacity:.75,interactive:false}).addTo(map);
   for(const p of model.points){const pin=document.createElement('span');pin.textContent=String(p.number);const marker=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,icon:L.divIcon({className:'hn-map-marker',html:pin,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);const label=document.createElement('span');label.textContent=p.number+'. '+p.name;marker.bindTooltip(label,{direction:'top'});marker.on('click',()=>onStop(p));}
-  const fit=()=>{const ll=model.points.map(p=>[p.lat,p.lng]);if(ll.length===1)map.setView(ll[0],14);else if(ll.length)map.fitBounds(ll,{padding:[24,24],maxZoom:15});else if(model.overview?.bounds)map.fitBounds(model.overview.bounds,{padding:[24,24],maxZoom:12});else if(model.overview?.center)map.setView(model.overview.center,model.overview.zoom||5);};if(viewport&&Array.isArray(viewport.center)&&Number.isFinite(viewport.zoom))map.setView(viewport.center,viewport.zoom);else fit();return {remove(){map.remove()},fit,view(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()}}};
+  const fit=()=>{const ll=model.points.map(p=>[p.lat,p.lng]);if(model.routeOverview&&ll.length)map.fitBounds(ll,{padding:[22,22],maxZoom:7});else if(ll.length===1)map.setView(ll[0],14);else if(ll.length)map.fitBounds(ll,{padding:[24,24],maxZoom:15});else if(model.overview?.bounds)map.fitBounds(model.overview.bounds,{padding:[24,24],maxZoom:12});else if(model.overview?.center)map.setView(model.overview.center,model.overview.zoom||5);};if(viewport&&Array.isArray(viewport.center)&&Number.isFinite(viewport.zoom))map.setView(viewport.center,viewport.zoom);else fit();return {remove(){map.remove()},fit,view(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()}}};
  }catch(e){if(map)try{map.remove()}catch{}return null;}
 }
