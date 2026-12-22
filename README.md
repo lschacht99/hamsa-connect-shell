@@ -28,3 +28,6 @@ Explore and the itinerary reader reuse the previous editorial card/day reader se
 
 ### Shared Hamsa blue and /app entry
 The rendered editorial stylesheet uses the current Hamsa Flow navy, light blue and white palette. `/app/` loads the same scripts and CSS as the root (no second application). The recovered original desktop/mobile stylesheet and its companion are retained unmounted in `design-reference/` as the design reference for future desktop refinement.
+
+### Original public catalog restored
+92 guide cards and country links; 9 independent Pesach destination leads; 135 original public-facing program directory listings (historical snapshot, not inventory or current pricing). Local save handoffs and shortlist share one demo account; no private research, contact details, correspondence, or quote records moved. Catalog sections reuse the same Hamsa visual system. No synthetic public posts.
