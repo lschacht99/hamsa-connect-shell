@@ -1,16 +1,23 @@
-# hamsa-connect-shell
+# Hamsa Connect — frontend review
 
-## Portable Connect shell — founder review
+A portable, static Hamsa Nomads traveler interface. This is a review prototype, not an operational booking or community service. The official site remains independent.
 
-This isolated directory is a frontend-only milestone, NOT a deployment or a replacement for the public site. It preserves the existing /app route model and icon set (app/app.js) and directly reuses the storage-agnostic itinerary edit reducer at source revision 2a7d919. The new visual shell is intentionally separated from existing app, guides, booking and backend code. Hamsa Nomads is the website; Hamsa Connect names the traveler interface.
+## Run
 
-## Open
-From this directory run `python -m http.server 8000`, then open http://localhost:8000/. No npm install, Supabase, Vercel, credentials, CI or backend. Use any ordinary local static server. Test data is fictional and local-only. No maps are mocked, and no event applications, email, permissions, paid services or public links are activated.
+Serve this directory with any static web server (for example `python -m http.server 8000`), then open `http://localhost:8000/`. No package installs, framework, hosted backend or CI is required. GitHub Pages may serve the same root files.
 
-## Review
-Guest: Home shows an official-event card before discovery; Explore → filter → full itinerary → Save trip → cancel or Join & save. The same reader and filter context remains. Member: My Trips, local saves, use an itinerary as a separate private copy, rename, add/reorder stops, notes, reload, preview audience; profile, inbox and community clearly gate real approval. Retreats direct entry and a local application preview, Pesach shortlist and City Quest entry are represented. Event data, guide catalog, verified-account sync, real-map component, itinerary sharing permissions, real inbox, and registration are adapters to existing systems, not rebuilt or claimed functional. No unverified activity or photos.
+## Working local demonstration
 
-## Evidence
-Source: PR #359 head 2a7d9191fca9284b217d3d4b726643aab2a8c1b0; /app routes and icon set verified on Development-page. Original approved design lab remains at https://hamsa-connect-design-anaipicdy-lschacht99s-projects.vercel.app/. Master record: https://chatgpt.com/space/page_92fbfc068a248191a7f0c63ed62736d9. Hamsa Flow palette #1D3D55 #E9F3FF #FFFFFF. No production or staging changes. Browser validation and recovery of the later Vercel source remain required before implementation integration.
+- Guest event-first home, public example itinerary feed, filters, full day-by-day reader, real OpenStreetMap view on request, links to public guides and official events.
+- Join/save/cancel retains context, bookmark and follow are distinct, use an itinerary creates a private local copy.
+- Member Travel Home, create trip, date ranges, day activities, personal notes, optional shareable tips, costs and ratings, private share preview, saved and followed trips.
+- Optional traveler profile, country interests, simulated pending/approved community views, local circle joins, private inbox example, city quest bookmarks, Pesach shortlist and guest/member example application.
+- Real public Winter Adventures event stays interest-only, with an explicit link to the official source. Demo applications never submit, charge or send email.
 
-State checks: `node state.test.mjs` (no dependencies). Browser rendering has not yet been verified.
+The two itinerary examples use published guide highlights and approximate geographic pins. They do not represent members' actual trips. Photos are loaded only from public Hamsa guide/event URLs; maps use a public OpenStreetMap embed. Offline core planning remains available; maps and photos need internet. No user data is sent to an application server. Store only demonstration data in browser local storage. Community approval is explicitly simulated.
+
+## Tests and next phase
+
+Run `node state.test.mjs` for state, privacy and route contracts; `node render.test.mjs` for 14 markup smoke checks. A lightweight public GitHub Actions workflow runs these checks and Chrome desktop/mobile-sized render smoke tests; full interactive browser QA remains required. Existing actual account authentication, approved membership, live messages, cross-device sync, bookings, event emails, real tour schedules and full destination catalog are separate integrations; nothing here claims that they work through this prototype. Public links to existing functionality remain labeled.
+
+Do not add backend credentials, private records, internal links or production data to this public repository.
