@@ -1,0 +1,798 @@
+/* =========================================================
+   HAMSA NOMADS — SHARED HEADER / FOOTER / SHARE / BACKGROUND
+   File: assets/site-components.css
+   ========================================================= */
+
+:root {
+  --hn-cream: #ffffff;
+  --hn-ink: #1c211d;
+  --hn-muted: #5f655d;
+  --hn-forest: #274537;
+  --hn-gold: #e0ae43;
+  --hn-line: rgba(16, 14, 11, 0.22);
+  --hn-footer-bg-1: #1c3b2f;
+  --hn-footer-bg-2: #0f2a22;
+}
+
+/* =========================================================
+   GLOBAL HAMSA NOMADS BACKGROUND
+   ========================================================= */
+
+html {
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+/* Keep hash-navigation targets clear of the sticky glass header. */
+[id] {
+  scroll-margin-top: 104px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* The shared canvas is white from the first paint, without a late theme override. */
+  background: #fff !important;
+  color: var(--hn-ink);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   GLOBAL DRAWING ROUTE LINE BACKGROUND
+   Supports both old .hn-global-route-* and new .hn-trip-* names.
+   This prevents the black SVG blob issue.
+   ========================================================= */
+
+.hn-trip-line-overlay,
+.hn-global-route-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.74;
+}
+
+.hn-trip-line-overlay svg,
+.hn-global-route-overlay svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Critical anti-blob fix */
+.hn-trip-line-overlay svg path,
+.hn-global-route-overlay svg path {
+  fill: none !important;
+}
+
+.hn-trip-path-main,
+.hn-trip-path-slice,
+.hn-global-route-line {
+  fill: none !important;
+  stroke: var(--hn-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hn-trip-path-main.back {
+  stroke-width: 3.2;
+  opacity: 0.68;
+}
+
+.hn-trip-path-main.front {
+  stroke-width: 1.5;
+  opacity: 0.92;
+}
+
+.hn-trip-path-slice.back {
+  stroke-width: 3;
+  opacity: 0.68;
+}
+
+.hn-trip-path-slice.front {
+  stroke-width: 1.3;
+  opacity: 0.92;
+}
+
+.hn-global-route-line.back {
+  stroke-width: 3.8;
+}
+
+.hn-global-route-line.front {
+  stroke-width: 1.8;
+}
+
+.hn-global-route-dot {
+  fill: rgba(224, 174, 67, 0.34);
+  stroke: rgba(28, 30, 25, 0.42);
+  stroke-width: 1.8;
+  opacity: 0;
+  transform: scale(0.65);
+  transform-origin: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hn-global-route-dot.is-visible {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+/* Keeps page content above the shared background line */
+.site-shell,
+main,
+section,
+#site-header,
+#site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   SHARED CONTAINER
+   ========================================================= */
+
+.hn-shared-container {
+  width: min(calc(100% - 32px), 1280px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+#site-header {
+  position: relative;
+  z-index: 9999;
+}
+
+.hn-shared-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  
+  /* --- LIQUID GLASS EFFECT --- */
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-bottom: 1px solid rgba(255,255,255, 0.6);
+  box-shadow: 
+    0 12px 36px rgba(39, 69, 55, 0.06), 
+    inset 0 -1px 0 rgba(255,255,255, 0.4);
+}
+
+.hn-shared-nav {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 14px 0;
+}
+
+.hn-shared-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hn-shared-brand-logo {
+  display: block;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.hn-shared-brand-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.hn-shared-brand-name {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  white-space: nowrap;
+  color: var(--hn-ink);
+}
+
+.hn-shared-brand-sub {
+  font-size: 0.82rem;
+  color: var(--hn-muted);
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.hn-shared-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--hn-muted);
+  font-size: 0.95rem;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.hn-shared-nav-links a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hn-shared-nav-links a:visited {
+  color: inherit;
+}
+
+.hn-shared-nav-links a:hover,
+.hn-shared-nav-links a.is-active {
+  color: var(--hn-ink);
+}
+
+.hn-shared-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #123f72, #0b5da7);
+  color: #fff8e6 !important;
+  box-shadow: 0 12px 28px rgba(18, 63, 114, .22);
+  border: 1px solid rgba(18, 63, 114, .35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.hn-shared-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Hide share button when footer is visible */
+.hn-shared-floating-share {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.hn-shared-floating-share.is-hidden-by-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.hn-shared-footer {
+  position: relative;
+  z-index: 20;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(224, 174, 67, 0.16), transparent 26%),
+    linear-gradient(180deg, var(--hn-footer-bg-1), var(--hn-footer-bg-2));
+  color: #e8e6df;
+  padding: 42px 20px 18px;
+  margin-top: 42px;
+}
+
+.hn-shared-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.65fr 0.75fr 0.75fr 0.8fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.hn-shared-footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 13px;
+}
+
+.hn-shared-footer-logo-img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.hn-shared-footer-logo {
+  font-family: "Iowan Old Style", Georgia, serif;
+  letter-spacing: 0.16em;
+  font-size: 15px;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.hn-shared-footer-tagline {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: rgba(232, 230, 223, 0.68);
+  line-height: 1.3;
+}
+
+.hn-shared-footer-text {
+  font-size: 13px;
+  color: #cfcac1;
+  line-height: 1.6;
+  max-width: 360px;
+  margin: 0 0 16px;
+}
+
+.hn-shared-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(224, 174, 67, 0.15);
+  border: 1px solid rgba(224, 174, 67, 0.28);
+  color: #f5dfaa !important;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.hn-shared-footer-cta:hover {
+  background: rgba(224, 174, 67, 0.23);
+  transform: translateY(-1px);
+}
+
+.hn-shared-footer-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.hn-shared-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.hn-shared-footer-col li {
+  margin: 0;
+  font-size: 12.8px;
+  color: #cfcac1;
+  line-height: 1.35;
+}
+
+.hn-shared-footer-col a,
+.hn-shared-footer-col a:visited {
+  color: #cfcac1;
+  text-decoration: none;
+}
+
+.hn-shared-footer-col a:hover {
+  color: #ffffff;
+}
+
+.hn-shared-footer-contact li:first-child a {
+  color: #f5dfaa;
+}
+
+.hn-shared-footer-bottom {
+  max-width: 1200px;
+  margin: 26px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 12px;
+  color: #a9a49a;
+}
+
+/* Prevent floating share button from covering footer credit */
+.hn-shared-footer {
+  padding-bottom: 92px;
+}
+
+@media (max-width: 860px) {
+  .hn-shared-footer {
+    padding-bottom: 96px;
+  }
+
+  .hn-shared-floating-share {
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hn-shared-footer {
+    padding-bottom: 110px;
+  }
+
+  .hn-shared-floating-share {
+    right: 14px;
+    bottom: 14px;
+    transform: scale(0.92);
+    transform-origin: bottom right;
+  }
+}
+
+/* =========================================================
+   FOOTER DESIGN CREDIT
+   ========================================================= */
+
+.hn-shared-footer-credit {
+  width: fit-content;
+  max-width: 295px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  
+  /* --- LIQUID GLASS EFFECT --- */
+  background: linear-gradient(135deg, rgba(255,255,255, 0.15), rgba(255,255,255, 0.04));
+  border: 1px solid rgba(255,255,255, 0.25);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 2px rgba(255,255,255, 0.15);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  
+  text-align: left;
+}
+
+.hn-shared-footer-credit-topline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 230, 223, 0.62);
+}
+
+.hn-shared-footer-credit-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--hn-gold);
+  box-shadow: 0 0 0 4px rgba(224, 174, 67, 0.12);
+  flex-shrink: 0;
+}
+
+.hn-shared-footer-credit-main {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: rgba(255,255,255, 0.86);
+  margin-bottom: 6px;
+}
+
+.hn-shared-footer-credit-link,
+.hn-shared-footer-credit-link:visited {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: #f5dfaa;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hn-shared-footer-credit-link:hover {
+  opacity: 0.86;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   GLOBAL FLOATING SHARE BUTTON
+   ========================================================= */
+
+.hn-shared-floating-share {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999999;
+  font-family: inherit;
+}
+
+.hn-shared-share-main-btn {
+  /* --- LIQUID GLASS EFFECT --- */
+  background: linear-gradient(135deg, rgba(255,255,255, 0.75), rgba(255,255,255, 0.35));
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255,255,255, 0.8);
+  box-shadow: 
+    0 14px 40px rgba(0, 0, 0, 0.14), 
+    inset 0 1px 1px rgba(255,255,255, 0.9);
+    
+  color: #1f1f1f;
+  padding: 13px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hn-shared-share-main-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(255,255,255, 0.85), rgba(255,255,255, 0.55));
+  box-shadow: 
+    0 18px 45px rgba(0, 0, 0, 0.16), 
+    inset 0 1px 2px rgba(255,255,255, 1);
+}
+
+.hn-shared-share-options {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 155px;
+  padding: 12px;
+  border-radius: 22px;
+  
+  /* --- LIQUID GLASS EFFECT --- */
+  background: linear-gradient(135deg, rgba(255,255,255, 0.7), rgba(255,255,255, 0.35));
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255,255,255, 0.7);
+  box-shadow: 
+    0 24px 54px rgba(0, 0, 0, 0.16),
+    inset 0 1px 1px rgba(255,255,255, 0.8);
+}
+
+.hn-shared-share-options.is-open {
+  display: flex;
+}
+
+.hn-shared-share-options a,
+.hn-shared-share-options button {
+  width: 100%;
+  border: none;
+  background: rgba(255,255,255, 0.3); /* highly transparent to let liquid background show */
+  color: #1f1f1f;
+  text-decoration: none;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.hn-shared-share-options a:visited {
+  color: #1f1f1f;
+}
+
+.hn-shared-share-options a:hover,
+.hn-shared-share-options button:hover {
+  background: rgba(255,255,255, 0.85);
+  transform: translateX(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .hn-shared-footer-container {
+    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hn-shared-nav-links {
+    gap: 18px;
+    font-size: 0.9rem;
+  }
+
+  .hn-shared-button {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hn-trip-line-overlay,
+  .hn-global-route-overlay {
+    opacity: 0.42;
+  }
+
+  .hn-trip-path-main.back,
+  .hn-global-route-line.back {
+    stroke-width: 2.4;
+  }
+
+  .hn-trip-path-main.front,
+  .hn-global-route-line.front {
+    stroke-width: 1.15;
+  }
+
+  .hn-trip-path-slice.back {
+    stroke-width: 2.2;
+  }
+
+  .hn-trip-path-slice.front {
+    stroke-width: 1.05;
+  }
+
+  .hn-shared-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .hn-shared-nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .hn-shared-brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .hn-shared-brand-logo {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  .hn-shared-brand-name {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hn-shared-footer {
+    padding: 28px 16px 16px;
+    margin-top: 34px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .hn-shared-footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+  }
+
+  .hn-shared-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .hn-shared-footer-logo-img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .hn-shared-footer-text {
+    max-width: none;
+  }
+
+  .hn-shared-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    margin-top: 20px;
+    font-size: 11.5px;
+  }
+
+  .hn-shared-footer-credit {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hn-shared-footer-credit-topline {
+    justify-content: center;
+  }
+
+  .hn-shared-floating-share {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .hn-shared-share-main-btn {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hn-shared-container {
+    width: min(calc(100% - 24px), 1280px);
+  }
+
+  .hn-shared-nav-links {
+    font-size: 0.84rem;
+  }
+
+  .hn-shared-nav-links a:not(.hn-shared-button) {
+    padding: 3px 0;
+  }
+
+  .hn-shared-button {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 0.86rem;
+  }
+
+  .hn-shared-footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 18px;
+  }
+
+  .hn-shared-footer-logo {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+  }
+
+  .hn-shared-footer-text,
+  .hn-shared-footer-col li {
+    font-size: 12.3px;
+  }
+
+  .hn-shared-footer-credit {
+    max-width: 100%;
+    padding: 12px 14px;
+  }
+
+  .hn-shared-share-main-btn {
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Mobile-only safety: never expose deprecated hamburger overlays. */
+@media (max-width: 760px) {
+  #hnMoreMenuToggle,
+  #hnMoreDrawer,
+  #hnMoreMenuOverlay,
+  #hnMobileMoreToggle,
+  #hnMobileMorePanel,
+  #hnMobileMoreBackdrop,
+  #hnMobileFootBar [data-nav="more"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  body.hn-more-menu-is-open { overflow: auto !important; }
+  #hnMobileFootBar:has([data-nav="more"]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}

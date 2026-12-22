@@ -9,7 +9,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const base=process.env.HN_QA_URL||'http://127.0.0.1:8765/';
 const chrome=process.env.CHROME_BIN||execFileSync('sh',['-c','command -v google-chrome || command -v chromium'],{encoding:'utf8'}).trim();
 async function until(fn,label,ms=12000){const deadline=Date.now()+ms;let err;while(Date.now()<deadline){try{const x=await fn();if(x)return x;}catch(e){err=e;}await pause(100);}throw Error('Timeout: '+label+(err?' ('+err.message+')':''));}
-async function withBrowser(width,height,label){
+async function withBrowser(width,height,label,desktopOnly=false){
  const profile=await mkdtemp(join(tmpdir(),'hn-shell-chrome-'));
  const p=spawn(chrome,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
  let ws;try{
@@ -24,9 +24,14 @@ async function withBrowser(width,height,label){
   const exists=sel=>until(()=>evalJS('Boolean(document.querySelector('+JSON.stringify(sel)+'))'),sel);
   const click=async sel=>{await exists(sel);await evalJS('document.querySelector('+JSON.stringify(sel)+').click()');};
   const input=async(sel,val)=>{await exists(sel);await evalJS('(()=>{let e=document.querySelector('+JSON.stringify(sel)+');e.value='+JSON.stringify(val)+';e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));})()');};
-  const open=async hash=>{await send('Page.navigate',{url:base+hash});};
+  const open=async hash=>{await send('Page.navigate',{url:(desktopOnly?base.replace(/\/app\/$/,'/'):base)+hash});};
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
-  await open('');await ready('Winter Adventures');assert.equal(await evalJS('document.querySelectorAll('+JSON.stringify('nav a[href="#trips"]')+').length'),0,'guest nav excludes private workspace');
+  await open('');await ready('Winter Adventures');if(desktopOnly){
+   await exists('#header .hn-shared-nav-links');await exists('#site-footer .hn-shared-footer');assert.equal(await evalJS('document.querySelector("#nav").hidden'),true,'desktop does not show app bottom nav');
+   assert.ok(await evalJS('document.querySelector(".hn-shared-footer").innerText.includes("Website design")'));assert.ok(await evalJS('document.querySelector(".hn-footer-whatsapp-actions a").href.includes("hamsanomads.com/trips-page/Community.html")'));
+   await click('#header .hn-shared-nav-links [data-id=destinations]');await ready('92 destinations');await click('#hnMoreMenuToggle');await exists('#hnMoreDrawer[open]');await click('#hnMoreDrawer [data-id=programs]');await ready('Find your Pesach');assert.equal(await evalJS('document.querySelector("#hnMoreDrawer").open'),false);
+   await click('#header .hn-header-account');await exists('#join[open]');await click('#join [data-action=complete]');await exists('#header .hn-shared-nav-links [data-id=profile]');assert.ok(await evalJS('document.querySelector("#header .hn-shared-nav-links").innerText.includes("My Trips")'));await click('#header .hn-shared-nav-links [data-id=trips]');await ready('My Trips');assert.deepEqual(uncaught,[],'no desktop chrome runtime exception');console.log('Original desktop header/footer, menu, links and guest/member account navigation passed');return;
+  }await exists('body.hn-app');assert.equal(await evalJS('Boolean(document.querySelector("#site-footer"))'),false,'phone app keeps its own nav without desktop footer');assert.equal(await evalJS('document.querySelectorAll('+JSON.stringify('nav a[href="#trips"]')+').length'),0,'guest nav excludes private workspace');
   await click('nav a[href="#explore"]');await ready('Find your next journey');await input('#country','Vietnam');await input('#query','Old Quarter');
   await click('[data-action="nav"][data-id="read/vietnam-north-central"]');await ready('Vietnam: Hanoi to Ho Chi Minh City');
   await click('[data-action=map]');await exists('#realMap');await click('[data-action=mapStop]');await exists('#mapDetail:not([hidden])');await click('[data-action=closeMapStop]');assert.equal(await evalJS('document.querySelector("#mapDetail").hidden'),true);await click('[data-action=closeMap]');await click('[data-action="save"]');await exists('dialog[open]');await click('dialog [data-action="cancel"]');assert.equal(await evalJS('document.querySelector("dialog").open'),false,'cancel leaves reader');
@@ -48,4 +53,4 @@ async function withBrowser(width,height,label){
   await click('nav a[href="#retreats"]');await click('[data-action=nav][data-id="event/sample-event"]');await ready('Sample retreat application');await click('[data-action=guestApply]');await exists('dialog[open]');await click('[data-action=finishApply]');assert.ok(await evalJS('document.querySelector("dialog").innerText.includes("No registration or email sent")'));
   await click('dialog [data-action=cancel]');assert.deepEqual(uncaught,[],'no browser runtime exceptions');console.log(label+': full guest/member, profile, local story share/revoke, and application preview journey passed');
  }finally{ws?.close();p.kill();await pause(150);await rm(profile,{recursive:true,force:true});}}
-await withBrowser(1360,900,'desktop Chrome');await withBrowser(390,844,'mobile-sized Chrome');
+await withBrowser(1360,900,'desktop Chrome');await withBrowser(390,844,'mobile-sized Chrome');await withBrowser(1440,900,'website desktop Chrome',true);

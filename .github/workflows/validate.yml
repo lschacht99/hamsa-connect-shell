@@ -31,6 +31,7 @@ jobs:
           node map.test.mjs
           node circle.test.mjs
           node pesach-search.test.mjs
+          node site-chrome.test.mjs
       - name: Test actual Chrome browser load
         run: |
           set -euo pipefail
