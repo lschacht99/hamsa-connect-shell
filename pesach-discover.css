@@ -1,13 +1,4 @@
 /* Visual rules reused from live Pesach Discover: hamsa-nomads/Hamsa-nomads b6e3518ebc9d79fc8749f8e9b86f7d7e930a8580, pesach-2027/discover.css and refresh.css. No legacy navigation, JS or remote account side-effects. */
-#hnDiscover{display:none}
-.hsx-social-public:not(.hn-advanced) #hnReturnDiscover{display:none}
-.hsx-social-public.hn-advanced #hnReturnDiscover{display:block}
-.hsx-social-public #hnReturnDiscover{
- position:sticky;top:0;z-index:11;padding:13px 22px;
- color:#173d67;background:#fff9e4;border:0;border-bottom:1px solid #eddfab;
- font:800 13px Inter,system-ui,sans-serif;text-align:left;width:100%;
- cursor:pointer;
-}
 #hnDiscover{
  --hn-navy:#142941;--hn-ink:#192d45;--hn-muted:#52657a;
  --hn-gold:#ffcf24;--hn-cream:#faf8f2;--hn-line:#d9e0e7;
