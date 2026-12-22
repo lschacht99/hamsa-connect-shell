@@ -625,3 +625,6 @@
 
 /* Live visual QA: the original line-art mark needs contrast against the navy footer. */
 .hn-web .hn-shared-footer-logo-img{filter:brightness(0) invert(1)}
+
+/* One desktop primary row; all secondary destinations are in the existing More drawer. */
+.hn-web #header .hn-shared-container{min-height:66px!important}.hn-web #header .hn-shared-nav-links{display:flex!important;gap:clamp(9px,1.5vw,22px)!important;overflow-x:auto!important;scrollbar-width:none;justify-content:center!important}.hn-web #header .hn-shared-nav-links a{min-width:0;max-width:none;font-size:.88rem}.hn-web #header .hn-shared-nav-links a.is-active{background:#eaf1f8;color:#1d3d55;padding:6px 10px;border-radius:9px}.hn-web #content [id],.hn-web .destination-hub-section{scroll-margin-top:78px}.hn-web #header .hn-priority-nav{display:none!important}@media(max-width:1100px){.hn-web #header .hn-main-brand .hn-shared-brand-sub{display:none}.hn-web #header .hn-shared-nav-links{justify-content:flex-start!important;gap:9px!important}.hn-web #header .hn-shared-nav-links a{font-size:.75rem}.hn-web #header .hn-header-account{font-size:.75rem}}
