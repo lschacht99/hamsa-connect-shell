@@ -34,3 +34,6 @@ The rendered editorial stylesheet uses the current Hamsa Flow navy, light blue a
 
 ### Planner and map convergence
 Reused the original known-coordinate projection and day reducer. Open Maps uses integrity-pinned Leaflet 1.9.4 with on-demand real OpenStreetMap tiles and attribution; no schematic substitute, prefetch, or paid API. If unavailable, fall back to the public OSM embed and local stop details. The in-map detail drawer does not remount the map. Saved places, date-bound private accommodation, chronological check-in/out, move/duplicate and timing fields are local review features; nothing is booked or shared remotely.
+
+### City Quest convergence
+Restored the original ten city fieldbook overview cards and 80 route checkpoints from existing source. Original research/field-test caveats remain visible. Guest can open full overviews and original quest links; demo members can bookmark, mark a checkpoint visited locally, and add a bookmarked walk to an itinerary day by reference. Local visit progress is not puzzle completion or attendance verification. The original interactive puzzle/audio runtime remains a separate source integration.
