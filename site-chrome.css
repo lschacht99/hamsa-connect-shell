@@ -622,3 +622,6 @@
 @media(max-width:900px){.hn-web #header .hn-shared-nav-links{display:none!important}.hn-web #header .hn-main-brand .hn-shared-brand-logo{width:40px;height:40px;min-width:40px}.hn-web #header .hn-shared-container{min-height:61px}.hn-web #header .hn-priority-nav{justify-content:flex-start!important}.hn-web #header .hn-join-full{display:none}.hn-web #header .hn-join-short{display:inline}.hn-web #header .hn-account-inbox{display:none}.hn-web #header .hn-header-actions{gap:7px!important}.hn-web .hn-shared-footer-container{grid-template-columns:repeat(2,minmax(0,1fr))}.hn-web .hn-shared-footer-brand{grid-column:1/-1}}
 @media(max-width:560px){.hn-web .hn-footer-whatsapp-bar{grid-template-columns:1fr!important}.hn-web .hn-footer-whatsapp-actions{justify-content:flex-start}.hn-web .hn-shared-footer-bottom{flex-direction:column;align-items:flex-start}.hn-web #header .hn-priority-nav a{font-size:.72rem!important}.hn-web #header .hn-shared-brand-sub{font-size:.75rem}.hn-web #header .hn-header-actions .hn-shared-button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.hn-web #header *,.hn-web #site-footer *{transition:none!important}}
+
+/* Live visual QA: the original line-art mark needs contrast against the navy footer. */
+.hn-web .hn-shared-footer-logo-img{filter:brightness(0) invert(1)}
