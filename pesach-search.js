@@ -21,7 +21,7 @@ function isSinglePrivate(rate){
   return /single occupancy|single adult|private room|sole occupancy/.test(label+' '+basis)||(/one adult per room/.test(basis));
 }
 function isFullStay(rate,program){
-  if(rate.comparisonExcluded||rate.soldOut)return false;
+  if(rate.comparisonExcluded||rate.soldOut||/sold out|waitlist only|unavailable/i.test(rate.availabilityNote||'')||/sold out|waitlist only|not confirmed|cancelled/i.test(program.status||'')||(rate.kind&&!['full'].includes(rate.kind)))return false;
   const label=norm(rate.label),basis=norm(rate.basis);
   if(/pre-night|pre night|first (two|four|three)|last (two|three|four)|partial(?! ocean view)|weekend|supplement|extension|add-on|post-pesach|extra guest|additional adult/.test(label+' '+basis))return false;
   // A room quoted for two adults plus children is a full-room total, not a per-child add-on.
@@ -56,7 +56,7 @@ function matchingRoomRate(program,checkCurrency=false,partyOverride=null){
     const occ=declaredOccupancy(rate),basis=norm(rate.basis),label=norm(rate.label);
     const perAdult=/^per adult(?:,|;|$)|^per person(?:;|,|$)/.test(basis);
     const perCouple=/^per couple(?:;|,|$)/.test(basis);
-    const roomTotal=/^(?:total room|room total|per room 2 people|total per room|tourist room total for 2 adults|tourist total for 2 adults|two-adult total|full suite for 2 adults)/.test(basis);
+    const roomTotal=/^(?:total room|room total|per room 2 people|total per room|tourist room total for 2 adults|tourist total for 2 adults|two-adult total|full suite for 2 adults)/.test(basis)||rate.kind==='full'&&!!occ&&!perAdult&&/room total|per room|room subtotal|total for two adults|two adult total|family suite.*total|two adults in a double room|two times per.person double rate|single guest room total|per couple room/.test(basis);
     const singleExplicit=isSinglePrivate(rate);
     if(party.children>0){
       if(occ&&occ.adults===party.adults&&occ.children===party.children&&roomTotal){
@@ -140,7 +140,7 @@ function matches(p,f){
   if(f.amenities.some(v=>!hasAmenity(p,v)))return false;
   if(dataState.savedOnly&&!dataState.saved.has(p.id))return false;
   if(dataState.reviewsOnly&&!(dataState.reviewSnapshot?.programs?.[p.id]||[]).length)return false;
-  if(f.onlyPriced&&!featuredRate(p)&&!p.referencePrice)return false;
+  if(f.onlyPriced&&!featuredRate(p))return false;
   if(f.budget){
     const comparable=comparePrice(p);
     if(comparable&&comparable.amount>f.budget)return false;
