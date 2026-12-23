@@ -510,3 +510,55 @@
 .connect-review-tools a,.connect-review-tools button{font-size:12px;display:block;margin-top:5px;background:none;border:0;padding:4px 0;min-height:26px;text-decoration:underline}
 .mobile-header-action{position:relative}
 .mobile-inbox-dot{position:absolute;top:1px;right:1px;border:2px solid white;background:#3473a2;width:10px;height:10px;border-radius:50%}
+
+/* My Trips is the planning workspace; bookmarks are their own organized library. */
+.my-trips-page .my-trips-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 13px}
+.my-trips-page .my-trips-heading h1,.saved-library h1{font-family:inherit;font-size:26px;line-height:1.2;letter-spacing:-.025em;font-weight:720;margin:0}
+.my-trips-page .my-trip-new{width:auto;min-height:36px;padding:6px 12px;border-radius:9px;font-size:13px;font-weight:650;white-space:nowrap}
+.my-trip-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.my-trip-shortcuts>a{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 10px;border:1px solid #dae6ee;border-radius:9px;background:#fff;color:#244e6c;text-decoration:none;font-size:13px;font-weight:650}
+.my-trip-shortcuts>a svg{width:17px;height:17px}.my-trip-shortcuts>a small{font-size:11px;letter-spacing:0;color:#607a8e;font-weight:500}
+.my-trips-page .my-trip-group-title{font-family:inherit;font-size:13px;color:#567287;line-height:1.3;margin:18px 0 8px;font-weight:650}
+.my-trips-page .trip-card-grid{display:grid;gap:8px;margin:0}
+.my-trips-page .trip-card{min-width:0;margin:0}
+.my-trips-page .trip-card-body small{font-size:11px;text-transform:none;letter-spacing:0;font-weight:450;color:#60778a}
+.my-trips-page .my-trip-share-quiet{border:0;background:none;color:#365e7b;text-align:left;font-size:12px;min-height:30px;padding:6px 0;margin-top:10px}
+.saved-library{max-width:740px;margin:0 auto;display:grid;gap:11px;min-width:0}
+.saved-library .library-back{color:#456c87;font-size:13px;text-decoration:none;padding:3px 0;justify-self:start}
+.library-title{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.library-title>span{font-size:13px;color:#6b8395}
+.library-collections,.library-list{display:grid;gap:0;min-width:0}
+.saved-library .library-collection{width:100%;display:flex;align-items:center;gap:10px;padding:10px 2px;border:0;border-bottom:1px solid #e6edf3;background:white;color:#24465d;text-align:left;text-decoration:none;border-radius:0;min-height:57px}
+.library-collection>div{flex:1;min-width:0;display:grid;gap:2px}
+.library-collection strong{font-size:15px;line-height:1.25;font-weight:650}
+.library-collection small{font-size:12px;line-height:1.25;text-transform:none;letter-spacing:0;color:#647b8c;font-weight:450}
+.library-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;background:#edf4fa;color:#345c78;border-radius:10px}
+.library-icon svg{width:21px;height:21px}
+.library-country-flag{font-size:22px;background:#f3f6f9}
+.library-count{font-size:13px;color:#607688}
+.library-chevron{font-size:20px;line-height:1;color:#557489;flex:none}
+.library-place-controls{display:flex;gap:7px;align-items:center;min-width:0}
+.library-search{display:flex;align-items:center;gap:7px;background:#f2f6f9;border-radius:9px;padding:0 8px;flex:1;min-width:0;margin:0}
+.library-search svg{width:17px;height:17px;color:#648094;flex:none}
+.saved-library .library-search input{min-width:0;width:100%;margin:0;min-height:38px;box-shadow:none;border:0;background:transparent;padding:7px 0;font-size:15px}
+.library-country-picker{flex:0 1 120px;min-width:0;margin:0}
+.saved-library .library-country-picker select{font-size:13px;width:100%;min-width:0;max-width:100%;min-height:38px;margin:0;padding:5px 7px;border-radius:9px}
+.library-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.library-row{display:flex;gap:8px;align-items:center;min-width:0;border-bottom:1px solid #e5edf2;padding:8px 0}
+.saved-library .library-row-main{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:0;background:transparent;color:#23465e;text-align:left;text-decoration:none;padding:0;min-height:44px;border-radius:0}
+.library-row-main>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+.library-row-main strong{font-size:14px;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.library-row-main small{font-size:11px;letter-spacing:0;text-transform:none;font-weight:450;color:#667d90}
+.library-row-thumb{display:grid;place-items:center;overflow:hidden;width:44px;height:44px;flex:0 0 44px;background:#edf4f9;border-radius:8px;color:#456f8b}
+.library-row-thumb>img{display:block;width:100%;height:100%;object-fit:cover}
+.library-row-thumb svg{width:22px;height:22px}
+.library-row-actions{display:flex;gap:5px;align-items:center;flex:none}
+.saved-library .library-row-actions .reader-icon{flex:0 0 34px;min-width:34px;min-height:34px;width:34px;height:34px;padding:0;border-radius:50%;border:0;background:#eef4fa;color:#244e6c}
+.saved-library .library-row-actions .reader-icon svg{width:17px;height:17px}
+.saved-library .library-row-actions .reader-icon[aria-pressed=true] svg{fill:#b8d4e9;stroke:#244e6c}
+.saved-library .library-secondary{font-size:12px;color:#456a85;text-decoration:none;padding:9px 0}
+.library-empty{padding:15px 4px;color:#607b90;text-align:center;font-size:13px}
+.library-empty h2{font-family:inherit;font-size:18px;font-weight:650;margin:0 0 5px}
+.library-empty p{font-size:13px;margin:5px 0}
+.library-empty a{color:#244e6c;font-size:13px;font-weight:650;text-decoration:none}
+@media(max-width:340px){.library-place-controls{gap:5px}.library-country-picker{flex-basis:100px}.library-row-actions{gap:3px}.library-row-thumb{width:38px;height:38px;flex-basis:38px}}
