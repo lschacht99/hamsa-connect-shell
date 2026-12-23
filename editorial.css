@@ -726,3 +726,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .hn-web #guideRoot .reader-map-return{bottom:24px;right:24px}
 #guideRoot .story-reader .maplibregl-ctrl-attrib.maplibregl-compact{font-size:9px!important;max-width:calc(100% - 4px)}
 @media(max-width:375px){#guideRoot .story-stop-main:has(.story-stop-thumb:not([hidden])){grid-template-columns:80px minmax(0,1fr)}}
+
+/* Map attribution is now adjacent, not an overlay. */
+#guideRoot .story-reader .map-credit-below{display:flex!important;justify-content:flex-end;margin:1px 2px 1px;font:400 9px/1.2 system-ui!important;white-space:normal;color:#647c8e}
+#guideRoot .story-reader .map-credit-below button{font:inherit!important;min-height:18px!important;text-decoration:none!important;color:inherit!important}
