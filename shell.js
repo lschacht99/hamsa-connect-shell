@@ -1,6 +1,6 @@
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
 import {inboxView,inboxMessage} from './review-inbox.js?v=20261222-parity1';
-import {activityDeckRows,filteredActivities,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg} from './social-discovery.js?v=20261223-discover-tab';
+import {activityDeckRows,filteredActivities,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg} from './social-discovery.js?v=20261223-activity-details';
 import {journalView,journalPrefs,journalLocked,journalBase,wireJournalDrag} from './planner-journal.js?v=20261222-planner8';
 import {publicHome} from './public-home.js?v=20261222-eventcards2';
 import {featuredEvents,officialEventCards,officialEventDetail} from './official-events.js?v=20261222-eventcards2';
@@ -22,7 +22,7 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics} from './public-content.js?v=20261222-chrome1';
+import {example,events,links,topics,publicActivityFacts} from './public-content.js?v=20261223-activity-details';
 import {guides,programs,independent,details} from './catalog-data.js?v=20261222-pesnav1';
 import {programContacts,cityResearch} from './travel-research-data.js?v=20261222-pesach6';
 import {mapModel,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261222-route5';
@@ -46,7 +46,7 @@ const card=(title,detail,actions,photo=false)=>'<article class="card">'+(photo?'
 const grid=cards=>'<div class="cards">'+cards.join('')+'</div>';
 const legacyIds={japan:'japan-tokyo-kansai',vietnam:'vietnam-north-central'};state.saved=state.saved.map(id=>legacyIds[id]||id);state.following=state.following.map(id=>legacyIds[id]||id);const current=()=>{const result=route(location.hash);if(result.page==='read')result.id=legacyIds[result.id]||result.id;if(result.page==='pesachplace'){const city=independent.find(d=>d.id===result.id),g=city&&guides.find(x=>x.title===city.country);if(g){result.page='destination';result.id=g.id;result.view='guide';result.city=city.id;return result}}if(result.page==='destination'){const parts=String(location.hash||'').split('/'),view=parts[2];result.view=['guide','circle'].includes(view)?view:'itineraries';if(result.view==='guide')result.city=parts[3]||'';}return result};
 // Public itinerary references are resolved once against the existing country guide catalog.
-for(const trip of example){const guide=guides.find(g=>g.title.toLowerCase()===trip.country.toLowerCase());if(guide)enrichGuideStops(trip,guide.id,details[guide.id]?.stops||[]);}
+for(const trip of example){const guide=guides.find(g=>g.title.toLowerCase()===trip.country.toLowerCase());if(guide)enrichGuideStops(trip,guide.id,details[guide.id]?.stops||[]);for(const stop of Object.values(trip.days||{}).flat()){const fact=publicActivityFacts[stop.name];if(fact){stop.activityFacts=fact;stop.description=fact.description||stop.description;const numeric=typeof fact.price==='string'&&fact.priceType?.startsWith('Published')&&fact.price.match(/^([A-Z]{3}) ([\d,]+)$/);if(numeric&&!stop.fee){stop.currency=numeric[1];stop.fee=numeric[2].replace(/,/g,'');}}}}
 const feed=()=>[...example,...state.stories];
 const deckRows=()=>activityDeckRows(example);
 const deckPlace=a=>a.routeId+'|'+a.stopId;
@@ -228,7 +228,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#nav a[href="#discove
  if(a==='socialRespond'){const [req,status]=id.split('~');state=respondJoin(state,req,status);save();render();return}
  if(a==='socialPublishUpcoming'){const t=selectedTrip();if(!t)return;try{const intentions=Array.from(document.querySelectorAll('[data-share-intention]:checked')).map(x=>x.value),offers=Array.from(document.querySelectorAll('[data-share-offer]:checked')).map(x=>({activityId:x.value,date:x.dataset.shareDate}));state=publishUpcoming(state,t.id,{start:$('upcomingStart').value,end:$('upcomingEnd').value,visible:$('upcomingVisible').checked,matchDates:$('upcomingMatch').checked,intentions,offers,legs:Array.from(document.querySelectorAll('[data-share-leg]:checked')).map(x=>({start:x.dataset.legStart,end:x.dataset.legEnd}))},rows,socialState(state).actor,new Date().toISOString().slice(0,10));save();render();notice('Upcoming plan saved in this local review only')}catch(err){notice(err.message)}return}
  if(a==='socialRevokeUpcoming'){state=revokeUpcoming(state,id);save();render();return}
- dispatchDeck(a,id,rows);save();if(a==='socialSave'&&!state.member&&socialState(state).pending){enter('join','');return}render();return
+ dispatchDeck(a,id,rows);save();if(a==='socialDetails'||a==='socialClose'||a==='socialTab')window.scrollTo(0,0);if(a==='socialSave'&&!state.member&&socialState(state).pending){enter('join','');return}render();return
 }
 if(a==='journalDay'&&state.member){const t=selectedTrip();if(!t?.days[id])return;const p=journalPrefs(t);t.selectedDay=id;setJournal(t,{expanded:p.expanded.includes(id)?p.expanded.filter(d=>d!==id):[...p.expanded,id]});render();return}
 if(a==='journalExpand'&&state.member){const t=selectedTrip();if(!t)return;const p=journalPrefs(t),all=Object.keys(t.days);setJournal(t,{expanded:all.every(d=>p.expanded.includes(d))?[]:all});render();return}

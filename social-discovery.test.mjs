@@ -20,3 +20,24 @@ assert.equal(inboxProjection(tripPlans,'alice').requests[0].kind,'trip-leg');
 tripPlans=revokeUpcoming(tripPlans,'private-b','bob');
 assert.equal(inboxProjection(tripPlans,'alice').requests.length,0);
 assert.equal(socialState(tripPlans).followingUpcoming.length,0);
+
+// Activities carry actual admission and planning duration, not itinerary-day masquerading as a meetup.
+const {example,publicActivityFacts}=await import('./public-content.js');
+const content=structuredClone(example);
+for(const t of content)for(const stop of Object.values(t.days).flat())stop.activityFacts=publicActivityFacts[stop.name];
+const real=activityDeckRows(content);
+const tomb=real.find(x=>x.title==='Tu Duc imperial tomb'),museum=real.find(x=>x.title==='Vietnam Museum of Ethnology');
+assert.equal(tomb.price,'VND 150,000');assert.equal(museum.price,'VND 40,000');
+assert.equal(tomb.photo,'./photos/discovery/tu-duc.webp');assert.equal(museum.photo,'./photos/discovery/ethnology.webp');
+const detailState=dispatchSocial(guest,'socialDetails',museum.id,real);
+const detailHTML=socialDiscoveryPage(detailState,real);
+assert.match(detailHTML,/VND 40,000/);assert.match(detailHTML,/2–3 hours/);assert.match(detailHTML,/Suggested planning estimate/);assert.match(detailHTML,/Visitor information &amp; price source/);assert(!detailHTML.includes('Read the original itinerary for context'));
+const noWrongPhoto=real.find(x=>x.title==='Thuy Xuan incense craft village');assert.equal(noWrongPhoto.photo,'');
+const guestPlans=socialDiscoveryPage(dispatchSocial({...q,member:false},'socialDetails',a.id,rows),rows);
+assert(!guestPlans.includes('Request to join'));
+let livePlans=publishUpcoming(approved,'private-b',{...options,offers:[{activityId:a.id,date:day}],matchDates:true},rows,'bob');
+livePlans={...livePlans,social:{...socialState(livePlans),actor:'alice'}};
+const liveHTML=socialDiscoveryPage(dispatchSocial(livePlans,'socialDetails',a.id,rows),rows);
+assert.match(liveHTML,/Jul 10, 2027/);assert.match(liveHTML,/Request to join/);
+assert(!liveHTML.includes('Hidden title'));
+console.log('Public source facts, exact photos, time estimates and explicit dated activity offers passed');
