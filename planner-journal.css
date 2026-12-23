@@ -555,3 +555,20 @@
 .planner-refined .journal-sharing select[hidden]{display:none!important}
 .planner-refined .atlas-city-label{background:#fffffff0;color:#20435a;border:0;font:600 11px/1.25 system-ui,sans-serif;padding:3px 6px;box-shadow:0 1px 5px #18364b22;border-radius:4px}
 .planner-refined .atlas-city-label:before{display:none}
+/* The photo rail contains photos only. Two compact, readable actions live below it. */
+.hn-connect-workspace .trip-journal.journal-layout-photos .journal-day-body>.journal-end-tools{display:flex;flex-direction:row;align-items:center;gap:8px;padding:5px 0 0;overflow:visible}
+.hn-connect-workspace .trip-journal.journal-layout-photos .journal-day-body>.journal-end-tools button:is(.journal-add,.journal-hotel-ideas){display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:6px;width:auto!important;min-width:0!important;max-width:none!important;min-height:44px!important;height:44px!important;padding:0 10px!important;border:1px solid #dce6ee!important;border-radius:8px;background:#f4f8fc;color:#234d6b;font:600 13px/1.2 system-ui!important;white-space:nowrap}
+.hn-connect-workspace .trip-journal.journal-layout-photos .journal-day-body>.journal-end-tools button small{display:inline!important;font:600 12px/1.2 system-ui!important;white-space:nowrap;writing-mode:horizontal-tb}
+.hn-connect-workspace .trip-journal.journal-layout-photos .journal-end-tools .journal-add>span{font-size:22px}
+.trip-options-list{display:grid;gap:14px;padding:0 2px 8px}
+.trip-option-group{border:1px solid #dce6ee;border-radius:12px;padding:8px 12px;background:#fff}
+.trip-option-group h3{font:600 11px/1.3 system-ui;text-transform:uppercase;letter-spacing:.06em;color:#6a8192;margin:4px 0 3px}
+#join .trip-option-row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:transparent;border:0;border-radius:0;width:100%;min-height:44px;padding:6px 0;font:500 14px/1.25 system-ui;color:#1d3d55}
+#join .trip-option-row+.trip-option-row{border-top:1px solid #e8eef3}
+.trip-option-row span:last-child{font-size:21px;color:#839aa9}.trip-option-heading h2{font-size:24px}
+.planner-refined .planner-trip-resources{border-top:1px solid #dce6ee;padding-top:12px}
+.planner-refined .planner-trip-resources>.journal-extra{border:0;border-bottom:1px solid #e1eaf0;border-radius:0;margin:0!important;padding:0 3px!important;background:#fff}
+.planner-refined .planner-trip-resources>.journal-extra[open]{padding-bottom:12px!important}
+.route-stop-list{padding-left:24px;margin:8px 0;display:grid;gap:6px}
+.route-stop-list li strong{display:block;font-size:14px}.route-stop-list li small{font-size:12px;color:#6a8192}
+.route-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.route-actions a,.route-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border-radius:8px;border:1px solid #dce6ee;background:#f4f8fc;color:#234d6b;font:600 12px/1.25 system-ui;text-decoration:none}
