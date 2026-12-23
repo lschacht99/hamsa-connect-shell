@@ -10,3 +10,20 @@
 /* Keep nested deck chrome independent of the site's global header and bottom navigation. */
 .e7 .e7mast{position:static;top:auto;z-index:auto;min-height:0;height:auto;padding:0;background:transparent;border:0;box-shadow:none}.e7 .e7tabs{position:static;inset:auto;width:100%;max-width:none;min-height:0;height:auto;background:transparent;padding:0;box-shadow:none;justify-content:flex-start}.e7 .e7image>div:last-child{width:100%;min-width:0}.e7 .e7image h2{max-width:100%;overflow-wrap:normal;word-break:normal}.e7 .e7image>div:last-child h2{margin:5px 0 0}.e7 .e7image .e7loc{display:block}
 .hn-app .e7 .e7image{height:clamp(225px,34dvh,330px)}.hn-app .e7 .e7image h2{font-size:clamp(31px,8.2vw,43px)}.hn-app .e7 .e7mast h1{font-size:38px}
+
+/* Minimal Explore flow: one clear action area; saved and filters are compact secondary controls. */
+.discovery-notice{padding:3px 8px!important;font-size:10px!important;margin:4px 0 8px!important;border:0!important;background:transparent!important;text-align:right;color:#657078!important}
+.explore-mode.explore-primary{margin:0 auto 12px;padding:3px;gap:3px;border-radius:9px}
+.explore-mode.explore-primary a{min-height:36px;padding:7px 8px;font-size:13px}
+.discovery-simple .discovery-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 5px}
+.discovery-simple .discovery-top h1{font:normal clamp(28px,6.5vw,37px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0;color:#18364b}
+.discovery-tools{display:flex;align-items:center;gap:6px}
+.discovery-icon,.discovery-filter>summary,.discovery-undo{position:relative;display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;border:1px solid #dce3e8;border-radius:50%;background:white;padding:0;color:#18364b;cursor:pointer}
+.discovery-icon svg,.discovery-filter svg,.discovery-undo svg{width:20px;height:20px;fill:none;stroke:currentColor}
+.discovery-count{position:absolute;right:-1px;top:-3px;background:#18364b;color:white;border:2px solid white;border-radius:10px;min-width:18px;font-size:10px;font-weight:700;text-align:center;line-height:14px}
+.discovery-filter{position:relative}.discovery-filter>summary{list-style:none}.discovery-filter>summary::-webkit-details-marker{display:none}.discovery-filter-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:#a34e36;border-radius:50%}.discovery-filter-panel{position:absolute;right:-48px;top:48px;z-index:5;min-width:245px;display:grid;padding:12px;gap:10px;border:1px solid #e0e6eb;background:white;box-shadow:0 4px 18px #18364b26;border-radius:10px}.discovery-filter-panel label{font-size:12px;display:grid;gap:4px}.discovery-filter-panel select{width:100%;min-height:42px}
+.discovery-instruction{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#637078;font-size:12px;min-height:32px;margin:0 0 7px}.discovery-undo{width:32px;height:32px;min-width:32px;min-height:32px;border:0}.discovery-undo svg{width:17px;height:17px}.discovery-simple .e7description{padding:10px 14px}.discovery-simple .e7description p{margin:0;line-height:1.4}.discovery-simple .e7actions{margin:10px auto 7px}.discovery-company{border:0;background:none;padding:5px 0;font-weight:700;font-size:12px;color:#234d70}.discovery-simple .e7footer{font-size:10px;margin:8px 0}.discovery-simple .e7caption{font-size:9px}
+.hn-app .discovery-simple .e7image{height:clamp(239px,38dvh,360px)}.hn-app .discovery-simple .e7image h2{font-size:clamp(30px,7.5vw,43px)}
+@media(max-width:350px){.discovery-simple .discovery-top h1{font-size:27px}.discovery-filter-panel{min-width:220px}}
+
+#header .explore-header-icon{display:grid;place-items:center;min-height:42px;min-width:42px;width:42px;padding:0;border-radius:50%;background:white}#header .explore-header-icon svg{width:21px;height:21px}
