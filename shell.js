@@ -1,6 +1,6 @@
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
 import {inboxView,inboxMessage} from './review-inbox.js?v=20261222-parity1';
-import {activityDeckRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg} from './social-discovery.js?v=20261223-v9restored';
+import {activityDeckRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg} from './social-discovery.js?v=20261223-v9polished';
 import {journalView,journalPrefs,journalLocked,journalBase,wireJournalDrag} from './planner-journal.js?v=20261222-planner8';
 import {publicHome} from './public-home.js?v=20261222-eventcards2';
 import {featuredEvents,officialEventCards,officialEventDetail} from './official-events.js?v=20261222-eventcards2';
