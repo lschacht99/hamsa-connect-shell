@@ -10,9 +10,9 @@ const groups=[{id:'japan',key:'Japan',title:'Japan travel circle'},{id:'program-
 const ctx={esc,link:(n,p)=>'<a href="#'+p+'">'+n+'</a>',btn:(n,a)=>'<button data-action="'+a+'">'+n+'</button>',groups,choices,socialPanel:id=>{calls.push(id);return '<p>Panel '+id+'</p>'}};
 const state={messages:[message,inboxMessage('<script>','unknown',choices)],circleMessages:{Japan:[{body:'Legacy unsent draft'}]},inboxPrefs:{radar:true}};
 const list=inboxView(state,'',ctx);
-assert.match(list,/Search messages/);assert.match(list,/Local example conversation/);assert.match(list,/No connected accounts/);
-assert.equal((list.match(/class="v29-tab"/g)||[]).length,3);
-assert.match(list,/Messages<\/span>/);assert.match(list,/Requests<\/span>/);assert.match(list,/Updates<\/span>/);
+assert.match(list,/Search messages/);assert.match(list,/Message preview/);
+assert.equal((list.match(/class="v29-tab"/g)||[]).length,2);
+assert.match(list,/Messages<\/span>/);assert.match(list,/Activity<\/span>/);
 assert.match(list,/href="#circle\/japan"/);assert.match(list,/href="#circle\/program-sample"/);assert(!list.includes('href="#inbox/japan"'));
 assert(!list.includes('Legacy unsent draft'));assert.match(list,/href="#community\/circles"/);
 assert.match(list,/<details class="v29-settings"><summary/);assert.match(list,/data-inbox-pref="radar" checked/);
@@ -24,8 +24,9 @@ assert(!thread.includes('class="v29-tabs"'));assert.match(thread,/Back to messag
 assert.match(thread,/id="message"/);assert.match(thread,/<details class="v29-attach-details">.*?id="inboxAttachment"/);
 const legacy=inboxView(state,'japan',{...ctx,info:groups[0]});
 assert.match(legacy,/href="#circle\/japan"/);assert.match(legacy,/Legacy unsent draft/);assert(!legacy.includes('class="v29-tabs"'));
-const requests=inboxView(state,'requests',ctx);assert.match(requests,/Join requests/);assert.match(requests,/Panel requests/);assert.match(requests,/Shared travel items/);assert.match(requests,/Panel shared/);assert(!requests.includes('class="v29-shared" open'));
-const shared=inboxView(state,'shared',ctx);assert.match(shared,/class="v29-shared" open/);assert(shared.indexOf('Panel shared')<shared.indexOf('Panel requests'));
-const updates=inboxView(state,'updates',ctx);assert.match(updates,/Panel updates/);assert.match(updates,/data-inbox-pref="mute"/);assert(!updates.includes('Panel shared'));
-assert.deepEqual(calls,['requests','shared','requests','shared','updates']);
-console.log('Inbox navigation, canonical circles, shared legacy route, safe drafts and compact settings passed');
+const requests=inboxView(state,'requests',{...ctx,requestCount:2});assert.match(requests,/Panel requests/);assert.match(requests,/Panel shared/);assert.match(requests,/Panel updates/);assert.match(requests,/2 pending requests/);assert(!requests.includes('class="v29-shared"'));
+const shared=inboxView(state,'shared',ctx);assert(shared.indexOf('Panel shared')<shared.indexOf('Panel requests'));
+const updates=inboxView(state,'updates',ctx);assert.match(updates,/Panel updates/);assert.match(updates,/data-inbox-pref="mute"/);
+const chats=inboxView(state,'',{...ctx,activityChats:[{id:'japan|sample',title:'Kyoto hike',subtitle:'Meet at 8'}]});assert.match(chats,/Kyoto hike/);assert.match(chats,/data-action="inboxCircleJump"/);
+assert.deepEqual(calls,['requests','shared','updates','requests','shared','updates','requests','shared','updates']);
+console.log('Two-section inbox, activity requests and conversations, canonical circles, safe drafts and compact settings passed');
