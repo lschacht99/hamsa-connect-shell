@@ -16,3 +16,10 @@ const repeatModel=mapModel(readerMapTrip(repeated));assert.deepEqual(repeatModel
 import {localizeMapStyle} from './map-view.js';
 const local=localizeMapStyle({layers:[{type:'symbol',layout:{'text-field':['get','name']}},{type:'symbol',layout:{'text-field':['get','ref']}}]},'fr-CA');
 assert.deepEqual(local.layers[0].layout['text-field'][1],['get','name:fr']);assert.deepEqual(local.layers[1].layout['text-field'],['get','ref']);
+import {mapDayColor} from './map-view.js';
+const pm=mapModel({...t,mapMode:'planner'});
+assert.equal(new Set(pm.points.map(p=>p.color)).size,2);
+assert.deepEqual(pm.points.map(p=>p.number),[1,2,3,4]);
+assert.equal(mapModel({...t,mapMode:'planner'},'2027-01-02').points[0].number,4);
+assert.equal(pm.points[0].color,mapDayColor(1));
+console.log('Planner whole trip map uses distinct day colors and consistent visible stop numbering');

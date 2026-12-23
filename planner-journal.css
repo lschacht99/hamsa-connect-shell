@@ -463,3 +463,52 @@
 @media(max-width:400px){.journal-workspace .journal-expand-all span{display:none}.journal-workspace .journal-trip-header{grid-template-columns:54px minmax(0,1fr) auto}.journal-workspace .journal-trip-cover{width:54px;height:54px}.journal-workspace .journal-toolbar .journal-tool,.journal-workspace .journal-toolbar .journal-expand-all,.journal-workspace .journal-view-toggle button{min-width:40px;width:40px}.journal-workspace .journal-day-toggle{grid-template-columns:minmax(0,1fr) 69px 35px 14px;gap:3px}.journal-workspace .journal-day-label strong{font-size:14px}}
 
 .journal-workspace .home-heading{position:static;border:0;background:white;padding:6px 0}.journal-workspace .journal-trip-header img{width:100%;height:100%;object-fit:cover}.journal-workspace .journal-trip-settings summary{position:static}.journal-workspace .journal-trip-header .journal-trip-cover img{width:100%;height:100%;object-fit:cover}.journal-workspace .journal-tools{margin:0}.journal-workspace .journal-leg a{color:#1d3d55;text-decoration:underline}.journal-workspace .journal-trip-header .journal-header-actions{min-width:0}.journal-workspace .journal-grip{border:0!important}.journal-workspace .journal-card .journal-card-open{width:100%;margin:0}.journal-workspace .journal-card-open .journal-stop-copy{min-width:0}.journal-workspace .journal-stay-row{display:flex!important;min-height:44px}.journal-workspace .journal-media .g-photo-fallback[hidden]{display:none!important}
+/* My Trips: map + daily itinerary first, settings and sharing as secondary tools. */
+.journal-workspace.planner-refined .planner-topline{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.planner-topline>a{text-decoration:none;font-size:13px;font-weight:650}
+.planner-header-icons{display:flex;gap:3px;align-items:center}
+.planner-refined .reader-icon{display:grid;place-items:center;min-width:42px;width:42px;height:42px;min-height:42px;padding:0;background:transparent;border:0;color:#244b65;border-radius:50%}
+.planner-refined .reader-icon svg{width:21px;height:21px}
+.journal-workspace.planner-refined .journal-trip-header{grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;border:0;padding:0 0 13px;margin-bottom:5px}
+.journal-workspace.planner-refined .journal-trip-header:not(:has(.journal-trip-cover)){grid-template-columns:1fr}
+.planner-refined .journal-trip-cover{width:66px;height:72px;border-radius:9px;overflow:hidden}
+.journal-workspace.planner-refined .journal-trip-header h1{font-size:clamp(22px,5.6vw,33px);line-height:1.1;margin:3px 0}
+.journal-workspace.planner-refined .journal-trip-header p{font-size:12px;line-height:1.3}
+.planner-refined .journal-trip-header .eyebrow{font-size:9px;letter-spacing:.08em}
+.journal-workspace.planner-refined .trip-map-panel{padding:0;border:0;border-radius:0;background:#fff;margin:0 0 13px}
+.planner-map-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 3px}
+.planner-map-heading h2{font:600 18px/1.2 system-ui,sans-serif;margin:0;color:#18364b}
+.planner-map-switch{display:flex;gap:3px;border-radius:10px;background:#eef3f7;padding:3px;margin:0 0 7px;width:max-content}
+.planner-map-switch button.planner-map-mode{border:0;min-height:35px;padding:5px 14px;font-size:13px;font-weight:650;background:transparent;border-radius:8px;color:#4e6576}
+.planner-map-switch .planner-map-mode[aria-pressed=true]{background:white;color:#173c56;box-shadow:0 1px 4px #12344b20}
+.planner-refined .planner-map #mapPanel{padding:0;margin:0;border:0;border-radius:0;background:white}
+.planner-refined .planner-map .real-map{height:clamp(260px,36dvh,400px);border-radius:12px}
+.planner-refined .planner-map #mapStatus{font-size:10px;color:#687c89;margin:3px 0;line-height:1.3}
+.planner-refined .planner-map .map-stop-list{padding:4px 0;gap:5px;overflow-x:auto}
+.planner-refined .planner-map .map-stop-list button{display:flex;align-items:center;gap:5px;min-height:32px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;border-radius:18px;border:1px solid #e1e8ed;font-size:11px}
+.planner-stop-index{display:inline-grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border-radius:50%;font-size:10px;color:white}
+.planner-refined .planner-map .planner-map-footnote{display:block;font-size:9px!important;line-height:1.2!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#798692;margin:3px 0}
+.planner-refined .map-detail{margin:8px 0;padding:10px;border-radius:10px}.planner-refined .map-detail .line h3{margin:0;font-size:16px}.planner-refined .map-detail p{font-size:13px}.planner-refined .map-detail button,.planner-refined .map-detail a{min-height:36px;font-size:12px}
+.planner-day-rail{display:flex;overflow:auto;scroll-snap-type:x proximity;gap:5px;padding:5px 0;margin:3px 0}
+.planner-day-rail button{display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:34px;font-size:12px;border:0;background:#edf3f7;padding:6px 10px;scroll-snap-align:start;border-radius:16px}
+.planner-day-dot{width:10px;height:10px;flex:0 0 10px;border-radius:100%}
+.planner-day-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;margin:2px 0 4px;border-block:1px solid #e6edf1}
+.planner-day-nav strong{display:block;font-size:14px;line-height:1.2}.planner-day-nav small{display:block;font-size:11px;margin-top:3px;color:#677e8e;text-transform:none;letter-spacing:0}
+.planner-day-arrow{border:0;background:transparent;display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:#244b65}.planner-day-arrow svg{width:20px;height:20px}
+.planner-refined .planner-route-tools{margin:2px 0;padding:2px 0;border:0}.planner-refined .planner-route-tools summary{font-size:11px;color:#637786;min-height:30px;line-height:30px}.planner-refined .compact-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.planner-refined .compact-actions button,.planner-refined .compact-actions a{font-size:11px;min-height:36px;padding:5px 9px;border-radius:8px}
+.planner-refined .journal-jump-compact[hidden]{display:none!important}.planner-refined .planner-itinerary-heading{font:600 18px/1.2 system-ui,sans-serif;margin:0;color:#18364b}
+.planner-refined .journal-toolbar .journal-tool[aria-pressed=true],.planner-refined .journal-toolbar .journal-view-toggle button[aria-pressed=true]{background:#e9f3ff!important;color:#1d3d55}
+.planner-refined .journal-toolbar .journal-view-toggle button,.planner-refined .journal-toolbar .journal-tool{color:#244b65}
+.planner-refined .planner-trip-resources{margin:20px 0 30px}.planner-trip-resources>h2{font:600 18px/1.2 system-ui,sans-serif;margin:0 0 8px}
+.journal-workspace.planner-refined .journal-extra,.journal-workspace.planner-refined .journal-trip-settings{margin:0;padding:0;border:0;border-top:1px solid #e3ebef;border-radius:0;background:transparent}
+.journal-workspace.planner-refined .journal-extra summary,.journal-workspace.planner-refined .journal-trip-settings summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.3;min-height:44px;padding:8px 4px;margin:0;font-size:14px;font-weight:650;color:#1d3d55}
+.planner-refined summary::-webkit-details-marker{display:none}.planner-refined .journal-extra summary:after,.planner-refined .journal-trip-settings summary:after{content:'›';font-size:23px;color:#8da1af;font-weight:400;line-height:1}.planner-refined details[open]>summary:after{transform:rotate(90deg)}
+.planner-refined .journal-extra[open],.planner-refined .journal-trip-settings[open]{padding-bottom:12px}
+.planner-refined .journal-extra h2{font-size:18px;margin:9px 0}.planner-refined .journal-extra p{font-size:13px;line-height:1.45;margin:6px 0 10px}
+.planner-refined .journal-extra input,.planner-refined .journal-extra select,.planner-refined .journal-trip-settings input,.planner-refined .journal-trip-settings select{min-height:40px;padding:6px 8px;line-height:1.3;font-size:16px;border-radius:8px;max-width:100%}
+.planner-refined .journal-extra label,.planner-refined .journal-trip-settings label{font-size:12px;margin:4px 0}
+.planner-refined .journal-extra button,.planner-refined .journal-trip-settings button{min-height:37px;padding:6px 10px;font-size:12px}
+.planner-refined .journal-sharing .planner-local-note{font-size:11px;color:#647887}.planner-refined .journal-sharing .notice{font-size:11px;line-height:1.3;padding:7px 9px}
+.planner-refined .journal-settings-group>details{margin-left:9px!important}
+.planner-reference{padding:8px}.planner-reference h3{font-size:13px;margin:5px 0}.planner-reference a{display:inline-block;margin-right:12px;font-size:12px}
+@media(max-width:350px){.journal-workspace.planner-refined .journal-trip-header{grid-template-columns:54px minmax(0,1fr);gap:8px}.planner-refined .journal-trip-cover{width:54px;height:60px}.planner-refined .planner-itinerary-heading{font-size:16px}}
