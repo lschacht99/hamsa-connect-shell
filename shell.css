@@ -397,3 +397,32 @@
 .cc-example-activity .cc-request-actions{justify-content:flex-start;width:auto}
 
 #join .cc-compose-dialog .cc-post-error{font-size:13px;color:#9e3030;margin:0;padding:7px 9px;border-radius:7px;background:#fff0ef}
+
+/* Moderated event questions and accepted-participant chat. */
+.cc-chat-input{display:flex;align-items:flex-end;gap:7px;margin:6px 0;min-width:0}
+.cc-chat-input textarea{flex:1;min-width:0;width:100%;margin:0;box-sizing:border-box;min-height:40px;resize:vertical;font-size:14px;padding:8px 10px;border-radius:12px}
+.cc-chat-input .cc-send-arrow,.cc-reply-compose .cc-send-arrow{flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0;margin:0;display:grid;place-items:center;border:0;border-radius:50%;background:#244e6c;color:white}
+.cc-send-arrow svg{width:22px;height:22px;display:block}
+.cc-join .cc-chat-input textarea{margin:0}
+.cc-post .cc-questions{border:0;border-top:1px solid #e4ebf1;border-radius:0;padding:6px 0 2px;margin:6px 0 0;background:white}
+.cc-questions summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;color:#46677d;font-size:13px;font-weight:650;cursor:pointer}
+.cc-questions summary::-webkit-details-marker{display:none}
+.cc-question-count{font-size:11px;color:#285778;background:#e7eff7;border-radius:10px;padding:3px 6px}
+.cc-qna{border-left:2px solid #d3e3ee;padding:5px 10px;margin:8px 0;background:#f5f8fb;border-radius:2px 8px 8px 2px}
+.cc-qna small,.cc-ask-note{font-size:11px;color:#607a8d;line-height:1.35}
+.cc-qna p{font-size:13px;margin:3px 0;overflow-wrap:anywhere}
+.cc-qna p strong{font-weight:650}
+.cc-qna textarea{box-sizing:border-box;width:100%;min-height:48px;resize:vertical;font-size:14px;margin:5px 0}
+.cc-qna .cc-request-actions{width:auto;justify-content:flex-start}
+.cc-ask-note{padding:3px 0}
+.cc-post .cc-group-link{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:38px;border:1px solid #dae7ef;background:#f4f8fc;color:#244e6c;border-radius:9px;padding:7px 10px;margin:5px 0;font-size:13px;font-weight:650}
+#join .cc-group-dialog{display:grid;gap:12px;min-width:0}
+#join .cc-group-dialog h2{font-family:inherit;font-size:20px;margin:0 0 3px;line-height:1.25;font-weight:700}
+#join .cc-group-dialog .cc-group-messages{display:flex;flex-direction:column;gap:8px;min-height:180px;max-height:45dvh;overflow:auto;padding:9px;background:#f4f8fb;border-radius:10px}
+#join .cc-group-bubble{align-self:flex-start;background:white;color:#24445b;max-width:88%;padding:8px 11px;border-radius:12px 12px 12px 3px;overflow-wrap:anywhere}
+#join .cc-group-bubble.mine{align-self:flex-end;background:#244e6c;color:white;border-radius:12px 12px 3px 12px}
+#join .cc-group-bubble small{font-size:11px;color:inherit}
+#join .cc-group-bubble p{font-size:14px;margin:2px 0;color:inherit;white-space:pre-wrap}
+#join .cc-group-empty,#join .cc-group-note{font-size:12px;color:#5c7689}
+#join .cc-group-dialog .cc-chat-input textarea{font-size:16px}
+#join .cc-group-dialog .cc-send-arrow{min-height:36px;width:36px}
