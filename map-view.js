@@ -70,7 +70,7 @@ export function displayMapPoints(model){
  const groups=new Map();for(const p of model.points){const key=p.lat+'|'+p.lng;const group=groups.get(key)||[];group.push(p);groups.set(key,group);}
  return [...groups.values()].map(group=>group.length===1?group[0]:{...group[0],number:group.map(p=>p.number).join('/'),name:group.map(p=>p.name+' (leg '+p.number+')').join(' · '),groupedLegs:group});
 }
-export async function mountRealMap(host,model,onStop,current,onTileError,viewport=null,onTileLoad=()=>{}){
+async function mountRasterMap(host,model,onStop,current,onTileError,viewport=null,onTileLoad=()=>{}){
  let map;
  try{
   const L=await leafletLibrary();if(!current()||!host.isConnected)return null;
@@ -81,3 +81,41 @@ export async function mountRealMap(host,model,onStop,current,onTileError,viewpor
   const fit=()=>{const ll=model.points.map(p=>[p.lat,p.lng]);if(model.routeOverview&&ll.length)map.fitBounds(ll,{padding:[22,22],maxZoom:7});else if(ll.length===1)map.setView(ll[0],14);else if(ll.length)map.fitBounds(ll,{padding:[24,24],maxZoom:15});else if(model.overview?.bounds)map.fitBounds(model.overview.bounds,{padding:[24,24],maxZoom:12});else if(model.overview?.center)map.setView(model.overview.center,model.overview.zoom||5);};if(viewport&&Array.isArray(viewport.center)&&Number.isFinite(viewport.zoom))map.setView(viewport.center,viewport.zoom);else fit();return {remove(){map.remove()},fit,view(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()}}};
  }catch(e){if(map)try{map.remove()}catch{}return null;}
 }
+
+// A localized open vector basemap keeps the review shell independent of paid APIs.
+// Select the device language where the tile data contains translated names.
+export function localizeMapStyle(style,language='en'){
+ const lang=String(language).toLowerCase().split(/[-_]/)[0].replace(/[^a-z]/g,'')||'en';
+ const label=['coalesce',['get','name:'+lang],['get','name_'+lang],['get','name_en'],['get','name:latin'],['get','name']];
+ for(const l of style.layers||[]){const field=l.layout?.['text-field'];if(l.type==='symbol'&&field&&JSON.stringify(field).includes('"name'))l.layout['text-field']=label;}
+ return style;
+}
+let vectorLibrary;
+function loadVectorLibrary(){
+ if(window.maplibregl)return Promise.resolve(window.maplibregl);
+ if(!vectorLibrary)vectorLibrary=new Promise((resolve,reject)=>{
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.append(css);
+  const tag=document.createElement('script');tag.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';const timer=setTimeout(()=>reject(Error('Vector maps not available')),7000);tag.onload=()=>{clearTimeout(timer);window.maplibregl?resolve(window.maplibregl):reject(Error('Vector maps unavailable'))};tag.onerror=()=>{clearTimeout(timer);reject(Error('Vector library failed'))};document.head.append(tag);
+ }).catch(e=>{vectorLibrary=null;throw e});return vectorLibrary;
+}
+async function mountLocalizedMap(host,model,onStop,current,onTileError,viewport,onTileLoad){
+ let map;
+ try{
+  const ml=await loadVectorLibrary();if(!current()||!host.isConnected||!ml.supported())return null;
+  const response=await fetch('https://tiles.openfreemap.org/styles/liberty',{signal:AbortSignal.timeout(7000)});
+  if(!response.ok)throw Error('Vector style unavailable');
+  const style=localizeMapStyle(await response.json(),navigator.language||'en');if(!current()||!host.isConnected)return null;
+  map=new ml.Map({container:host,style,center:[0,0],zoom:1,scrollZoom:false,attributionControl:false});
+  map.addControl(new ml.NavigationControl({showCompass:false}),'top-left');
+  map.addControl(new ml.AttributionControl({compact:false,customAttribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>'}),'bottom-right');
+  const fit=()=>{const ll=model.points.map(p=>[p.lng,p.lat]);if(ll.length===1)map.jumpTo({center:ll[0],zoom:14});else if(ll.length){const b=new ml.LngLatBounds();ll.forEach(p=>b.extend(p));map.fitBounds(b,{padding:32,maxZoom:model.routeOverview?7:15,duration:0})}else if(model.overview?.bounds){const b=model.overview.bounds;map.fitBounds([[b[0][1],b[0][0]],[b[1][1],b[1][0]]],{padding:24,maxZoom:12,duration:0})}else if(model.overview?.center)map.jumpTo({center:[model.overview.center[1],model.overview.center[0]],zoom:model.overview.zoom||5});};
+  if(viewport?.center&&Number.isFinite(viewport.zoom))map.jumpTo({center:[viewport.center[1],viewport.center[0]],zoom:viewport.zoom});else fit();
+  for(const p of displayMapPoints(model)){const pin=document.createElement('button');pin.className='hn-map-marker vector-map-marker';pin.type='button';pin.textContent=p.number;pin.title=p.name;pin.setAttribute('aria-label',p.name);pin.addEventListener('click',e=>{e.stopPropagation();onStop(p)});new ml.Marker({element:pin,anchor:'center'}).setLngLat([p.lng,p.lat]).addTo(map);}
+  map.once('load',()=>{if(!current())return;if(model.segments.length){map.addSource('hamsa-route',{type:'geojson',data:{type:'FeatureCollection',features:model.segments.map(s=>({type:'Feature',geometry:{type:'LineString',coordinates:s.map(p=>[p.lng,p.lat])},properties:{}}))}});map.addLayer({id:'hamsa-route-line',type:'line',source:'hamsa-route',paint:{'line-color':'#1d3d55','line-width':model.routeOverview?4:3,'line-dasharray':[2,2]}})}});
+  let loaded=false;map.on('sourcedata',e=>{if(e.sourceId==='openmaptiles'&&e.isSourceLoaded&&!loaded&&current()){loaded=true;host.dataset.mapLanguage=(navigator.language||'en');onTileLoad();}});
+  map.on('error',()=>{if(!loaded&&current())onTileError()});
+  return {remove(){map.remove()},fit,view(){const c=map.getCenter();return {center:[c.lat,c.lng],zoom:map.getZoom()}}};
+ }catch(e){if(map)try{map.remove()}catch{}return null;}
+}
+
+export async function mountRealMap(host,model,onStop,current,onTileError,viewport=null,onTileLoad=()=>{}){const result=await mountLocalizedMap(host,model,onStop,current,onTileError,viewport,onTileLoad);if(result)return result;if(!current()||!host.isConnected)return null;return mountRasterMap(host,model,onStop,current,onTileError,viewport,onTileLoad);}

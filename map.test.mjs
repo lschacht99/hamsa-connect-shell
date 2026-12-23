@@ -13,3 +13,6 @@ console.log('Reader route legs, exact shared guide references, gaps and date dri
 import {displayMapPoints} from './map-view.js';
 const repeated={days:{'2027-02-01':[{name:'Old Quarter',lat:21.034,lng:105.85}],'2027-02-02':[{name:'Other base',lat:20,lng:105}],'2027-02-03':[{name:'Unknown return activity'}]},dayMeta:{'2027-02-01':{base:'Hanoi'},'2027-02-02':{base:'Ninh Binh'},'2027-02-03':{base:'hanoi'}}};
 const repeatModel=mapModel(readerMapTrip(repeated));assert.deepEqual(repeatModel.points.map(p=>p.number),[1,2,3]);assert.equal(repeatModel.points[2].anchorReused,true);assert.equal(repeatModel.segments.length,2);assert.equal(displayMapPoints(repeatModel).length,2);assert.equal(displayMapPoints(repeatModel)[0].number,'1/3');assert.deepEqual(displayMapPoints(repeatModel)[0].groupedLegs.map(p=>p.legKey),['leg-0','leg-2']);console.log('Repeated base retains return sequence; coincident marker groups all leg links');
+import {localizeMapStyle} from './map-view.js';
+const local=localizeMapStyle({layers:[{type:'symbol',layout:{'text-field':['get','name']}},{type:'symbol',layout:{'text-field':['get','ref']}}]},'fr-CA');
+assert.deepEqual(local.layers[0].layout['text-field'][1],['get','name:fr']);assert.deepEqual(local.layers[1].layout['text-field'],['get','ref']);

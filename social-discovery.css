@@ -59,3 +59,29 @@
 .e7 .sd-photo-unavailable{background:linear-gradient(135deg,#446779,#122f41)!important;z-index:-2;align-items:start!important;justify-items:start!important;padding:18px;font-size:11px!important;color:#fff!important}
 .activity-detail .e7secondary button:first-child{background:#19394f;border-color:#19394f}
 .activity-detail .e7secondary{margin-bottom:12px}
+
+/* Unified Discovery details, whether opening from the deck or from a map pin. */
+.discovery-switch{display:flex;align-items:center;background:#edf3f8;border-radius:24px;padding:3px;gap:2px}
+.discovery-switch .discovery-map-toggle{width:35px;height:35px;border:0;background:transparent;min-width:35px;min-height:35px}
+.discovery-switch .selected{background:white;box-shadow:0 1px 4px #18364b22;color:#18364b}
+.activity-map-title{font-size:15px;font-weight:650;color:#35536a;margin:10px 0 8px}
+.activity-discovery-map .map-panel{padding:0;border:0;background:none}
+.activity-discovery-map .real-map{height:clamp(285px,46dvh,490px);border-radius:12px}
+.activity-discovery-map #mapStatus{font-size:11px;color:#647589;margin:4px 0}
+.activity-discovery-map .map-stop-list{margin:8px 0 12px;gap:5px}
+.activity-discovery-map .map-stop-list button{min-height:34px;padding:5px 9px;font-size:12px;border-radius:20px}
+.activity-discovery-map .map-detail{padding:14px 12px;border:1px solid #dce5ed;border-radius:12px;position:relative;margin:8px 0;background:white}
+.activity-discovery-map .map-detail-close{float:right;position:relative;z-index:2}
+.activity-inline{margin:0!important}
+.activity-inline h2{font-size:clamp(23px,6vw,32px);padding-right:30px}
+.activity-inline .e7detailphoto{height:175px}
+.activity-actions{display:flex;gap:8px;align-items:center;margin:12px 0 16px}
+.activity-actions button,.activity-actions a{display:flex;gap:5px;justify-content:center;align-items:center;border:1px solid #dce5ec;border-radius:12px;min-height:44px;padding:8px 12px;color:#18364b;background:#fff;text-decoration:none;font-size:13px;font-weight:650}
+.activity-actions svg{width:20px;height:20px;flex-shrink:0}
+.activity-actions .activity-add{flex:1;background:#18364b;color:white;border-color:#18364b}
+.activity-actions .activity-save{width:44px;padding:0}
+.activity-actions .activity-save[aria-pressed=true] svg{fill:#18364b}
+.activity-facts{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.activity-connect-link{border:0;background:transparent;color:#285775;font-weight:650;padding:0;min-height:32px;text-decoration:underline}
+.real-map .leaflet-control-attribution,.real-map .maplibregl-ctrl-attrib{font-size:9px!important;line-height:1.25!important;text-transform:none!important;letter-spacing:0!important}
+@media(max-width:350px){.discovery-simple .discovery-top{flex-wrap:wrap}.discovery-simple .discovery-top h1{font-size:25px}}

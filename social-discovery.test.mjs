@@ -41,3 +41,10 @@ const liveHTML=socialDiscoveryPage(dispatchSocial(livePlans,'socialDetails',a.id
 assert.match(liveHTML,/Jul 10, 2027/);assert.match(liveHTML,/Request to join/);
 assert(!liveHTML.includes('Hidden title'));
 console.log('Public source facts, exact photos, time estimates and explicit dated activity offers passed');
+
+const {activityDetailsMarkup,googleMapsUrl}=await import('./social-discovery.js');
+const bare=activityDetailsMarkup({id:'unknown',title:'Unnamed activity',place:'Vietnam',category:'sights',price:'Boat ticket to verify',description:'A scenic spot.'});
+assert(!bare.includes('to verify'));assert(!bare.includes('Time to allow'));assert(!bare.includes('Read the itinerary'));assert(bare.includes('maps/search/?api=1'));
+const inline=activityDetailsMarkup(museum,{inline:true,saved:[museum.id],approved:true});
+assert.match(inline,/VND 40,000/);assert.match(inline,/aria-pressed="true"/);assert.match(inline,/Open in Google Maps/);assert.match(inline,/activity-inline/);
+assert(googleMapsUrl(museum).includes(encodeURIComponent('Vietnam Museum of Ethnology, Cau Giay, Hanoi')));
