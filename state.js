@@ -63,7 +63,7 @@ export function addCatalogActivity(s,{tripId,date,activity,sourceStop,newTrip},m
  }
  const trip=next.trips.find(t=>t.id===tripId);
  if(!trip||!Object.hasOwn(trip.days,date))throw Error('Choose a day in your trip.');
- const ref=activity.routeId+'|'+activity.stopId;
+ const ref=activity.canonicalRef||activity.routeId+'|'+activity.stopId;
  if(trip.days[date].some(r=>r.catalogRef===ref))return {state:next,tripId,date,duplicate:true};
  const stop={id:makeId(),catalogRef:ref,name:activity.title,description:activity.description||'',category:activity.category||'sights',lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:'',...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
  const updated={...trip,days:{...trip.days,[date]:[...trip.days[date],stop]},selectedDay:date,journal:{...(trip.journal||{}),expanded:[...new Set([...(trip.journal?.expanded||[]),date])]}};
