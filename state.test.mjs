@@ -41,3 +41,5 @@ assert.equal(customNamed.trips[0].title,'Private plan name');
 assert.equal(publishNamed(namingState,'n',()=> 'story','').stories[0].title,'2 days in Sri Lanka');
 assert.equal(publishNamed(namingState,'n',()=> 'story').stories[0].title,'Private plan name');
 console.log('Optional published title is separate from private plan name; destination fallback passed');
+
+let limited=updateTravelerProfile({...blank(),member:true},'travelStyle','A, B, C');assert.equal(limited.profile.travelStyle,'A, B, C');assert.equal(updateTravelerProfile(limited,'travelStyle','A, B, C, D').profile.travelStyle,'A, B, C');assert.equal(updateTravelerProfile(limited,'travelStyle','A, D').profile.travelStyle,'A, D');limited=updateTravelerProfile(limited,'interests','A, B, C, D, E');assert.equal(updateTravelerProfile(limited,'interests','A, B, C, D, E, F').profile.interests,'A, B, C, D, E');const legacy={...limited,profile:{...limited.profile,travelStyle:'A, B, C, D, E'}};assert.equal(updateTravelerProfile(legacy,'travelStyle','A, B, C, D').profile.travelStyle,'A, B, C, D');console.log('Profile tag limits and removal of legacy selections passed');
