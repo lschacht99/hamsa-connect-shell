@@ -103,3 +103,21 @@
 .activity-add-success{text-align:center;gap:10px}
 .activity-add-success p{margin:0;color:#475d6b}
 .activity-added-check{width:54px;height:54px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#e5f3ee;color:#285f4e;font-size:28px}
+
+/* Saved is a compact personal list, not another card feed. */
+.discovery-simple .e7saved.sd-saved{display:flex;flex-direction:column;gap:0;margin:8px auto 18px;max-width:670px;width:100%}
+.discovery-simple .e7saved.sd-saved .saved-activity-row{display:flex;align-items:center;gap:2px;border:0;border-bottom:1px solid #e5ebf0;border-radius:0;padding:9px 0;min-width:0;width:100%;background:transparent}
+.discovery-simple .saved-activity-open{flex:1;display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:0;border:0;background:none;border-radius:8px}
+.discovery-simple .saved-activity-photo{height:78px;width:78px;flex:0 0 78px;overflow:hidden;border-radius:9px;background:#e5eef4;display:grid;place-items:center;color:#607b8e}
+.discovery-simple .saved-activity-photo img{height:100%;width:100%;object-fit:cover}
+.discovery-simple .saved-activity-photo svg{width:26px;height:26px}
+.discovery-simple .saved-activity-text{display:grid;gap:2px;min-width:0;flex:1}
+.discovery-simple .saved-activity-text strong{font-size:16px;line-height:1.2;color:#18364b;overflow-wrap:anywhere}
+.discovery-simple .saved-activity-text small{font-size:11px;color:#607484;line-height:1.25}
+.discovery-simple .saved-activity-text .saved-activity-meta{color:#294c62;font-weight:650}
+.discovery-simple .saved-activity-credit{font-size:8px;color:#77828a;line-height:1.1;overflow-wrap:anywhere}
+.discovery-simple .saved-activity-actions{flex-shrink:0;display:flex;gap:0;align-items:center;padding:0!important}
+.discovery-simple .saved-activity-actions button{border:0;background:transparent;width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;color:#264c68}
+.discovery-simple .saved-activity-actions svg{width:22px;height:22px}
+.discovery-simple .saved-bookmark svg{fill:#264c68}
+@media(max-width:350px){.discovery-simple .saved-activity-photo{width:62px;height:68px;flex-basis:62px}.discovery-simple .saved-activity-open{gap:7px}.discovery-simple .saved-activity-actions button{width:40px}}
