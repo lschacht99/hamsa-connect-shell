@@ -147,3 +147,23 @@
 #content #mapPanel .map-credit-below .story-credit-link:hover{text-decoration:underline}
 #content .e7caption,#join .e7caption,#content .e7caption a,#join .e7caption a,#content .activity-sources,#join .activity-sources,#content .activity-sources summary,#join .activity-sources summary{font-size:10px!important;line-height:1.35!important;font-weight:400!important;letter-spacing:normal;text-transform:none;color:#526d80}
 #content .saved-activity-credit,#join .saved-activity-credit{font-size:10px!important;font-weight:400!important;line-height:1.25}
+
+/* Activity detail is a place page, not two competing headlines. */
+#content .discovery-detail-page .discovery-top{margin:0 0 8px;min-height:32px}
+#content .discovery-detail-page .discovery-back-icon{width:35px;flex-basis:35px;height:36px;min-height:36px}
+#content .discovery-detail-page .activity-back-label{font:500 13px/1.2 system-ui,sans-serif;letter-spacing:normal;color:#60798b}
+#content .discovery-detail-page .activity-detail{margin:0 0 18px}
+#content .discovery-detail-page .activity-detail .eyebrow{font-size:12px;font-weight:550;text-transform:none;letter-spacing:.01em;line-height:1.35;color:#60798b;margin:0}
+#content .discovery-detail-page .activity-detail h1{font:normal clamp(27px,6.9vw,35px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:5px 0 12px;color:#18364b}
+#content .discovery-detail-page .activity-actions{gap:6px;margin:12px 0 12px}
+#content .discovery-detail-page .activity-actions button,#content .discovery-detail-page .activity-actions a{min-height:42px;border-radius:9px}
+#content .discovery-detail-page .activity-actions .activity-save{width:42px}
+#content .discovery-detail-page .activity-facts{display:flex;flex-wrap:wrap;gap:6px 18px;border-block:1px solid #e0e9ef;margin:12px 0;padding:10px 0}
+#content .discovery-detail-page .activity-facts>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:3px 8px;flex:1 1 135px;padding:0;background:transparent;border-radius:0}
+#content .discovery-detail-page .activity-facts small{font-size:12px;text-transform:none;letter-spacing:normal;font-weight:500;margin:0}
+#content .discovery-detail-page .activity-facts strong{font-size:15px;margin:0;text-align:right}
+#content .discovery-detail-page .activity-facts span{grid-column:1/-1;font-size:11px;margin:0;color:#60798b}
+#content .discovery-detail-page .activity-summary{font-size:15px;margin:13px 0;line-height:1.52}
+#content .discovery-detail-page .activity-plans{margin-top:12px;padding-top:12px}
+#content .discovery-detail-page .activity-plans h3{font-size:17px;margin-bottom:5px}
+#content .discovery-detail-page .activity-plans p{font-size:13px;margin:5px 0;line-height:1.45}
