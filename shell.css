@@ -448,3 +448,43 @@
 .hn-original-home .home-retreats-link{font-size:12px;font-weight:650;color:#325b7b;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;padding:4px 0}
 .hn-original-home .home-retreats-link span{font-size:17px;line-height:1}
 @media(max-width:340px){.hn-app #header .mobile-brand span{font-size:13px}.hn-app #header .mobile-header-actions{gap:3px}.hn-app #header .mobile-header-action{width:33px;height:33px;min-height:33px}.hn-app nav#nav>a{font-size:10.5px}}
+
+/* Host review controls, usable date ranges and recognizable map/time symbols. */
+.cc-plan-meta span{display:inline-flex;align-items:center;gap:5px}
+.cc-plan-meta svg{width:15px;height:15px;flex:none;color:#5f7a8c}
+.cc-profile-link{display:inline-grid;place-items:center;background:none;border:0;padding:0;margin:0;min-height:30px;min-width:30px;flex:none}
+.cc-profile-name{display:block;font-size:13px;font-weight:700;color:#264d69;text-decoration:underline;text-underline-offset:3px;border:0;padding:0;min-height:22px;background:none;text-align:left}
+.cc-request-actions .cc-message-person,.cc-message-person{background:#edf3f8;color:#244e6c;border:0;border-radius:50%;padding:0;min-height:31px;width:31px;height:31px;display:inline-grid;place-items:center;flex:none}
+.cc-message-person svg,.cc-profile-message svg{width:18px;height:18px}
+#join .cc-applicant-profile{display:grid;gap:11px}
+.cc-applicant-person{display:grid;justify-items:center;gap:4px;margin:4px 0}
+.cc-applicant-person .cc-avatar{width:64px;height:64px;font-size:23px}
+.cc-applicant-person h2{font-family:inherit;font-weight:700;font-size:22px;margin:0}
+.cc-applicant-profile p{font-size:14px;line-height:1.5;margin:3px 0}
+.cc-applicant-profile h3{font-size:13px;color:#48657b;margin:0}
+.cc-profile-tags{display:flex;flex-wrap:wrap;gap:5px}
+.cc-profile-tags span{padding:4px 8px;background:#edf3f9;border-radius:15px;color:#31536c;font-size:12px}
+.cc-profile-message{display:flex;align-items:center;justify-content:center;gap:7px;background:#244e6c;color:white;border:0;border-radius:10px}
+.cc-thread-person{display:flex;align-items:center;gap:10px;min-width:0}
+#join .cc-request-thread .cc-group-messages{background:white;padding:7px 1px;min-height:180px;max-height:55dvh}
+#join .cc-request-thread .cc-group-bubble{background:#eef1f5;color:#213d55;border-radius:14px 14px 14px 4px}
+#join .cc-request-thread .cc-group-bubble.mine{background:#e1eefb;color:#213d55;border-radius:14px 14px 4px 14px}
+#join .cc-request-thread .cc-group-bubble .cc-chat-time{font-size:10px;color:#71889a;display:block;text-align:right;text-transform:none;letter-spacing:0;font-weight:400}
+#join .cc-request-thread .cc-chat-input{position:relative;align-items:center}
+#join .cc-request-thread .cc-chat-input textarea{height:42px;min-height:42px;border:0;background:#f0f4f8;border-radius:21px}
+.cc-request-attach{position:static;background:none;border:0;padding:0;flex:none;margin:0}
+.cc-request-attach summary{display:grid;place-items:center;width:35px;height:35px;border:1px solid #dce7ee;border-radius:50%;font-size:22px;cursor:pointer;list-style:none;padding:0}
+.cc-request-attach summary::-webkit-details-marker{display:none}
+.cc-request-attach[open] label{position:absolute;left:0;bottom:48px;z-index:3;background:white;border:1px solid #dce6ee;box-shadow:0 5px 15px #264d6920;border-radius:10px;padding:9px;width:min(100%,300px);font-size:12px}
+.cc-request-attach select{max-width:100%;font-size:14px;width:100%}
+.cc-chat-shared{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:white;border-radius:8px;padding:8px;color:#244e6c;text-decoration:none}
+.cc-chat-shared small{grid-column:1;font-size:10px;text-transform:none;letter-spacing:0;font-weight:500}
+.cc-chat-shared strong{grid-column:1;font-size:13px;line-height:1.3}
+.cc-chat-shared span{grid-column:2;grid-row:1/3}
+#join .cc-compose-dialog .cc-date-range{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#join .cc-compose-dialog .cc-date-range label{min-width:0;overflow:hidden}
+#join .cc-compose-dialog .cc-date-range input{font-size:14px;min-inline-size:0;inline-size:100%;max-inline-size:100%}
+#join .cc-compose-dialog .cc-time-field{max-width:50%}
+#join .cc-compose-dialog .cc-optional{display:inline}
+
+#join .cc-compose-dialog .cc-date-range input::-webkit-date-and-time-value{text-align:left;min-width:0}#join .cc-compose-dialog .cc-date-range input::-webkit-calendar-picker-indicator{margin:0;padding:0}

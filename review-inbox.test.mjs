@@ -19,7 +19,7 @@ assert.match(list,/<details class="v29-settings"><summary/);assert.match(list,/d
 assert.match(inboxView(state,'groups',ctx),/aria-current="page"[^>]*>.*?Messages<\/span>/);
 assert.match(inboxView(state,'groups',ctx),/href="#circle\/japan"/);
 const thread=inboxView(state,'local',ctx);
-assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/no recipient receives it/);
+assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/Example conversation · local only/);assert.match(thread,/v29-bubble theirs/);
 assert(!thread.includes('class="v29-tabs"'));assert.match(thread,/Back to messages/);
 assert.match(thread,/id="message"/);assert.match(thread,/<details class="v29-attach-details">.*?id="inboxAttachment"/);
 const legacy=inboxView(state,'japan',{...ctx,info:groups[0]});

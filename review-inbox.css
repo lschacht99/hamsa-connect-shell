@@ -112,3 +112,29 @@
 .v29-inbox .v29-chat-compose .v29-send{grid-column:3;grid-row:1;display:grid;place-items:center;background:#244d71;color:white;border:0;width:36px;height:36px;min-height:36px;border-radius:50%;padding:0}
 .v29-inbox .v29-thread-person strong{font-size:15px}
 .v29-inbox .v29-chat{background:#f7f9fb;min-height:155px;border-radius:10px}
+
+/* Conversation view: one continuous chat, soft bubbles, compact shared cards and composer. */
+.v29-inbox.v29-thread-page{gap:0}
+.v29-inbox.v29-thread-page .v29-body{gap:8px}
+.v29-inbox .v29-thread-head{border:0;margin:0;padding:4px 0 9px}
+.v29-inbox .v29-thread-person strong{font-size:16px;font-weight:700;color:#1d3d55}
+.v29-inbox .v29-thread-person small,.v29-inbox .v29-time,.v29-inbox .v29-attachment-copy small{font-size:11px!important;letter-spacing:0;text-transform:none;font-weight:500;color:#688094!important}
+.v29-inbox .v29-chat{background:#fff;display:flex;flex-direction:column;gap:9px;padding:6px 2px;min-height:210px;max-height:52dvh;border-radius:0}
+.v29-inbox .v29-date-divider{align-self:center;color:#8192a0;font-size:10px;margin:3px 0}
+.v29-inbox .v29-bubble{max-width:min(88%,480px);min-width:0;padding:8px 11px;border-radius:16px 16px 16px 5px;background:#f0f3f6;color:#233f55}
+.v29-inbox .v29-bubble.mine{background:#e1eefb;color:#213d55;border-radius:16px 16px 5px 16px}
+.v29-inbox .v29-bubble.mine p,.v29-inbox .v29-bubble.theirs p{color:#233f55!important;margin:0;font-size:14px;font-weight:450;line-height:1.42}
+.v29-inbox .v29-bubble.theirs{align-self:flex-start}
+.v29-inbox .v29-bubble .v29-time{display:block;font-size:10px!important;margin-top:3px;text-align:right}
+.v29-inbox .v29-bubble .v29-attachment{display:grid;grid-template-columns:45px minmax(0,1fr) 14px;gap:8px;align-items:center;background:#fff;border:0;border-radius:9px;padding:6px;margin:4px 0;color:#213d55;text-decoration:none;min-width:0}
+.v29-attachment img,.v29-attachment-icon{display:grid;place-items:center;width:45px;height:45px;object-fit:cover;border-radius:6px;background:#eef3f7;color:#335d7c}
+.v29-inbox .v29-attachment-copy{display:grid;gap:2px;min-width:0;font-weight:500}
+.v29-inbox .v29-attachment-copy strong{font-size:13px;line-height:1.2;overflow-wrap:anywhere;font-weight:650;color:#213d55}
+.v29-inbox .v29-attachment>svg{width:13px!important;color:#54758b}
+.v29-inbox .v29-chat-compose{gap:6px;align-items:center;padding:6px 0;border-top:1px solid #ebf0f4;margin-top:4px}
+.v29-inbox .v29-chat-compose .v29-field textarea{background:#f4f7fa;border:0;box-shadow:none;min-height:40px;height:40px;border-radius:20px;font-size:16px;padding:9px 12px}
+.v29-inbox .v29-chat-compose .v29-send{background:#244e6c;border-radius:50%;width:36px;height:36px}
+.v29-inbox .v29-chat-compose .v29-attach-details summary{background:white;border:1px solid #dfe7ee}
+.v29-thread-page .v29-preview-note{text-align:center;margin-top:5px}
+
+@media(max-width:600px){.v29-inbox .v29-chat{max-height:calc(100dvh - 238px);min-height:160px}.v29-inbox .v29-thread-head .v29-avatar{width:34px;height:34px}}
