@@ -40,3 +40,5 @@ const sriAll=mapModel({...activeSri,mapMode:'planner'},'all'),sriDay=mapModel({.
 assert.equal(sriAll.points.length,7);assert.equal(sriDay.points.length,6);assert.equal(new Set(Object.values(activeSri.days).flat().map(r=>r.id)).size,47);
 assert(Object.values(activeSri.days).flat().every(r=>r.source&&r.minutes&&r.time));
 console.log('Sri Lanka active sample: 47 activities across 12 days, 45 map points, holiday downtime and six-stop daily map');
+
+const activityAtlasTest=mapModel({mapMode:'discovery',activityAtlas:true,countryClusters:true,days:{'2000-01-01':[{name:'Japan',lat:36,lng:138,countryGroup:'Japan',count:19},{name:'Thailand',lat:13,lng:100,countryGroup:'Thailand',count:12}]}});assert.equal(activityAtlasTest.activityAtlas,true);assert.equal(activityAtlasTest.countryClusters,true);assert.equal(activityAtlasTest.segments.length,0);assert.equal(activityAtlasTest.points[0].count,19);console.log('Discovery map country counts remain independent of itinerary numbering');
