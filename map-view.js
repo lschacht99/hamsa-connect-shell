@@ -77,7 +77,7 @@ async function mountRasterMap(host,model,onStop,current,onTileError,viewport=nul
  let map;
  try{
   const L=await leafletLibrary();if(!current()||!host.isConnected)return null;
-  map=L.map(host,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  map=L.map(host,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});map.attributionControl?.setPrefix(false);
   const roads=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
   const terrain=model.atlas?L.tileLayer('https://tiles.openfreemap.org/natural_earth/ne2sr/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:6,attribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a>'}):null;
   let loaded=false,errors=0,terrainFailed=false;const listen=tiles=>{tiles.on('tileload',()=>{if(!loaded&&current())onTileLoad();loaded=true});tiles.on('tileerror',()=>{if(!loaded&&++errors>=4&&current()){if(tiles===terrain&&!terrainFailed){terrainFailed=true;errors=0;chooseBase()}else onTileError()}});};listen(roads);if(terrain)listen(terrain);
@@ -127,7 +127,7 @@ async function mountLocalizedMap(host,model,onStop,current,onTileError,viewport,
   const style=localizeMapStyle(await response.json(),navigator.language||'en');if(model.destinationOverview)softenOverviewStyle(style);if(!current()||!host.isConnected)return null;
   map=new ml.Map({container:host,style,center:[0,0],zoom:1,scrollZoom:false,attributionControl:false});
   map.addControl(new ml.NavigationControl({showCompass:false}),'top-left');
-  map.addControl(new ml.AttributionControl({compact:false,customAttribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>'}),'bottom-right');
+  map.addControl(new ml.AttributionControl({compact:true}),'bottom-right');
   const fit=()=>{const ll=model.points.map(p=>[p.lng,p.lat]);if(ll.length===1)map.jumpTo({center:ll[0],zoom:model.destinationOverview?7:14});else if(ll.length){const b=new ml.LngLatBounds();ll.forEach(p=>b.extend(p));map.fitBounds(b,{padding:model.destinationOverview?{top:38,bottom:38,left:38,right:91}:32,maxZoom:model.destinationOverview?6:model.routeOverview?7:15,duration:0})}else if(model.overview?.bounds){const b=model.overview.bounds;map.fitBounds([[b[0][1],b[0][0]],[b[1][1],b[1][0]]],{padding:24,maxZoom:12,duration:0})}else if(model.overview?.center)map.jumpTo({center:[model.overview.center[1],model.overview.center[0]],zoom:model.overview.zoom||5});};
   if(viewport?.center&&Number.isFinite(viewport.zoom))map.jumpTo({center:[viewport.center[1],viewport.center[0]],zoom:viewport.zoom});else fit();
   for(const p of displayMapPoints(model)){const pin=document.createElement('button');pin.className='hn-map-marker vector-map-marker';pin.type='button';pin.textContent=p.number;if(p.color)pin.style.background=p.color;pin.title=p.name;pin.setAttribute('aria-label',p.name);if(model.destinationOverview){pin.classList.add('destination-map-marker');const label=document.createElement('em');label.className='destination-map-label';label.textContent=p.groupedLegs?p.groupedLegs[0].name:p.name;pin.append(label);}pin.addEventListener('click',e=>{e.stopPropagation();onStop(p)});new ml.Marker({element:pin,anchor:'center'}).setLngLat([p.lng,p.lat]).addTo(map);}
