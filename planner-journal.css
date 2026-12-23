@@ -572,3 +572,14 @@
 .route-stop-list{padding-left:24px;margin:8px 0;display:grid;gap:6px}
 .route-stop-list li strong{display:block;font-size:14px}.route-stop-list li small{font-size:12px;color:#6a8192}
 .route-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.route-actions a,.route-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border-radius:8px;border:1px solid #dce6ee;background:#f4f8fc;color:#234d6b;font:600 12px/1.25 system-ui;text-decoration:none}
+
+/* Destination-first overview: a single calm route, no all-day activity clutter. */
+.destination-overview-map .leaflet-tile-pane{filter:saturate(.55) contrast(.93) brightness(1.035)}
+.destination-overview-map .destination-map-marker{isolation:auto;overflow:visible;background:#245d86}
+.destination-map-marker .destination-map-label{position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);padding:3px 6px;white-space:nowrap;background:#ffffffed;border-radius:4px;color:#20435a;font:600 11px/1.2 system-ui,sans-serif;font-style:normal;box-shadow:0 1px 4px #18364b22}
+.planner-refined .destination-overview-list button{flex:0 0 auto;gap:5px;padding:7px 9px;border:0!important;background:#f1f5f8;border-radius:8px!important;max-width:none!important;min-height:42px!important}
+.destination-overview-list button b{display:grid;place-items:center;width:20px;height:20px;flex:none;background:#245d86;color:white;border-radius:50%;font-size:11px}
+.destination-overview-list button small{font-size:10px;color:#7b8b98}
+.destination-days-list{display:grid;gap:2px}
+.destination-days-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:44px;padding:8px 4px;border:0;border-bottom:1px solid #e8edf1;background:white;color:#244b65;width:100%}
+.destination-days-list button strong{font-size:13px;display:block}.destination-days-list button small{font-size:11px;color:#778a98}
