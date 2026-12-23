@@ -27,3 +27,13 @@
 @media(max-width:350px){.discovery-simple .discovery-top h1{font-size:27px}.discovery-filter-panel{min-width:220px}}
 
 #header .explore-header-icon{display:grid;place-items:center;min-height:42px;min-width:42px;width:42px;padding:0;border-radius:50%;background:white}#header .explore-header-icon svg{width:21px;height:21px}
+/* Discovery has one primary deck and a contextual map view, not navigation tabs. */
+.discovery-map-toggle{display:grid!important;place-items:center;text-decoration:none;color:var(--e7ink);border:1px solid #d6dad9;background:white;border-radius:50%;width:40px;height:40px}
+.discovery-map-toggle svg{width:20px;height:20px}
+.activity-discovery-map{min-width:0;padding:2px 0 10px}
+.activity-map-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+.activity-map-caption a{color:#285775;text-decoration:underline;font-size:12px}
+.activity-discovery-map>p{font-size:12px;color:#61717b;margin:6px 0}
+.activity-discovery-map .map-panel{max-width:100%;min-width:0}
+.activity-discovery-map .map-stop-list{max-height:174px;overflow:auto}
+.explore-journeys{margin-top:0;border-top:0;padding-top:6px}

@@ -1,10 +1,11 @@
 // Local review state only. No auth, remote account, mail or network writes.
 export const KEY='hn-portable-shell-review-v1';
-export const routes=['home','explore','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','programs','program','pesachplace','circle'];
+export const routes=['home','explore','discover','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','programs','program','pesachplace','circle'];
 export const aliases={events:'retreats',guides:'explore',library:'trips'};
 export function route(hash=''){
  const [raw,id='']=hash.replace(/^#/,'').split('/');
  const page=aliases[raw]||raw||'home';
+ if(page==='explore'&&['activities','map'].includes(id))return {page:'discover',id:id==='map'?'map':''};
  return {page:routes.includes(page)?page:'home',id};
 }
 export function blank(){return {member:false,likes:[],saved:[],trips:[],pending:null,catalogFilters:{guideQuery:'',region:'',guideArea:'',guideLimit:12,programQuery:'',programCountry:'',programLimit:12,circleQuery:'',questQuery:'',questCountry:''},pesachFilters:{},programCompare:[],savedGuides:[],savedPlaces:[],questProgress:{},filters:{country:'',query:''},programs:[],applications:[],profile:{name:'',bio:'',home:'',languages:'',interests:'',countries:'',travelStyle:'',showOnStories:false,review:'pending'},circles:[],circlePosts:[],circleMessages:{},circleIntents:{},messages:[],inboxPrefs:{radar:false,mute:false},quests:[],following:[],drafts:[],stories:[]};}
