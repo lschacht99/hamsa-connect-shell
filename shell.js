@@ -23,7 +23,7 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261223-map-clean';
+import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261223-sri-dense';
 import {guides,programs,independent,details} from './catalog-data.js?v=20261222-pesnav1';
 import {programContacts,cityResearch} from './travel-research-data.js?v=20261222-pesach6';
 import {mapDayColor,mapModel,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261223-destinations';

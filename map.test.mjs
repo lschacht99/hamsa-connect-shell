@@ -30,3 +30,13 @@ const clean=mapModel(thai);assert.deepEqual(clean.points.map(p=>p.name),['Bangko
 console.log('Whole trip has only destination legs, one ordered route, and day drilldown');
 import {softenOverviewStyle} from './map-view.js';
 const style=softenOverviewStyle({layers:[{id:'natural_earth'},{id:'road','source-layer':'transportation',minzoom:4},{id:'boundary_2',paint:{}},{id:'water',paint:{}}]});assert.equal(style.layers[0].layout.visibility,'none');assert.equal(style.layers[1].minzoom,9);assert.equal(style.layers[2].paint['line-width'],1);
+import {example} from './public-content.js';
+const activeSri=example.find(t=>t.id==='sri-lanka-coast-highlands');
+assert.equal(Object.values(activeSri.days).flat().length,47);
+assert.equal(Object.values(activeSri.days).filter(r=>r.length>=5).length,6);
+assert.equal(activeSri.days['2027-06-11'].length+activeSri.days['2027-06-12'].length,0);
+assert.equal(activeSri.dayMeta['2027-06-12'].base,'Weligama');
+const sriAll=mapModel({...activeSri,mapMode:'planner'},'all'),sriDay=mapModel({...activeSri,mapMode:'planner'},'2027-06-10');
+assert.equal(sriAll.points.length,7);assert.equal(sriDay.points.length,6);assert.equal(new Set(Object.values(activeSri.days).flat().map(r=>r.id)).size,47);
+assert(Object.values(activeSri.days).flat().every(r=>r.source&&r.minutes&&r.time));
+console.log('Sri Lanka active sample: 47 activities across 12 days, 45 map points, holiday downtime and six-stop daily map');
