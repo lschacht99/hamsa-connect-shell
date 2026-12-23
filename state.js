@@ -1,4 +1,9 @@
 // Local review state only. No auth, remote account, mail or network writes.
+import {countryFor} from './profile-options.js?v=20261223-profile';
+// Match explicitly declared destinations, not the trip title or previously added stops.
+const countryToken=value=>countryFor(value)?.code||String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function tripCountryTokens(value){if(Array.isArray(value))return value.flatMap(tripCountryTokens);const name=String(value||'').trim();if(!name)return [];if(countryFor(name))return [countryToken(name)];const parts=name.split(/\s*(?:[,;/&]|\band\b)\s*/i).filter(Boolean);return parts.length>1&&parts.every(p=>countryFor(p))?parts.map(countryToken):[countryToken(name)];}
+export function tripAllowsCountry(trip,country,date=''){const token=countryToken(country);if(!token||!trip)return false;const declared=[...tripCountryTokens(trip.country),...tripCountryTokens(trip.countries)];if(!declared.includes(token))return false;const dayCountry=date?trip.dayMeta?.[date]?.country:'';return !dayCountry||tripCountryTokens(dayCountry).includes(token);}
 export const KEY='hn-portable-shell-review-v1';
 export const routes=['home','explore','discover','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','programs','program','pesachplace','circle'];
 export const aliases={events:'retreats',guides:'explore',library:'trips'};
@@ -65,9 +70,10 @@ export function addCatalogActivity(s,{tripId,date,activity,sourceStop,newTrip},m
  }
  const trip=next.trips.find(t=>t.id===tripId);
  if(!trip||!Object.hasOwn(trip.days,date))throw Error('Choose a day in your trip.');
+ if(!tripAllowsCountry(trip,activity.country,date))throw Error('Choose a trip or day in '+(activity.country||'the activity destination')+'.');
  const ref=activity.canonicalRef||activity.routeId+'|'+activity.stopId;
  if(trip.days[date].some(r=>r.catalogRef===ref))return {state:next,tripId,date,duplicate:true};
- const stop={id:makeId(),catalogRef:ref,name:activity.title,description:activity.description||'',category:activity.category||'sights',lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:'',...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
+ const stop={id:makeId(),catalogRef:ref,name:activity.title,country:activity.country,description:activity.description||'',category:activity.category||'sights',lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:'',...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
  const updated={...trip,days:{...trip.days,[date]:[...trip.days[date],stop]},selectedDay:date,journal:{...(trip.journal||{}),expanded:[...new Set([...(trip.journal?.expanded||[]),date])]}};
  return {state:{...next,trips:next.trips.map(t=>t.id===tripId?updated:t)},tripId,date,duplicate:false};
 }

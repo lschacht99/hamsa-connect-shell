@@ -12,7 +12,7 @@ const profileChecks=`function assert(x,m){if(!x)throw Error(m)};let s={...blank(
 new Function(code.map(x=>x.replace(/^export /gm,'')).join('\n')+'\n'+profileChecks)();console.log('Optional profile, explicit author snapshot, no private/verification leakage and revocation passed');
 
 // Single-activity add is explicitly dated and keeps the chosen trip, rather than cloning a source route.
-const {addCatalogActivity,blank}=await import('./state.js');
+const {addCatalogActivity,blank,tripAllowsCountry}=await import('./state.js');
 const choice={routeId:'route',stopId:'stop',title:'Museum',country:'Vietnam',lat:21,lng:105,description:'History',category:'sights',minutes:60};
 let seq=0;const make=()=>String(++seq);
 const member={...blank(),member:true};
@@ -25,7 +25,14 @@ assert.equal(dup.duplicate,true);assert.deepEqual(dup.state,created.state);
 const another=addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-01',activity:{...choice,stopId:'second',title:'Park'}},make);
 assert.equal(another.state.trips[0].days['2027-07-01'].length,2);assert.equal(another.state.trips.length,1);
 assert.throws(()=>addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-02',activity:choice},make),/Choose a day/);
-console.log('Single activity add to explicit private trip/day, new trip and duplicate protection passed');
+const sri={id:'sri-lanka-travel',country:'Sri Lanka',days:{'2027-07-01':[]}},other={...member,trips:[sri]};
+assert.equal(tripAllowsCountry(sri,'Vietnam'),false);
+assert.throws(()=>addCatalogActivity(other,{tripId:sri.id,date:'2027-07-01',activity:choice},make),/Choose a trip or day in Vietnam/);
+assert.equal(other.trips[0].days['2027-07-01'].length,0);
+assert.equal(tripAllowsCountry({country:'Vietnam & Sri Lanka'},'VN'),true);
+assert.equal(tripAllowsCountry({country:'Vietnam, Sri Lanka',dayMeta:{'2027-07-01':{country:'Sri Lanka'}}},'Vietnam','2027-07-01'),false);
+assert.equal(tripAllowsCountry({country:'Bosnia and Herzegovina'},'Bosnia and Herzegovina'),true);
+console.log('Single activity add, destination validation, explicit multi-country and duplicate protection passed');
 const {countryFor,countryLabel,selectedCountries,countries}=await import('./profile-options.js');
 assert.equal(countryFor('France').code,'FR');assert.equal(countryLabel('France'),'🇫🇷 France');assert(!countryLabel('FX').includes('🇫🇽'));assert.deepEqual(selectedCountries('France, FR, USA, United States, Narnia'),['France','United States','Narnia']);
 const many=countries.slice(0,70).map(c=>c.name).join(', ');
