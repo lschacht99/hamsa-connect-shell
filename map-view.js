@@ -101,7 +101,7 @@ function loadVectorLibrary(){
 async function mountLocalizedMap(host,model,onStop,current,onTileError,viewport,onTileLoad){
  let map;
  try{
-  const ml=await loadVectorLibrary();if(!current()||!host.isConnected||!ml.supported())return null;
+  const ml=await loadVectorLibrary();if(!current()||!host.isConnected||(typeof ml.supported==='function'&&!ml.supported()))return null;
   const response=await fetch('https://tiles.openfreemap.org/styles/liberty',{signal:AbortSignal.timeout(7000)});
   if(!response.ok)throw Error('Vector style unavailable');
   const style=localizeMapStyle(await response.json(),navigator.language||'en');if(!current()||!host.isConnected)return null;
