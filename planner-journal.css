@@ -512,3 +512,24 @@
 .planner-refined .journal-settings-group>details{margin-left:9px!important}
 .planner-reference{padding:8px}.planner-reference h3{font-size:13px;margin:5px 0}.planner-reference a{display:inline-block;margin-right:12px;font-size:12px}
 @media(max-width:350px){.journal-workspace.planner-refined .journal-trip-header{grid-template-columns:54px minmax(0,1fr);gap:8px}.planner-refined .journal-trip-cover{width:54px;height:60px}.planner-refined .planner-itinerary-heading{font-size:16px}}
+
+/* CSP-safe day markers and scrollable chip rails. */
+.planner-refined [data-day-color="1"]{background:#315f85!important}
+.planner-refined [data-day-color="2"]{background:#9a4b3c!important}
+.planner-refined [data-day-color="3"]{background:#3b785c!important}
+.planner-refined [data-day-color="4"]{background:#82569b!important}
+.planner-refined [data-day-color="5"]{background:#9b721d!important}
+.planner-refined [data-day-color="6"]{background:#257d83!important}
+.planner-refined [data-day-color="7"]{background:#a04970!important}
+.planner-refined [data-day-color="8"]{background:#566c36!important}
+.planner-refined [data-day-color="9"]{background:#5a61a2!important}
+.planner-refined [data-day-color="10"]{background:#a36035!important}
+.planner-refined [data-day-color="11"]{background:#31739a!important}
+.planner-refined [data-day-color="12"]{background:#7f4f64!important}
+.planner-refined [data-day-color="13"]{background:#44604f!important}
+.planner-refined [data-day-color="14"]{background:#885a26!important}
+
+.hn-app .journal-workspace.planner-refined .planner-map #realMap,.journal-workspace.planner-refined .planner-map #realMap{height:clamp(265px,36dvh,380px)!important;min-height:265px!important}
+.planner-refined .planner-day-rail,.planner-refined .planner-map .map-stop-list{scrollbar-width:none}
+.planner-refined .planner-day-rail::-webkit-scrollbar,.planner-refined .planner-map .map-stop-list::-webkit-scrollbar{display:none}
+.planner-refined .journal-trip-header .eyebrow{letter-spacing:.06em}
