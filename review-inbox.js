@@ -40,7 +40,7 @@ export function inboxView(state,id,ctx){
   content='<label class="v29-search">'+icons.search+'<span class="v29-sr">Search messages</span><input id="inboxSearch" type="search" placeholder="Search conversations"></label>'+privateRows+circleRows+(!personal.items.length?example:'');
  }else{
   const req=socialPanel('requests'),shares=socialPanel('shared'),updates=socialPanel('updates');
-  content=(id==='shared'?shares+req: req+shares)+updates+'<a class="v29-example-link" href="#inbox/community-demo">'+icons.request+' See example activity requests '+icons.chevron+'</a>';
+  content=((id==='shared'?shares+req:req+shares)+updates||'<div class="v29-caught-up"><strong>You’re all caught up</strong><p>Requests and travel updates appear here when there’s something new.</p></div>')+'<details class="v29-example-tools"><summary>Preview examples</summary><a href="#inbox/community-demo">Activity requests</a><a href="#inbox/travel-matches-demo">Overlapping travel dates</a></details>';
  }
  return '<section class="v29-inbox'+(thread?' v29-thread-page':'')+'">'+(thread?'':'<div class="v29-heading"><div><h1>Inbox</h1></div>'+settings+'</div><nav class="v29-tabs" aria-label="Inbox sections">'+tabs.map(([k,label,glyph])=>'<a href="#inbox'+(k?'/'+k:'')+'" class="v29-tab" aria-pressed="'+(mode===(k||'messages'))+'" '+(mode===(k||'messages')?'aria-current="page"':'')+'><span>'+label+'</span>'+(k==='activity'&&requestCount?'<span class="v29-badge" aria-label="'+requestCount+' pending requests">'+requestCount+'</span>':'')+'</a>').join('')+'</nav>')+'<div class="v29-body">'+content+'</div><small class="v29-preview-note">Review only · no messages are sent</small></section>';
 }

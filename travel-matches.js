@@ -18,5 +18,6 @@ export function matchDemoMarkup(state,actor,h){
 }
 export function matchEntryMarkup(state,{esc,btn}){
  const approved=state.member&&state.profile?.review==='approved-demo',actor=socialState(state).actor,m=approved?mutualOverlap(state,actor,new Date().toISOString().slice(0,10)):[];
- return '<div class="match-entry"><div><strong>Overlapping travel dates'+(m.length?' <span class="match-count">'+m.length+'</span>':'')+'</strong><small>Find travelers going to the same place at the same time.</small></div>'+btn('View', 'nav',approved?'inbox/updates':'inbox/travel-matches-demo')+'<a class="match-example-link" href="#inbox/travel-matches-demo">Try example</a></div>';
+ if(!m.length)return '';
+ return '<a class="connect-overlap-alert" href="#inbox/activity"><span class="match-count">'+m.length+'</span><span><strong>'+m.length+' travel date overlap'+(m.length===1?'':'s')+'</strong><small>See travelers in the same place</small></span><span aria-hidden="true">›</span></a>';
 }

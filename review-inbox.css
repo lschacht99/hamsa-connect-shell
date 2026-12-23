@@ -138,3 +138,8 @@
 .v29-thread-page .v29-preview-note{text-align:center;margin-top:5px}
 
 @media(max-width:600px){.v29-inbox .v29-chat{max-height:calc(100dvh - 238px);min-height:160px}.v29-inbox .v29-thread-head .v29-avatar{width:34px;height:34px}}
+
+.v29-inbox .v29-caught-up{text-align:center;padding:24px 12px 10px;color:#526d82}
+.v29-caught-up strong{font-size:15px;color:#24445d}.v29-caught-up p{font-size:13px;line-height:1.4;margin:5px 0}
+.v29-inbox .v29-example-tools{border:0;background:transparent;padding:4px 0;margin:5px 0;color:#748a9b;font-size:11px}.v29-example-tools summary{cursor:pointer;padding:4px 0;font-size:11px}.v29-example-tools a{display:block;font-size:12px;color:#365e7a;padding:5px 0}
+.v29-inbox .v29-overlaps .match-row{border:0;border-bottom:1px solid #e7edf2;background:transparent;border-radius:0;padding:8px 0}.v29-inbox .v29-overlaps .match-copy small{display:none}.v29-inbox .v29-overlaps .match-copy button{font-size:12px;padding:5px 9px;min-height:31px}

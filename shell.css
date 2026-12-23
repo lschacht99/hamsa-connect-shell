@@ -488,3 +488,25 @@
 #join .cc-compose-dialog .cc-optional{display:inline}
 
 #join .cc-compose-dialog .cc-date-range input::-webkit-date-and-time-value{text-align:left;min-width:0}#join .cc-compose-dialog .cc-date-range input::-webkit-calendar-picker-indicator{margin:0;padding:0}
+
+/* The Connect feed is first; no permanent match or demo promos. */
+.connect-home{display:grid;gap:11px}
+.connect-home .connect-page-head h1{font-family:inherit;font-size:24px;letter-spacing:-.025em;font-weight:720;line-height:1.2;margin:0}
+.connect-home .connect-circle-entry,.connect-home .connect-overlap-alert{display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 11px;border:1px solid #dfe9f0;background:white;border-radius:10px;color:#244e6c;min-width:0}
+.connect-circle-entry>svg{width:23px;height:23px;flex:none}
+.connect-circle-entry>span:nth-child(2),.connect-overlap-alert>span:nth-child(2){flex:1;min-width:0;display:grid;gap:1px}
+.connect-circle-entry strong,.connect-overlap-alert strong{font-size:14px;line-height:1.25}
+.connect-circle-entry small,.connect-overlap-alert small{font-size:11px;letter-spacing:0;text-transform:none;font-weight:450;color:#627b8c}
+.connect-circle-entry>span:last-child,.connect-overlap-alert>span:last-child{font-size:19px;color:#58788e}
+.connect-home .connect-overlap-alert{background:#f2f7fb;border-color:#e1eaf2;padding:7px 10px}
+.connect-home .connect-overlap-alert .match-count{border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none;background:#d9e8f7;color:#244e6c}
+.connect-home .connect-feed-intro{margin:0;padding:0}
+.connect-journeys-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.connect-home .connect-journeys-head h2{font-size:24px;margin:0;line-height:1.15}
+.connect-home .connect-share{display:flex;align-items:center;gap:4px;border-radius:18px;border:1px solid #dce7ee;background:white;color:#244e6c;min-height:33px;padding:4px 9px;font-size:12px;font-weight:650}
+.connect-share svg{width:15px;height:15px}
+.connect-review-tools{border:0;background:transparent;padding:4px 0;margin:8px 0;font-size:11px;color:#718795}
+.connect-review-tools summary{font-size:11px;cursor:pointer}
+.connect-review-tools a,.connect-review-tools button{font-size:12px;display:block;margin-top:5px;background:none;border:0;padding:4px 0;min-height:26px;text-decoration:underline}
+.mobile-header-action{position:relative}
+.mobile-inbox-dot{position:absolute;top:1px;right:1px;border:2px solid white;background:#3473a2;width:10px;height:10px;border-radius:50%}
