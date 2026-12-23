@@ -56,10 +56,13 @@ export function dayRouteStops(t,date){
  return {items,ambiguous:(!start&&morning.length>1)||(!end&&evening.length>1)};
 }
 export function dayRouteLinks(t,date){
- const {items,ambiguous}=dayRouteStops(t,date),mode=holidayBadge(date,t)==='Shabbos'||holidayBadge(date,t)==='Yom Tov'?'walking':({Driving:'driving',Walking:'walking',Transit:'transit',Cycling:'bicycling'}[t.preferences?.transport]||'driving'),links=[];
- // Five total stops = three intermediate waypoints, the mobile-browser limit.
- for(let i=0;i<items.length-1;i+=4){const segment=items.slice(i,i+5),p=new URLSearchParams({api:'1',travelmode:mode,origin:segment[0].query,destination:segment.at(-1).query});if(segment.length>2)p.set('waypoints',segment.slice(1,-1).map(r=>r.query).join('|'));links.push({url:'https://www.google.com/maps/dir/?'+p,items:segment});}
- return {items,links,ambiguous};
+ const {items,ambiguous}=dayRouteStops(t,date),mode=holidayBadge(date,t)==='Shabbos'||holidayBadge(date,t)==='Yom Tov'?'walking':({Driving:'driving',Walking:'walking',Transit:'transit',Cycling:'bicycling'}[t.preferences?.transport]||'driving');
+ const build=segment=>{const p=new URLSearchParams({api:'1',travelmode:mode,origin:segment[0].query,destination:segment.at(-1).query});if(segment.length>2)p.set('waypoints',segment.slice(1,-1).map(r=>r.query).join('|'));return 'https://www.google.com/maps/dir/?'+p;};
+ // Consumer Directions supports 9 destinations including the last; use 8 intermediate stops.
+ // Mobile browser URLs support 3 intermediate stops. Public transit is pairwise.
+ const segments=limit=>{const output=[];for(let i=0;i<items.length-1;){let end=Math.min(i+limit-1,items.length-1);while(end>i+1&&build(items.slice(i,end+1)).length>2048)end--;const segment=items.slice(i,end+1);output.push({url:build(segment),items:segment});i=end;}return output;};
+ const links=segments(mode==='transit'?2:5),appLinks=segments(mode==='transit'?2:10);
+ return {items,links,appLinks,ambiguous};
 }
 const journalDuration=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':''):n+'m';
 export function journalView(t,helpers){
@@ -79,7 +82,7 @@ export function journalView(t,helpers){
   }).join('');
   const add=button('<span aria-hidden="true">+</span><small>Add activity</small>','journalAdd',date,'journal-add','Add activity to day '+(i+1));
   const find=!ongoing&&!checkout.length&&!checkin.length&&(i===0||journalBase(t,all[i-1])!==base)?button(p.layout==='photos'?journalIcon('bed')+'<small>Find stay</small>':'<span class="journal-category kind-bed">'+journalIcon('bed')+'</span><span class="journal-stop-copy"><strong>Find a stay</strong></span>'+journalIcon('chevron'),'journalHotel',date,'quiet journal-stay-row journal-hotel-ideas','Find a stay for day '+(i+1)):'';
-  return '<section id="journal-'+esc(date)+'" data-editor-day="'+esc(date)+'" data-journal-day="'+esc(date)+'" class="journal-day'+(badge==='Shabbos'||badge==='Yom Tov'?' journal-restricted':'')+(!rows.length?' journal-empty':'')+(open?' journal-open':' journal-collapsed')+(date===p.selected?' is-selected journal-selected':'')+'">'+head+'<div id="'+body+'" class="journal-day-body"'+(open?'':' hidden')+'>'+(detail.storyPhotos?.length?'<div class="journal-story-photos">'+detail.storyPhotos.map(src=>'<div>'+photo(src,detail.title||base)+'</div>').join('')+'</div>':'')+'<div class="journal-rail" data-journal-rail="'+esc(date)+'" aria-label="Day '+(i+1)+' activities">'+checkout.map(s=>stayRow(s,'Check-out')).join('')+acts+checkin.map(s=>stayRow(s,'Check-in')).join('')+(p.layout==='photos'?'':find+add)+'</div>'+(p.layout==='photos'?'<div class="journal-end-tools">'+add+find+'</div>':'')+'</div></section>';
+  return '<section id="journal-'+esc(date)+'" data-editor-day="'+esc(date)+'" data-journal-day="'+esc(date)+'" class="journal-day'+(badge==='Shabbos'||badge==='Yom Tov'?' journal-restricted':'')+(!rows.length?' journal-empty':'')+(open?' journal-open':' journal-collapsed')+(date===p.selected?' is-selected journal-selected':'')+'">'+head+'<div id="'+body+'" class="journal-day-body"'+(open?'':' hidden')+'>'+(dayRouteLinks(t,date).items.length>1?button(journalIcon('route')+'<span>Day route</span>','journalDayDirections',date,'quiet journal-day-route-link','Day '+(i+1)+' directions'):'')+(detail.storyPhotos?.length?'<div class="journal-story-photos">'+detail.storyPhotos.map(src=>'<div>'+photo(src,detail.title||base)+'</div>').join('')+'</div>':'')+'<div class="journal-rail" data-journal-rail="'+esc(date)+'" aria-label="Day '+(i+1)+' activities">'+checkout.map(s=>stayRow(s,'Check-out')).join('')+acts+checkin.map(s=>stayRow(s,'Check-in')).join('')+(p.layout==='photos'?'':find+add)+'</div>'+(p.layout==='photos'?'<div class="journal-end-tools">'+add+find+'</div>':'')+'</div></section>';
  }).join('')+'</section>';
 }
 // Source-derived pointer / drag affordances. Only validated, unlocked existing local stops are moved.

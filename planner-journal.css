@@ -583,3 +583,5 @@
 .destination-days-list{display:grid;gap:2px}
 .destination-days-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:44px;padding:8px 4px;border:0;border-bottom:1px solid #e8edf1;background:white;color:#244b65;width:100%}
 .destination-days-list button strong{font-size:13px;display:block}.destination-days-list button small{font-size:11px;color:#778a98}
+
+.journal-day-route-link{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;min-height:36px;margin:0 0 4px;padding:3px 4px;border:0;background:transparent;color:#275b7d;font-size:13px;font-weight:650;white-space:nowrap}.journal-day-route-link .tab-symbol{width:17px;height:17px;flex:none}
