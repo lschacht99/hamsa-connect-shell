@@ -121,3 +121,8 @@
 .discovery-simple .saved-activity-actions svg{width:22px;height:22px}
 .discovery-simple .saved-bookmark svg{fill:#264c68}
 @media(max-width:350px){.discovery-simple .saved-activity-photo{width:62px;height:68px;flex-basis:62px}.discovery-simple .saved-activity-open{gap:7px}.discovery-simple .saved-activity-actions button{width:40px}}
+.discovery-heading{min-width:0;display:flex;align-items:center;gap:3px}
+.discovery-simple .discovery-top.discovery-inner-top{justify-content:flex-start}
+.discovery-simple .discovery-inner-top h1{font-size:clamp(24px,6vw,32px);margin:0}
+.discovery-simple .discovery-back-icon{display:grid;place-items:center;background:transparent;color:#18364b;border:0;flex:0 0 40px;width:40px;height:44px;min-height:44px;padding:0;margin:0;border-radius:8px;}
+.discovery-simple .discovery-back-icon svg{width:22px;height:22px}
