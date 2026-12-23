@@ -650,8 +650,11 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .story-upload-thumbs img{width:72px;height:60px;object-fit:cover;border-radius:5px}
 .story-photo-remove{position:absolute;right:0;top:0;min-width:25px!important;min-height:25px!important;width:25px!important;height:25px!important;padding:0!important;background:#fff!important;border-radius:50%!important}
 .journal-story-photos{display:flex;gap:8px;overflow:auto;margin:8px 0}.journal-story-photos>div{flex:0 0 110px}.journal-story-photos img{height:76px;width:100%;object-fit:cover;border-radius:7px}
-@media(min-width:768px){#guideRoot .story-reader .reader-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}#guideRoot .story-reader .g-reader-cover img{height:260px}#guideRoot .story-reader .journey-overview{margin:0}#guideRoot .story-reader .real-map{height:300px}#guideRoot .story-days{max-width:700px;margin:auto}#guideRoot .story-reader .journey-intro{margin:22px 0 24px}.story-photo-rail.story-photo-multiple figure{flex-basis:65%}}
+@media(min-width:768px){.hn-web #guideRoot .story-reader .reader-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}.hn-web #guideRoot .story-reader .g-reader-cover img{height:260px}.hn-web #guideRoot .story-reader .journey-overview{margin:0}.hn-web #guideRoot .story-reader .real-map{height:300px}.hn-web #guideRoot .story-days{max-width:700px;margin:auto}.hn-web #guideRoot .story-reader .journey-intro{margin:22px 0 24px}.story-photo-rail.story-photo-multiple figure{flex-basis:65%}}
 .profile-photo-editor{display:flex;align-items:center;gap:10px;padding:12px 0}
 .profile-photo-editor>img{width:64px;height:64px;object-fit:cover;border-radius:50%}
 .profile-photo-editor label{min-width:0;flex:1;font-size:12px}
 .profile-photo-editor input{max-width:100%;font-size:12px}
+
+.hn-app #guideRoot .story-reader .reader-top{display:block;grid-template-columns:none}
+.hn-app #guideRoot .story-reader .reader-top .journey-overview .real-map{width:100%;height:clamp(245px,67vw,300px);min-height:245px;max-height:300px}
