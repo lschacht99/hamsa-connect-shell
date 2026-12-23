@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 // No dependencies. Run: node state.test.mjs
 import {readFile} from 'node:fs/promises';
 const code=await Promise.all(['state.js','itinerary-edits.js'].map(x=>readFile(new URL(x,import.meta.url),'utf8')));
@@ -9,3 +10,19 @@ new Function(code.map(x=>x.replace(/^export /gm,'')).join('\n')+'\n'+selectionCh
 
 const profileChecks=`function assert(x,m){if(!x)throw Error(m)};let s={...blank(),member:true};s=createTrip(s,{title:'Local story',country:'Japan',start:'2027-08-01',end:'2027-08-01'},()=> 'trip');s.trips[0].days['2027-08-01']=[{id:'x',name:'Museum',note:'secret note'}];s=updateTravelerProfile(s,'name','Public traveler');s=updateTravelerProfile(s,'bio','I enjoy parks');s=updateTravelerProfile(s,'countries','Japan, France');s=updateTravelerProfile(s,'home','private home');s=updateTravelerProfile(s,'review','approved-demo');assert(s.profile.review==='pending','profile fields cannot grant verification');s=publishStory(s,'trip',()=> 'story');assert(!s.stories[0].author,'anonymous by default');s=updateTravelerProfile(s,'showOnStories',true);assert(!s.stories[0].author,'opt in does not retroactively attach');s=publishStory(s,'trip',()=> 'story');assert(s.stories[0].author.name==='Public traveler'&&s.stories[0].author.countries==='Japan, France','explicit public snapshot');assert(!JSON.stringify(s.stories[0]).includes('private home')&&!JSON.stringify(s.stories[0]).includes('secret note')&&!('review' in s.stories[0].author),'no private data or review status');s=updateTravelerProfile(s,'showOnStories',false);assert(!s.stories[0].author,'revocation removes author profile');`;
 new Function(code.map(x=>x.replace(/^export /gm,'')).join('\n')+'\n'+profileChecks)();console.log('Optional profile, explicit author snapshot, no private/verification leakage and revocation passed');
+
+// Single-activity add is explicitly dated and keeps the chosen trip, rather than cloning a source route.
+const {addCatalogActivity,blank}=await import('./state.js');
+const choice={routeId:'route',stopId:'stop',title:'Museum',country:'Vietnam',lat:21,lng:105,description:'History',category:'sights',minutes:60};
+let seq=0;const make=()=>String(++seq);
+const member={...blank(),member:true};
+assert.throws(()=>addCatalogActivity(blank(),{date:'2027-07-01',activity:choice,newTrip:{title:'Vietnam trip'}},make),/Join/);
+assert.throws(()=>addCatalogActivity(member,{date:'',activity:choice,newTrip:{title:'Vietnam trip'}},make),/date/);
+const created=addCatalogActivity(member,{date:'2027-07-01',activity:choice,sourceStop:{fee:'40000',currency:'VND'},newTrip:{title:'Vietnam trip'}},make);
+assert.equal(created.state.trips.length,1);assert.equal(created.state.trips[0].days['2027-07-01'][0].name,'Museum');assert.equal(created.state.trips[0].days['2027-07-01'][0].fee,'40000');assert.equal(created.state.trips[0].visibility,'private');
+const dup=addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-01',activity:choice},make);
+assert.equal(dup.duplicate,true);assert.deepEqual(dup.state,created.state);
+const another=addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-01',activity:{...choice,stopId:'second',title:'Park'}},make);
+assert.equal(another.state.trips[0].days['2027-07-01'].length,2);assert.equal(another.state.trips.length,1);
+assert.throws(()=>addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-02',activity:choice},make),/Choose a day/);
+console.log('Single activity add to explicit private trip/day, new trip and duplicate protection passed');

@@ -50,3 +50,22 @@ export function unpublishStory(state,tripId){if(!state.member)return state;const
 
 // Adapt the existing private accommodation validation and chronological stay ordering to the review shell.
 export function addLocalStay(trip,data,id){const keys=Object.keys(trip.days).sort(),name=String(data.name||'').trim().slice(0,160);if(!name)throw Error('Enter the accommodation name.');if(!dates(data.checkin,data.checkout).length||data.checkin>=data.checkout||data.checkin<keys[0]||data.checkout>keys.at(-1))throw Error('Choose a check-in and check-out within the trip.');if(!['considering','staying'].includes(data.status))throw Error('Choose an accommodation status.');if((trip.stays||[]).length>=50)throw Error('This trip already has 50 stays.');return {...trip,stays:[...(trip.stays||[]),{id,name,checkin:data.checkin,checkout:data.checkout,status:data.status}].sort((a,b)=>a.checkin.localeCompare(b.checkin))};}
+
+// Add one public catalog activity to a user-selected date. Never import an itinerary's original dates.
+export function addCatalogActivity(s,{tripId,date,activity,sourceStop,newTrip},makeId){
+ if(!s.member)throw Error('Join the demo to add an activity.');
+ if(!activity?.routeId||!activity.stopId||!activity.title)throw Error('Activity unavailable.');
+ let next=s;
+ if(newTrip){
+  if(!dates(date,date).length)throw Error('Choose the activity date.');
+  next=createTrip(s,{title:newTrip.title,country:activity.country,start:date,end:date},makeId);
+  tripId=next.trips.at(-1).id;
+ }
+ const trip=next.trips.find(t=>t.id===tripId);
+ if(!trip||!Object.hasOwn(trip.days,date))throw Error('Choose a day in your trip.');
+ const ref=activity.routeId+'|'+activity.stopId;
+ if(trip.days[date].some(r=>r.catalogRef===ref))return {state:next,tripId,date,duplicate:true};
+ const stop={id:makeId(),catalogRef:ref,name:activity.title,description:activity.description||'',category:activity.category||'sights',lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:'',...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
+ const updated={...trip,days:{...trip.days,[date]:[...trip.days[date],stop]},selectedDay:date,journal:{...(trip.journal||{}),expanded:[...new Set([...(trip.journal?.expanded||[]),date])]}};
+ return {state:{...next,trips:next.trips.map(t=>t.id===tripId?updated:t)},tripId,date,duplicate:false};
+}
