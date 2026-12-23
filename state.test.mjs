@@ -26,3 +26,10 @@ const another=addCatalogActivity(created.state,{tripId:created.tripId,date:'2027
 assert.equal(another.state.trips[0].days['2027-07-01'].length,2);assert.equal(another.state.trips.length,1);
 assert.throws(()=>addCatalogActivity(created.state,{tripId:created.tripId,date:'2027-07-02',activity:choice},make),/Choose a day/);
 console.log('Single activity add to explicit private trip/day, new trip and duplicate protection passed');
+const {countryFor,countryLabel,selectedCountries,countries}=await import('./profile-options.js');
+assert.equal(countryFor('France').code,'FR');assert.equal(countryLabel('France'),'🇫🇷 France');assert(!countryLabel('FX').includes('🇫🇽'));assert.deepEqual(selectedCountries('France, FR, USA, United States, Narnia'),['France','United States','Narnia']);
+const many=countries.slice(0,70).map(c=>c.name).join(', ');
+const {updateTravelerProfile,publicTravelerProfile}=await import('./state.js');
+let profileMember=updateTravelerProfile({...blank(),member:true},'countries',many);
+assert.equal(profileMember.profile.countries,many);assert.equal(publicTravelerProfile({...profileMember.profile,showOnStories:true}).countries,many);
+console.log('Canonical country flags, legacy alias normalization and long optional country lists passed');

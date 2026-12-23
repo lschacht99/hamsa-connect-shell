@@ -533,3 +533,25 @@
 .planner-refined .planner-day-rail,.planner-refined .planner-map .map-stop-list{scrollbar-width:none}
 .planner-refined .planner-day-rail::-webkit-scrollbar,.planner-refined .planner-map .map-stop-list::-webkit-scrollbar{display:none}
 .planner-refined .journal-trip-header .eyebrow{letter-spacing:.06em}
+
+/* Make trip sharing explicit: choose a destination, review the sanitized itinerary, then act. */
+.planner-refined .journal-sharing .share-destination-options{display:grid;gap:6px;margin:4px 0 10px}
+.planner-refined .journal-sharing h3{font-size:14px;margin:6px 0}
+.planner-refined .journal-sharing .share-destination-choice{display:grid;grid-template-columns:24px minmax(0,1fr) 19px;gap:10px;align-items:center;text-align:left;padding:10px;border:1px solid #dce6ed;border-radius:10px;background:white;color:#24485f;min-height:58px}
+.share-destination-choice svg{width:21px;height:21px}
+.share-destination-choice strong,.share-destination-choice small{display:block;font-size:13px;text-transform:none;letter-spacing:0;line-height:1.35}.share-destination-choice small{font-size:11px;color:#637a8a;font-weight:400;margin-top:3px}
+.share-choice-check{visibility:hidden;font-size:15px;font-weight:bold;color:#315f85}
+.planner-refined .journal-sharing .share-destination-choice[aria-pressed=true]{border-color:#6c9ac0;background:#edf5fb}.share-destination-choice[aria-pressed=true] .share-choice-check{visibility:visible}
+.share-preview-box{background:#f4f8fb;border-radius:8px;padding:9px;margin:4px 0;max-height:340px;overflow:auto}
+.planner-refined .share-preview-box h3{font-size:14px;margin:0}
+.planner-refined .share-preview-box p{font-size:12px;margin:5px 0;line-height:1.4}
+.share-preview-day{border-top:1px solid #dfe8ef;padding:6px 0}
+.share-preview-day small{font-size:10px;color:#637d8d;text-transform:none;letter-spacing:0}.share-preview-day strong{font-size:12px}
+.planner-refined .journal-sharing .share-collaboration{margin:12px 0 0;border-top:1px solid #e1e9f0}
+.planner-refined .journal-sharing .share-collaboration summary{font-size:13px}
+.planner-refined .journal-sharing .share-role-choice{display:flex;gap:7px;margin:6px 0 12px}
+.planner-refined .journal-sharing .share-role-choice button{font-size:13px;border-radius:20px;min-height:36px;padding:6px 14px;background:white}
+.planner-refined .journal-sharing .share-role-choice button[aria-pressed=true]{background:#e5eff9;border-color:#a3bfd4;color:#18466c}
+.planner-refined .journal-sharing select[hidden]{display:none!important}
+.planner-refined .atlas-city-label{background:#fffffff0;color:#20435a;border:0;font:600 11px/1.25 system-ui,sans-serif;padding:3px 6px;box-shadow:0 1px 5px #18364b22;border-radius:4px}
+.planner-refined .atlas-city-label:before{display:none}

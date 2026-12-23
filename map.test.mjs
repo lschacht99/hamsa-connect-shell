@@ -23,3 +23,6 @@ assert.deepEqual(pm.points.map(p=>p.number),[1,2,3,4]);
 assert.equal(mapModel({...t,mapMode:'planner'},'2027-01-02').points[0].number,4);
 assert.equal(pm.points[0].color,mapDayColor(1));
 console.log('Planner whole trip map uses distinct day colors and consistent visible stop numbering');
+const atlas=mapModel({...t,mapMode:'planner',dayMeta:{'2027-01-01':{base:'First city'},'2027-01-02':{base:'Second city'}}});
+assert.equal(atlas.atlas,true);assert.equal(atlas.overviewSegments.length,1);assert.equal(atlas.points[0].overviewLabel,'First city');assert.equal(mapModel({...t,mapMode:'planner'},'2027-01-01').atlas,false);
+console.log('Terrain atlas only for whole trip and connects actual cross-day points in order');
