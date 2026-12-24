@@ -78,3 +78,8 @@ export function addPesachRoute(trip,city,route,makeId){
  days[stop.date]=[...days[stop.date],{id:makeId(),pesachRouteKey:stop.key,name:stop.name,country:city.country,description:stop.description,source:stop.source,category:'sights',note:'',time:''}];added++;}
  return {trip:{...trip,days},added,missing};
 }
+
+export function destinationInterestRecord(state,city){const r=state.pesachDestinationInterests?.[city];return r?.year===pesachYear&&r.public===true&&['going','considering'].includes(r.status)?r:null;}
+export function destinationInterest(state,{city,status,consent}){if(!state.member||state.profile?.review!=='approved-demo')throw Error('Community approval is required.');if(!Object.hasOwn(pesachPicks,city)||!['going','considering'].includes(status)||consent!==true)throw Error('Choose your status and confirm visibility.');return {...state,pesachDestinationInterests:{...state.pesachDestinationInterests,[city]:{year:pesachYear,public:true,status}}};}
+export function removeDestinationInterest(state,city){const shares={...state.pesachDestinationInterests};delete shares[city];return {...state,pesachDestinationInterests:shares};}
+export function destinationPeople(state,city){const rows=new Map();for(const p of sample.filter(p=>p.city===city))rows.set(p.peer,{peer:p.peer,example:true,status:p.status==='booked'?'going':'considering'});const own=destinationInterestRecord(state,city),hotel=hotelShareRecord(state,city);if(own||hotel)rows.set('local',{peer:'local',example:false,status:hotel?.status==='booked'?'going':own?.status||'considering'});return [...rows.values()].sort((a,b)=>Number(b.status==='going')-Number(a.status==='going'));}
