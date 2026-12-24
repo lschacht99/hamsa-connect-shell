@@ -387,3 +387,41 @@
 #join .cc-trust-demo,#join .cc-trust-empty{font-size:11px;color:#718595;letter-spacing:normal;text-transform:none}
 #content .profile-trust-summary{padding:8px 0;display:grid;gap:3px;color:#31566f;font-size:13px}#content .profile-trust-summary small{font-size:11px;color:#6a8090;font-weight:400}
 @media(max-width:340px){#join .cc-trust-badges{grid-template-columns:minmax(0,1fr)}}
+
+/* Activity context is a tappable return link, and the other person's role is explicit. */
+#join .cc-request-context .cc-context-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:transparent;box-shadow:none;text-align:left;color:inherit;min-height:44px}
+#join .cc-context-link>span:first-child{min-width:0;display:block;flex:1}#join .cc-context-link strong{display:block;font-size:15px;margin:3px 0;font-weight:700;color:#244e6a;line-height:1.2}
+#join .cc-context-link small{display:block;color:#617d91;font-size:11px;text-transform:none;letter-spacing:normal;line-height:1.3}
+#join .cc-context-chevron{font-size:25px;color:#4c7997;flex:none;font-weight:400}
+#join .cc-group-context-link{border:0;background:transparent;box-shadow:none;text-align:left;padding:0;font:inherit;color:inherit;display:flex;gap:8px;align-items:center}
+#join .cc-group-context-link span{font-size:22px;color:#5d839c;flex:none}
+#join .cc-chat-peer-role{text-transform:none;letter-spacing:normal;color:#617d91;font-size:12px}
+
+/* A consistent chat transcript, with readable times and chronological day dividers. */
+#join .cc-group-dialog .cc-group-messages{background:#fff;gap:8px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#join .cc-chat-line{display:flex;align-items:flex-end;gap:7px;min-width:0;flex:0 0 auto}
+#join .cc-chat-line.mine{justify-content:flex-end}
+#join .cc-chat-avatar{width:28px;height:28px;flex:0 0 28px;margin-bottom:2px}
+#join .cc-chat-line .cc-group-bubble{max-width:calc(100% - 40px);background:#eef1f5;color:#213d55;align-self:auto;margin:0;min-width:0}
+#join .cc-chat-line.mine .cc-group-bubble{background:#e1eefb;color:#213d55}
+#join .cc-chat-day{align-self:center;text-align:center;color:#738a9a;font-size:11px;font-weight:600;margin:5px 0 2px;letter-spacing:normal;text-transform:none}
+#join .cc-group-bubble .cc-chat-sender{display:block;color:#325f7c;font-size:11px;font-weight:700;text-transform:none;letter-spacing:normal}
+#join .cc-group-bubble .cc-chat-time{display:block;color:#708799;font-size:10px;text-align:right;letter-spacing:normal;text-transform:none;margin-top:3px;line-height:1.2}
+#join .cc-group-dialog .cc-chat-input textarea{border:0;background:#f0f4f8;border-radius:21px;min-height:42px;height:42px}
+#content .v29-chat-line{display:flex;align-items:flex-end;gap:7px;min-width:0}
+#content .v29-chat-line.mine{justify-content:flex-end}#content .v29-chat-line .v29-bubble{max-width:calc(100% - 36px);margin:0;align-self:auto}
+#content .v29-chat-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background-color:#e4edf4;display:grid;place-items:center;color:#2c536c;font-size:12px}
+/* Mobile conversation sheets stay anchored; only the transcript scrolls. */
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){
+ html:has(#join[open] .cc-group-dialog),body:has(#join[open] .cc-group-dialog){overflow:hidden;overscroll-behavior:none}
+ #join[open]:has(.cc-group-dialog){position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;height:min(82dvh,760px);max-height:calc(100dvh - 8px);box-sizing:border-box;border-radius:18px 18px 0 0;padding:14px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;overflow:hidden;overscroll-behavior:none}
+ #join[open]:has(.cc-group-dialog) #joinBody{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ #join .cc-group-dialog{display:flex;flex-direction:column;gap:9px;height:100%;min-height:0;overflow:hidden}
+ #join .cc-group-dialog .cc-dialog-head,#join .cc-group-dialog .cc-request-context,#join .cc-group-dialog .cc-chat-input,#join .cc-group-dialog .cc-group-note{flex-shrink:0}
+ #join .cc-group-dialog .cc-group-messages{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 2px}
+ #join .cc-group-dialog .cc-group-note{margin:0;font-size:10px}
+}
+
+#content .cc-inbox-subheading{font-size:12px;color:#668092;font-weight:650;letter-spacing:normal;text-transform:none;margin:12px 0 3px;padding:4px 0;border-bottom:1px solid #e7eef3}
+#join .cc-personal-thread .cc-thread-person>.cc-avatar{width:38px;height:38px;flex:0 0 38px}
+#join .cc-personal-thread .cc-request-composer textarea{font-size:16px;min-height:42px}
