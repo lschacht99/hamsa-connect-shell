@@ -732,3 +732,19 @@
 #content .food-guide-header{position:static;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 0 8px;background:none;border-bottom:1px solid #e0e9ef;min-width:0}
 #content .food-guide-header h1{min-width:0;font-size:clamp(30px,5vw,40px)}
 #content .food-guide-header p{flex:none;font-size:13px;margin:0}
+
+/* Group chat controls sit behind one small options icon. */
+#join .cc-chat-header-actions{display:flex;align-items:center;gap:4px;flex:none;position:relative}
+#join .cc-chat-options{position:relative;margin:0;border:0;padding:0}
+#join .cc-chat-options>summary{display:grid;place-items:center;width:36px;height:36px;margin:0;padding:0!important;border:0!important;background:transparent!important;list-style:none;cursor:pointer;color:#294b61}
+#join .cc-chat-options>summary::-webkit-details-marker{display:none}
+#join .cc-chat-options>summary:after{display:none!important}
+#join .cc-chat-options>summary svg{width:21px;height:21px}
+#join .cc-chat-options>div{position:absolute;right:0;top:100%;z-index:9;min-width:145px;background:#fff;border:1px solid #dbe6ec;border-radius:10px;padding:4px;box-shadow:0 6px 18px #14374c18}
+#join .cc-chat-options button{display:block;width:100%;border:0!important;background:transparent!important;box-shadow:none!important;text-align:left;min-height:38px;padding:6px 10px;color:#294b61;font-size:13px;white-space:nowrap}
+#join .cc-chat-options button[data-action$=Leave]{color:#7f4141}
+#join .cc-chat-left{padding:24px 16px;text-align:center;line-height:1.45;flex:1 1 auto}
+#join .cc-chat-left button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border:1px solid #dbe6ec;background:white;color:#294b61;font-size:14px}
+#content .cc-archived-chats{padding:7px 0;margin-top:10px}
+#content .cc-archived-chats>summary{font-size:14px;line-height:1.4;color:#597788;font-weight:600;padding:8px 0;cursor:pointer}
+#content .cc-archived-chats .v29-person-row{margin-top:3px}
