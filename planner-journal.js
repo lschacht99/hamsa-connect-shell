@@ -45,12 +45,13 @@ function journalDistance(a,b){if(!jp(a)||!jp(b))return null;const rad=Math.PI/18
 function journalCategory(r){const x=String(r.category||'').toLowerCase();return /nature|outdoor|park|adventure/.test(x)?'nature':/heritage|culture|museum/.test(x)?'culture':/food|meal|dining/.test(x)?'food':/jewish|shabbos/.test(x)?'jewish':/hotel|lodging|stay/.test(x)?'bed':'pin';}
 export function formatTime12(value){const m=String(value||'').match(/^([01]\d|2[0-3]):([0-5]\d)$/);if(!m)return value||'';const hour=Number(m[1]);return (hour%12||12)+':'+m[2]+' '+(hour<12?'AM':'PM');}
 // Only use chosen lodging when there is one unambiguous option; never pick a different hotel silently.
+const namedRouteQuery=(name,location,country)=>[...new Set([name,location,country].map(v=>String(v||'').trim().replaceAll('|','/')).filter(Boolean))].join(', ');
 export function dayRouteStops(t,date){
  const stays=t.stays||[],choose=rows=>{const actual=rows.filter(s=>s.status==='staying');return actual.length===1?actual[0]:actual.length===0&&rows.length===1?rows[0]:null;};
  const morning=stays.filter(s=>s.checkin<date&&s.checkout>=date),evening=stays.filter(s=>s.checkin<=date&&s.checkout>date);
  const start=choose(morning),end=choose(evening),base=journalBase(t,date);
- const place=(s,kind,loc)=>({name:s.name,kind,query:jp(s)?s.lat+','+s.lng:[s.address||s.name,loc,t.country].filter(Boolean).join(', '),located:jp(s)||!!s.address,lat:s.lat,lng:s.lng});
- const items=(t.days[date]||[]).filter(r=>String(r.name||'').trim()).map(r=>({name:r.name,kind:'Activity',query:jp(r)?r.lat+','+r.lng:[r.address||r.name,base,t.country].filter(Boolean).join(', '),located:jp(r)||!!r.address,lat:r.lat,lng:r.lng,time:formatTime12(r.time),minutes:r.minutes}));
+ const place=(s,kind,loc)=>({name:s.name,kind,query:namedRouteQuery(s.name,s.address||s.base||loc,t.country),located:jp(s)||!!s.address,lat:s.lat,lng:s.lng});
+ const items=(t.days[date]||[]).filter(r=>String(r.name||'').trim()).map(r=>({name:r.name,kind:'Activity',query:namedRouteQuery(r.name,r.address||r.activityFacts?.place||r.place||r.city||base,r.country||t.country),located:jp(r)||!!r.address,lat:r.lat,lng:r.lng,time:formatTime12(r.time),minutes:r.minutes}));
  if(start)items.unshift(place(start,'Start at accommodation',journalBase(t,start.checkin)));
  if(end)items.push(place(end,'Return to accommodation',journalBase(t,end.checkin)));
  return {items,ambiguous:(!start&&morning.length>1)||(!end&&evening.length>1)};
