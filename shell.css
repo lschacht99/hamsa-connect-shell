@@ -687,3 +687,6 @@
 .tour-browse-topics{font-size:13px!important;line-height:1.4;color:#54768a;margin:4px 0!important}
 
 #content .food-anchor-picker summary{font-size:13px!important;min-height:33px!important;line-height:1.25;padding:5px 8px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#content .food-anchor-picker input{font-size:16px!important;min-height:36px!important;height:36px!important;margin:4px 0!important;padding:5px 8px!important}#content .food-anchor-picker #foodAnchorRows:empty{display:none}#content .food-anchor-picker .food-anchor-result{font-size:12px!important;min-height:34px!important;padding:5px 7px!important}#content .food-map-top [data-action=foodClearAnchor]{width:28px!important;min-width:28px!important;height:32px!important;min-height:32px!important;padding:4px!important}
+
+#content .planner-food-layer{margin:6px 0 4px}#content .planner-food-layer small{font-size:11px;line-height:1.2;color:#6b8797;max-width:120px}
+#content .map-stop-list [data-food-map-stop] svg{width:14px;height:14px;vertical-align:middle;color:#277b78}
