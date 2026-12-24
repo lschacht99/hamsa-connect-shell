@@ -159,16 +159,16 @@ export function circleParticipantMessage(posts,id,actor,body){
 }
 const ccSendIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12 10-5-4 10-2-4-4-1Zm4 1 6-6"/></svg>';
 const ccSend=(action,id,label,esc)=>'<button type="button" class="cc-send-arrow" data-action="'+esc(action)+'" data-id="'+esc(id)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+ccSendIcon+'</button>';
-export function circleChatTranscript(messages,actor,demo,{esc,choices=[],group=false,owner=''}){
- let priorDay='';const label=a=>demo?(circleDemoPeople[a]||'Traveler'):a==='local'?'You':'Traveler';
+export function circleChatTranscript(messages,actor,demo,{esc,choices=[],group=false,owner='',people={}}){
+ let priorDay='';const label=a=>people[a]||(demo?(circleDemoPeople[a]||'Traveler'):a==='local'?'You':'Traveler');
  return (messages||[]).map(m=>{const mine=m.actor===actor,a=m.attachment&&choices.find(c=>c.id===m.attachment.id),date=m.at?new Date(m.at):null,valid=date&&!Number.isNaN(date.valueOf()),day=valid?date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',...(date.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}):'',divider=day&&day!==priorDay?'<div class="cc-chat-day">'+esc(day)+'</div>':'';if(day)priorDay=day;
  return divider+'<div class="cc-chat-line '+(mine?'mine':'theirs')+'">'+(!mine?ccAvatar(label(m.actor),esc,'cc-chat-avatar cc-avatar mini'):'')+'<div class="cc-group-bubble '+(mine?'mine':'')+'">'+(group&&!mine?'<small class="cc-chat-sender">'+esc(label(m.actor)+(m.actor===owner?' · Host':''))+'</small>':'')+(m.body?'<p>'+esc(m.body)+'</p>':'')+(a?'<a class="cc-chat-shared" data-action="circleChatNavigate" data-id="'+esc(a.href)+'" href="#'+esc(a.href)+'"><small>'+esc(a.kind)+'</small><strong>'+esc(a.title)+'</strong><span>›</span></a>':'')+(valid?'<time class="cc-chat-time" datetime="'+esc(m.at)+'">'+esc(date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))+'</time>':'')+'</div></div>';}).join('');
 }
-export function circleChatMarkup(post,actor,info,demo,{esc}){
+export function circleChatMarkup(post,actor,info,demo,{esc,people={}}){
  if(!circleCanChat(post,actor))return '<p>Only accepted participants and the host can open this chat.</p>';
  const label=a=>demo?(circleDemoPeople[a]||'Traveler'):a==='local'?'You':'Traveler';
  const key=info.id+'|'+post.id+'|'+(demo?'demo':'local'),count=1+(post.requests||[]).filter(r=>r.status==='accepted').length;
- const rows=circleChatTranscript(post.participantMessages,actor,demo,{esc,group:true,owner:post.owner});
+ const rows=circleChatTranscript(post.participantMessages,actor,demo,{esc,group:true,owner:post.owner,people});
  return '<section class="cc-group-dialog"><div class="cc-dialog-head" tabindex="-1"><div><h2><button class="cc-group-context-link" data-action="circlePostOpen" data-id="'+esc(key)+'" aria-label="View this activity">'+esc(post.proposal.title||'Activity chat')+' <span aria-hidden="true">›</span></button></h2><small>Group chat · '+count+' participants</small></div><button class="cc-dialog-x" type="button" data-action="circleChatClose" aria-label="Close group chat">×</button></div><div class="cc-group-messages" role="log" aria-label="Private activity messages">'+(rows||'<p class="cc-group-empty">Coordinate meeting details here after people join.</p>')+'</div><div class="cc-chat-input"><textarea id="circleChatBody" rows="2" maxlength="1500" placeholder="Write a message…" aria-label="Message to participants"></textarea>'+ccSend('circleChatSend',key,'Send message',esc)+'</div><small class="cc-group-note">Local review only · no real messages are sent</small></section>';
 }
 // Request-linked private messages: only the two people involved can read or send.
