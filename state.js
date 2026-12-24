@@ -1,10 +1,14 @@
-import {insertTimedMeal} from './food-catalog.js?v=20261224-foodmap2';
+import {insertTimedMeal} from './food-catalog.js?v=20261224-collab2';
 // Local review state only. No auth, remote account, mail or network writes.
 import {countryFor} from './profile-options.js?v=20261223-profile';
 // Match explicitly declared destinations, not the trip title or previously added stops.
 const countryToken=value=>countryFor(value)?.code||String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 function tripCountryTokens(value){if(Array.isArray(value))return value.flatMap(tripCountryTokens);const name=String(value||'').trim();if(!name)return [];if(countryFor(name))return [countryToken(name)];const parts=name.split(/\s*(?:[,;/&]|\band\b)\s*/i).filter(Boolean);return parts.length>1&&parts.every(p=>countryFor(p))?parts.map(countryToken):[countryToken(name)];}
 export function tripAllowsCountry(trip,country,date=''){const token=countryToken(country);if(!token||!trip)return false;const declared=[...tripCountryTokens(trip.country),...tripCountryTokens(trip.countries)];if(!declared.includes(token))return false;const dayCountry=date?trip.dayMeta?.[date]?.country:'';return !dayCountry||tripCountryTokens(dayCountry).includes(token);}
+
+// Suggest only a single day with a reliable city match; never carry over the last edited day.
+const cityKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+export function activityDayChoice(trip,activity){const days=Object.keys(trip?.days||{}).sort().map((d,i)=>({d,i})).filter(({d})=>tripAllowsCountry(trip,activity?.country,d));const city=cityKey(activity?.city||'');const matches=city?days.filter(({d})=>cityKey(String(trip.dayMeta?.[d]?.base||'').split(',')[0])===city):[];const matching=new Set(matches.map(x=>x.d));return {days:[...matches,...days.filter(x=>!matching.has(x.d))],selected:matches.length===1?matches[0].d:'',matching};}
 export const KEY='hn-portable-shell-review-v1';
 export const routes=['home','explore','discover','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','programs','program','pesachplace','circle'];
 export const aliases={events:'retreats',guides:'explore',library:'trips'};
@@ -108,7 +112,7 @@ export function seededSharedNotes(){
 export function updateSharedNote(trip,actor,input){
  if(trip?.id!==sharedNotesDemoId||!Object.hasOwn(sharedNotePeople,actor))throw Error('Unknown contribution.');
  const old=trip.sharedNotes||seededSharedNotes();
- const clean={text:String(input.text||'').trim().slice(0,1200),private:String(input.private||'').slice(0,1200),share:input.share===true};
+ const clean={text:String(input.text||'').trim().slice(0,1200),private:String(input.private||'').slice(0,1200),share:input.share===true,collab:input.collab===true};
  return {...trip,sharedNotes:{...old,[actor]:clean}};
 }
 export function sharedPublishedNotes(trip){
@@ -120,4 +124,37 @@ export function sharedNotesStory(source,trip){
  const days=Object.entries(original.days||{}).slice(0,3),base=source?.dayMeta||{},meta=original.dayMeta||{},contributions=sharedPublishedNotes(trip);
  const publicDays=Object.fromEntries(days.map(([d,rows],i)=>[advance('2000-02-01',i),rows.map((r,j)=>({id:'shared-visit-'+i+'-'+j,name:r.name,time:r.time||'',minutes:r.minutes||0,lat:r.lat,lng:r.lng,category:r.category,area:r.area,photo:r.photo||'',photoAlt:r.photoAlt||r.name,credit:r.credit||null,catalogRef:r.catalogRef||(source?.id+'|'+r.id),...(i===0&&r.name==='Colombo'?{contributions}:{} )}))]));
  return {id:sharedNotesStoryId,title:'Sri Lanka with friends',country:'Sri Lanka',kind:'local-story',sharedReviewStory:true,author:{name:'Leah, Rachel S. & Eli R.'},photo:source?.photo||'',intro:'Three friends, one itinerary, three perspectives. This fictional journey illustrates individual notes shared with the community.',days:publicDays,dayMeta:Object.fromEntries(days.map(([d],i)=>[advance('2000-02-01',i),{base:meta[d]?.base||base[d]?.base||'Sri Lanka',title:''}]))};
+}
+
+/* Collaborative plan history is intentionally separate from private or published notes. */
+const sharedPlanKeys=['title','country','countries','days','dayMeta','stays','transport','preferences','jewish','cover'];
+const planStopKeys=['id','name','time','minutes','address','lat','lng','country','category','area','catalogRef','source','description','photo','photoAlt','credit','fee','currency','locked','meal','mealType','diet','kind','suggested','guidePlaceId','activityFacts','sourceQuest','sourceTip','routeLocked','packageId','shabbosWalk'];
+const pickPlan=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj&&Object.hasOwn(obj,k)).map(k=>[k,structuredClone(obj[k])]));
+export function sharedCollabNotes(trip){const notes=trip?.sharedNotes||seededSharedNotes();return Object.entries(sharedNotePeople).flatMap(([id,author])=>{const n=notes[id];return n?.collab===true&&String(n.text||'').trim()?[{author,text:String(n.text).trim().slice(0,1200)}]:[];});}
+export function collabPlanSnapshot(trip){
+ const p=pickPlan(trip,sharedPlanKeys.filter(x=>!['days','dayMeta','stays','preferences','cover','transport'].includes(x)));
+ p.days=Object.fromEntries(Object.entries(trip.days||{}).map(([d,rows])=>[d,rows.map(r=>pickPlan(r,planStopKeys))]));
+ p.dayMeta=Object.fromEntries(Object.entries(trip.dayMeta||{}).map(([d,m])=>[d,pickPlan(m,['title','base','lat','lng','country','description'])]));
+ p.stays=(trip.stays||[]).map(r=>pickPlan(r,['id','name','checkin','checkout','status','address','lat','lng','source']));
+ return p;
+}
+export function restoreCollabPlan(trip,snapshot){
+ const existing=new Map(Object.values(trip.days||{}).flat().map(r=>[r.id,r]));
+ const p=structuredClone(snapshot),days=Object.fromEntries(Object.entries(p.days||{}).map(([d,rows])=>[d,rows.map(r=>({...pickPlan(existing.get(r.id),['note','tip','storyText','storyPhotos','rating']),...r}))]));
+ const dayMeta=Object.fromEntries(Object.entries(p.dayMeta||{}).map(([d,m])=>[d,{...pickPlan(trip.dayMeta?.[d],['storyText','storyPhotos']),...m}]));
+ return {...trip,...p,days,dayMeta};
+}
+export function trackCollabChange(trip,previous,actor,at=new Date().toISOString()){
+ if(!trip?.reviewShared||!Object.hasOwn(sharedNotePeople,actor))return trip;
+ const next=collabPlanSnapshot(trip),old=previous&&collabPlanSnapshot(previous),entries=trip.changeLog||previous?.changeLog||[];
+ let label='';
+ if(!old)label='Created the shared itinerary';
+ else if(JSON.stringify(old)!==JSON.stringify(next)){
+ const before=new Map(Object.entries(old.days).flatMap(([d,rows])=>rows.map((r,i)=>[r.id,{r,d,i}]))),after=new Map(Object.entries(next.days).flatMap(([d,rows])=>rows.map((r,i)=>[r.id,{r,d,i}])));
+ const added=[...after].find(([id])=>!before.has(id)),removed=[...before].find(([id])=>!after.has(id)),moved=[...after].find(([id,x])=>before.has(id)&&before.get(id).d!==x.d),changed=[...after].find(([id,x])=>before.has(id)&&JSON.stringify(before.get(id).r)!==JSON.stringify(x.r));
+ label=added?'Added '+added[1].r.name:removed?'Removed '+removed[1].r.name:moved?'Moved '+moved[1].r.name:changed?'Updated '+changed[1].r.name:JSON.stringify(old.days)!==JSON.stringify(next.days)?'Reordered activities':JSON.stringify(old.stays)!==JSON.stringify(next.stays)?'Updated accommodation':'Updated trip details';
+ }
+ if(!label&&previous){const a=previous.sharedNotes?.[actor],b=trip.sharedNotes?.[actor];if(!!a?.collab!==!!b?.collab||(b?.collab&&a?.text!==b?.text))label=b?.collab?'Shared a collaboration note':'Removed a collaboration note';}
+ if(!label)return trip;
+ const last=entries.at(-1),author=sharedNotePeople[actor],coalesce=last?.author===author&&last?.label===label&&Date.parse(at)-Date.parse(last.at)<60000;return {...trip,changeLog:[...(coalesce?entries.slice(0,-1):entries),{id:at+'-'+entries.length,author,at,label}].slice(-40)};
 }

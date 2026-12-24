@@ -14,7 +14,7 @@ const samuiNow=run('#pesach/independent-samui',false);if(!samuiNow.includes('htt
 
 const timedSriLanka=run('#read/sri-lanka-coast-highlands',false);if(!timedSriLanka.includes('8:00 AM')||timedSriLanka.includes('Shavuot / rest at your base')||timedSriLanka.includes('Shabbos in Weligama'))throw Error('Editorial reader must show supplied times and avoid hardcoded holiday titles.');
 
-const foodGuideReview=run('#destination/thailand/food',false);if(!foodGuideReview.includes('Where to eat')||!foodGuideReview.includes('J Café')||!foodGuideReview.includes('Google My Maps')||foodGuideReview.includes('Govinda Italian Restaurant'))throw Error('Food directory must start in kosher filter with export and no vegan/vegetarian entries.');
+const foodGuideReview=run('#destination/thailand/food',false);if(!foodGuideReview.includes('Where to eat')||!foodGuideReview.includes('J Café')||!foodGuideReview.includes('Export list')||foodGuideReview.includes('Govinda Italian Restaurant'))throw Error('Food directory must start in kosher filter with export and no vegan/vegetarian entries.');
 const foodCountry=run('#destination/thailand',false);if(!foodCountry.includes('#destination/thailand/food'))throw Error('Country food guide must be reachable.');
 
 const mealPlanner=run('#edit/demo',true);if(!mealPlanner.includes('data-action="journalMeal"'))throw Error('Itinerary must offer a compact add-meal control.');
@@ -53,3 +53,15 @@ const demo={id:sharedNotesDemoId,sharedNotes:seededSharedNotes()},edited=updateS
 const checkCountries=new Function(js.slice(0,js.lastIndexOf('\nconst icons = {'))+`
 {const trip={country:'Sri Lanka',days:{'2027-05-10':[{name:'Hoi An Ancient Town',country:'Vietnam',lat:15.88,lng:108.33},{name:'Colombo',country:'Sri Lanka',lat:6.92,lng:79.86}]}};const routeRows=dayRouteStops(trip,'2027-05-10').items;if(routeRows[0].located||!routeRows[1].located)throw Error('Legacy country conflicts must not route; valid stops remain.');if(tripAllowsCountry(trip,'Vietnam','2027-05-10')||!tripAllowsCountry({country:'France, Monaco, Italy'},'Italy'))throw Error('The guard must allow intentional multi-country trips only.');}
 `);checkCountries();
+
+const collabEdit=run('#edit/demo-shared-sri-lanka',true);if(!collabEdit.includes('Activity &amp; versions')||!collabEdit.includes('Share my reflection with trip friends')||!collabEdit.includes('Include my reflection in the published itinerary'))throw Error('Shared demo must show independent collaboration consent and version history.');
+const collabStateCheck=new Function('structuredClone',js.slice(0,js.lastIndexOf('\nconst icons = {'))+`
+{const trip={id:sharedNotesDemoId,reviewShared:true,title:'Friends',days:{a:[{id:'x',name:'Stop',note:'PRIVATE',mealType:'Lunch'}]},sharedNotes:seededSharedNotes()},note=updateSharedNote(trip,'rachel',{text:'Shared with friends',private:'PRIVATE',collab:true,share:false});if(sharedCollabNotes(note).length!==1||sharedPublishedNotes(note).some(x=>x.text==='Shared with friends'))throw Error('Friends-only reflections must not leak publicly');const snap=collabPlanSnapshot(note);if(JSON.stringify(snap).includes('PRIVATE')||snap.days.a[0].mealType!=='Lunch')throw Error('Plan-only snapshots exclude private notes, not activity structure');const restored=restoreCollabPlan(note,snap);if(restored.sharedNotes.rachel.private!=='PRIVATE')throw Error('Version restore keeps individual notes');}
+`);collabStateCheck(structuredClone);
+
+const dayChoiceChecks=new Function(js.slice(0,js.lastIndexOf('\nconst icons = {'))+`
+{const trip={country:'Thailand',selectedDay:'2027-05-08',days:{'2027-05-01':[],'2027-05-08':[]},dayMeta:{'2027-05-01':{base:'Bangkok'},'2027-05-08':{base:'Chiang Mai'}}};
+const meal={country:'Thailand',city:'Bangkok'};if(activityDayChoice(trip,meal).selected!=='2027-05-01')throw Error('Bangkok meal must not default to Chiang Mai');
+if(activityDayChoice(trip,{country:'Thailand'}).selected)throw Error('Unknown city must require choosing a day');
+trip.dayMeta['2027-05-08'].base='Bangkok';if(activityDayChoice(trip,meal).selected)throw Error('Multiple matching days must require explicit selection');
+}`);dayChoiceChecks();
