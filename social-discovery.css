@@ -1077,17 +1077,19 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 .map-fullscreen-dialog .food-pin-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
 
 /* A quieter itinerary header with one compact action row before the map. */
-#guideRoot .story-reader .reader-header-layout{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:6px 4px;align-items:center;margin:9px 0 5px;min-width:0}
-#guideRoot .story-reader .reader-header-layout>.reader-author{grid-row:1;grid-column:1;min-width:0;margin:0!important;gap:7px}
+#guideRoot .story-reader .reader-header-layout{display:flex;flex-direction:column;gap:6px;align-items:stretch;margin:9px 0 5px;min-width:0}
+#guideRoot .story-reader .reader-header-layout>.reader-author{display:flex;min-width:0;margin:0!important;gap:8px;align-self:flex-start;max-width:100%;text-decoration:none}
 #guideRoot .story-reader .reader-header-layout>.reader-author .reader-avatar{width:36px;height:36px;flex:none}
 #guideRoot .story-reader .reader-header-layout>.reader-author>div{min-width:0;flex:1}
 #guideRoot .story-reader .reader-header-layout>.reader-author strong{font-size:14px;overflow-wrap:anywhere}
-#guideRoot .story-reader .reader-header-layout>.story-demo-disclosure{grid-column:1/-1;grid-row:3;margin:0}
-#guideRoot .story-reader .reader-header-layout>.shell-reader-actions{display:contents!important}
-#guideRoot .story-reader .reader-header-layout .shell-reader-actions .primary{grid-column:1;grid-row:2;justify-self:stretch;min-height:38px!important;max-width:none!important;padding:6px 10px!important;font-size:13px!important;width:100%!important}
-#guideRoot .story-reader .reader-header-layout .shell-reader-actions .reader-bookmark{grid-row:1;grid-column:2;width:42px!important;height:42px!important;min-height:42px!important}
-#guideRoot .story-reader .reader-header-layout .shell-reader-actions [data-action=shareLink]{grid-row:1;grid-column:3;width:42px!important;height:42px!important;min-height:42px!important}
-#guideRoot .story-reader .reader-header-layout .story-reader-feedback{grid-row:2;grid-column:2/4;display:flex;align-items:center;justify-content:center;white-space:nowrap;margin:0!important}
+#guideRoot .story-reader .reader-header-layout>.story-demo-disclosure{margin:0}
+#guideRoot .story-reader .reader-header-layout>.shell-reader-actions{display:flex!important;align-items:center;gap:4px;margin:0!important;min-width:0;width:100%}
+#guideRoot .story-reader .reader-header-layout .shell-reader-actions .primary{flex:1 1 0;min-height:42px!important;max-width:none!important;min-width:0;padding:6px 8px!important;font-size:13px!important;width:auto!important}
+#guideRoot .story-reader .reader-header-layout .shell-reader-actions .reader-icon{flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:42px!important;min-width:42px!important}
+#guideRoot .story-reader .reader-header-layout .story-reader-feedback{display:flex;flex:0 0 42px;align-items:center;justify-content:center;margin:0!important}
+#guideRoot .story-reader .reader-header-layout .story-reader-feedback:empty{display:none}
+#guideRoot .story-reader .reader-header-layout .story-helpful{width:42px;min-width:42px;height:42px;justify-content:center;padding:0!important}
+#guideRoot .story-reader .reader-header-layout .story-helpful svg{width:22px;height:22px}
 #guideRoot .story-reader .reader-top .journey-overview{margin:8px 0 14px!important}
 @media(min-width:768px){.hn-web #guideRoot .story-reader .reader-top .journey-overview{margin:0!important}}
 /* Meals are part of the day, not a separate navigation shortcut. */

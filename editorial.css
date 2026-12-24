@@ -580,7 +580,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .reader-author span:not(.reader-avatar){font:400 11px/1.3 system-ui;color:#607586}
 .reader-avatar{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;object-position:70% 49%}
 .reader-avatar-initial{display:grid;place-items:center;background:#dbeaf4;color:#284f67;font-weight:700}
-.reader-profile-link{font-size:23px;line-height:1;padding:8px}
+.reader-profile-link{text-decoration:none;color:inherit;cursor:pointer}.reader-profile-link:focus-visible{outline:2px solid #4482a3;outline-offset:3px;border-radius:6px}
 .reader-author-small{margin:8px 0 0;gap:7px}
 .reader-author-small .reader-avatar{width:28px;height:28px}
 .reader-author-small strong{font-size:12px}
@@ -911,3 +911,15 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content .explore-country-find[open] .country-find-open{display:none}
 #content .explore-country-find:not([open]) .explore-country-search{display:none}
 #content .explore-country-find .explore-country-search{margin:0 0 10px}
+
+/* Author photos and names are one tap target; covers stay separate. */
+#guideRoot .g-editorial-card{display:flex;flex-direction:column}
+#guideRoot .g-editorial-card>a:not(.reader-author){flex:1;min-height:0}
+#content #exploreJourneys .g-editorial-card>a:not(.reader-author){height:auto}
+#content #exploreJourneys .g-editorial-card>.reader-author,#guideRoot .g-editorial-card>.reader-author{display:flex;flex:0 0 auto;align-items:center;flex-direction:row;gap:7px;min-width:0;height:auto;padding:4px 2px 3px;margin:0!important}
+#content #exploreJourneys .g-editorial-card>.reader-author>div,#guideRoot .g-editorial-card>.reader-author>div{display:block;flex:1;min-width:0;padding:0}
+#content #exploreJourneys .g-editorial-card>.reader-author .reader-avatar,#guideRoot .g-editorial-card>.reader-author .reader-avatar{display:block;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;max-width:30px;max-height:30px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+#guideRoot .g-editorial-card>.reader-author .reader-avatar-initial{display:grid;place-items:center}
+#guideRoot .g-editorial-card>.reader-author strong{font-size:12px}
+#guideRoot .story-demo-disclosure summary{cursor:pointer;width:max-content;max-width:100%;font-size:10px;color:#61788b}
+#guideRoot .story-demo-disclosure p{margin:4px 0;font:400 11px/1.35 system-ui;color:#61788b}
