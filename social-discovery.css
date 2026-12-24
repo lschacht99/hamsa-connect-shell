@@ -628,3 +628,23 @@
 #join .trip-invite-sheet p{font-size:13px;color:#5d7688}#join .trip-invite-sheet .share-role-choice{display:flex;gap:8px;margin:10px 0}#join .trip-invite-sheet .share-role-choice button{flex:1;min-height:40px}#join .trip-invite-sheet .primary{width:100%;min-height:42px}#join .trip-access-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e6edf1;padding:8px 0;font-size:13px}#join .trip-access-row small{display:block;font-size:11px;text-transform:none;letter-spacing:normal;color:#6b8291}#join .trip-collab-note{display:block;margin:12px 0;font-size:11px;line-height:1.4;text-transform:none;letter-spacing:normal;color:#6b8190}#join .trip-demo-link{display:block;text-decoration:none;font-size:12px;color:#387291}
 .shared-review-switch{font-size:10px;color:#6e8595;margin:6px 0 12px}.shared-review-switch>div{display:flex;gap:5px;overflow:auto}#content .shared-review-switch button{border:0;background:transparent;box-shadow:none;color:#456b82;padding:5px 8px;min-height:32px;font-size:11px;white-space:nowrap}#content .shared-review-switch button[aria-pressed=true]{background:#e6f0f6;border-radius:6px;font-weight:700}.shared-role-label{display:block;font-size:12px;color:#698496;text-transform:none;letter-spacing:normal}.shared-view-days section{border-bottom:1px solid #e1ebef;padding:10px 0}.shared-view-stop{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px;color:#2e526b}
 #content .story-helpful,#content .story-helpful.compact{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#50768d;font-size:11px;min-height:30px;padding:4px 0;gap:4px;display:inline-flex;align-items:center}#content .story-helpful svg{width:15px;height:15px}#content .story-helpful[aria-pressed=true]{color:#245979}#content .story-reader-feedback{margin:0;display:flex;justify-content:flex-end}
+
+/* Day notes stay a manageable sheet even when the phone keyboard is visible. */
+#join[open]:has(.day-note-sheet){max-height:min(80dvh,660px);padding:0;overflow:auto;overscroll-behavior:contain}
+#join .day-note-sheet{display:block;min-width:0;background:#fff}
+#join .day-note-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid #e1ebef;background:#fff}
+#join .day-note-header:focus{outline:none}
+#join .day-note-header>div{flex:1;min-width:0}
+#join .day-note-header h2{font-size:20px;margin:2px 0}
+#join .day-note-header small{color:#658297;font-size:11px;text-transform:none;letter-spacing:normal}
+#join .day-note-header .reader-icon{display:grid;place-items:center;width:36px;height:36px;border:0;box-shadow:none;background:transparent;padding:7px;min-width:36px;min-height:36px}#join .day-note-header .reader-icon svg{width:22px;height:22px}
+#join .day-note-save{padding:6px 8px;min-height:36px;border:0;box-shadow:none;background:transparent;color:#29638a;font-weight:700;font-size:13px}
+#join .day-note-content{padding:12px 14px 20px;min-width:0}
+#join .day-note-content label{font-size:13px;display:block;margin:6px 0}
+#join .day-note-content textarea{display:block;width:100%;min-height:76px;resize:vertical;box-sizing:border-box;font-size:16px}
+#join .day-note-hint,#join .story-upload small{font-size:11px!important;color:#728797;line-height:1.35;text-transform:none!important;letter-spacing:normal!important;font-weight:400!important}
+#join .day-note-section{margin:12px 0 0;border:0;border-top:1px solid #e3ebf0;padding:8px 0 0;border-radius:0;background:transparent}
+#join .day-note-section summary{font-size:13px;color:#305b75;cursor:pointer;padding:5px 0}
+#join .story-upload{border:0;border-radius:0;padding:0;margin:5px 0;box-shadow:none}
+#join .story-upload-pick{position:relative;display:inline-flex!important;align-items:center;gap:5px;padding:7px 0;color:#356c90;font-size:13px;cursor:pointer}
+#join .story-upload-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;margin:0}
