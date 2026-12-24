@@ -279,3 +279,13 @@
 .country-circle-link svg{width:17px;height:17px}
 @media(max-width:560px){.country-entry-list,.country-related,.hn-app .country-entry-list,.hn-app .country-related{grid-template-columns:minmax(0,1fr);margin:8px 0 12px}.country-entry+.country-entry{border-top:1px solid #e6edf1}.country-entry{min-height:52px;padding:9px 2px}.country-guide-page [id^="guide-topic-"],.country-guide-page #guide-jewish,.country-guide-page #city-resources,.country-guide-page #hub-places{scroll-margin-top:70px}}
 .hn-app .country-entry-list,.hn-app .country-related{grid-template-columns:minmax(0,1fr)}.hn-app .country-entry+.country-entry{border-top:1px solid #e6edf1}
+
+/* Local-area circles use the same compact directory, membership and discussions. */
+.cc-area-row .cc-country-flag svg{width:22px;height:22px;color:#285476}
+.cc-local-entry{padding:9px 0 12px;border-bottom:1px solid var(--line);margin:0 0 8px}
+.cc-local-entry>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.cc-local-entry>div:first-child a{color:#285476;font-size:12px}
+.cc-local-circles{display:flex;gap:6px;overflow-x:auto;padding:8px 0 1px}
+.cc-local-circles>a{flex:none;white-space:nowrap;padding:6px 10px;border-radius:16px;background:#ecf3f9;color:#254f71;font-size:12px;text-decoration:none}
+.cc-area-alert{display:flex;align-items:center;gap:8px;color:#30536e;font-size:13px;margin:10px 0}
+.cc-area-alert input{width:16px;height:16px}
