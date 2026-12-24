@@ -1,3 +1,4 @@
+import {insertTimedMeal} from './food-catalog.js?v=20261224-food1';
 // Local review state only. No auth, remote account, mail or network writes.
 import {countryFor} from './profile-options.js?v=20261223-profile';
 // Match explicitly declared destinations, not the trip title or previously added stops.
@@ -92,8 +93,8 @@ export function addCatalogActivity(s,{tripId,date,activity,sourceStop,newTrip},m
  if(!trip||!Object.hasOwn(trip.days,date))throw Error('Choose a day in your trip.');
  if(!tripAllowsCountry(trip,activity.country,date))throw Error('Choose a trip or day in '+(activity.country||'the activity destination')+'.');
  const ref=activity.canonicalRef||activity.routeId+'|'+activity.stopId;
- if(trip.days[date].some(r=>r.catalogRef===ref))return {state:next,tripId,date,duplicate:true};
- const stop={id:makeId(),catalogRef:ref,name:activity.title,country:activity.country,description:activity.description||'',category:activity.category||'sights',lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:'',...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
- const updated={...trip,days:{...trip.days,[date]:[...trip.days[date],stop]},selectedDay:date,journal:{...(trip.journal||{}),expanded:[...new Set([...(trip.journal?.expanded||[]),date])]}};
+ if(trip.days[date].some(r=>r.catalogRef===ref&&(activity.category!=='food'||(r.mealType||'')===(activity.mealType||'')&&(r.time||'')===(activity.time||''))))return {state:next,tripId,date,duplicate:true};
+ const stop={id:makeId(),catalogRef:ref,name:activity.title,country:activity.country,description:activity.description||'',category:activity.category||'sights',...(activity.address?{address:activity.address}:{}),...(activity.diet?{diet:activity.diet}:{}),...(activity.source?{source:activity.source}:{}),lat:activity.lat,lng:activity.lng,minutes:activity.minutes,fee:sourceStop?.fee||'',currency:sourceStop?.currency||'',photo:activity.photo||'',photoAlt:activity.photoAlt||'',credit:activity.credit||null,guidePlaceId:sourceStop?.guidePlaceId,note:'',time:activity.category==='food'&&/^\d{2}:\d{2}$/.test(activity.time||'')?activity.time:'',...(activity.mealType?{mealType:activity.mealType}:{}),...(sourceStop?.activityFacts?{activityFacts:structuredClone(sourceStop.activityFacts)}:{})};
+ const updated={...trip,days:{...trip.days,[date]:activity.category==='food'?insertTimedMeal(trip.days[date],stop):[...trip.days[date],stop]},selectedDay:date,journal:{...(trip.journal||{}),expanded:[...new Set([...(trip.journal?.expanded||[]),date])]}};
  return {state:{...next,trips:next.trips.map(t=>t.id===tripId?updated:t)},tripId,date,duplicate:false};
 }
