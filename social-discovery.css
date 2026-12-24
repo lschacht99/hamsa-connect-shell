@@ -913,3 +913,25 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .connect-home .living-feed-card h3{font:650 17px/1.2 system-ui!important;margin:4px 0;color:#22465d;overflow-wrap:anywhere}
 #content .connect-home .living-feed-card small,#content .connect-home .living-feed-card p{font:500 11px/1.35 system-ui!important;color:#607989;margin:0;letter-spacing:0;text-transform:none}
 #content .connect-home .living-feed-card>span:last-child{color:#607989;font-size:19px;flex:none}
+
+/* A date-match opt-in is one control, not a second public itinerary editor. */
+#content .date-match-switch,#join .date-match-switch{display:flex!important;align-items:flex-start;gap:10px;margin:0 0 6px;padding:7px 0;min-width:0;color:#22485e;font-size:14px;font-weight:550;line-height:1.38}
+#content .date-match-switch input,#join .date-match-switch input{margin:2px 0 0;flex:none;width:18px!important;height:18px!important;accent-color:#2e78ac;min-height:0!important}
+#content .date-match-switch span,#join .date-match-switch span{display:flex;flex-direction:column;min-width:0;gap:3px}
+#content .date-match-switch strong,#join .date-match-switch strong{font-size:14px;font-weight:650}
+#content .date-match-switch small,#join .date-match-switch small{font:400 11.5px/1.4 system-ui;color:#62798c;letter-spacing:0;text-transform:none}
+#content .date-match-privacy{font-size:12px;line-height:1.45;color:#345c75;padding:0 0 0 28px;margin:0 0 6px}
+#content .date-match-privacy p{margin:3px 0 8px;font:400 11.5px/1.45 system-ui;color:#657d8e}
+#content .date-match-preferences{margin:6px 0 6px;padding:0;border:0;background:transparent}
+#content .date-match-preferences summary{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:34px;padding:4px 0;font:600 13px/1.35 system-ui;color:#285670}
+#content .date-match-preferences summary small{font:400 11px/1.4 system-ui;color:#687f90;white-space:nowrap}
+#content .date-match-preferences label{font:500 12px/1.4 system-ui;margin:8px 0;display:block}
+#content .date-match-preferences select{font-size:14px;box-sizing:border-box;width:100%;min-width:0}
+#content .date-match-note{font:400 11px/1.4 system-ui;color:#657d8e}
+#content .date-match-public-link,#content .date-match-pesach a{display:block;font:600 12px/1.45 system-ui;color:#32617d;text-decoration:none;padding:6px 0}
+#content .date-match-pesach{border-top:1px solid #e5edf2;margin-top:8px;padding-top:5px}
+#join .new-trip-match{border-top:1px solid #e4ecf1;margin-top:10px;padding:12px 0 5px}
+#content .journal-trip-header .trip-date-pencil{display:inline-flex!important;vertical-align:middle;align-items:center;justify-content:center;width:26px!important;height:26px!important;min-height:26px!important;min-width:26px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:3px!important;margin:0 0 0 3px;color:#486b81;border-radius:0!important}
+#content .journal-trip-header .trip-date-pencil svg{width:15px;height:15px;flex:none}
+#join .quick-date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#join .quick-date-fields label,#join .quick-date-fields input{min-width:0;width:100%;box-sizing:border-box}
