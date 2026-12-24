@@ -342,4 +342,4 @@
 #join .cc-place-results:empty{display:none}
 #join .cc-place-results button{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;min-height:40px;border:0;border-bottom:1px solid #e4ebf1;border-radius:0;background:transparent;text-align:left;color:#2e536d;box-shadow:none;gap:8px}
 #join .cc-place-results button small{font-size:11px;color:#688094;font-weight:400}
-#join .cc-place-context{color:#3d6885;display:block;margin:5px 0;font-size:12px;font-weight:600}
+#join .cc-place-context{text-transform:none;letter-spacing:normal;color:#3d6885;display:block;margin:5px 0;font-size:12px;font-weight:600}

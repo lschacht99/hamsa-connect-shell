@@ -43,7 +43,7 @@ const uid=()=>crypto.randomUUID?.()||'demo-'+Date.now()+'-'+Math.random().toStri
 const circleCountryRoute=country=>circleCountryId(country)||guides.find(g=>g.title===country)?.id||'';
 for(const city of independent){if(!circleCountryRoute(city.country)||localCircleAreas.some(a=>a.country===city.country&&a.label.toLowerCase()===city.name.toLowerCase()))continue;const id='area-guide-'+city.id;localCircleAreas.push({id,key:'local:'+id,label:city.name,country:city.country,region:city.region||city.country,aliases:city.name});}
 const supportedCircleCountries=[...new Set([...guides.map(g=>g.title),'United States'])];
-let state;try{const previous=migrateLocalAreas(load(localStorage.getItem(KEY)));state=repairCirclePostLocations(previous,supportedCircleCountries);if(state!==previous)localStorage.setItem(KEY,JSON.stringify(state))}catch{state=migrateLocalAreas(blank())}
+let state;try{const previous=migrateLocalAreas(load(localStorage.getItem(KEY)));state=repairCirclePostLocations(previous,supportedCircleCountries);if(state!==previous)try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}catch{state=migrateLocalAreas(blank())}
 state.social={...socialState(state),tab:'discover',detail:'',savedMap:false};
 if(state.filters.country&&![...example,...state.stories].some(t=>t.country===state.filters.country))state.filters.country='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
