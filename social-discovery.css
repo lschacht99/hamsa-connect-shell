@@ -935,3 +935,21 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .journal-trip-header .trip-date-pencil svg{width:15px;height:15px;flex:none}
 #join .quick-date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 #join .quick-date-fields label,#join .quick-date-fields input{min-width:0;width:100%;box-sizing:border-box}
+
+/* City following uses a floating control, never a taller city row. */
+#content .cc-area-follow-menu{flex:0 0 auto;align-self:center;position:relative}
+#content .cc-area-follow-menu>summary{min-height:40px;justify-content:flex-end;padding:3px 2px;font-size:12px;gap:4px}
+#content .cc-area-follow-menu>summary::after{display:none!important}
+#content .cc-area-follow-menu[open]{z-index:35}
+#content .cc-area-follow-menu[open] .cc-follow-chevron{transform:rotate(180deg)}
+#content .cc-area-follow-menu .cc-area-follow-options{position:absolute;top:calc(100% - 1px);right:0;z-index:36;background:#fff;border:1px solid #dfe8ed;box-shadow:0 5px 18px #203e5424;border-radius:8px;padding:3px 9px;min-width:140px;margin:0;white-space:nowrap}
+#content .cc-area-follow-menu.cc-area-menu-up .cc-area-follow-options{top:auto;bottom:calc(100% - 1px)}
+#content .cc-area-follow-menu:not([open]) .cc-area-follow-options{display:none}
+#content .cc-area-follow-options button{min-height:38px;font-size:12px;line-height:1.2;margin:0;padding:5px 0}
+#content .cc-directory .cc-followed-list{margin:10px 0 15px;padding:0 0 5px}
+#content .cc-followed-list h2{font-size:15px;display:flex;gap:6px;align-items:center;margin:0 0 3px;color:#294e68}
+#content .cc-followed-list h2 span{font-size:11px;color:#71899b;font-weight:500}
+#content .cc-directory-area-row{min-height:43px}
+#content .cc-directory-area-row>a{padding:6px 0}
+#content .cc-followed-more{margin:4px 0;border:0;background:transparent;padding:0}
+#content .cc-followed-more>summary{font-size:12px;color:#53778b;cursor:pointer;padding:7px 0}
