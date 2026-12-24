@@ -1111,3 +1111,23 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 .community-detail-links{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .community-detail-links a{font:650 12px/1.4 system-ui;color:#2a6b8e;text-decoration:none}
 .community-detail-source{font:400 10px/1.3 system-ui!important;letter-spacing:normal!important;text-transform:none!important;color:#8295a1}
+
+/* Pesach finder audit: shared icon semantics and touch-sized controls. */
+#content .pp.pp-simple-finder .pp-input-wrap input{font-size:16px!important;line-height:1.25!important}
+#content .pp.pp-simple-finder .pp-search-glyph{display:grid;place-items:center;flex:none;width:20px;height:20px;color:#5e7d90}
+#content .pp.pp-simple-finder .pp-search-glyph svg{width:19px;height:19px}
+#content .pp.pp-simple-finder .pp-filter-trigger{position:relative}
+#content .pp.pp-simple-finder .pp-filter-count{position:absolute;top:0;right:0;min-width:15px;height:15px;display:grid;place-items:center;border-radius:9px;background:#285370;color:white;font:600 9px/1 system-ui}
+#content .pp.pp-simple-finder .pp-finder-note{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#content .pp.pp-simple-finder .pp-filter-clear{font:600 11px/1.3 system-ui;padding:3px 6px!important;min-height:28px!important;border:0!important;background:transparent!important;color:#285370!important}
+#content .pp.pp-simple-finder .pp-compact-rate{min-width:0}
+#content .pp.pp-simple-finder .pp-compact-actions{gap:0;flex:none}
+#content .pp.pp-simple-finder .pp-compact-actions .pp-icon-action,#hnDiscover.pp-program-detail .pp-icon-action{outline:0;border:0!important;background:transparent!important;box-shadow:none!important;width:36px!important;height:40px!important;min-width:36px!important;min-height:40px!important;padding:5px!important}
+#content .pp.pp-simple-finder .pp-icon-action:focus-visible,#hnDiscover.pp-program-detail .pp-icon-action:focus-visible{outline:2px solid #285370;outline-offset:2px;border-radius:7px}
+#content .pp.pp-simple-finder .pp-compact-actions .pp-icon-action[data-action=compareProgram][aria-pressed=true] svg,#hnDiscover.pp-program-detail [data-action=compareProgram][aria-pressed=true] svg{color:#1b5c86;stroke-width:2.1}
+#hnDiscover.pp-program-detail .pp-detail-compare{display:block;width:auto;min-height:36px!important;margin:0 0 8px;padding:5px 0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#285370!important;font:600 13px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px}
+#content>#compareDrawer.pp-simple-filter{width:min(95vw,760px);max-width:100%;box-sizing:border-box}
+#content #compareDrawer .pp-comparison-scroll{width:100%;max-width:100%;overflow-x:auto}
+#content #compareDrawer .pp-comparison-table{min-width:100%;width:max-content;max-width:none}
+#content #compareDrawer .pp-comparison-table td,#content #compareDrawer .pp-comparison-table .pp-compare-program{width:160px;max-width:180px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){#content .pp.pp-simple-finder .pp-compact-actions .pp-icon-action,#hnDiscover.pp-program-detail .pp-icon-action{width:34px!important;min-width:34px!important}#hnDiscover.pp-program-detail .pp-program-price>div:first-child{min-width:0}#hnDiscover.pp-program-detail .pp-program-actions{gap:0}}
