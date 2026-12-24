@@ -505,3 +505,48 @@
 #content .match-footer small{color:#5c7a8e;font-size:11px;line-height:1.2;letter-spacing:normal;text-transform:none}#content .match-footer button{font-size:12px;min-height:34px;padding:6px 10px}
 #content .match-role-control summary{font-size:12px;color:#698195;cursor:pointer}#content .match-role-control label{font-size:12px}#content .match-reset{margin:4px 0 0;font-size:11px;min-height:28px}
 #content .match-all-link{font-size:12px;color:#436d87;text-decoration:none}#content .match-explainer{font-size:12px;margin:12px 0}
+
+/* Compact match cards and low-key request state. */
+#content .match-date-card{gap:7px;padding:11px;margin:7px 0;border-color:#e0eaf0;border-radius:12px}
+#content .match-overlap-window{padding:8px 10px;gap:4px 8px}
+#content .match-footer{justify-content:flex-end;gap:8px}
+#content .match-footer .match-status{font-size:12px;font-weight:550;color:#597890;line-height:1.3;letter-spacing:normal;text-transform:none}
+#content .match-footer button{font-size:12px;padding:5px 10px;min-height:32px}
+/* The old app transform was shifting a full-width mobile chat half off-screen. */
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){.hn-app #join[open]:has(.cc-group-dialog),#join[open]:has(.cc-group-dialog){transform:none!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box}}
+/* Traveler portfolios expose only public demo itineraries and hosted circle activities. */
+.cc-profile-content{margin:10px 0;padding-top:8px;border-top:1px solid #e2eaf0;display:grid;gap:3px}
+#join .cc-profile-content h3,#content .cc-profile-content h3{font-size:14px;color:#264e69;letter-spacing:normal;text-transform:none;margin:8px 0 3px}
+#join .cc-profile-content-row,#content .cc-profile-content-row{display:flex;align-items:center;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:transparent;border-radius:0;padding:6px 0;min-height:50px;gap:9px;width:100%;color:#264e69;box-shadow:none;min-width:0}
+.cc-profile-content-row>span:nth-child(2){flex:1;min-width:0;line-height:1.25}.cc-profile-content-row strong,.cc-profile-content-row small{display:block;letter-spacing:normal;text-transform:none}.cc-profile-content-row strong{font-size:13px;font-weight:650}.cc-profile-content-row small{font-size:11px;color:#688092;margin-top:2px}.cc-profile-content-row>span:last-child{font-size:19px;color:#7b94a5;flex:none}
+.cc-profile-content-photo{width:46px;height:41px;flex:0 0 46px;border-radius:7px;overflow:hidden;background:#edf4f7}.cc-profile-content-photo img{width:100%;height:100%;object-fit:cover}.cc-profile-content-symbol{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;color:#527792;background:#edf4f8;border-radius:8px}.cc-profile-content-symbol svg{width:18px;height:18px}
+.cc-profile-empty{color:#728798;font-size:12px;text-transform:none;letter-spacing:normal;padding:3px 0}
+.demo-public-profile .cc-applicant-profile{display:grid;gap:10px;max-width:620px;margin:0 auto}.demo-public-profile .cc-applicant-person{text-align:center;display:grid;justify-items:center;gap:4px}.demo-public-profile .cc-applicant-person .cc-avatar{width:64px;height:64px}.demo-public-profile .cc-applicant-person h2{margin:5px 0;font-size:24px}.demo-public-profile .cc-applicant-person small{color:#6a8294;font-size:12px;text-transform:none;letter-spacing:normal}
+
+
+
+/* Trust badges communicate the verified fact, not an implied safety guarantee. */
+#content .demo-public-profile .cc-profile-trust{margin:12px 0;border-top:1px solid #e0e9ef;border-bottom:1px solid #e0e9ef;padding:9px 0}
+
+#content .demo-public-profile .cc-profile-trust h3{font-size:14px;margin:0 0 6px;text-transform:none;letter-spacing:normal;color:#244c68}
+
+#content .demo-public-profile .cc-trust-badges{display:grid;gap:1px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+#content .demo-public-profile .cc-trust-badge{display:flex;align-items:flex-start;gap:7px;padding:6px 0;min-width:0}
+
+#content .demo-public-profile .cc-trust-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;color:#2f6687;background:#ecf4f9}
+
+#content .demo-public-profile .cc-trust-hamsa .cc-trust-icon{color:#326c5b;background:#e9f4ed}
+#content .demo-public-profile .cc-trust-host .cc-trust-icon{color:#8b682c;background:#f8f1df}
+
+#content .demo-public-profile .cc-trust-icon svg{width:16px;height:16px}
+#content .demo-public-profile .cc-trust-badge strong,#content .demo-public-profile .cc-trust-badge small{display:block;text-transform:none;letter-spacing:normal;line-height:1.25}
+
+#content .demo-public-profile .cc-trust-badge strong{font-size:12px;font-weight:700;color:#264e68}
+#content .demo-public-profile .cc-trust-badge small{font-size:11px;margin-top:2px;color:#647d8f}
+
+#content .demo-public-profile .cc-trust-explainer summary{color:#426b85;font-size:11px;cursor:pointer;padding:5px 0}
+#content .demo-public-profile .cc-trust-explainer p{font-size:12px;color:#617a8b;margin:4px 0}
+
+#content .demo-public-profile .cc-trust-demo,#content .demo-public-profile .cc-trust-empty{font-size:11px;color:#718595;letter-spacing:normal;text-transform:none}
+#content .demo-public-profile .cc-trust-badges{grid-template-columns:minmax(0,1fr)}
