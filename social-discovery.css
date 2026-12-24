@@ -257,3 +257,25 @@
 #content .guide-note-access{border:0;background:transparent;padding:3px 0;font-size:12px;color:#315e7a;min-height:30px}
 #content .guide-traveler-reports{margin:6px 0}
 #content .researched-jewish-row .guide-resource-actions{margin:4px 0 0}
+
+/* Country overview and focused guide navigation: no duplicate destination tabs. */
+.country-back{display:inline-flex;align-items:center;min-height:36px;font-size:.85rem;font-weight:650;text-decoration:none;color:#3b6079}
+.country-entry-list,.country-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:12px 0 16px;border-top:1px solid #e0e9ef;border-bottom:1px solid #e0e9ef}
+.country-entry{display:flex;align-items:center;gap:11px;padding:12px 2px;text-decoration:none;color:#24475f;min-height:56px;min-width:0}
+.country-entry>svg{width:23px;height:23px;flex:0 0 23px;color:#316584}
+.country-entry>span:nth-child(2){flex:1;min-width:0}
+.country-entry strong,.country-entry small{display:block;letter-spacing:normal;text-transform:none;line-height:1.3}
+.country-entry strong{font-size:15px;font-weight:700}
+.country-entry small{font-size:12px;color:#647c8e;margin-top:3px}
+.country-chevron{font-size:21px;color:#57788f;flex:none}
+.country-entry:hover,.country-circle-link:hover{color:#176185}
+.country-guide-page .country-guide-header{display:block;margin:4px 0 8px}
+.country-guide-page .country-guide-header h1{font-size:clamp(25px,5.5vw,34px);line-height:1.16}
+.guide-index{display:flex;flex-wrap:wrap;gap:2px 15px;margin:0 0 5px;padding:4px 0 8px;border-bottom:1px solid #e0e9ef}
+.guide-index button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#315e78;font-size:12px;text-align:left;font-weight:650}
+.guide-index svg{width:17px;height:17px;flex:none}
+.country-guide-page [id^="guide-topic-"],.country-guide-page #guide-jewish,.country-guide-page #city-resources,.country-guide-page #hub-places{scroll-margin-top:95px}
+.country-circle-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#315e78;text-decoration:none;margin:0 0 10px;min-height:32px}
+.country-circle-link svg{width:17px;height:17px}
+@media(max-width:560px){.country-entry-list,.country-related,.hn-app .country-entry-list,.hn-app .country-related{grid-template-columns:minmax(0,1fr);margin:8px 0 12px}.country-entry+.country-entry{border-top:1px solid #e6edf1}.country-entry{min-height:52px;padding:9px 2px}.country-guide-page [id^="guide-topic-"],.country-guide-page #guide-jewish,.country-guide-page #city-resources,.country-guide-page #hub-places{scroll-margin-top:70px}}
+.hn-app .country-entry-list,.hn-app .country-related{grid-template-columns:minmax(0,1fr)}.hn-app .country-entry+.country-entry{border-top:1px solid #e6edf1}
