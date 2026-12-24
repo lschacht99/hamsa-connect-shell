@@ -1146,3 +1146,9 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
  /* Readable text fields avoid the iPhone auto-zoom that shifts drawers off screen. */
  :is(#content,#join,#searchFilters,#compareDrawer) :is(input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],input[type=tel],textarea){font-size:16px!important;box-sizing:border-box;min-width:0;max-width:100%}
 }
+
+/* The day has a multi-icon action cluster; reserve its real width instead of a single 44px grid slot. */
+#content .hn-connect-workspace .trip-journal .journal-day-head{display:flex!important;min-width:0;align-items:center;gap:5px}
+#content .hn-connect-workspace .trip-journal .journal-day-head .journal-day-toggle{flex:1 1 0!important;min-width:0!important;max-width:100%;overflow:hidden}
+#content .hn-connect-workspace .trip-journal .journal-day-head .journal-day-tools{flex:0 0 auto;min-width:0}
+@media(max-width:480px){#content .hn-connect-workspace .trip-journal .journal-day-head{gap:2px}}

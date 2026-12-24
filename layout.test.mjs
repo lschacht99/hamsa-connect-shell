@@ -47,10 +47,11 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
     await click('.discovery-filter summary');
    }
    if(route==='edit/demo-shared-japan'){
-    await ready('Japan with friends');await click('[data-action=tripInviteOpen]');await exists('#join[open]');
+    await ready('Japan with friends');assert.ok(!d.overflow.some(x=>/journal-(inline|note|day-tools)/.test(x[0])),route+' day controls remain inside the planner');await click('[data-action=tripInviteOpen]');await exists('#join[open]');
     assert.ok(await evalJS(`(()=>{let r=document.querySelector('#join').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1})()`),'invite drawer fits');
     await click('#join [data-action=journalClose]');
    }
   }
  }finally{ws?.close();p.kill();await pause(150);await rm(profile,{recursive:true,force:true,maxRetries:8,retryDelay:200});}}
 await withBrowser(320,720,'narrow mobile');await withBrowser(390,844,'mobile');await withBrowser(768,900,'tablet');
+await withBrowser(1360,900,'desktop website',true);
