@@ -704,3 +704,7 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #join .cc-applicant-profile .cc-profile-back-chat{font-size:25px;line-height:1}
 
 #join .cc-host-open,#content .cc-host-open{display:inline-block;vertical-align:baseline;padding:2px 5px;border-radius:5px;background:#edf5ee;color:#326d51;font-weight:650;font-size:10px;line-height:1.2;text-transform:none;letter-spacing:normal;margin-right:3px}
+
+#content .discovery-company{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0 0;margin:5px 0 0;text-align:left;min-height:36px;border:0;background:transparent;box-shadow:none;color:#315d78;font-size:12px;font-weight:650;border-top:1px solid #e1e8ec}
+.discover-company-avatars{display:flex;align-items:center;min-width:0}.discover-company-avatars .cc-avatar{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#3d6e88;background:#e6f1f7}.discover-company-avatars .cc-avatar+.cc-avatar{margin-left:-6px;border:1.5px solid white}
+#content .discovery-company>span:nth-child(2){flex:1;min-width:0}.discovery-company small{font-size:10px;display:block;text-transform:none;letter-spacing:normal;color:#728797;font-weight:400}
