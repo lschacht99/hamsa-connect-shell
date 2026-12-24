@@ -38,7 +38,7 @@ assert(!guestPlans.includes('Request to join'));
 let livePlans=publishUpcoming(approved,'private-b',{...options,offers:[{activityId:a.id,date:day}],matchDates:true},rows,'bob');
 livePlans={...livePlans,social:{...socialState(livePlans),actor:'alice'}};
 const liveHTML=socialDiscoveryPage(dispatchSocial(livePlans,'socialDetails',a.id,rows),rows);
-assert.match(liveHTML,/Jul 10, 2027/);assert.match(liveHTML,/Request to join/);
+assert.match(liveHTML,/Jul 10, 2027/);assert.match(liveHTML,/data-action="livingOfferDetails"/);assert.match(liveHTML,/Your dates/);
 assert(!liveHTML.includes('Hidden title'));
 console.log('Public source facts, exact photos, time estimates and explicit dated activity offers passed');
 
