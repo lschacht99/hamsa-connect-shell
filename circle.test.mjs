@@ -8,3 +8,14 @@ let q=circleAskHost(base,'demo-shabbos','local','Can I bring lunch?','newq');let
 let spam=base;for(let i=0;i<3;i++){spam=circleAskHost(spam,'demo-shabbos','local','Question '+i,'rate'+i);spam=circleAnswerHost(spam,'demo-shabbos','noa','rate'+i,'Answer');}assert.throws(()=>circleAskHost(spam,'demo-shabbos','local','Fourth question','rate4'),/question limit/);
 
 let pre=circleRequest(base,'demo-tea','local','Can you tell me more?');let prePost=pre[0];assert(circleRequestPair(prePost,'maya','local'));assert(circleRequestPair(prePost,'local','local'));assert(!circleRequestPair(prePost,'eli','local'));assert.throws(()=>circleRequestMessage(pre,'demo-tea','eli','local','oops'),/no longer available/);pre=circleRequestMessage(pre,'demo-tea','maya','local','Yes, of course!');assert.equal(pre[0].requests.find(r=>r.actor==='local').directMessages[0].body,'Yes, of course!');pre=circleRespond(pre,'demo-tea','maya','local','declined');assert(!circleRequestPair(pre[0],'maya','local'));assert.throws(()=>circleRequestMessage(pre,'demo-tea','local','local','cannot send'),/no longer available/);console.log('Request-linked private messages are restricted to host and requester before acceptance, revoked on decline');
+
+// One peer, one private conversation across joined activities; applications are not messages.
+const mergedAPI=await import('./circle-model.js');
+const mergedPosts=mergedAPI.sampleCirclePosts();
+const mayaThreads=mergedAPI.circleDirectThreads(mergedPosts,'maya');
+assert.equal(mayaThreads.length,1);assert.equal(mayaThreads[0].peer,'eli');assert.equal(mayaThreads[0].messages.length,2);assert.ok(!mayaThreads[0].messages.some(m=>m.body==='I’m in Kyoto that weekend.'));
+assert.equal(mergedAPI.circleDirectThreads(mergedPosts,'local').length,0);
+const confirmedMaya=mergedAPI.circleConfirmedPlans(mergedPosts,'maya');assert.equal(confirmedMaya.length,2);assert.equal(confirmedMaya.filter(x=>x.p.id==='demo-tea').length,1);
+const noticeFixture=[{id:'thread',owner:'eli',proposal:{kind:'discussion'},replies:[{actor:'maya',body:'question'},{actor:'noa',body:'answer',replyTo:0},{actor:'dan',body:'unrelated'}]}];
+assert.equal(mergedAPI.circleReplyNotices(noticeFixture,'maya')[0].count,1);assert.equal(mergedAPI.circleReplyNotices(noticeFixture,'rachel').length,0);
+console.log('Merged private conversations, grouped confirmations, and targeted reply notifications passed');
