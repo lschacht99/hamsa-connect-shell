@@ -180,3 +180,43 @@
 .v29-inbox .v29-tabs{justify-content:space-between;gap:3px}
 .v29-inbox .v29-tabs .v29-tab{padding:5px 9px;flex:0 1 auto;font-size:13px}
 @media(max-width:360px){.v29-inbox .v29-tabs .v29-tab{padding:5px 7px;font-size:12px}.hn-app #header .mobile-header-actions{gap:3px}.hn-app #header .mobile-header-action{width:33px;height:33px;min-height:33px}.hn-app #header .mobile-brand span{font-size:13px}}
+
+/* Requests are decisions, not abbreviated chat transcripts. */
+#content .v29-inbox .inbox-rsvp-row{display:grid;grid-template-columns:38px minmax(0,1fr) 36px;align-items:start;gap:8px;padding:10px 0;border-bottom:1px solid #e5edf1;margin:0;min-width:0}
+#content .v29-inbox .inbox-rsvp-row .cc-profile-link,#content .v29-inbox .inbox-rsvp-row .cc-avatar{width:36px;height:36px;min-width:36px;flex:none;box-shadow:none;border:0;background-color:transparent;padding:0}
+#content .v29-inbox .inbox-rsvp-copy{display:grid;gap:3px;min-width:0}
+#content .v29-inbox .inbox-rsvp-copy .cc-activity-title{font-size:14px;font-weight:700;line-height:1.25;white-space:normal;text-align:left;color:#21445c;padding:0;min-height:0;margin:0;border:0;background:transparent;overflow-wrap:anywhere}
+#content .inbox-rsvp-peer{font-size:12px;line-height:1.3;color:#536f82;font-weight:600;letter-spacing:0;text-transform:none}
+#content .inbox-rsvp-meta{font-size:11px;line-height:1.3;color:#788e9b;font-weight:400;letter-spacing:0;text-transform:none}
+#content .inbox-rsvp-status{display:inline-block;justify-self:start;font-size:10px;line-height:1.2;letter-spacing:0;text-transform:none;border-radius:5px;padding:3px 6px;margin:2px 0;background:#eef3f6;color:#617c8c;font-weight:600}
+#content .inbox-rsvp-status.pending{background:#f6efe2;color:#81591e}
+#content .inbox-rsvp-status.accepted{background:#e6f2e8;color:#416b4e}
+#content .inbox-rsvp-row .cc-message-person{width:36px;min-width:36px;height:36px;min-height:36px;padding:6px;border:0;background:transparent;box-shadow:none;color:#315d7a}
+#content .inbox-rsvp-row .cc-message-person svg{width:20px;height:20px}
+#content .inbox-rsvp-note{font-size:12px;line-height:1.38;background:#f7fafc;border-radius:6px;padding:6px 8px;margin:4px 0;min-width:0}
+#content .inbox-rsvp-note small{font-size:10px;font-weight:600;color:#6d8593;letter-spacing:0;text-transform:none}
+#content .inbox-rsvp-note p{font-size:12px;line-height:1.35;margin:2px 0;color:#405b6c;overflow-wrap:anywhere}
+#content .inbox-rsvp-row .cc-request-actions{display:flex;gap:7px;margin:4px 0 0;flex-wrap:wrap}
+#content .inbox-rsvp-row .cc-request-actions button{font-size:12px;min-height:34px;padding:5px 11px;border-radius:7px}
+#content .inbox-deferred{margin:2px 0 7px;border:1px solid #dce7ee;border-radius:10px;background:#fff;padding:0 10px;min-width:0}
+#content .inbox-deferred>summary{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:42px;cursor:pointer;list-style:none;color:#315c78;font-size:13px;padding:7px 0;line-height:1.3}
+#content .inbox-deferred>summary::-webkit-details-marker{display:none}
+#content .inbox-deferred>summary>span{font-size:12px;color:#708b9d}
+#content .inbox-deferred[open]>summary{border-bottom:1px solid #e5edf1}
+#content .inbox-deferred .v29-section{margin:8px 0 6px}
+#content .inbox-plans-link{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;color:#2a5270;text-decoration:none!important;border:1px solid #dce7ee;border-radius:10px;background:#f6fafc;padding:8px 10px;min-height:54px}
+#content .inbox-plans-link strong{display:block;font-size:14px;line-height:1.25;font-weight:700}
+#content .inbox-plans-link small{display:block;font-size:11px;margin-top:3px;color:#657e8f;line-height:1.3}
+#content .inbox-plans-icon{width:30px;height:30px;display:grid;place-items:center;color:#315e7c}
+#content .inbox-plans-icon svg{width:22px;height:22px}
+#content .inbox-my-activities{max-width:750px;margin:0 auto;padding:0 0 22px;min-width:0}
+#content .inbox-my-activities h1{font-size:25px;margin:10px 0 6px;line-height:1.2}
+#content .inbox-upcoming-plans{display:grid;gap:13px;margin:15px 0}
+#content .inbox-plan-day h2{font-family:inherit;font-size:13px;font-weight:700;color:#5d788b;margin:0 0 4px}
+#content .inbox-plan-row{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #e5edf1}
+#content .inbox-plan-title{display:grid;justify-items:start;gap:3px;border:0;box-shadow:none;background:transparent;text-align:left;padding:0;color:#26465c;min-width:0}
+#content .inbox-plan-title strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+#content .inbox-plan-title small{font-size:11px;color:#6b8596;letter-spacing:0;text-transform:none}
+#content .inbox-plan-badge{font-size:10px;background:#e7f2ee;color:#406b58;font-weight:650;padding:3px 6px;border-radius:5px}
+#content .inbox-plan-row .cc-message-person{border:0;background:transparent;box-shadow:none;min-height:36px}
+@media(max-width:400px){#content .v29-inbox .inbox-rsvp-row{grid-template-columns:33px minmax(0,1fr) 34px;gap:7px}#content .v29-inbox .inbox-rsvp-row .cc-profile-link,#content .v29-inbox .inbox-rsvp-row .cc-avatar{width:32px;height:32px;min-width:32px}}
