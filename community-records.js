@@ -517,3 +517,204 @@ export const communityRecords=[
 export const communitiesForCity=id=>communityRecords.filter(c=>c.cityId===id);
 export const communityById=id=>communityRecords.find(c=>c.id===id)||null;
 export const communityStatus=({status})=>({registration:'2027 registration form posted',announced:'2027 registration coming soon',previous:'2027 details pending',seasonal:'Seasonal · verify full holiday'}[status]||'Check with community');
+
+// Ordinary travel services researched from each community’s own website, distinct from Pesach listings.
+export const communityTravelRecords=[
+  {
+    "id": "th-bkk-ohr",
+    "name": "Chabad Bangkok (Phra Athit)",
+    "country": "Thailand",
+    "aliases": [
+      "Ohr Menachem Chabad · food",
+      "Chabad Bangkok",
+      "Ohr Menachem Chabad"
+    ],
+    "address": "18 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+    "phone": "+66 2 629 2770",
+    "whatsapp": "https://wa.me/6626292770",
+    "food": "Meat and dairy dining, grocery and takeaway. Restaurant WhatsApp: +66 2 629 2755.",
+    "hours": "Restaurant Sun–Thu 10 AM–10 PM; Fri 10 AM–3 PM; after Shabbos until 11 PM. Chabad 9 AM–midnight.",
+    "prayers": "Daily Shacharis 9 AM; Mincha 15 min before sunset; Maariv 45 min later. Shabbos Shacharis 10 AM.",
+    "shabbos": "Reserve meals in advance; delivery for Shabbos is also offered.",
+    "book": "https://chabadthailand.co.il/shabbat/?id=1",
+    "order": "https://wa.me/6626292755",
+    "website": "https://chabadthailand.co.il/houses/bangkok/"
+  },
+  {
+    "id": "chabad-th-chiangmai",
+    "name": "Chabad Chiang Mai",
+    "country": "Thailand",
+    "aliases": [
+      "Chabad Chiang Mai"
+    ],
+    "food": "Kosher meat restaurant with packed meals for excursions.",
+    "hours": "Chabad Sun–Thu 10:30 AM–9 PM; Fri 10 AM–2:30 PM.",
+    "prayers": "Friday Mincha and Kabbalas Shabbos at candle lighting; Shabbos Shacharis 10 AM, Mincha 1:30 PM.",
+    "shabbos": "Reserve Friday dinner and Shabbos meals.",
+    "book": "https://chabadthailand.co.il/shabbat/?id=5",
+    "order": "https://wa.me/66861111770",
+    "website": "https://chabadthailand.co.il/houses/chiang-mai/"
+  },
+  {
+    "id": "chabad-th-samui",
+    "name": "Chabad Koh Samui",
+    "country": "Thailand",
+    "aliases": [
+      "Chabad Koh Samui"
+    ],
+    "food": "Kosher meat and dairy restaurants, bakery and grocery.",
+    "hours": "Published dairy 10 AM–10 PM; meat noon–10 PM. Confirm Friday and holiday hours.",
+    "prayers": "Weekday Shacharis 9:30 AM, Mincha 6 PM, Maariv 7 PM. Shabbos Shacharis 10 AM, Mincha 1:30 PM.",
+    "shabbos": "Shabbos meals by advance registration.",
+    "book": "https://chabadthailand.co.il/shabbat/?id=4",
+    "order": "https://wa.me/66800095052",
+    "website": "https://chabadthailand.co.il/houses/koh-samui/"
+  },
+  {
+    "id": "jp-kyoto-chabad",
+    "name": "Chabad Kyoto",
+    "country": "Japan",
+    "aliases": [
+      "Chabad Kyoto · kosher meals",
+      "Chabad Kyoto"
+    ],
+    "address": "30-3 Okazaki Tennocho, Sakyo-ku, Kyoto 606-8335",
+    "phone": "+81 90 3684 7707",
+    "whatsapp": "https://wa.me/819036847707",
+    "food": "Kosher meals by advance order for pickup, delivery or dining at Chabad.",
+    "prayers": "Shabbos minyan; Friday Mincha 5 minutes after candle lighting. Shabbos Shacharis 10 AM, lunch noon, Mincha after lunch.",
+    "shabbos": "Reserve meals in advance.",
+    "book": "https://www.chabadkyoto.com/shabbat",
+    "order": "https://www.chabadkyoto.com/kosher",
+    "website": "https://www.chabadkyoto.com/"
+  },
+  {
+    "id": "chabad-jp-tokyo-takanawa",
+    "name": "Chabad Lubavitch of Japan · Takanawa",
+    "country": "Japan",
+    "aliases": [
+      "Chabad Lubavitch of Japan · Takanawa",
+      "Chabad Tokyo · Takanawa",
+      "Chabad Tokyo"
+    ],
+    "food": "Book Shabbos meals here; David’s Deli is a nearby weekday kosher option.",
+    "prayers": "Kabbalas Shabbos: published winter 6 PM, spring/summer 6:30 PM; confirm current times. Shabbos Shacharis 10 AM.",
+    "shabbos": "Friday dinner and Shabbos lunch; advance reservation required.",
+    "book": "https://www.chabad.jp/templates/articlecco_cdo/aid/3438546/jewish/Shabbat-Services.htm",
+    "website": "https://www.chabad.jp/templates/articlecco_cdo/aid/6148000/jewish/Minyan.htm"
+  },
+  {
+    "id": "vn-hanoi-chabad",
+    "name": "Chabad Hanoi",
+    "country": "Vietnam",
+    "aliases": [
+      "Chabad Hanoi · kosher restaurant",
+      "Chabad Hanoi"
+    ],
+    "address": "3rd floor, 98 Tô Ngọc Vân, Tây Hồ, Hanoi",
+    "phone": "+84 838 728 225",
+    "email": "rabbi@jewishhanoi.com",
+    "food": "Kosher restaurant and takeaway. Order delivery/pickup ahead; order Thursday for Friday delivery.",
+    "hours": "Sun–Thu 10 AM–7:30 PM; closed Fri and Sat.",
+    "prayers": "Friday services at candle lighting; Shabbos Shacharis 10 AM, followed by kiddush and lunch.",
+    "shabbos": "Weekly Friday dinner and Shabbos lunch; reserve ahead.",
+    "book": "https://chabadvietnam.co.il/en/Book?branch=695fab3ef275f86d12fea582",
+    "order": "https://www.jewishhanoi.com/order",
+    "website": "https://chabadvietnam.co.il/en/BranchHanoi"
+  },
+  {
+    "id": "vn-hcm-kosher-saigon",
+    "name": "Chabad Ho Chi Minh City (Kosher Saigon)",
+    "country": "Vietnam",
+    "aliases": [
+      "Kosher Saigon · Chabad",
+      "Chabad HCMC",
+      "Chabad Ho Chi Minh City",
+      "Kosher Saigon"
+    ],
+    "address": "5A Nguyễn Đình Chiểu, Saigon Ward, Ho Chi Minh City",
+    "phone": "+84 28 3910 0181",
+    "whatsapp": "https://wa.me/84903102770",
+    "email": "chabadvietnam@gmail.com",
+    "food": "Kosher restaurant, grocery, ready meals and catering; takeaway/delivery on restaurant WhatsApp.",
+    "hours": "Sun–Thu 9 AM–9 PM; Fri 9 AM–2 PM; Sat closed.",
+    "prayers": "Shabbos Shacharis 10 AM; Friday evening services at candle lighting.",
+    "shabbos": "Friday dinner and Shabbos lunch by reservation; takeaway Shabbos packages available.",
+    "book": "https://chabadvietnam.co.il/en/Book?branch=695fab3ef275f86d12fea583",
+    "order": "https://koshersaigon.com/",
+    "website": "https://chabadvietnam.co.il/en/BranchHCMC"
+  },
+  {
+    "id": "vn-hoian-chabad",
+    "name": "Chabad Hoi An",
+    "country": "Vietnam",
+    "aliases": [
+      "Chabad Hoi An · kosher restaurant",
+      "Chabad Hoi An",
+      "Hoi An Jewish / Chabad contact"
+    ],
+    "address": "507 Hai Bà Trưng, Hội An, Đà Nẵng 560000, Vietnam",
+    "phone": "+84 90 135 6770",
+    "whatsapp": "https://wa.me/84901356770",
+    "email": "chabadhoian@gmail.com",
+    "food": "Kosher restaurant. Chabad moved to 507 Hai Bà Trưng; confirm availability before relying on meals.",
+    "hours": "Published Sun–Thu noon–9 PM, Fri 11:30 AM–2:30 PM; hours may change during the move.",
+    "prayers": "Friday services near sunset and Shabbos morning services; confirm the weekly schedule on the branch website.",
+    "shabbos": "Reserve using the official branch page; confirm venue in the booking email.",
+    "book": "https://chabadvietnam.co.il/BranchHoiAn",
+    "website": "https://www.jewishvietnam.com/templates/articlecco_cdo/aid/5715178/jewish/Chabad-Hoi-An.htm"
+  },
+  {
+    "id": "lk-weligama-chabad",
+    "name": "Chabad Weligama",
+    "country": "Sri Lanka",
+    "aliases": [
+      "Chabad Weligama · kosher restaurant",
+      "Chabad Weligama"
+    ],
+    "address": "17 Buhari Masjid Road, Weligama, Sri Lanka",
+    "phone": "+94 74 360 0652",
+    "whatsapp": "https://wa.me/94743600652",
+    "email": "chabad.weligama@gmail.com",
+    "food": "Kosher restaurant and food products; Shabbos food packages can include mains, challah, salads, cakes and wine.",
+    "shabbos": "Meals by registration. Order Shabbos packages by Thursday 8 PM; hot plate/urn rental offered.",
+    "book": "https://app.flowiz.io/welr/f/",
+    "order": "https://wa.me/94743600652",
+    "website": "https://chabadweligama.com/"
+  },
+  {
+    "id": "lk-ella-chabad",
+    "name": "Chabad Ella",
+    "country": "Sri Lanka",
+    "aliases": [
+      "Chabad Ella · Shabbos meals",
+      "Chabad Ella · kosher restaurant",
+      "Chabad Ella"
+    ],
+    "address": "Club Villa, Ella, Sri Lanka",
+    "phone": "+972 58 428 5854",
+    "whatsapp": "https://wa.me/972584285854",
+    "email": "chabadcoastslk@gmail.com",
+    "food": "Kosher restaurant at Club Villa; order ahead for food needed during highland travel.",
+    "hours": "Restaurant Sun–Thu 9 AM–9 PM as listed.",
+    "prayers": "Shabbos prayers are offered; check the schedule with the community.",
+    "shabbos": "Shabbos and holiday meals by registration.",
+    "book": "https://chabadsrilanka.org/ela/en/shabbat/",
+    "order": "https://chabadsrilanka.org/ela/en/food/5450/",
+    "website": "https://chabadsrilanka.org/ela/en/chabad-house/"
+  },
+  {
+    "id": "lk-colombo-chabad",
+    "name": "Chabad Colombo",
+    "country": "Sri Lanka",
+    "aliases": [
+      "Chabad Colombo · Shabbos meals",
+      "Chabad Colombo"
+    ],
+    "address": "70 Green Path, Colombo 00700, Sri Lanka",
+    "shabbos": "The Sri Lanka Chabad network lists Shabbos meals. Contact the center to confirm weekday food and meal arrangements.",
+    "website": "https://chabadsrilanka.org/en/"
+  }
+];
+const communityTravelKey=v=>String(v||'').normalize('NFKC').trim().toLowerCase();
+export function communityTravelInfo(a){const id=String(a?.canonicalRef||a?.id||'').replace(/^food:/,''),name=communityTravelKey(a?.title||a?.name),country=communityTravelKey(a?.country);const extra=communityTravelRecords.find(r=>r.id===id||communityTravelKey(r.country)===country&&[r.name,...r.aliases].some(n=>communityTravelKey(n)===name));const base=communityRecords.find(r=>r.id===(extra?.id||id)||communityTravelKey(r.country)===country&&communityTravelKey(r.name)===name);if(!base&&!extra)return null;return {...(base||{}),...(extra||{}),checked:'2026-12-24'};}

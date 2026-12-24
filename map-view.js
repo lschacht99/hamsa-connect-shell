@@ -14,6 +14,7 @@ export function matchGuideStop(stops,name){
 }
 export function enrichGuideStops(trip,guideId,stops=[]){
  for(const rows of Object.values(trip.days||{})) for(const row of rows){
+  if(String(row.catalogRef||'').startsWith('food:'))continue;
   const match=matchGuideStop(stops,row.name);
   if(!match)continue;
   // Preserve itinerary-specific content and pre-existing coordinates that disagree.

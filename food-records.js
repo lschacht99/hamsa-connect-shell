@@ -162,8 +162,8 @@ export const foodSeed=[
     "Chabad Hoi An · kosher restaurant",
     "kosher",
     "Restaurant",
-    "570A Cửa Đại, Cẩm Châu, Hoi An, Quảng Nam, Vietnam",
-    "Restaurant and Shabbos meals; confirm hours and reserve Shabbos meals.",
+    "507 Hai Bà Trưng, Hội An, Đà Nẵng 560000, Vietnam",
+    "Restaurant and Shabbos meals; the community moved to 507 Hai Bà Trưng. Confirm current hours and venue before relying on meals.",
     "https://www.jewishhanoi.com/templates/articlecco_cdo/aid/2587320/jewish/About-Us.htm"
   ],
   [
@@ -225,11 +225,11 @@ export const foodSeed=[
     "lk-ella-chabad",
     "Sri Lanka",
     "Ella",
-    "Chabad Ella · Shabbos meals",
+    "Chabad Ella · kosher restaurant",
     "kosher",
     "Shabbos meals",
     "Club Villa, Ella, Sri Lanka",
-    "Shabbos meals listed by the Sri Lanka Chabad network; confirm dates and arrangements.",
+    "Restaurant at Club Villa, published Sunday–Thursday 9 AM–9 PM; Shabbos meals by advance registration.",
     "https://chabadsrilanka.org/en/"
   ],
   [
@@ -365,6 +365,7 @@ export const foodSeed=[
     "https://www.veganerie.co.th/locations/"
   ]
 ];
+foodSeed.push(["jp-tokyo-davids-deli","Japan","Tokyo","David’s Deli","kosher","Meat restaurant & takeaway","5-13-13 Mita, Minato City, Tokyo 108-0073, Japan","Advertises Glatt Kosher certification by Japan Kosher Services. Sun–Thu 11 AM–3 PM and 5–10 PM; Fri lunchtime; Shabbos sets for delivery.","https://ddkosher.jp/restaurant-info/"]);
 export const foodCommunity={
   "chabad-th-samui": [
     "Koh Samui",
