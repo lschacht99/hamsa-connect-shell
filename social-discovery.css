@@ -1193,3 +1193,12 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #content .activity-plan-day .activity-person .cc-avatar,#join .activity-plan-day .activity-person .cc-avatar{width:28px;height:28px}
 #content .activity-plan-day .activity-plan-cta button,#join .activity-plan-day .activity-plan-cta button{padding:6px 8px;min-height:32px;font-size:11px;white-space:nowrap}
 #content .activity-other-dates,#join .activity-other-dates{font-size:12px;font-weight:600;color:#657786;margin:16px 0 3px}
+
+#content .activity-plan-row.is-composing,#join .activity-plan-row.is-composing{flex-wrap:wrap}
+#content .activity-plan-row [hidden],#join .activity-plan-row [hidden]{display:none!important}
+.activity-request-compose{flex:1 0 100%;min-width:0;padding-top:5px}
+.activity-request-caption{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.activity-request-caption small{margin:0!important;font-size:11px}
+.activity-request-caption .cc-dialog-x{padding:0!important;border:0;background:none;box-shadow:none;min-height:24px!important;color:#60798d;font-size:20px!important}
+.activity-request-compose .cc-chat-input{display:flex;align-items:end;gap:7px}
+.activity-request-compose textarea{flex:1;min-width:0;width:100%;font-size:13px;resize:vertical}
