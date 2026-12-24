@@ -990,3 +990,12 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .cc-directory-area-row>a strong{font-size:14px!important;line-height:1.3}
 #content .cc-followed-cities .cc-directory-area-row>a strong{font-weight:550}
 #content .cc-circle-directory-refined .cc-area-follow-menu summary,#content .cc-circle-directory-refined .cc-area-follow{font-size:12px!important}
+
+/* Keep category filters and ranking controls on a single compact row. */
+#content .cc-filter-bar{display:flex;align-items:center;gap:5px;min-width:0;margin:6px 0 11px}
+#content .cc-filter-bar .cc-filter{flex:1 1 auto;min-width:0;margin:0!important;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+#content .cc-filter-bar .cc-filter::-webkit-scrollbar{display:none}
+#content .cc-filter-bar .cc-filter button{flex:none;white-space:nowrap}
+#content .cc-filter-bar .cc-sort-control{display:flex;align-items:center;flex:0 0 auto;gap:3px;margin:0!important;min-height:36px;padding:0 0 0 4px!important;border-left:1px solid #dbe6ec;color:#4e7187;max-width:116px}
+#content .cc-sort-control svg{width:16px;height:16px;flex:none}
+#content .cc-sort-control select{font-size:11px!important;color:#416980;min-height:34px!important;max-width:101px;width:auto!important;border:0!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important;margin:0!important}
