@@ -817,3 +817,5 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content .explore-destinations-feature{padding:0;margin:12px 0 16px;border:0;background:transparent}
 #content .explore-destinations-feature .pesach-feature-card{display:block;min-height:134px}
 #content .directory-quest-link{display:inline-block;margin:2px 0 10px;color:#42667e;font:500 13px/1.4 system-ui}
+
+#content #exploreJourneys .explore-filter-panel:not([open])>.explore-filter-fields{display:none!important}
