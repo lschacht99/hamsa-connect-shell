@@ -695,3 +695,10 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .cc-area-follow-options{display:grid;gap:0;background:#f5f9fc;border-radius:8px;padding:4px 7px;min-width:138px;margin:0 0 4px}
 #content .cc-area-follow-options button{display:flex;align-items:center;gap:6px;min-height:34px;padding:5px 0;white-space:nowrap;text-align:left;border:0;border-radius:0;box-shadow:none;background:transparent;color:#315e79;font-size:11px;font-weight:500}
 #content .cc-area-follow-options button svg{width:16px;height:16px;flex:none}#content .cc-area-follow-options button[data-action=areaFollow]{color:#985f5e;border-top:1px solid #e0e9ef}
+
+/* From a direct conversation, the name/portrait is the profile link. */
+#join .cc-personal-profile-link{display:flex;align-items:center;text-align:left;gap:8px;flex:1;min-width:0;border:0!important;border-radius:0;background:transparent;box-shadow:none;padding:0;color:#244d69;min-height:40px}
+#join .cc-personal-profile-link>span:nth-child(2){flex:auto;min-width:0}
+#join .cc-personal-profile-link .cc-personal-profile-chevron{font-size:21px;color:#7993a5;flex:none;margin-right:5px}
+#join .cc-personal-profile-link:focus-visible{outline:2px solid #739fbf;outline-offset:2px;border-radius:6px}
+#join .cc-applicant-profile .cc-profile-back-chat{font-size:25px;line-height:1}
