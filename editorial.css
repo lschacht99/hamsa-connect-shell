@@ -837,3 +837,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content .explore-country-tile strong{display:block;font:650 12px/1.25 system-ui;margin:5px 0 0;overflow-wrap:anywhere}
 #content .explore-country-empty{grid-column:1/-1;font-size:13px;color:#61778b}
 @media(min-width:761px){#content .explore-country-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+#guideRoot .story-personal-album{margin:12px 0 10px}
+#guideRoot .story-personal-album figure{margin:0;border:0;box-shadow:none}
+#guideRoot .story-personal-album img{border-radius:10px}
