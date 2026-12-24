@@ -367,3 +367,9 @@
 #content .cc-group-link svg{width:20px;height:20px;flex:none}#content .cc-group-link>span:nth-of-type(1){flex:1}#content .cc-group-link>small{font-size:11px;color:#668093;font-weight:400;text-transform:none}
 #content .cc-group-locked{display:flex;align-items:center;gap:9px;margin:8px 0;padding:8px 0;color:#607d90;border-top:1px solid #edf2f5}
 #content .cc-group-locked svg{width:18px;height:18px;flex:none}#content .cc-group-locked strong,#content .cc-group-locked small{display:block;letter-spacing:normal;text-transform:none;line-height:1.3}#content .cc-group-locked strong{font-size:13px;font-weight:650}#content .cc-group-locked small{font-size:11px;margin-top:2px}
+
+/* Do not auto-focus the chat avatar. Keep a circular keyboard focus indicator only when deliberately tabbed to. */
+#join .cc-thread-person .cc-profile-link{border:0;border-radius:50%;background:transparent;padding:0;box-shadow:none}
+#join .cc-thread-person .cc-profile-link:not(:focus-visible){outline:0}
+#join .cc-thread-person .cc-profile-link:focus-visible{outline:2px solid #6a9ac0;border-radius:50%;outline-offset:2px}
+#join .cc-request-thread .cc-dialog-head:focus{outline:none}
