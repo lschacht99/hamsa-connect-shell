@@ -4,7 +4,7 @@ import {flexActors,flexRegions,flexBudgets,flexDefaults,normalizeFlex,flexDateLa
 import {countries,countryFor,countryLabel,selectedCountries,splitTags,tagOptions,activityTags,travelStyleTags} from './profile-options.js?v=20261223-profile';
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
 import {inboxView,inboxMessage} from './review-inbox.js?v=20261224-inboxrequests1';
-import {activityDetailsMarkup,googleMapsUrl,activityOffers,activityDeckRows,filteredActivities,savedActivityRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg,travelMatchRequest,canViewUpcoming,upcomingFollowerUpdates,markUpcomingSeen} from './social-discovery.js?v=20261224-flex1';
+import {activityDetailsMarkup,googleMapsUrl,activityOffers,activityDeckRows,filteredActivities,savedActivityRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg,travelMatchRequest,canViewUpcoming,upcomingFollowerUpdates,markUpcomingSeen} from './social-discovery.js?v=20261224-detailsfirst1';
 import {demoMatchSession,matchCards,matchDemoMarkup,matchEntryMarkup} from './travel-matches.js?v=20261224-polish1';
 import {journalView,journalPrefs,journalLocked,journalBase,wireJournalDrag,formatTime12,dayRouteLinks} from './planner-journal.js?v=20261224-flex1';
 import {publicHome} from './public-home.js?v=20261224-retreats1';
