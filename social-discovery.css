@@ -319,3 +319,10 @@
 #content .cc-area-picker .cc-area-alert svg{width:14px;height:14px}#content .cc-area-picker .cc-area-alert input{width:15px;height:15px;accent-color:#285476;margin:0}
 #content .cc-area-hint{padding:6px 0;margin:0;font-size:12px;color:#687d8b}
 #content .cc-circle-heading .cc-heading-actions button{min-height:36px;padding:7px 14px;font-size:13px;white-space:nowrap}
+
+/* A request chat carries its own activity context, separate from direct messages. */
+#join .cc-request-context{margin:0 0 8px;padding:9px 12px;background:#f2f6f9;border-radius:10px;color:#2b5069;line-height:1.35}
+#join .cc-request-context>strong{display:block;font-size:15px}#join .cc-request-context small{display:block;color:#617d91;font-size:12px;letter-spacing:normal;text-transform:none}
+#join .cc-request-context blockquote{border-left:2px solid #9fbdcf;margin:7px 0 0;padding:0 0 0 8px}#join .cc-request-context blockquote p{font-size:13px;margin:2px 0 0}
+#join .cc-request-thread .cc-dialog-head small{font-size:12px;letter-spacing:normal;text-transform:none}#join .cc-request-thread .cc-group-note{font-size:11px;letter-spacing:normal;text-transform:none;font-weight:400}
+.cc-request-last{font-size:12px;color:#3c6279}
