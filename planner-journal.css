@@ -597,3 +597,16 @@
 #content .journal-workspace .journal-day-toggle>.journal-count{flex:none;white-space:nowrap}
 #content .journal-workspace .journal-day-toggle>svg{flex:none}
 @media(max-width:400px){#content .journal-workspace .journal-day-toggle:has(.journal-holiday+.journal-holiday)>.journal-count{display:none}}
+
+/* Photo mode prioritizes pictures: directions stay within the destination card. */
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-rail{align-items:flex-start;gap:7px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos.journal-has-legs .journal-card{height:164px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-card .journal-media{height:84px;flex:0 0 84px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos:not(.journal-has-legs) .journal-card{height:144px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-card-leg{min-height:23px;flex:0 0 auto;padding:0 5px 3px;min-width:0;margin-top:auto}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-card-leg .journal-leg{display:block!important;border:0;margin:0;padding:0;min-height:0;white-space:nowrap}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-card-leg .journal-leg a{display:flex;align-items:center;gap:3px;justify-content:flex-start;font-size:10px;min-height:22px;white-space:nowrap;text-decoration:none;color:#537b95}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-card-leg .journal-leg svg{width:13px;height:13px;flex:none}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-return-leg .journal-leg{margin:2px 0 0;border:0;padding:0 4px;display:flex!important;min-height:22px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-return-leg .journal-leg a{white-space:nowrap;min-height:22px}
+#content .hn-connect-workspace .trip-journal.journal-layout-photos .journal-return-leg:empty{display:none}
