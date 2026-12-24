@@ -51,4 +51,5 @@ jobs:
           timeout 35s "$chrome" --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=3000 --window-size=390,844 --dump-dom 'http://127.0.0.1:8765/app/#explore' > /tmp/hn-mobile-dom.html
           grep -q 'Find your next journey' /tmp/hn-mobile-dom.html
           grep -q 'Japan: Tokyo to Kyoto' /tmp/hn-mobile-dom.html
+          HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 90s node layout.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 120s node browser.test.mjs
