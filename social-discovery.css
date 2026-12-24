@@ -843,3 +843,63 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .connect-home>a.connect-circle-entry[href="#retreats"]{border:0!important;border-top:1px solid #e6edf1!important;border-radius:0!important;padding:9px 1px!important;gap:7px}
 @media(max-width:365px){.connect-entry-tile{grid-template-columns:19px minmax(0,1fr);gap:5px;padding:8px 6px;min-height:68px}.connect-entry-tile>svg{width:18px;height:18px}.connect-entry-tile>span{display:none}.connect-entry-tile strong{font-size:13px}.connect-entry-tile small{font-size:10px}}
 @media(min-width:800px){.hn-web #content .connect-entry-pair{max-width:640px}.hn-web #content .connect-home .connect-feed #guideRoot .g-editorial-card{flex-basis:min(30%,270px)!important}}
+
+/* Pesach price browsing is informational, not a party quote builder. */
+#content .pp.pp-simple-finder .pp-intro{padding:5px 0 10px!important;margin:0!important}
+#content .pp.pp-simple-finder .pp-kicker{font-size:10px!important;margin:0 0 4px!important}
+#content .pp.pp-simple-finder .pp-intro h1{font:600 clamp(28px,7.4vw,39px)/1.08 Georgia,serif!important;letter-spacing:-.02em;margin:0 0 7px!important}
+#content .pp.pp-simple-finder .diy-alternative{display:inline-block;font:500 13px/1.4 system-ui!important;padding:0!important;margin:0!important;color:#356580!important;background:none!important;border:0!important}
+#content .pp.pp-simple-finder .pp-search-section{margin:0!important;min-height:0!important;padding:0!important;height:auto!important}
+#content .pp.pp-simple-finder .pp-search-panel{margin:0!important;padding:0!important;border:0!important;min-height:0!important;box-shadow:none!important}
+#content .pp.pp-simple-finder .pp-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) 38px!important;gap:6px;align-items:center;margin:0!important;min-height:0!important}
+#content .pp.pp-simple-finder .pp-input-wrap{border:1px solid #d9e5ec!important;border-radius:13px!important;min-height:42px!important;height:42px!important;padding:0 9px!important;box-sizing:border-box!important;background:#fafcfd!important}
+#content .pp.pp-simple-finder .pp-input-wrap input{min-height:40px!important;height:40px!important;padding:0 3px!important;min-width:0;border:0!important;background:transparent!important;font-size:14px!important}
+#content .pp.pp-simple-finder .pp-filter-trigger{display:grid!important;place-items:center;width:38px;height:38px;min-width:38px!important;min-height:38px!important;padding:5px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#285370!important}
+#content .pp.pp-simple-finder .pp-filter-trigger svg{width:24px;height:24px}
+#content .pp.pp-simple-finder .pp-finder-note{font:400 11px/1.35 system-ui;color:#728797;margin:6px 0 3px}
+#content .pp.pp-simple-finder .pp-listings{margin:5px 0 12px!important;padding:0!important;min-height:0!important}
+#content .pp.pp-simple-finder .pp-simple-results{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin:0 0 7px!important;padding:5px 0!important;min-height:0!important}
+#content .pp.pp-simple-finder .pp-simple-results h2{font:600 15px/1.3 system-ui!important;margin:0!important;white-space:nowrap}
+#content .pp.pp-simple-finder .pp-simple-results .pp-results-actions{display:flex!important;flex-direction:row!important;align-items:center!important;gap:0!important}
+#content .pp.pp-simple-finder .pp-simple-compare{display:flex!important;align-items:center!important;gap:8px;padding:5px 8px!important;border-radius:8px;border:1px solid #e3eaf0;margin:4px 0 8px!important}
+#content .pp.pp-simple-finder .pp-simple-compare span{flex:1;font:500 12px/1.3 system-ui;color:#42677d}
+#content .pp.pp-simple-finder .pp-simple-compare button{min-height:32px!important;font-size:12px!important;padding:4px 10px!important}
+#content .pp.pp-simple-finder .pp-simple-compare .pp-clear-compare{background:transparent!important;border:0!important;padding:3px!important;min-width:28px!important;font-size:21px!important;color:#42677d}
+#content .pp.pp-simple-finder .pp-compact-actions .pp-icon-action svg{fill:none!important}
+#content .pp.pp-simple-finder .pp-compact-actions .pp-icon-action.is-active[data-action=unsaveProgram] svg{fill:currentColor!important}
+#content .pp.pp-simple-finder .pp-compact-rate small{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:10.5px!important}
+#content .pp.pp-simple-finder .pp-guest-disclosure{margin:12px 0;padding:8px 0;border-top:1px solid #e7edf2;border-bottom:1px solid #e7edf2;background:transparent}
+#content .pp.pp-simple-finder .pp-guest-disclosure summary{font:500 13px/1.4 system-ui;color:#58758c;cursor:pointer}
+#content .pp-simple-filter .pp-drawer-top{position:static;display:flex;align-items:center;justify-content:space-between;padding:8px 0;border:0}
+#content .pp-simple-filter .pp-drawer-top h2{font:600 22px/1.2 Georgia,serif!important;margin:0!important}
+#content .pp-simple-filter .pp-drawer-top .reader-icon{width:34px;height:34px;min-height:34px!important;padding:6px;border:0!important;background:transparent!important}
+#content .pp-simple-filter .pp-filter-section{padding:10px 0;margin:0}
+#content .pp-simple-filter .pp-drawer-body{padding:0 4px}
+#content .pp-simple-filter .pp-drawer-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0}
+#content .pp-simple-filter .pp-compare-note{font:400 12px/1.4 system-ui;color:#637f8d;margin:8px 0}
+#content .pp-simple-filter .pp-compare-program img{display:block;width:100%;height:76px;object-fit:cover;border-radius:7px;margin-bottom:5px}
+#content .pp-simple-filter .pp-compare-program a{color:#25465e;text-decoration:none;font-size:12px}
+#hnDiscover.pp-program-detail .pp-program-title h1{font:600 clamp(25px,7vw,36px)/1.12 Georgia,serif!important;margin:0 0 5px!important}
+#hnDiscover.pp-program-detail .pp-program-price{margin:8px 0 6px!important;padding:9px 0!important;border-top:1px solid #e7edf2;border-bottom:1px solid #e7edf2;background:transparent!important}
+#hnDiscover.pp-program-detail .pp-program-price strong{font:650 23px/1.2 system-ui!important}
+#hnDiscover.pp-program-detail .pp-program-price small{font:400 12px/1.4 system-ui!important;color:#567180;letter-spacing:0!important;text-transform:none!important}
+#hnDiscover.pp-program-detail .pp-rate-source{font:400 10px/1.3 system-ui;color:#637f8d;display:inline-block;margin-top:3px}
+#hnDiscover.pp-program-detail .pp-contact-inline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+#hnDiscover.pp-program-detail .pp-contact-main{display:inline-flex;align-items:center;gap:5px;color:#2b5b7b;text-decoration:none;font:650 14px/1.4 system-ui}
+#hnDiscover.pp-program-detail .pp-contact-icons{display:flex;gap:3px}
+#hnDiscover.pp-program-detail .pp-detail-section{padding:10px 0 8px}
+#hnDiscover.pp-program-detail .pp-detail-disclosure{margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #e6edf0!important;border-radius:0!important}
+#hnDiscover.pp-program-detail .pp-detail-disclosure>summary{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0!important;color:#294b62;font-size:13px!important;background:transparent!important}
+#hnDiscover.pp-program-detail .pp-detail-disclosure[open]>.pp-detail-disclosure-body{padding:4px 0 12px}
+#hnDiscover.pp-program-detail .pp-detail-disclosure:not([open])>.pp-detail-disclosure-body{display:none!important}
+#hnDiscover.pp-program-detail .pp-source-link{font-size:10px!important;font-weight:400!important}
+.community-record-short{padding:11px 12px!important}
+.community-record-short .community-record-title h3{font-size:16px!important}
+.community-record-short .community-contact-icons{max-width:none!important;gap:0;flex-wrap:nowrap}
+.community-record-short .community-contact-icon{width:30px;height:32px}
+.community-record-short .community-contact-icon svg{width:19px;height:19px}
+.community-record-short .community-holiday-summary{margin:6px 0!important;font:400 13px/1.45 system-ui!important}
+.community-record-short .community-holiday-facts .community-important{background:none!important;padding:0!important;margin:4px 0 8px!important;color:#875d32!important;font-size:11.5px!important}
+.community-record-short .community-source-list{font:400 10px/1.35 system-ui!important;margin:4px 0 0!important;border:0!important;padding:0!important;color:#78909d}
+.community-record-short .community-source-list summary{font:400 10px/1.3 system-ui!important;min-height:0!important;padding:2px 0!important}
+@media(max-width:360px){.community-record-short .community-contact-icons{max-width:66px!important;flex-wrap:wrap}.community-record-short .community-record-title{gap:4px}}

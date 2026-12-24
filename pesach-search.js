@@ -86,7 +86,12 @@ function matchingRoomRate(program,checkCurrency=false,partyOverride=null){
   return candidates[0]||null;
 }
 function comparePrice(p){return matchingRoomRate(p,true)}
-function featuredRate(p){return comparePrice(p)||matchingRoomRate(p,false)}
+function publishedRate(p){
+ const candidates=p.prices.filter(r=>Number.isFinite(Number(r.amount))&&Number(r.amount)>0&&isFullStay(r,p));
+ const unitRank=r=>{const basis=norm(r.basis),occ=declaredOccupancy(r);return /^(?:per adult|per person)(?:[;,]|$)/.test(basis)&&!isSinglePrivate(r)?0:occ?.adults===2&&occ.children===0||/^per couple/.test(basis)?1:2;};
+ return candidates.sort((a,b)=>unitRank(a)-unitRank(b)||Number(!!a.approximate)-Number(!!b.approximate)||String(a.currency).localeCompare(String(b.currency))||Number(a.amount)-Number(b.amount))[0]||null;
+}
+function featuredRate(p){return raw.publishedOnly?publishedRate(p):comparePrice(p)||matchingRoomRate(p,false)}
 function priceOrder(programs,descending){
   // Rank the displayed room package only within its own currency.
   const rank=p=>{
@@ -107,6 +112,7 @@ function packageCaption(rate){const nights=rate?.stayNights||Number(String(rate?
 function priceText(rate){if(!rate)return 'Price on request';return ((rate.estimated||rate.approximate)?'≈ ':'')+money(rate.amount,rate.currency)}
 function rateContext(rate,p){
   if(!rate)return 'Ask for a 2027 package quote';
+  if(raw.publishedOnly){const occupancy=rate.occupancy&&rate.occupancy!=='Check operator'?rate.occupancy:'',basis=String(rate.basis||'Full Pesach stay');return [occupancy,basis,rate.fees].filter(Boolean).join(' · ');}
   if(rate.estimated)return 'Approximate total · '+money(rate.perAdultAmount,rate.currency)+' per adult × 2';
   const occupancy=rate.occupancy&&rate.occupancy!=='Check operator'?rate.occupancy+' · ':'';
   const basis=String(rate.basis||'').replace(/^Total room,\s*/i,'per room · ');
@@ -155,7 +161,7 @@ function sortPrograms(arr,f){
   if(f.sort==='detailed')a.sort((x,y)=>completeness(y)-completeness(x)||x.name.localeCompare(y.name));
   if(f.sort==='name')a.sort((x,y)=>x.name.localeCompare(y.name));
   if(f.sort==='reviews')a.sort((x,y)=>(dataState.reviewSnapshot?.programs?.[y.id]?.[0]?.firsthandReviewers||0)-(dataState.reviewSnapshot?.programs?.[x.id]?.[0]?.firsthandReviewers||0)||completeness(y)-completeness(x));
-  if(f.sort==='priced')a.sort((x,y)=>Number(y.prices.length>0)-Number(x.prices.length>0)||completeness(y)-completeness(x)||x.name.localeCompare(y.name));
+  if(f.sort==='priced')a.sort((x,y)=>(raw.publishedOnly?Number(!!featuredRate(y))-Number(!!featuredRate(x)):Number(y.prices.length>0)-Number(x.prices.length>0))||completeness(y)-completeness(x)||x.name.localeCompare(y.name));
   if(['price-low','price-high'].includes(f.sort))return priceOrder(a,f.sort==='price-high');
   return a;
 }

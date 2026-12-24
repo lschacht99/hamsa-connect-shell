@@ -81,7 +81,8 @@ export const communityRecords=[
         "https://tickchak.co.il/97730/en"
       ]
     ],
-    "checked": "2026-12-24"
+    "checked": "2026-12-24",
+    "whatsapp": "https://wa.me/66818486680"
   },
   {
     "id": "chabad-th-chiangmai",
@@ -121,7 +122,8 @@ export const communityRecords=[
         "https://chabadthailand.co.il/events/pesach-cm/"
       ]
     ],
-    "checked": "2026-12-24"
+    "checked": "2026-12-24",
+    "whatsapp": "https://wa.me/66861111770"
   },
   {
     "id": "chabad-mx-playa-brod",
@@ -326,7 +328,8 @@ export const communityRecords=[
         "https://chabad-goa.com/%D7%A8%D7%99%D7%A9%D7%95%D7%9D-%D7%9C%D7%A1%D7%A2%D7%95%D7%93%D7%95%D7%AA-%D7%A4%D7%A1%D7%97-%D7%AA%D7%A9%D7%A4%D7%93/"
       ]
     ],
-    "checked": "2026-12-24"
+    "checked": "2026-12-24",
+    "whatsapp": "https://wa.me/972509467701"
   },
   {
     "id": "chabad-za-capetown-travelers",
