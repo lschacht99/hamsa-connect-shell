@@ -343,3 +343,22 @@
 #join .cc-place-results button{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;min-height:40px;border:0;border-bottom:1px solid #e4ebf1;border-radius:0;background:transparent;text-align:left;color:#2e536d;box-shadow:none;gap:8px}
 #join .cc-place-results button small{font-size:11px;color:#688094;font-weight:400}
 #join .cc-place-context{text-transform:none;letter-spacing:normal;color:#3d6885;display:block;margin:5px 0;font-size:12px;font-weight:600}
+
+/* A compact, browsable roster: only host and confirmed participants. */
+#content .cc-participant-peek{display:inline-flex;align-items:center;gap:3px;flex:none}
+#content .cc-participant-button{border:0;background:transparent;box-shadow:none;padding:0;min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;color:#244c68;cursor:pointer}
+#content .cc-participant-button .cc-avatar{width:31px;height:31px;flex:0 0 31px}
+#content .cc-author>.cc-participant-button .cc-avatar{width:36px;height:36px;flex-basis:36px}
+#content .cc-roster{margin:12px 0;border-top:1px solid #e3ebf1;border-bottom:1px solid #e3ebf1;padding:8px 0}
+#content .cc-roster-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#content .cc-roster-heading h4{margin:0;font-size:14px;color:#284d67;font-weight:700;letter-spacing:normal;text-transform:none}
+#content .cc-roster-heading small{font-size:12px;text-transform:none;color:#607d90}
+#content .cc-roster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:5px}
+#content .cc-participant-person{justify-content:flex-start;gap:7px;text-align:left;min-width:0;min-height:46px;padding:5px 0}
+#content .cc-participant-person>span:nth-child(2){min-width:0;flex:1;line-height:1.15}
+#content .cc-participant-person strong,#content .cc-participant-person small{display:block;text-transform:none;letter-spacing:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#content .cc-participant-person strong{font-size:13px;font-weight:650}#content .cc-participant-person small{font-size:11px;color:#6d8190;margin-top:2px}
+#content .cc-participant-chevron{font-size:18px;color:#7c94a4;flex:none}
+#content .cc-roster-more summary{padding:8px 0;color:#325e7c;font-size:12px;font-weight:650}
+#content .cc-join-privacy{display:block;font-size:11px;color:#687f8d;letter-spacing:normal;text-transform:none;margin:4px 0}
+@media(max-width:340px){#content .cc-roster-list{grid-template-columns:minmax(0,1fr)}}
