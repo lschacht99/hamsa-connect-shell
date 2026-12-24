@@ -1152,3 +1152,9 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #content .hn-connect-workspace .trip-journal .journal-day-head .journal-day-toggle{flex:1 1 0!important;min-width:0!important;max-width:100%;overflow:hidden}
 #content .hn-connect-workspace .trip-journal .journal-day-head .journal-day-tools{flex:0 0 auto;min-width:0}
 @media(max-width:480px){#content .hn-connect-workspace .trip-journal .journal-day-head{gap:2px}}
+
+/* Discover's tools use the same compact visual language as the food map. */
+#content .discovery-simple .discovery-tools :is(.discovery-icon,.discovery-filter>summary){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#254b65}
+#content .discovery-simple .discovery-tools :is(.discovery-icon,.discovery-filter>summary) svg{width:22px;height:22px;display:block}
+#content .discovery-simple .discovery-tools .discovery-filter[open]>summary,#content .discovery-simple .discovery-tools .discovery-icon[aria-pressed=true]{color:#12658b!important}
+#content .discovery-simple .discovery-count{min-width:21px;padding:0 3px;box-sizing:border-box;width:auto;line-height:16px;border-radius:12px;font-size:10px}

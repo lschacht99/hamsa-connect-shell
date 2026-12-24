@@ -898,3 +898,16 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content .explore-country-tile{max-width:100%;overflow:hidden}
 #content .explore-country-tile img,#content .explore-country-tile .g-photo-fallback{box-sizing:border-box;min-height:0;max-width:100%;height:auto}
 #content .explore-country-tile .g-photo-fallback{padding:0;font-size:0;letter-spacing:0}
+
+/* The country shelf is browseable at a glance; search is an intentional disclosure. */
+#content .explore-destinations-feature{position:relative}
+#content .explore-country-heading{align-items:center;min-height:41px;padding-right:40px;gap:7px;margin-bottom:7px}
+#content .explore-country-heading h2{min-width:0;flex:1}
+#content .explore-country-find>summary{position:absolute;right:0;top:0;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:#315c7a;list-style:none;padding:0;border:0;background:transparent;box-shadow:none}
+#content .explore-country-find>summary::-webkit-details-marker{display:none}
+#content .explore-country-find>summary svg{width:20px;height:20px;display:block}
+#content .explore-country-find .country-find-close{display:none}
+#content .explore-country-find[open] .country-find-close{display:block}
+#content .explore-country-find[open] .country-find-open{display:none}
+#content .explore-country-find:not([open]) .explore-country-search{display:none}
+#content .explore-country-find .explore-country-search{margin:0 0 10px}
