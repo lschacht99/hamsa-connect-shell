@@ -70,8 +70,11 @@ export function resolveCirclePlace(query,countryNames,currentCountry=''){
  if(exact.length===1)return exact[0];const local=exact.filter(x=>x.country===currentCountry);return local.length===1?local[0]:null;
 }
 export function repairCirclePostLocations(state,countryNames){
- let changed=false;const memberships=new Set(state.circles||[]);const posts=(state.circlePosts||[]).map(p=>{if(p.owner&&p.owner!=='local'||String(p.key).startsWith('program:'))return p;const place=resolveCirclePlace(p.proposal?.place,countryNames,p.key);if(!place||place.country===p.key&&(!place.area||place.area===p.area))return p;changed=true;memberships.add(place.country);const {area,...rest}=p;return {...rest,key:place.country,...(place.area?{area:place.area}:{})}});
- return changed?{...state,circlePosts:posts,circles:[...memberships]}:state;
+ let changed=false,localChanged=false;const memberships=new Set(state.circles||[]);
+ const repair=(p,demo=false)=>{if((demo?/^(demo|busy)-/.test(p.id):p.owner&&p.owner!=='local')||String(p.key).startsWith('program:'))return p;const place=resolveCirclePlace(p.proposal?.place,countryNames,p.key);if(!place||place.country===p.key&&(!place.area||place.area===p.area))return p;changed=true;if(!demo){localChanged=true;memberships.add(place.country)}const {area,...rest}=p;return {...rest,key:place.country,...(place.area?{area:place.area}:{})}};
+ const posts=(state.circlePosts||[]).map(p=>repair(p));
+ const demoPosts=Array.isArray(state.circleDemo?.posts)?state.circleDemo.posts.map(p=>repair(p,true)):null;
+ return changed?{...state,circlePosts:posts,circles:[...memberships],...(demoPosts?{circleDemo:{...state.circleDemo,posts:demoPosts}}:{}),...(localChanged?{circleDemoOpen:false,circleDemoScope:''}:{})}:state;
 }
 export const circleCountryId=country=>({'United States':'united-states','France':'france','Japan':'japan','Vietnam':'vietnam','Thailand':'thailand'}[country]||'');
 export const circleDemoId=(country,area)=>localCircleAreas.find(x=>x.id===area&&x.country===country)?.id||localCircleAreas.find(x=>x.key===country)?.id||circleCountryId(country);
