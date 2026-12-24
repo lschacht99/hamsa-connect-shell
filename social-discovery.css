@@ -667,3 +667,8 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 }
 
 @media(max-width:580px),(pointer:coarse) and (max-width:768px){.hn-app #join[open]:has(.cc-group-dialog),#join[open]:has(.cc-group-dialog){bottom:var(--modal-keyboard-offset,0px)!important;max-height:calc(var(--modal-viewport-height,100dvh) - 8px)!important}}
+
+#join[open]:has(.stop-edit-sheet){max-height:min(85dvh,720px);padding:0;overflow:auto;overscroll-behavior:contain}#join .stop-edit-sheet{background:#fff;min-width:0}
+#join .compact-stop-fields{border:0;padding:0;margin:0;background:transparent;box-shadow:none}#join .compact-stop-fields .filters{margin:5px 0}
+#join .stop-edit-sheet .day-note-content input,#join .stop-edit-sheet .day-note-content select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px}
+#join .custom-add-button{width:100%;min-height:42px;margin:10px 0 5px}#join .compact-stop-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}#join .compact-stop-actions button{background:transparent;border:0;box-shadow:none;padding:5px 0;color:#4d748d;font-size:12px;min-height:32px}#join .compact-stop-actions button[data-action=remove]{color:#995b58}
