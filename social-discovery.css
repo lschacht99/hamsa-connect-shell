@@ -610,3 +610,5 @@
 .company-demo-label{font-size:10px!important;color:#728697;letter-spacing:normal;text-transform:none;font-weight:400}
 
 #content .planner-visit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}#content .planner-visit-meta>small{font-size:11px;text-transform:none;letter-spacing:normal;color:#627e90}#content .planner-visit-actions{display:flex;align-items:center;gap:3px;flex:none}#content .planner-visit-actions .reader-icon{display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:7px;border:0!important;background:transparent!important;box-shadow:none!important;color:#254c66;text-decoration:none}#content .planner-visit-actions svg{width:20px;height:20px}
+
+#content .company-review small{font-size:11px;font-weight:400;letter-spacing:normal;text-transform:none}
