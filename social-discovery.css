@@ -905,3 +905,11 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 @media(max-width:360px){.community-record-short .community-contact-icons{max-width:66px!important;flex-wrap:wrap}.community-record-short .community-record-title{gap:4px}}
 
 #content .community-record-short .community-pesach-status{font:600 10.5px/1.25 system-ui!important;text-transform:none!important;letter-spacing:0!important;margin:6px 0 0!important}
+
+#content .connect-home .living-feed-card{display:flex!important;align-items:center;gap:10px;padding:7px 0!important;border:0;border-bottom:1px solid #e5ecf0;border-radius:0;background:transparent;color:#25465c;text-decoration:none;min-width:0}
+#content .connect-home .living-feed-card>img,#content .connect-home .living-feed-card>.g-photo-fallback{width:90px!important;height:72px!important;object-fit:cover;border-radius:8px;flex:none}
+#content .connect-home .living-feed-card [hidden]{display:none!important}
+#content .connect-home .living-feed-card>div{min-width:0;flex:1}
+#content .connect-home .living-feed-card h3{font:650 17px/1.2 system-ui!important;margin:4px 0;color:#22465d;overflow-wrap:anywhere}
+#content .connect-home .living-feed-card small,#content .connect-home .living-feed-card p{font:500 11px/1.35 system-ui!important;color:#607989;margin:0;letter-spacing:0;text-transform:none}
+#content .connect-home .living-feed-card>span:last-child{color:#607989;font-size:19px;flex:none}
