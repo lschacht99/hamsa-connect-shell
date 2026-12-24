@@ -754,3 +754,22 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions .reader-icon svg{width:22px;height:22px}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions .reader-bookmark[aria-pressed=true] svg{fill:currentColor}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions .reader-bookmark[aria-pressed=false] svg{fill:none}
+
+/* Shared itineraries use a compact usefulness signal, separate from bookmarks. */
+.story-helpful{display:inline-flex!important;align-items:center;gap:6px;min-height:35px;min-width:44px;padding:4px 0!important;border:0!important;background:transparent!important;color:#416b83;box-shadow:none!important;font-size:12px;font-weight:650;text-transform:none;letter-spacing:normal}
+.story-helpful svg{width:19px;height:19px;flex:none}
+.story-helpful[aria-pressed=true]{color:#175d94}
+.story-card-reactions{padding:0 12px 7px}
+.story-card-reactions:empty,.story-card-reactions:has(:only-child:empty){padding:0}
+.story-reader-feedback{margin-top:0;min-height:0}
+.story-reader-feedback:empty{display:none}
+.story-card-excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.journey-sort{display:flex;justify-content:flex-end;margin:0 0 8px}
+.journey-sort label{display:flex;align-items:center;gap:7px;font-size:12px;color:#627888;margin:0}
+.journey-sort select{font-size:12px;padding:4px 8px;min-height:35px;border:1px solid #dbe5eb;border-radius:7px;background:white;width:auto}
+.story-cover-caption{display:block;font-size:10px;color:#647c8e;font-weight:400;letter-spacing:normal;text-transform:none}
+.source-tip{padding:7px 10px;background:#f2f6f9;margin:5px 0 12px;border-left:2px solid #bbd1df}
+.source-tip small{font-size:11px;letter-spacing:normal;text-transform:none;color:#4a6b80}
+.source-tip p,.story-publish-tip{font-size:13px;color:#4a6b80;margin:4px 0}
+
+.story-publish-error:not(:empty){color:#a33b2f;font-size:13px;font-weight:650;margin:8px 0}.story-publish-error:empty{display:none}
