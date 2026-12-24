@@ -156,7 +156,7 @@ export function circleAnswerHost(posts,id,owner,questionId,body,dismiss=false){
 export const circleVisibleQuestions=(post,actor)=> (post.questions||[]).filter(q=>q.status==='answered'||q.actor===actor||post.owner===actor&&q.status==='pending');
 export function circleParticipantMessage(posts,id,actor,body){
  body=circleText(body,1500);if(!body)throw Error('Write a message.');
- return circleUpdate(posts,id,p=>{if(!circleChatJoined(p,actor))throw Error('Join the group chat before sending a message.');return {...p,participantMessages:[...(p.participantMessages||[]),{actor,body,at:new Date().toISOString()}]};});
+ return circleUpdate(posts,id,p=>{if(!circleCanChat(p,actor))throw Error('Only the host and accepted participants can chat.');if(!circleChatJoined(p,actor))throw Error('Rejoin the group chat before sending a message.');return {...p,participantMessages:[...(p.participantMessages||[]),{actor,body,at:new Date().toISOString()}]};});
 }
 const ccSendIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 12 10-5-4 10-2-4-4-1Zm4 1 6-6"/></svg>';
 const ccSend=(action,id,label,esc)=>'<button type="button" class="cc-send-arrow" data-action="'+esc(action)+'" data-id="'+esc(id)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+ccSendIcon+'</button>';
