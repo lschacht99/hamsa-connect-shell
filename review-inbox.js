@@ -2,7 +2,7 @@
 const msg=x=>typeof x==='string'?{body:x,at:'',attachment:null}:x||{body:'',at:''};
 const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
 const icons={
- message:svg('<path d="M20 11a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11Z"/>'),
+ message:svg('<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L3 21l1.8-5.7A8.5 8.5 0 1 1 21 11.5Z"/>'),
  request:svg('<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M19 10v6m-3-3h6"/>'),
  update:svg('<path d="M18 8a6 6 0 0 0-12 0v6l-2 3h16l-2-3V8Zm-8 12h4"/>'),
  settings:svg('<circle cx="12" cy="12" r="3"/><path d="m10 3-1 3-3 1-3 1v3l2 2v2l-1 3 3 2 3-1 2 2 3-1 1-3 3-1 2-1v-3l-2-2V8l1-3-3-2-3 1-2-1Z"/>'),
