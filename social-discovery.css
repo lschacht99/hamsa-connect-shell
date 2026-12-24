@@ -965,3 +965,28 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #join .cc-schedule-dialog input,#join .cc-schedule-dialog select{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
 #join .cc-schedule-dialog [data-schedule-part][hidden]{display:none!important}
 #join .cc-schedule-note{display:block;color:#627d8b;font-size:11px;margin:8px 0}
+
+/* Flat, consistent country and city directory. My circles are grouped by country. */
+#content .cc-circle-directory-refined{min-width:0;padding-top:0}
+#content .cc-circle-directory-refined>h1{font-family:inherit!important;font-size:26px!important;line-height:1.2;font-weight:700;margin:9px 0 12px!important}
+#content .cc-circle-directory-refined .cc-directory-search{display:flex!important;align-items:center;gap:8px;min-width:0;min-height:40px;box-sizing:border-box;background:#f4f7f9;border:1px solid #e0e8ee;border-radius:9px;padding:0 11px;margin:0 0 15px!important;color:#5b7e92}
+#content .cc-directory-search svg{width:18px;height:18px;flex:none}
+#content .cc-directory-search input{font-size:16px!important;min-width:0;width:100%;min-height:38px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important}
+#content .cc-circle-directory-refined .cc-followed-list,#content .cc-circle-directory-refined .cc-directory-results{margin:0 0 16px;padding:0;border:0;background:transparent}
+#content .cc-circle-directory-refined h2{font-family:inherit!important;font-size:13px!important;font-weight:700;color:#597888;line-height:1.3;margin:0 0 4px!important}
+#content .cc-circle-directory-refined .cc-directory-list{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important;display:block}
+#content .cc-circle-directory-refined .cc-country-compact{display:flex!important;align-items:center;gap:9px;min-width:0;min-height:52px;background:transparent!important;border:0!important;border-bottom:1px solid #eaf0f3!important;border-radius:0!important;box-shadow:none!important;padding:6px 0!important;margin:0!important;color:#28495f;text-decoration:none}
+#content .cc-country-compact .cc-country-flag{font-size:20px!important;width:27px!important;height:27px!important;display:grid;place-items:center;flex:none;background:transparent!important;border:0!important;padding:0}
+#content .cc-country-compact>div{flex:1;min-width:0}
+#content .cc-country-compact strong{font-size:14px!important;line-height:1.25;display:block;font-weight:650}
+#content .cc-country-compact small,#content .cc-directory-area-row>a small{font:400 11px/1.3 inherit!important;font-family:inherit!important;font-size:11px!important;letter-spacing:normal!important;text-transform:none!important;color:#708695!important;display:block}
+#content .cc-country-compact .cc-country-joined{flex:none;color:#427b66!important;font-weight:600!important}
+#content .cc-country-chevron{font-size:18px;color:#7893a2;flex:none}
+#content .cc-followed-country{border-bottom:1px solid #e0e9ee;margin-bottom:4px}
+#content .cc-followed-country .cc-country-compact{border-bottom:0!important}
+#content .cc-followed-cities{margin:0 0 4px 36px;border-left:1px solid #e1e8ec;padding-left:9px}
+#content .cc-circle-directory-refined .cc-directory-area-row{min-height:42px;margin:0;padding:0;border:0!important;border-bottom:1px solid #edf1f4!important}
+#content .cc-circle-directory-refined .cc-directory-area-row:last-child{border-bottom:0!important}
+#content .cc-directory-area-row>a strong{font-size:14px!important;line-height:1.3}
+#content .cc-followed-cities .cc-directory-area-row>a strong{font-weight:550}
+#content .cc-circle-directory-refined .cc-area-follow-menu summary,#content .cc-circle-directory-refined .cc-area-follow{font-size:12px!important}
