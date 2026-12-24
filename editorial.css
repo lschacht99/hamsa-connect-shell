@@ -885,3 +885,16 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .food-guide .food-filter-panel .food-filter label{display:grid;gap:4px;min-width:0;font-size:12px;color:#597788}
 .food-guide .food-filter-map-actions{display:flex;gap:6px;align-items:flex-start}
 .food-guide .food-filter-map-actions .food-anchor-picker{flex:1 1 0;min-width:0}
+
+/* Size the app's editorial shelves to its actual content column, not the desktop viewport. */
+.hn-app #content #exploreJourneys .g-editorial-card{flex:0 0 min(84%,352px);max-width:352px}
+#content #exploreJourneys .g-itinerary-track{align-items:stretch;scrollbar-width:none;padding-bottom:2px}
+#content #exploreJourneys .g-itinerary-track::-webkit-scrollbar{display:none}
+#content #exploreJourneys .g-editorial-card>a{display:flex;flex-direction:column;height:100%;min-width:0}
+#content #exploreJourneys .g-editorial-card>a>div:not(.g-photo-fallback){display:flex;flex-direction:column;flex:1;min-width:0}
+#content #exploreJourneys .g-editorial-card .reader-author-small{margin-top:auto;padding-top:4px}
+#content #exploreJourneys .g-editorial-card .g-photo-fallback{height:auto;min-height:0;aspect-ratio:1.65;box-sizing:border-box;border-radius:13px;overflow:hidden;padding:12px;font-size:16px;overflow-wrap:anywhere}
+.hn-app #content .explore-country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#content .explore-country-tile{max-width:100%;overflow:hidden}
+#content .explore-country-tile img,#content .explore-country-tile .g-photo-fallback{box-sizing:border-box;min-height:0;max-width:100%;height:auto}
+#content .explore-country-tile .g-photo-fallback{padding:0;font-size:0;letter-spacing:0}
