@@ -70,7 +70,7 @@ console.log('Shared story readiness, verified public coordinates, personal photo
 
 }
 
-const {travelerSocialUrl,publicTravelerProfile}=await import('./state.js');
+const {travelerSocialUrl}=await import('./state.js');
 assert.equal(travelerSocialUrl('@exampleTraveler','instagram'),'https://www.instagram.com/exampleTraveler/');assert.equal(travelerSocialUrl('https://instagram.com.evil.test/example','instagram'),'');assert.equal(travelerSocialUrl('javascript:alert(1)','instagram'),'');assert.equal(travelerSocialUrl('https://www.instagram.com/p/abc','instagram'),'');
 assert.equal(publicTravelerProfile({showOnStories:true,name:'Test',instagram:'@exampleTraveler',showSocials:false}).instagram,undefined);assert.equal(publicTravelerProfile({showOnStories:true,name:'Test',instagram:'@exampleTraveler',showSocials:true}).instagram,'https://www.instagram.com/exampleTraveler/');
 assert.equal(publicTravelerProfile({showOnStories:false,name:'Test',instagram:'@exampleTraveler',showSocials:true}),null);
