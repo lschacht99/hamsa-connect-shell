@@ -373,3 +373,17 @@
 #join .cc-thread-person .cc-profile-link:not(:focus-visible){outline:0}
 #join .cc-thread-person .cc-profile-link:focus-visible{outline:2px solid #6a9ac0;border-radius:50%;outline-offset:2px}
 #join .cc-request-thread .cc-dialog-head:focus{outline:none}
+
+/* Trust badges communicate the verified fact, not an implied safety guarantee. */
+#join .cc-profile-trust{margin:12px 0;border-top:1px solid #e0e9ef;border-bottom:1px solid #e0e9ef;padding:9px 0}
+#join .cc-profile-trust h3{font-size:14px;margin:0 0 6px;text-transform:none;letter-spacing:normal;color:#244c68}
+#join .cc-trust-badges{display:grid;gap:1px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#join .cc-trust-badge{display:flex;align-items:flex-start;gap:7px;padding:6px 0;min-width:0}
+#join .cc-trust-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;color:#2f6687;background:#ecf4f9}
+#join .cc-trust-hamsa .cc-trust-icon{color:#326c5b;background:#e9f4ed}#join .cc-trust-host .cc-trust-icon{color:#8b682c;background:#f8f1df}
+#join .cc-trust-icon svg{width:16px;height:16px}#join .cc-trust-badge strong,#join .cc-trust-badge small{display:block;text-transform:none;letter-spacing:normal;line-height:1.25}
+#join .cc-trust-badge strong{font-size:12px;font-weight:700;color:#264e68}#join .cc-trust-badge small{font-size:11px;margin-top:2px;color:#647d8f}
+#join .cc-trust-explainer summary{color:#426b85;font-size:11px;cursor:pointer;padding:5px 0}#join .cc-trust-explainer p{font-size:12px;color:#617a8b;margin:4px 0}
+#join .cc-trust-demo,#join .cc-trust-empty{font-size:11px;color:#718595;letter-spacing:normal;text-transform:none}
+#content .profile-trust-summary{padding:8px 0;display:grid;gap:3px;color:#31566f;font-size:13px}#content .profile-trust-summary small{font-size:11px;color:#6a8090;font-weight:400}
+@media(max-width:340px){#join .cc-trust-badges{grid-template-columns:minmax(0,1fr)}}
