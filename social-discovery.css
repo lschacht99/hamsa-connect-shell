@@ -225,3 +225,35 @@
 #content .destination-map-locations:not([open]) .map-stop-list{display:none}
 
 #content .map-panel:has(.destination-map-close){position:relative}
+
+/* A country has a single title and compact bookmark. Trip management belongs to My Trips. */
+#content .destination-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#content .destination-title-row h1{margin:3px 0;min-width:0}
+#content .destination-title-row .reader-bookmark{width:42px;height:42px;min-width:42px;min-height:42px;display:grid;place-items:center;padding:9px;border:0!important;background:transparent!important;box-shadow:none!important}
+#content .destination-title-row .reader-bookmark svg{width:24px;height:24px}
+#content .guide-my-trip{font-size:13px;display:inline-block;padding:6px 0;color:#315e7a;text-decoration:none}
+#content .guide-section-notes{border:0;margin:2px 0 7px;padding:0;min-width:0}
+#content .guide-section-notes summary{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 0;font-size:12px;font-weight:550;color:#58788e;cursor:pointer;list-style:none}
+#content .guide-section-notes summary::-webkit-details-marker{display:none}
+#content .guide-section-notes summary svg{width:16px;height:16px}
+#content .guide-section-notes summary::after{content:'+';font-size:15px;font-weight:400;margin-left:5px}
+#content .guide-section-notes[open] summary::after{content:'−'}
+#content .guide-notes-body{border-left:2px solid #e0e9ef;padding:4px 10px;margin:2px 0 9px;min-width:0}
+#content .guide-note-empty,#content .guide-note-meta small{font-size:11px;color:#688191;letter-spacing:normal;text-transform:none}
+#content .guide-note-row{display:flex;justify-content:space-between;align-items:start;gap:5px;padding:8px 0;border-bottom:1px solid #e6edf1;min-width:0}
+#content .guide-note-row>div{flex:1;min-width:0}
+#content .guide-note-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#content .guide-note-meta strong{font-size:12px;color:#244e6c}
+#content .guide-note-row p{font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0;color:#3a596d}
+#content .guide-note-row .reader-icon{display:grid;place-items:center;width:30px;height:30px;min-height:30px;min-width:30px;border:0;background:transparent;padding:5px;color:#617a8d}
+#content .guide-note-row .reader-icon svg{width:17px;height:17px}
+#content .guide-note-compose{padding:5px 0}
+#content .guide-note-label{display:block;font-size:12px;font-weight:550;color:#3c6179}
+#content .guide-note-label textarea{width:100%;font:13px/1.4 system-ui, sans-serif;min-height:62px;resize:vertical;margin-top:5px;padding:8px;border:1px solid #dbe5ec;border-radius:8px}
+#content .guide-note-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#content .guide-note-footer small{font-size:10px;color:#688191;letter-spacing:normal;text-transform:none}
+#content .guide-note-send{display:grid;place-items:center;min-width:36px;width:36px;height:36px;min-height:36px; padding:7px;border:0;background:transparent;color:#244e6c}
+#content .guide-note-send svg{width:21px;height:21px}
+#content .guide-note-access{border:0;background:transparent;padding:3px 0;font-size:12px;color:#315e7a;min-height:30px}
+#content .guide-traveler-reports{margin:6px 0}
+#content .researched-jewish-row .guide-resource-actions{margin:4px 0 0}
