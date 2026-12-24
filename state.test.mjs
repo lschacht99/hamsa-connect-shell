@@ -52,6 +52,7 @@ console.log('Optional published title is separate from private plan name; destin
 
 let limited=updateTravelerProfile({...blank(),member:true},'travelStyle','A, B, C');assert.equal(limited.profile.travelStyle,'A, B, C');assert.equal(updateTravelerProfile(limited,'travelStyle','A, B, C, D').profile.travelStyle,'A, B, C');assert.equal(updateTravelerProfile(limited,'travelStyle','A, D').profile.travelStyle,'A, D');limited=updateTravelerProfile(limited,'interests','A, B, C, D, E');assert.equal(updateTravelerProfile(limited,'interests','A, B, C, D, E, F').profile.interests,'A, B, C, D, E');const legacy={...limited,profile:{...limited.profile,travelStyle:'A, B, C, D, E'}};assert.equal(updateTravelerProfile(legacy,'travelStyle','A, B, C, D').profile.travelStyle,'A, B, C, D');console.log('Profile tag limits and removal of legacy selections passed');
 
+{
 const {storyReadiness,rankSharedTrips,finish:finishStory,request:requestStory}=await import('./state.js');
 const emptyStory={id:'blank',title:'New',country:'Japan',days:{'2027-06-01':[]}};
 assert.match(storyReadiness(emptyStory),/activity/);
@@ -66,3 +67,5 @@ assert.equal(pub.intro,'Loved the quiet streets.');assert.equal(pubRows[0].lat,3
 const other={id:'other',title:'Other',days:{'2000-01-01':[{name:'Park'}]}};assert.equal(rankSharedTrips([pub,other],['other'])[0].id,'other');assert.equal(rankSharedTrips([other,pub],[])[0].id,pub.id);
 let copied=finishStory(requestStory({...blank(),member:true},'copy',pub.id),[pub],()=> 'copy');assert.equal(copied.trips[0].days['2000-01-01'][0].storyPhotos,undefined);assert.equal(copied.trips[0].days['2000-01-01'][0].storyText,undefined);assert.equal(copied.trips[0].days['2000-01-01'][0].catalogRef,'source|a');
 console.log('Shared story readiness, verified public coordinates, personal photo privacy, helpful ranking and independent reuse passed');
+
+}
