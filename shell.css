@@ -716,3 +716,19 @@
 .hn-app #hub-itineraries #guideRoot .g-editorial-card:only-child{flex-basis:min(100%,360px);max-width:min(100%,360px)}
 .hn-web #hub-itineraries #guideRoot .g-itinerary-track{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:930px}
 .hn-web #hub-itineraries #guideRoot .g-editorial-card:only-child{max-width:360px}
+
+/* A concise, full-width, always moderated tip composer. */
+#content .guide-tips-compact .guide-notes-body{border:0!important;padding:0!important;margin:4px 0 0!important}
+#content .guide-tip-compose{min-width:0;max-width:100%;margin:4px 0 0}
+#content .guide-tip-compose .guide-tip-input{display:flex;align-items:flex-end;gap:3px;border:1px solid #d7e3ea;border-radius:14px;padding:4px 5px 4px 9px;background:#fff}
+#content .guide-tip-compose .guide-tip-input textarea{display:block;flex:1 1 0;width:0;min-width:0;max-width:none;min-height:48px;max-height:160px;resize:vertical;border:0!important;background:transparent!important;box-shadow:none!important;outline-offset:-1px;font-size:16px;line-height:1.35;padding:6px 0!important;margin:0!important;border-radius:0!important}
+#content .guide-tip-compose .guide-note-send,#content .guide-tip-compose .guide-note-footer>.reader-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-height:36px;padding:0!important;border:0!important;border-radius:6px!important;box-shadow:none!important;background:transparent!important;color:#244b66}
+#content .guide-tip-compose .guide-note-send svg,#content .guide-tip-compose .guide-note-footer>.reader-icon svg{width:20px;height:20px}
+#content .guide-tip-compose .guide-note-send:disabled{opacity:.38;cursor:default}
+#content .guide-tip-compose .guide-note-footer{display:flex;align-items:center;justify-content:space-between;margin:0;gap:8px}
+#content .guide-tip-compose .guide-note-footer small{font-size:10px;line-height:1.35;color:#617a89;font-weight:400}
+#content .food-row-tips{grid-column:2/-1;min-width:0}
+#content .food-row-tips .guide-tips-compact{margin:0!important}
+#content .food-guide-header{position:static;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 0 8px;background:none;border-bottom:1px solid #e0e9ef;min-width:0}
+#content .food-guide-header h1{min-width:0;font-size:clamp(30px,5vw,40px)}
+#content .food-guide-header p{flex:none;font-size:13px;margin:0}
