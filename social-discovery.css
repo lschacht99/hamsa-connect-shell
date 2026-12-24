@@ -953,3 +953,15 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .cc-directory-area-row>a{padding:6px 0}
 #content .cc-followed-more{margin:4px 0;border:0;background:transparent;padding:0}
 #content .cc-followed-more>summary{font-size:12px;color:#53778b;cursor:pointer;padding:7px 0}
+
+#content .cc-plan-meta .cc-schedule-meta{display:inline-flex;align-items:center;gap:5px}
+#content .cc-schedule-edit{display:inline-grid;place-items:center;min-width:30px;width:30px;height:30px;min-height:30px;padding:4px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#52788d}
+#content .cc-schedule-edit svg{width:15px;height:15px}
+#join .cc-schedule-modes{display:flex;gap:3px;padding:3px;background:#edf3f6;border-radius:9px;margin:8px 0 14px}
+#join .cc-schedule-modes button{flex:1;min-width:0;min-height:38px;border:0!important;border-radius:7px;box-shadow:none;background:transparent;color:#47677a;font-size:13px}
+#join .cc-schedule-modes button[aria-pressed=true]{background:#fff;color:#244e6b;font-weight:650}
+#join .cc-schedule-dialog .cc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#join .cc-schedule-dialog label{min-width:0}
+#join .cc-schedule-dialog input,#join .cc-schedule-dialog select{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
+#join .cc-schedule-dialog [data-schedule-part][hidden]{display:none!important}
+#join .cc-schedule-note{display:block;color:#627d8b;font-size:11px;margin:8px 0}
