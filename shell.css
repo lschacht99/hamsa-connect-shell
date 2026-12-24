@@ -748,3 +748,25 @@
 #content .cc-archived-chats{padding:7px 0;margin-top:10px}
 #content .cc-archived-chats>summary{font-size:14px;line-height:1.4;color:#597788;font-weight:600;padding:8px 0;cursor:pointer}
 #content .cc-archived-chats .v29-person-row{margin-top:3px}
+
+/* Optional personal photographs: compact, not a social feed. */
+.profile-gallery,.profile-gallery-editor{margin:16px 0;min-width:0}
+.profile-gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;color:#28495f}
+.profile-gallery-heading strong{font-size:14px;font-weight:650}
+.profile-gallery-heading small,.profile-gallery-editor>small{font-size:11px;color:#657d8a;line-height:1.4;margin:0}
+.profile-gallery-grid,.profile-gallery-edit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;margin:8px 0}
+.profile-gallery-grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+.profile-gallery-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-gallery-grid figure{min-width:0;overflow:hidden;margin:0;border-radius:9px;aspect-ratio:4/5;background:#eaf0f3}
+.profile-gallery-grid[data-count="1"] figure{aspect-ratio:16/9;max-height:225px}
+.profile-gallery-grid[data-count="2"] figure{aspect-ratio:4/3}
+.profile-gallery-grid img,.profile-gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.profile-gallery-thumb,.profile-gallery-add{position:relative;min-width:0;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#eef3f6}
+.profile-gallery-edit-grid .profile-gallery-add{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:1px dashed #abc0cc;background:transparent;margin:0!important;padding:0!important;cursor:pointer}
+.profile-gallery-add span{font-size:25px;line-height:1;color:#527b93}.profile-gallery-add small{font-size:10px;margin:0;color:#527b93}
+.profile-gallery-add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.profile-gallery-thumb .profile-photo-x{position:absolute;top:3px;right:3px;display:grid;place-items:center;border:0!important;background:#fff!important;color:#304d60;box-shadow:0 1px 5px #0002;border-radius:50%;width:25px;height:25px;min-height:0!important;padding:0!important;font-size:20px}
+.profile-gallery-sources{margin:0!important;padding:0!important;border:0!important;font-size:10px;color:#78909c}
+.profile-gallery-sources summary{font-size:10px!important;color:#78909c;padding:0!important;cursor:pointer}
+.profile-gallery-sources small{display:block;font-size:10px;margin:4px 0;line-height:1.4}
+.profile-gallery-editor .profile-optin{font-size:12px!important;line-height:1.35}
