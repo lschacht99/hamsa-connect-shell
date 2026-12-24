@@ -708,3 +708,52 @@ html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit
 #content .discovery-company{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0 0;margin:5px 0 0;text-align:left;min-height:36px;border:0;background:transparent;box-shadow:none;color:#315d78;font-size:12px;font-weight:650;border-top:1px solid #e1e8ec}
 .discover-company-avatars{display:flex;align-items:center;min-width:0}.discover-company-avatars .cc-avatar{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#3d6e88;background:#e6f1f7}.discover-company-avatars .cc-avatar+.cc-avatar{margin-left:-6px;border:1.5px solid white}
 #content .discovery-company>span:nth-child(2){flex:1;min-width:0}.discovery-company small{font-size:10px;display:block;text-transform:none;letter-spacing:normal;color:#728797;font-weight:400}
+
+/* Flexible buddy discovery: compact criteria, human cards, no dating-style browsing. */
+#content .flex-travel-page{max-width:620px;margin:0 auto;padding-bottom:16px;color:#244861}
+#content .flex-travel-page h1{font-size:27px;margin:8px 0 5px;line-height:1.15}
+.flex-intro{margin:3px 0 13px;color:#617a8a;font-size:13px;line-height:1.45}
+#content .flex-filter-bar{display:flex;width:100%;align-items:center;gap:8px;justify-content:space-between;border:1px solid #dce7ee;background:#f7fafc;box-shadow:none;border-radius:10px;padding:8px 10px;min-height:44px;color:#315e79;font-size:13px;text-align:left}
+.flex-filter-bar span{display:flex;align-items:center;gap:4px;min-width:0;flex:1}.flex-filter-bar svg{width:18px;height:18px;flex:none}
+.flex-intention-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px;border-bottom:1px solid #e3ecf1;padding:3px 0 8px}.flex-intention-line>span{flex:1;min-width:0;font-size:12px}.flex-intention-line small{display:block;font-size:11px;letter-spacing:normal;text-transform:none;color:#718695}
+#content .flex-intention-line button{background:transparent;border:0;box-shadow:none;color:#346583;padding:3px 2px;font-size:12px;min-height:35px}
+#content .flex-share-intention{display:flex;align-items:center;gap:8px;width:100%!important;text-align:left}.flex-share-intention span:nth-child(2){flex:1}.flex-share-intention svg{width:20px;height:20px;flex:none}
+.flex-results-heading{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+#content .flex-results-heading h2,#content .flex-incoming h2{font-size:15px;margin:7px 0 5px;line-height:1.2}.flex-results-heading small{font-size:10px;text-transform:none;letter-spacing:normal;color:#72899a}
+.flex-person-row{border-bottom:1px solid #e1ebf0;padding:10px 0;min-width:0;background:#fff}
+#content .flex-person-head{display:flex;align-items:center;gap:9px;text-align:left;width:100%;border:0;background:none;box-shadow:none;padding:0;color:#23465e;min-height:43px}
+.flex-person-head .cc-avatar,.flex-incoming-row .cc-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%}
+.flex-person-head>span:nth-child(2){flex:1;min-width:0}.flex-person-head strong,.flex-person-head small{display:block;line-height:1.35;letter-spacing:normal;text-transform:none}.flex-person-head strong{font-size:14px;font-weight:700}.flex-person-head small{font-size:11px;color:#648094}.flex-person-head>span:last-child{font-size:20px;color:#7993a5}
+.flex-person-row>p{font-size:13px;line-height:1.45;color:#3c5b72;margin:7px 0 4px;padding-left:51px}
+.flex-person-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-left:51px;min-height:32px;color:#698395;font-size:11px}.flex-person-bottom small{font-size:11px;letter-spacing:normal;text-transform:none}
+#content .flex-person-bottom button{min-height:32px;padding:5px 10px;border:1px solid #d3e3ec;border-radius:7px;background:#f5fafc;box-shadow:none;color:#315d79;font-size:12px;font-weight:650}
+.flex-review-as{margin-top:15px}.flex-review-as summary{font-size:11px;color:#708899}.flex-review-as>div{display:flex;overflow-x:auto;gap:5px}#content .flex-review-as button{border:0;background:transparent;box-shadow:none;padding:5px 7px;font-size:11px;min-height:32px;color:#4e7289}#content .flex-review-as button[aria-pressed=true]{background:#e4eff6;border-radius:6px;color:#285572}
+.flex-incoming-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e2ebef}.flex-incoming-row>div{flex:1;min-width:0}.flex-incoming-row strong,.flex-incoming-row small{display:block;font-size:12px;line-height:1.2;text-transform:none;letter-spacing:normal}.flex-incoming-row small{font-size:11px;color:#708a9a}
+#content .flex-incoming-row button{min-height:34px;padding:5px 8px;font-size:11px}
+#join .flex-edit-sheet h2{font-size:21px;margin:0}#join .flex-edit-sheet label{display:block;font-size:13px;margin:9px 0}#join .flex-edit-sheet .filters label{min-width:0}
+#join .flex-edit-sheet [hidden]{display:none!important}#join .flex-edit-sheet select,#join .flex-edit-sheet input,#join .flex-edit-sheet textarea{font-size:16px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#join .flex-optional{border:0;border-top:1px solid #e0e9ef;padding:8px 0;margin:8px 0}#join .flex-optional summary{font-size:13px;color:#426c85}
+#join .flex-form-submit{width:100%;min-height:42px;margin-top:10px}
+#join #flexFormError{font-size:12px;color:#9b4545;display:block;text-transform:none}
+#content .profile-travel-preferences{margin:10px 0;border:0;border-top:1px solid #e1eaf0;padding:9px 0}#content .profile-travel-preferences summary{font-size:14px;color:#315c76}
+.profile-pref-grid{display:grid;gap:5px;margin:7px 0}#content .profile-pref-grid label{font-size:12px;margin:0}#content .profile-pref-grid select{font-size:16px;width:100%;min-height:38px}
+#join .trip-invite-sheet .share-role-choice button[aria-pressed=true]{background:#e1eef7!important;color:#234f70!important;border-color:#5f8caf!important;font-weight:700}
+#join .trip-invite-sheet .share-role-choice button[aria-pressed=true]::after{content:"✓";margin-left:6px;font-size:12px}
+#join .invite-submit:disabled{opacity:.43;cursor:not-allowed}
+#join .trip-invite-sheet .reader-icon{border:0!important;background:transparent!important;box-shadow:none!important}
+#join .trip-delete-row{width:100%;text-align:left;min-height:44px;padding:9px 0;border:0;background:transparent;color:#a34d4d;font-size:13px;box-shadow:none}
+#join .trip-delete-confirm{min-height:42px;padding:9px 15px;border:0;border-radius:7px;background:#a34d4d;color:white;font-weight:650}
+#join .trip-delete-dialog p{font-size:14px;line-height:1.5}
+#content .activity-plan-date,#join .activity-plan-date{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;color:#315873}
+#content .activity-plan-date strong,#join .activity-plan-date strong{font-size:13px;font-weight:650}
+.plan-date-match{font-size:10px;color:#38694c;background:#e8f3ea;padding:2px 5px;border-radius:4px}
+#content .activity-more-plans,#content .activity-more-dates,#join .activity-more-plans,#join .activity-more-dates{margin:5px 0;border:0;background:none;padding:3px 0}
+#content .activity-more-plans summary,#content .activity-more-dates summary,#join .activity-more-plans summary,#join .activity-more-dates summary{font-size:12px;color:#42728e;cursor:pointer}
+#content .journal-inline-tools{display:flex;align-items:center;gap:0;flex:none;align-self:center;white-space:nowrap}
+#content .journal-day-tools{display:flex;align-items:center;gap:0;min-width:0}
+#content .journal-inline-tools button{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:6px!important;box-shadow:none!important;border:0!important;background:transparent!important;border-radius:5px;color:#325c79}
+#content .journal-inline-tools svg{width:22px;height:22px}
+#content .journal-inline-tools .journal-bed-add{position:relative;display:grid;place-items:center}
+#content .journal-bed-add b{position:absolute;right:-4px;top:-7px;font-size:12px;line-height:1;color:#315c79}
+#content .journal-layout-photos .journal-inline-tools{align-self:center;flex:0 0 auto}
+#content .journal-layout-compact .journal-day-tools .journal-inline-tools button{width:34px!important;min-width:34px!important}
