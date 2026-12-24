@@ -841,3 +841,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .story-personal-album{margin:12px 0 10px}
 #guideRoot .story-personal-album figure{margin:0;border:0;box-shadow:none}
 #guideRoot .story-personal-album img{border-radius:10px}
+
+#content #exploreJourneys .explore-title{margin:6px 0 14px}
+#content #exploreJourneys .explore-title h1{font-size:clamp(30px,8vw,42px);line-height:1.06;max-width:430px}
+#content #exploreJourneys .explore-filter-panel>summary{top:12px}
