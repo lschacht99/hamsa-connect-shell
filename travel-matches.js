@@ -1,6 +1,6 @@
 // Local review of mutually opted-in travel overlap. The same social projection and request logic is used for real planner data.
 import {socialState,mutualOverlap,travelMatchLink} from './social-discovery.js?v=20261223-travelmatches1';
-export const matchDemoPeople={local:'Leah',rachel:'Rachel S.',noa:'Noa B.',maya:'Maya K.',eli:'Eli R.',dan:'Daniel L.'};
+export const matchDemoPeople={local:'Leah',rachel:'Rachel S.',noa:'Noa B.',maya:'Maya Kaplan',eli:'Eli R.',dan:'Daniel Levin'};
 const dayRange=(start,end)=>{const fmt=v=>new Date(v+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});return fmt(start)+(end===start?'':' – '+fmt(end));};
 export function demoMatchSession(state,actor='local'){
  const make=(owner,start,end,identity,audience='all',opt=true)=>({id:'example-window-'+owner,owner,country:'Japan',start,end,visible:false,matchOnly:true,matchDates:opt,matchAudience:audience,matchIdentity:identity,matchName:matchDemoPeople[owner],intentions:[],offers:[],legs:[]});
