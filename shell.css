@@ -623,3 +623,12 @@
 #content:focus{outline:none}
 .library-unsaved .library-row-main{opacity:.7}
 #status button{color:white;border:0;background:transparent;font-size:13px;min-height:30px;padding:3px 8px;font-weight:700;text-decoration:underline;pointer-events:auto}
+
+/* A single bookmark vocabulary: fill the glyph, not its surrounding control. */
+#guideRoot .story-reader .reader-bookmark,#guideRoot .story-reader .shell-reader-actions [data-action=like],#content .saved-library .reader-bookmark,#content .reader-bookmark,#join .reader-bookmark{background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:6px!important;color:#244e6c}
+#content .reader-bookmark[aria-pressed=true] svg,#join .reader-bookmark[aria-pressed=true] svg,#guideRoot .story-reader .shell-reader-actions [data-action=like][aria-pressed=true] svg{fill:currentColor!important}
+#content .reader-bookmark[aria-pressed=false] svg,#join .reader-bookmark[aria-pressed=false] svg{fill:none!important}
+#guideRoot .g-save,#guideRoot .g-save[aria-pressed=true]{border:0!important;background:rgba(255,255,255,.94)!important;border-radius:7px!important;box-shadow:none!important;color:#244e6c}
+#guideRoot .g-save[aria-pressed=true] svg{fill:currentColor}
+#guideRoot .g-save[aria-pressed=false] svg{fill:none}
+#content .activity-actions .activity-save,#join .activity-actions .activity-save{border:0;background:transparent;border-radius:6px}
