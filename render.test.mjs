@@ -11,3 +11,5 @@ const fixtureExplore=run('#explore',false);if(!fixtureExplore.includes('explore-
 
 const finderNow=run('#pesach',false);if(finderNow.includes('data-pesach-quick')||finderNow.includes('data-pesach="adults"')||finderNow.includes('data-pesach="currency"')||!finderNow.includes('pp-simple-results'))throw Error('Finder must show real published rates without party estimate controls.');
 const samuiNow=run('#pesach/independent-samui',false);if(!samuiNow.includes('https://wa.me/66800095052')||samuiNow.includes('tel:+66800095052')||samuiNow.includes('Both Seders and early holiday meals were listed'))throw Error('Samui Chabad card needs direct WhatsApp and no previous generic Seder text.');
+
+const timedSriLanka=run('#read/sri-lanka-coast-highlands',false);if(!timedSriLanka.includes('8:00 AM')||timedSriLanka.includes('Shavuot / rest at your base')||timedSriLanka.includes('Shabbos in Weligama'))throw Error('Editorial reader must show supplied times and avoid hardcoded holiday titles.');
