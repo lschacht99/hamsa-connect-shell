@@ -690,3 +690,9 @@
 
 #content .planner-food-layer{margin:6px 0 4px}#content .planner-food-layer small{font-size:11px;line-height:1.2;color:#6b8797;max-width:120px}
 #content .map-stop-list [data-food-map-stop] svg{width:14px;height:14px;vertical-align:middle;color:#277b78}
+
+/* Matching map glyphs (nature, heritage, water, Jewish places and kosher food). */
+.hn-map-marker.category-map-marker{border:2px solid #fff!important;border-radius:50%!important;display:grid;place-items:center;box-shadow:0 1px 6px #20374f44}
+.hn-map-marker.category-map-marker .category-map-glyph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%}
+.hn-map-marker.category-map-marker svg,.category-map-glyph svg{display:block;flex:none;margin:auto;width:16px;height:16px}
+.hn-map-marker.map-category-food{z-index:4}.hn-map-marker.map-category-food svg{width:16px;height:16px}
