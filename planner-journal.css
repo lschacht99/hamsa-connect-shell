@@ -585,3 +585,15 @@
 .destination-days-list button strong{font-size:13px;display:block}.destination-days-list button small{font-size:11px;color:#778a98}
 
 .journal-day-route-link{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;min-height:36px;margin:0 0 4px;padding:3px 4px;border:0;background:transparent;color:#275b7d;font-size:13px;font-weight:650;white-space:nowrap}.journal-day-route-link .tab-symbol{width:17px;height:17px;flex:none}
+
+/* Holiday pills belong alongside the city, without another vertical row. */
+#content .journal-workspace .journal-day-toggle{display:flex!important;align-items:center;gap:4px;grid-template-columns:none;min-width:0}
+#content .journal-workspace .journal-day-label{flex:1 1 0;min-width:0;overflow:hidden}
+#content .journal-workspace .journal-day-city{display:flex;align-items:center;min-width:0;width:100%;gap:4px;white-space:nowrap}
+#content .journal-workspace .journal-day-city>strong{flex:1 1 0;min-width:0;width:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#content .hn-connect-workspace .trip-journal .journal-day-city .journal-badge-slot{display:inline-flex;flex:0 0 auto;max-width:none;min-width:0;gap:2px;white-space:nowrap}
+#content .hn-connect-workspace .trip-journal .journal-day-city .journal-holiday{font:650 9px/1.15 system-ui;flex:0 0 auto;max-width:none;white-space:nowrap;padding:3px 4px;margin:0;border-radius:10px}
+#content .hn-connect-workspace .trip-journal .journal-day-city .journal-holiday-pesach{background:#e7f1e1;color:#3c6644;border:0}
+#content .journal-workspace .journal-day-toggle>.journal-count{flex:none;white-space:nowrap}
+#content .journal-workspace .journal-day-toggle>svg{flex:none}
+@media(max-width:400px){#content .journal-workspace .journal-day-toggle:has(.journal-holiday+.journal-holiday)>.journal-count{display:none}}
