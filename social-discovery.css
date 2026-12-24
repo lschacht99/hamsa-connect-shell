@@ -1160,3 +1160,23 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #content .discovery-simple .discovery-tools :is(.discovery-icon,.discovery-filter>summary) svg{width:22px;height:22px;display:block}
 #content .discovery-simple .discovery-tools .discovery-filter[open]>summary,#content .discovery-simple .discovery-tools .discovery-icon[aria-pressed=true]{color:#12658b!important}
 #content .discovery-simple .discovery-count{min-width:21px;padding:0 3px;box-sizing:border-box;width:auto;line-height:16px;border-radius:12px;font-size:10px}
+
+/* Traveler profile portfolio: human introduction, compact trust, browsable trips. */
+#content .demo-public-profile .profile-back{margin:0 0 4px}
+#content .demo-public-profile .profile-story-layout,#join .profile-story-layout{display:grid;gap:8px;min-width:0}
+#content .demo-public-profile .profile-story-layout .cc-applicant-person,#join .profile-story-layout .cc-applicant-person{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:14px;padding:12px 0 6px}
+#content .demo-public-profile .profile-story-layout .cc-applicant-person .cc-avatar,#join .profile-story-layout .cc-applicant-person .cc-avatar{width:76px;height:76px;flex:0 0 76px}
+.profile-person-copy{min-width:0;flex:1}.profile-person-copy h2{font-family:Georgia,serif!important;font-size:25px!important;line-height:1.1;margin:0 0 3px!important}.profile-person-copy p{font:400 13px/1.45 system-ui;margin:4px 0;color:#526b7e}
+.profile-story-layout .cc-dialog-head>small{font-size:11px;color:#688092;text-transform:none;letter-spacing:normal}
+.profile-story-layout .profile-interest-block h3,.profile-story-layout .profile-visited h3{font:650 13px/1.2 system-ui;margin:0 0 5px;color:#264e69}
+.profile-story-layout .profile-visited .cc-profile-tags span{background:#f1f6f1;color:#446a59}
+#content .demo-public-profile .profile-story-layout .cc-profile-trust,#join .profile-story-layout .cc-profile-trust{margin:4px 0;padding:7px 0;border:0}
+#content .demo-public-profile .profile-story-layout .cc-trust-badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+#content .demo-public-profile .profile-story-layout .cc-trust-badge{padding:3px 0}
+#content .demo-public-profile .profile-story-layout .cc-trust-badge small{font-size:10px}
+.profile-journey-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px 0 8px;min-width:0}
+.profile-journey-rail::-webkit-scrollbar{display:none}
+#content .profile-journey-rail .profile-journey-tile,#join .profile-journey-rail .profile-journey-tile{display:flex;flex:0 0 min(73%,220px);flex-direction:column;align-items:stretch;justify-content:flex-start;border:0!important;box-shadow:none!important;background:transparent!important;min-width:0;gap:5px;padding:0;text-align:left;scroll-snap-align:start;border-radius:0;overflow:hidden}
+#content .profile-journey-rail .cc-profile-content-photo,#join .profile-journey-rail .cc-profile-content-photo{width:100%;height:auto;flex:none;aspect-ratio:1.75;border-radius:9px;overflow:hidden}
+#content .profile-journey-rail .profile-journey-tile>span:last-child,#join .profile-journey-rail .profile-journey-tile>span:last-child{flex:1;min-width:0;color:#264e69;font-size:13px;padding:0 1px}
+#content .profile-journey-rail .profile-journey-tile strong,#join .profile-journey-rail .profile-journey-tile strong{font:600 16px/1.2 Georgia,serif;white-space:normal;overflow-wrap:anywhere}

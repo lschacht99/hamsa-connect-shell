@@ -831,3 +831,13 @@ dialog.profile-photo-viewer::backdrop{background:#111c23eb}
 .saved-library .library-row-actions .reader-icon{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 .saved-library .library-row-actions .reader-icon[aria-pressed=true] svg{fill:currentColor;stroke:currentColor}
 @media(max-width:340px){.hn-app #header .mobile-header-action{width:36px;height:36px;min-height:36px}}
+
+/* A real profile photo gallery: visually-led, easy to tap and swipe. */
+.profile-gallery-grid[data-count="3"]{grid-template-columns:1.28fr 1fr;grid-template-rows:100px 100px;gap:4px;overflow:hidden;border-radius:13px}
+.profile-gallery-grid[data-count="3"] figure{height:100%;aspect-ratio:auto;border-radius:0}
+.profile-gallery-grid[data-count="3"] figure:first-child{grid-row:span 2}
+.profile-gallery-grid[data-count="2"]{gap:4px;border-radius:13px;overflow:hidden}
+.profile-gallery-grid[data-count="2"] figure{border-radius:0;aspect-ratio:4/3}
+.profile-gallery-grid[data-count="1"] figure{border-radius:13px;aspect-ratio:1.65}
+.traveler-card .traveler-heading{align-items:center;gap:12px}.traveler-card .traveler-avatar{width:64px;height:64px;flex:0 0 64px}
+.traveler-card .traveler-heading h3{font-family:Georgia,serif;font-size:25px;line-height:1.1;margin:0}

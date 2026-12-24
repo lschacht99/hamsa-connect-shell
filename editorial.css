@@ -923,3 +923,17 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .g-editorial-card>.reader-author strong{font-size:12px}
 #guideRoot .story-demo-disclosure summary{cursor:pointer;width:max-content;max-width:100%;font-size:10px;color:#61788b}
 #guideRoot .story-demo-disclosure p{margin:4px 0;font:400 11px/1.35 system-ui;color:#61788b}
+
+/* Personal albums: editorial contact sheet with tappable full-size photos. */
+#guideRoot .story-personal-album,#content .living-reader .story-personal-album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:hidden;border-radius:13px;scroll-snap-type:none;margin:10px 0 12px}
+#guideRoot .story-personal-album[data-count="1"],#content .living-reader .story-personal-album[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+#guideRoot .story-personal-album figure,#content .living-reader .story-personal-album figure{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:0}
+#guideRoot .story-personal-album[data-count="1"] figure{aspect-ratio:1.7}
+#guideRoot .story-personal-album[data-count="3"]{grid-template-columns:1.25fr 1fr;grid-template-rows:98px 98px}
+#guideRoot .story-personal-album[data-count="3"] figure{aspect-ratio:auto;height:100%}
+#guideRoot .story-personal-album[data-count="3"] figure:first-child{grid-row:span 2}
+#guideRoot .story-personal-album .profile-gallery-open,#content .living-reader .story-personal-album .profile-gallery-open{display:block;width:100%;height:100%;min-height:0!important;padding:0!important;overflow:hidden;border:0!important;box-shadow:none!important;background:transparent!important}
+#guideRoot .story-personal-album .profile-gallery-open img,#content .living-reader .story-personal-album .profile-gallery-open img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
+#guideRoot .story-reader .reader-identity>.story-demo-disclosure{margin:0 0 7px;padding:0}
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;outline-offset:2px;padding:0!important;color:#365b70!important;display:grid!important;place-items:center;min-width:42px!important;width:42px!important;height:42px!important}
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful[aria-pressed=true]{color:#297778!important}
