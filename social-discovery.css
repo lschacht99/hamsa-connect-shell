@@ -648,3 +648,22 @@
 #join .story-upload{border:0;border-radius:0;padding:0;margin:5px 0;box-shadow:none}
 #join .story-upload-pick{position:relative;display:inline-flex!important;align-items:center;gap:5px;padding:7px 0;color:#356c90;font-size:13px;cursor:pointer}
 #join .story-upload-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;margin:0}
+
+/* Universal sizing guard for native date/time controls, which have large intrinsic iOS widths. */
+html body input:is([type="date"],[type="time"],[type="datetime-local"],[type="month"]){display:block;box-sizing:border-box!important;min-width:0!important;min-inline-size:0!important;width:100%!important;inline-size:100%!important;max-width:100%!important;max-inline-size:100%!important;font-size:16px;overflow:hidden}
+html body label:has(>input:is([type="date"],[type="time"],[type="datetime-local"],[type="month"])){min-width:0!important;min-inline-size:0!important;max-width:100%;overflow:hidden}
+html body :is(.filters,.match-date-fields,.cc-date-range,.cc-poll-fields,.date-field-pair):has(input:is([type="date"],[type="time"],[type="datetime-local"])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0;width:100%;gap:10px;box-sizing:border-box}
+html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit-date-and-time-value{min-width:0;text-align:left}
+html body input:is([type="date"],[type="time"],[type="datetime-local"])::-webkit-datetime-edit{min-width:0;overflow:hidden;padding:0}
+@media(max-width:340px){html body :is(.filters,.match-date-fields,.cc-date-range,.cc-poll-fields,.date-field-pair):has(input:is([type="date"],[type="time"],[type="datetime-local"])){grid-template-columns:minmax(0,1fr)!important}}
+#join[open]:has(.stay-edit-sheet){max-height:min(80dvh,660px);padding:0;overflow:auto;overscroll-behavior:contain}
+#join .stay-edit-sheet{display:block;min-width:0;background:white}
+#join .stay-edit-sheet .day-note-content input,#join .stay-edit-sheet .day-note-content select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:16px}
+#join .stay-remove-link{border:0;background:transparent;box-shadow:none;padding:12px 0 4px;font-size:12px;color:#995b58;min-height:34px;text-decoration:none}
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){
+ html:has(#join[open]),body:has(#join[open]){overflow:hidden!important;overscroll-behavior:none}
+ .hn-app #join[open],#join[open]{position:fixed;left:0!important;right:0!important;bottom:var(--modal-keyboard-offset,0px)!important;top:auto!important;transform:none!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;max-height:calc(var(--modal-viewport-height,100dvh) - 8px)!important;border-radius:18px 18px 0 0;background:#fff;overscroll-behavior:contain}
+ html.keyboard-inset #join[open]::backdrop{background:#fff}
+}
+
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){.hn-app #join[open]:has(.cc-group-dialog),#join[open]:has(.cc-group-dialog){bottom:var(--modal-keyboard-offset,0px)!important;max-height:calc(var(--modal-viewport-height,100dvh) - 8px)!important}}
