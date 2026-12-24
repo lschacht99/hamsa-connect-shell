@@ -362,3 +362,8 @@
 #content .cc-roster-more summary{padding:8px 0;color:#325e7c;font-size:12px;font-weight:650}
 #content .cc-join-privacy{display:block;font-size:11px;color:#687f8d;letter-spacing:normal;text-transform:none;margin:4px 0}
 @media(max-width:340px){#content .cc-roster-list{grid-template-columns:minmax(0,1fr)}}
+
+#content .cc-group-link{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left}
+#content .cc-group-link svg{width:20px;height:20px;flex:none}#content .cc-group-link>span:nth-of-type(1){flex:1}#content .cc-group-link>small{font-size:11px;color:#668093;font-weight:400;text-transform:none}
+#content .cc-group-locked{display:flex;align-items:center;gap:9px;margin:8px 0;padding:8px 0;color:#607d90;border-top:1px solid #edf2f5}
+#content .cc-group-locked svg{width:18px;height:18px;flex:none}#content .cc-group-locked strong,#content .cc-group-locked small{display:block;letter-spacing:normal;text-transform:none;line-height:1.3}#content .cc-group-locked strong{font-size:13px;font-weight:650}#content .cc-group-locked small{font-size:11px;margin-top:2px}
