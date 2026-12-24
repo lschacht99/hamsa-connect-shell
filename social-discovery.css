@@ -1180,3 +1180,16 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #content .profile-journey-rail .cc-profile-content-photo,#join .profile-journey-rail .cc-profile-content-photo{width:100%;height:auto;flex:none;aspect-ratio:1.75;border-radius:9px;overflow:hidden}
 #content .profile-journey-rail .profile-journey-tile>span:last-child,#join .profile-journey-rail .profile-journey-tile>span:last-child{flex:1;min-width:0;color:#264e69;font-size:13px;padding:0 1px}
 #content .profile-journey-rail .profile-journey-tile strong,#join .profile-journey-rail .profile-journey-tile strong{font:600 16px/1.2 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+
+/* Open, chronological meetup groups: no accordions or hidden same-day options. */
+#content .activity-plan-day,#join .activity-plan-day{margin-top:12px;min-width:0}
+#content .activity-plan-day .activity-plan-date,#join .activity-plan-day .activity-plan-date{margin:0;padding:0 0 5px;border-bottom:1px solid #dbe5ec}
+#content .activity-plan-day .activity-plan-row,#join .activity-plan-day .activity-plan-row{gap:8px;padding:10px 0!important;margin:0!important;border-bottom:1px solid #edf1f4;align-items:center}
+#content .activity-plan-day .activity-plan-row:last-child,#join .activity-plan-day .activity-plan-row:last-child{border-bottom:0}
+#content .activity-plan-title,#join .activity-plan-title{display:block;padding:0;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;color:#193d55;font-size:14px;font-weight:650;line-height:1.35;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#content .activity-plan-meta,#join .activity-plan-meta{font-size:11px;line-height:1.35;color:#657786}
+#content .activity-plan-day .activity-people,#join .activity-plan-day .activity-people{gap:6px;margin:6px 0 0}
+#content .activity-plan-day .activity-person,#join .activity-plan-day .activity-person{min-width:0;max-width:60px;font-size:9px;gap:2px}
+#content .activity-plan-day .activity-person .cc-avatar,#join .activity-plan-day .activity-person .cc-avatar{width:28px;height:28px}
+#content .activity-plan-day .activity-plan-cta button,#join .activity-plan-day .activity-plan-cta button{padding:6px 8px;min-height:32px;font-size:11px;white-space:nowrap}
+#content .activity-other-dates,#join .activity-other-dates{font-size:12px;font-weight:600;color:#657786;margin:16px 0 3px}
