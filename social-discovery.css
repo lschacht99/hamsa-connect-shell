@@ -591,3 +591,20 @@
 #content .cc-rsvp-manage{margin-top:6px;padding:4px 0;border-top:1px solid #e7edf0;color:#728697}
 #content .cc-rsvp-manage summary{font-size:12px;letter-spacing:normal;text-transform:none;font-weight:500;padding:6px 0}
 #content .cc-rsvp-manage .cc-leave-action{color:#9a5858;font-size:12px}
+
+/* Compact activity details and unobtrusive photo attribution. */
+#content .activity-actions .activity-save,#content .activity-actions .activity-google,#join .activity-actions .activity-save,#join .activity-actions .activity-google{width:44px;min-width:44px;padding:9px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:5px;color:#18364b}
+#content .compact-sources,#join .compact-sources{text-align:right;margin:12px 0 0}
+#content .compact-sources summary,#join .compact-sources summary{display:inline;cursor:pointer;color:#6a8394;font-size:10px!important;text-decoration:underline}
+#content .compact-sources .e7caption,#join .compact-sources .e7caption{text-align:right}
+#content .e7actions .circle{border:0;background:transparent;box-shadow:none;width:44px;height:44px;color:#274b64}#content .e7actions .e7save .circle{color:#274b64}
+#content .activity-plan-row,#join .activity-plan-row{align-items:flex-start;border:0;border-bottom:1px solid #dfe9ef;border-radius:0;padding:10px 0!important;margin:5px 0!important}
+.activity-plan-copy{flex:1;min-width:0}.activity-plan-cta{flex:none;align-self:center}.activity-people{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 5px}
+#content .activity-person,#join .activity-person{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;max-width:78px;padding:0;border:0;background:none;box-shadow:none;color:#335f7c;font-size:10px;white-space:normal;line-height:1.2;text-align:center}
+.activity-person .cc-avatar{width:36px;height:36px;border-radius:50%;flex:none}
+#content .activity-plan-link,#join .activity-plan-link{font-size:11px;color:#446e88;text-decoration:none;display:inline-block;padding:3px 0;border:0;box-shadow:none;background:transparent;min-height:25px}
+.company-review{margin:1px 0 7px;color:#637b8d;font-size:11px}.company-review>div{display:flex;gap:9px;overflow-x:auto}
+#content .company-review-link{border:0;background:none;box-shadow:none;padding:4px 0;min-height:30px;white-space:nowrap;color:#376986;font-size:11px;text-decoration:underline}
+.profile-title-row{display:flex;gap:8px;align-items:center}.profile-title-row h1{margin:0}.profile-title-row .profile-back{display:grid;place-items:center;min-height:38px;width:38px;padding:6px;background:transparent;border:0;box-shadow:none;color:#244e69;flex:none}.profile-back svg{width:23px;height:23px}
+
+.company-demo-label{font-size:10px!important;color:#728697;letter-spacing:normal;text-transform:none;font-weight:400}

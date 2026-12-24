@@ -81,7 +81,7 @@ export function repairCirclePostLocations(state,countryNames){
  const demoPosts=Array.isArray(state.circleDemo?.posts)?state.circleDemo.posts.map(p=>repair(p,true)):null;
  return changed?{...state,circlePosts:posts,circles:[...memberships],...(demoPosts?{circleDemo:{...state.circleDemo,posts:demoPosts}}:{}),...(localChanged?{circleDemoOpen:false,circleDemoScope:''}:{})}:state;
 }
-export const circleCountryId=country=>({'United States':'united-states','United Kingdom':'united-kingdom','France':'france','Japan':'japan','Vietnam':'vietnam','Thailand':'thailand'}[country]||'');
+export const circleCountryId=country=>({'United States':'united-states','United Kingdom':'united-kingdom','France':'france','Japan':'japan','Vietnam':'vietnam','Thailand':'thailand','Sri Lanka':'sri-lanka'}[country]||'');
 export const circleDemoId=(country,area)=>localCircleAreas.find(x=>x.id===area&&x.country===country)?.id||localCircleAreas.find(x=>x.key===country)?.id||circleCountryId(country);
 export const circleAreaLabel=(country,area)=>localCircleAreas.find(x=>x.id===area&&x.country===country)?.label||localCircleAreas.find(x=>x.key===country)?.label||country;
 const legacyGuideCircleAreas={'London':'area-uk-london','USA · Florida':'area-us-florida','USA · New York':'area-us-new-york-state'};
