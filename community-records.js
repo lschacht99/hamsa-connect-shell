@@ -52,7 +52,7 @@ export const communityRecords=[
     "address": "9/6 Rat-U-Thit 200 Pee Road, Patong, Phuket",
     "area": "Patong",
     "website": "https://chabadthailand.co.il/houses/phuket/",
-    "phone": "+66811105209",
+    "phone": "+66818486680",
     "general": [
       "Daily synagogue services",
       "Shabbos meals by reservation",
@@ -714,7 +714,134 @@ export const communityTravelRecords=[
     "address": "70 Green Path, Colombo 00700, Sri Lanka",
     "shabbos": "The Sri Lanka Chabad network lists Shabbos meals. Contact the center to confirm weekday food and meal arrangements.",
     "website": "https://chabadsrilanka.org/en/"
-  }
+  },
+{
+  "id": "chabad-th-phuket",
+  "name": "Chabad Phuket",
+  "country": "Thailand",
+  "aliases": [
+    "Chabad Phuket"
+  ],
+  "address": "9/6 Rat-U-Thit 200 Pee Road, Patong, Kathu, Phuket 83150, Thailand",
+  "phone": "+66 81 848 6680",
+  "whatsapp": "https://wa.me/66818486680",
+  "food": "Kosher meat and dairy restaurants, grocery and Shabbos catering.",
+  "hours": "Chabad 8 AM–10 PM; meat restaurant Sun–Thu noon–9:30 PM, Fri 10:30 AM–2:30 PM. Dairy Sun–Thu 9 AM–10:30 PM, Fri 10 AM–2:30 PM.",
+  "prayers": "Weekday Shacharis 9:30 AM, Mincha 6 PM, Maariv 7 PM. Shabbos Shacharis 10 AM.",
+  "shabbos": "Reserve meals with the branch; pre-order catering if staying elsewhere.",
+  "book": "https://chabadthailand.co.il/shabbat/?location=phuket",
+  "order": "https://shop.kosher-phuket.com/",
+  "website": "https://chabadthailand.co.il/houses/phuket/",
+  "checked": "2026-12-24"
+},
+{
+  "id": "th-phangan-chabad",
+  "name": "Chabad Koh Phangan",
+  "country": "Thailand",
+  "aliases": [
+    "Chabad Koh Phangan",
+    "Koh Phangan traveler base"
+  ],
+  "address": "Moo 8, 20/18, Koh Phangan, Surat Thani 84280, Thailand",
+  "phone": "+66 92 761 0635",
+  "whatsapp": "https://wa.me/66927610635",
+  "food": "Meat restaurant, kosher grocery, and delivery via Kpg Delivery.",
+  "hours": "Delivery Sun–Thu 10:30 AM–9:30 PM, Fri until 2 PM, after Shabbos until 10 PM.",
+  "prayers": "Weekday Shacharis 9:15 AM, Mincha near sunset; Shabbos Shacharis 10 AM.",
+  "shabbos": "Friday dinner and Shabbos meals by registration.",
+  "book": "https://chabadthailand.co.il/shabbat/?location=koh+phangan",
+  "order": "https://delivery-kpg.com/stores/kosher-place-chabad",
+  "website": "https://chabadthailand.co.il/houses/koh-phangan/",
+  "checked": "2026-12-24"
+},
+{
+  "id": "th-pai-chabad",
+  "name": "Chabad Pai",
+  "country": "Thailand",
+  "aliases": [
+    "Chabad Pai"
+  ],
+  "address": "71/4 Wiang Tai, Pai District, Mae Hong Son 58130, Thailand",
+  "phone": "+66 65 719 5466",
+  "whatsapp": "https://wa.me/66657195466",
+  "food": "Meat restaurant and grocery with kosher bread, meat, wine and Israeli products.",
+  "hours": "Chabad publishes daily 10 AM–10:30 PM; check restaurant hours on Fridays.",
+  "prayers": "Weekday Shacharis 9:30 AM, Mincha near sunset, Maariv 8 PM. Shabbos Shacharis 10 AM.",
+  "shabbos": "Reserve Shabbos meals on the official branch page.",
+  "book": "https://chabadthailand.co.il/houses/pai/",
+  "website": "https://chabadthailand.co.il/houses/pai/",
+  "checked": "2026-12-24"
+},
+{
+  "id": "la-luangprabang-chabad",
+  "name": "Chabad Luang Prabang",
+  "country": "Laos",
+  "aliases": [
+    "Chabad Luang Prabang",
+    "Chabad Laos"
+  ],
+  "address": "Oupparath Xiengkong Road, Ban Visoun, Luang Prabang 01000, Laos",
+  "whatsapp": "https://wa.me/8562029308959",
+  "food": "Mehadrin meat restaurant; delivery through WhatsApp.",
+  "hours": "Sun–Thu 11 AM–8 PM.",
+  "order": "https://wa.me/8562029308959",
+  "website": "https://chabadthailand.co.il/restaurants/%D7%9E%D7%A1%D7%A2%D7%93%D7%94-%D7%9B%D7%A9%D7%A8%D7%94-%D7%91%D7%A9%D7%A8%D7%99%D7%AA/",
+  "checked": "2026-12-24"
+},
+{
+  "id": "kh-phnompenh-chabad",
+  "name": "Chabad Cambodia",
+  "country": "Cambodia",
+  "aliases": [
+    "Chabad Cambodia",
+    "Chabad Phnom Penh"
+  ],
+  "address": "419 Preah Sisowath Quay, Phnom Penh, Cambodia",
+  "phone": "+855 85 807 205",
+  "food": "Restaurant, kosher grocery and nationwide delivery. Order Shabbos packages outside Phnom Penh by Thursday morning.",
+  "hours": "Fresh meals daily 9 AM–9 PM per website; confirm Friday/Shabbos service.",
+  "prayers": "Friday services at 6:15 PM Oct–Jan; 6:30 PM Feb–Sep. Shabbos Shacharis 10 AM; lunch noon.",
+  "shabbos": "Friday dinner donation-based; RSVP encouraged and tour groups must reserve.",
+  "book": "https://www.jewishcambodia.com/templates/articlecco_cdo/aid/1419785/jewish/Friday-Night-Dinner.htm",
+  "order": "https://www.jewishcambodia.com/templates/articlecco_cdo/aid/3554537/jewish/Shabbat-Package-Nationwide.htm",
+  "website": "https://www.jewishcambodia.com/templates/articlecco_cdo/aid/2836298/jewish/Eat-Kosher-at-Chabad.htm",
+  "checked": "2026-12-24"
+},
+{
+  "id": "cz-prague-jewishcenter",
+  "name": "Jewish Center Prague 2",
+  "country": "Czech Republic",
+  "aliases": [
+    "Ahavat Chinam",
+    "Ahavat Chinam Synagogue",
+    "Jewish Center Prague 2"
+  ],
+  "address": "U Havlíčkových sadů 17, Vinohrady, Prague 120 00, Czech Republic",
+  "food": "Independent community kitchen; Chalak Beit Yosef meat and Sephardic Bishul Yisrael.",
+  "prayers": "Mon/Thu and weekdays with Torah reading: Shacharis 9 AM. Shabbos Shacharis 10 AM.",
+  "shabbos": "Book Friday dinner and Shabbos lunch in advance.",
+  "book": "https://www.jewishcenterprague.org/t-en?meals=shabbat",
+  "website": "https://www.jewishcenterprague.org/t-en",
+  "checked": "2026-12-24"
+},
+{
+  "id": "cz-prague-grill",
+  "name": "Chabad Grill",
+  "country": "Czech Republic",
+  "aliases": [
+    "Chabad House Prague",
+    "Chabad Prague",
+    "Ahavat Yosef Synagogue",
+    "Ahavat Yosef"
+  ],
+  "address": "U Milosrdných 6, Prague 1, Czech Republic",
+  "food": "Glatt kosher meat restaurant at number 6; U Milo dairy restaurant at number 4.",
+  "prayers": "Ahavat Yosef Synagogue at number 6 has daily minyanim; check current times.",
+  "shabbos": "Online or at the Grill until Friday 2 PM, subject to capacity.",
+  "book": "https://chabadprague.cz/en/shabbat-meals/",
+  "website": "https://chabadprague.cz/en/the-jewish-street-prague-2/",
+  "checked": "2026-12-24"
+}
 ];
 const communityTravelKey=v=>String(v||'').normalize('NFKC').trim().toLowerCase();
-export function communityTravelInfo(a){const id=String(a?.canonicalRef||a?.id||'').replace(/^food:/,''),name=communityTravelKey(a?.title||a?.name),country=communityTravelKey(a?.country);const extra=communityTravelRecords.find(r=>r.id===id||communityTravelKey(r.country)===country&&[r.name,...r.aliases].some(n=>communityTravelKey(n)===name));const base=communityRecords.find(r=>r.id===(extra?.id||id)||communityTravelKey(r.country)===country&&communityTravelKey(r.name)===name);if(!base&&!extra)return null;return {...(base||{}),...(extra||{}),checked:'2026-12-24'};}
+export function communityTravelInfo(a){const id=String(a?.canonicalRef||a?.id||'').replace(/^food:/,''),name=communityTravelKey(a?.title||a?.name),country=communityTravelKey(a?.country);const extra=communityTravelRecords.find(r=>r.id===id||communityTravelKey(r.country)===country&&[r.name,...r.aliases].some(n=>communityTravelKey(n)===name));const base=communityRecords.find(r=>r.id===(extra?.id||id)||communityTravelKey(r.country)===country&&communityTravelKey(r.name)===name);if(!base&&!extra)return null;return {...(base||{}),...(extra||{}),checked:extra?.checked||base?.checked||'2026-12-24'};}

@@ -366,6 +366,7 @@ export const foodSeed=[
   ]
 ];
 foodSeed.push(["jp-tokyo-davids-deli","Japan","Tokyo","David’s Deli","kosher","Meat restaurant & takeaway","5-13-13 Mita, Minato City, Tokyo 108-0073, Japan","Advertises Glatt Kosher certification by Japan Kosher Services. Sun–Thu 11 AM–3 PM and 5–10 PM; Fri lunchtime; Shabbos sets for delivery.","https://ddkosher.jp/restaurant-info/"]);
+foodSeed.push(...[["kh-phnompenh-chabad","Cambodia","Phnom Penh","Chabad Cambodia","kosher","Restaurant, grocery & Shabbos meals","419 Preah Sisowath Quay, Phnom Penh, Cambodia","Fresh meals, nationwide delivery and Shabbos packages; order packages outside Phnom Penh by Thursday morning.","https://www.jewishcambodia.com/templates/articlecco_cdo/aid/2836298/jewish/Eat-Kosher-at-Chabad.htm"],["cz-prague-shalom","Czech Republic","Prague","Shalom Restaurant","kosher","Meat restaurant","Maiselova 18, Prague 1, Czech Republic","Supervised by the Chief Rabbinate of Prague. Shabbos meal 850 CZK per person, reserve by Thursday; advance payment and security check.","https://www.kehilaprag.cz/en/page/shalom-restaurant-kosher-store_369"]]);
 export const foodCommunity={
   "chabad-th-samui": [
     "Koh Samui",

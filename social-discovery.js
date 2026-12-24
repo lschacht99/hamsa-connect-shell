@@ -1,4 +1,4 @@
-import {communityTravelInfo} from './community-records.js?v=20261224-mealplan1';
+import {communityTravelInfo} from './community-records.js?v=20261224-catalog2';
 // Together V9 retains the original V7 Nomad Edit deck. Recovered from the Vercel source.
 const activityPhotos={"bangkok-chinatown":{"photo":"./photos/discovery/bangkok-chinatown.webp","photoAlt":"Chinatown, Bangkok","credit":{"author":"Deepak-nsk","source":"https://commons.wikimedia.org/wiki/File:Chinatown_in_Bangkok_%28Yaowarat%29_at_night.jpg","license":"https://creativecommons.org/publicdomain/zero/1.0/","licenseName":"CC0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"bangkok-river":{"photo":"./photos/discovery/bangkok-river.webp","photoAlt":"Chao Phraya River, Bangkok","credit":{"author":"Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Chao_Phraya_River%2C_Boats%2C_Bangkok%2C_Thailand.jpg","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"wat-arun":{"photo":"./photos/discovery/wat-arun.webp","photoAlt":"Wat Arun, Bangkok","credit":{"author":"Medelam","source":"https://commons.wikimedia.org/wiki/File:Wat_Arun_from_Chao_Phraya_River_%282026%29.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"ang-thong":{"photo":"./photos/discovery/ang-thong.webp","photoAlt":"Ang Thong marine park","credit":{"author":"Badin Limapornvanich","source":"https://commons.wikimedia.org/wiki/File:Layers_of_limestone_islands%2C_Ang_Thong_National_Marine_Park.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"arashiyama":{"photo":"./photos/discovery/arashiyama.webp","photoAlt":"Arashiyama, Kyoto","credit":{"author":"Christophe95","source":"https://commons.wikimedia.org/wiki/File:Katsura_River_and_Togetsukyo.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"shibuya":{"photo":"./photos/discovery/shibuya.webp","photoAlt":"Shibuya Crossing, Tokyo","credit":{"author":"Zairon","source":"https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Crossing_15.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"fushimi":{"photo":"./photos/discovery/fushimi.webp","photoAlt":"Fushimi Inari, Kyoto","credit":{"author":"Balon Greyjoy","source":"https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_Torii_1.jpg","license":"https://creativecommons.org/publicdomain/zero/1.0/","licenseName":"CC0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"hanoi":{"photo":"./photos/discovery/hanoi.webp","photoAlt":"Hanoi Old Quarter","credit":{"author":"Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Vietnam%2C_Hanoi%2C_Life_on_the_streets_of_Hanoi.jpg","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"ninh-binh":{"photo":"./photos/discovery/ninh-binh.webp","photoAlt":"Trang An, Ninh Binh","credit":{"author":"Vyacheslav Argenberg","source":"https://commons.wikimedia.org/wiki/File:Vietnam%2C_Ninh_Binh%2C_Trang_An_River.jpg","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"halong":{"photo":"./photos/discovery/halong.webp","photoAlt":"Ha Long Bay","credit":{"author":"David Stanley","source":"https://commons.wikimedia.org/wiki/File:Limestone_Cliffs_of_Ha_Long_Bay.jpg","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"hoi-an":{"photo":"./photos/discovery/hoi-an.webp","photoAlt":"Hoi An lanterns","credit":{"author":"katiebordner","source":"https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An%2C_Vietnam_%2825708206924%29.jpg","license":"https://creativecommons.org/licenses/by/2.0/","licenseName":"CC BY 2.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"colombo":{"photo":"./photos/discovery/colombo.webp","photoAlt":"Colombo skyline","credit":{"author":"Thilina Alagiyawanna","source":"https://commons.wikimedia.org/wiki/File:A_view_of_Colombo%27s_skyline_from_the_Lotus_Tower.jpg","license":"https://creativecommons.org/publicdomain/zero/1.0/","licenseName":"CC0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"galle":{"photo":"./photos/discovery/galle.webp","photoAlt":"Galle Fort","credit":{"author":"Saweetha","source":"https://commons.wikimedia.org/wiki/File:Galle_fort.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}},"doi-suthep":{"photo":"./photos/discovery/doi-suthep.webp","photoAlt":"Doi Suthep, Chiang Mai","credit":{"author":"Tanawat buatsunthia","source":"https://commons.wikimedia.org/wiki/File:Doi_sutep.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseName":"CC BY-SA 4.0","changes":"Resized and converted to WebP; displayed cropped to fit."}}};
 
@@ -9,10 +9,57 @@ Object.assign(activityPhotos,{
 
 Object.assign(activityPhotos,{"weligama-beach": {"photo": "./photos/discovery/weligama-beach.webp", "photoAlt": "Weligama Beach", "credit": {"author": "Rikazr", "source": "https://commons.wikimedia.org/wiki/File:Weligama_Beach.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseName": "CC BY-SA 4.0", "changes": "Resized and converted to WebP; cropped in display."}}, "colombo-museum": {"photo": "./photos/discovery/colombo-museum.webp", "photoAlt": "Colombo National Museum", "credit": {"author": "David Stanley", "source": "https://commons.wikimedia.org/wiki/File:Colombo_National_Museum_%2842617132860%29.jpg", "license": "https://creativecommons.org/licenses/by/2.0/", "licenseName": "CC BY 2.0", "changes": "Resized and converted to WebP; cropped in display."}}, "viharamahadevi": {"photo": "./photos/discovery/viharamahadevi.webp", "photoAlt": "Viharamahadevi Park", "credit": {"author": "David Stanley", "source": "https://commons.wikimedia.org/wiki/File:Viharamahadevi_Park_%2843700702964%29.jpg", "license": "https://creativecommons.org/licenses/by/2.0/", "licenseName": "CC BY 2.0", "changes": "Resized and converted to WebP; cropped in display."}}, "galle-face": {"photo": "./photos/discovery/galle-face.webp", "photoAlt": "Colombo Galle Face Green", "credit": {"author": "Morgendorfferr", "source": "https://commons.wikimedia.org/wiki/File:Colombo_Galle_Face_Green.jpg", "license": "https://creativecommons.org/licenses/by-sa/2.5/", "licenseName": "CC BY-SA 2.5", "changes": "Resized and converted to WebP; cropped in display."}}, "coconut-tree-hill": {"photo": "./photos/discovery/coconut-tree-hill.webp", "photoAlt": "Coconut Tree Hill", "credit": {"author": "briandemel", "source": "https://commons.wikimedia.org/wiki/File:Coconut_Tree_Hill.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseName": "CC BY-SA 4.0", "changes": "Resized and converted to WebP; cropped in display."}}});
 
+Object.assign(activityPhotos,{
+  "galle-lighthouse": {
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Galle_Lighthouse_1.jpg/960px-Galle_Lighthouse_1.jpg",
+    "photoAlt": "Galle Lighthouse, Sri Lanka",
+    "credit": {
+      "author": "Philip Nalangan",
+      "source": "https://commons.wikimedia.org/wiki/File:Galle_Lighthouse_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Wikimedia thumbnail; cropped in display."
+    }
+  },
+  "nuwara-post": {
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Nuwara_Eliya_Post_Office.jpg/960px-Nuwara_Eliya_Post_Office.jpg",
+    "photoAlt": "Nuwara Eliya historic post office",
+    "credit": {
+      "author": "Chamixth",
+      "source": "https://commons.wikimedia.org/wiki/File:Nuwara_Eliya_Post_Office.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Wikimedia thumbnail; cropped in display."
+    }
+  },
+  "victoria-park": {
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Victoria_park%2C_Nuwara_Eliya_-_panoramio.jpg/960px-Victoria_park%2C_Nuwara_Eliya_-_panoramio.jpg",
+    "photoAlt": "Victoria Park, Nuwara Eliya",
+    "credit": {
+      "author": "Alexey Komarov",
+      "source": "https://commons.wikimedia.org/wiki/File:Victoria_park,_Nuwara_Eliya_-_panoramio.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "changes": "Wikimedia thumbnail; cropped in display."
+    }
+  },
+  "peradeniya": {
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sri_Lanka%2C_Palms_in_Peradeniya_Botanical_Gardens.jpg/960px-Sri_Lanka%2C_Palms_in_Peradeniya_Botanical_Gardens.jpg",
+    "photoAlt": "Palms at Peradeniya Botanical Gardens",
+    "credit": {
+      "author": "Vyacheslav Argenberg / www.vascoplanet.com",
+      "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Palms_in_Peradeniya_Botanical_Gardens.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Wikimedia thumbnail; cropped in display."
+    }
+  }
+});
+
 function stockFor(country,title){
  const t=title.toLowerCase();
  const pick=(key,exact=false)=>activityPhotos[key]?{...activityPhotos[key],isActivityPhoto:exact}:null;
- if(country==='Sri Lanka'){const exact={'colombo':'colombo','colombo national museum':'colombo-museum','viharamahadevi park':'viharamahadevi','galle face green':'galle-face','weligama beach':'weligama-beach','coconut tree hill':'coconut-tree-hill','galle fort':'galle'}[t];if(exact)return pick(exact,true);}
+ if(country==='Sri Lanka'){const exact={'colombo':'colombo','colombo national museum':'colombo-museum','viharamahadevi park':'viharamahadevi','galle face green':'galle-face','weligama beach':'weligama-beach','coconut tree hill':'coconut-tree-hill','galle fort':'galle','galle lighthouse and oceanfront':'galle-lighthouse','nuwara eliya post office':'nuwara-post','victoria park':'victoria-park','royal botanic gardens, peradeniya':'peradeniya'}[t];if(exact)return pick(exact,true);}
  if(country==='Japan'){
    if(t.includes('shibuya'))return pick('shibuya',true);if(t.includes('fushimi'))return pick('fushimi',true);if(t.includes('arashiyama'))return pick('arashiyama',true);
    if(/kyoto|kiyomizu|higashiyama/.test(t))return pick('arashiyama');

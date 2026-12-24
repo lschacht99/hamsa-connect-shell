@@ -1,7 +1,8 @@
-// Geographic coordinates from OpenStreetMap nodes (Overpass queried 2026-12-24).
+// Geographic coordinates from named OpenStreetMap nodes and ways (checked 2026-12-24).
 // © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright
 // Match exact venue/branch via name/address; leave any uncertain positions absent.
 export const foodCoordinates={
+  "kh-phnompenh-chabad": [11.56058,104.93418,1042082469,"way"],
   "th-bkk-ohr": [
     13.7617471,
     100.4932958,
