@@ -425,6 +425,90 @@ export const communityRecords=[
       ]
     ],
     "checked": "2026-12-24"
+  },
+  {
+    "id": "chabad-jp-tokyo-takanawa",
+    "cityId": "tokyo",
+    "country": "Japan",
+    "name": "Chabad Lubavitch of Japan · Takanawa",
+    "hosts": "Rabbi Mendi & Chana Sudakevitch",
+    "area": "Takanawa, Minato",
+    "address": "1-5-23 Takanawa, Minato-ku, Tokyo 108-0074",
+    "website": "https://www.chabad.jp/",
+    "phone": "+81357892846",
+    "general": [
+      "Shabbos services and meals by reservation",
+      "Kosher food guidance",
+      "Local hotel and accessibility guide"
+    ],
+    "pesach": {
+      "status": "registration",
+      "summary": "April 21, 6 PM: Seder at Takanawa (USD 54 standard / USD 36 child or student), or Tokyo American Club in Azabudai (USD 150 overseas adult / USD 95 child under 12; USD 100/65 local). April 22 Seder and April 27–29 services and meals announced; confirm those reservations and prices before paying because their forms still show old dates.",
+      "start": "2027-04-21",
+      "end": "2027-04-29",
+      "prices": [
+        {
+          "amount": 54,
+          "currency": "USD",
+          "unit": "Takanawa first Seder, standard"
+        },
+        {
+          "amount": 36,
+          "currency": "USD",
+          "unit": "Takanawa first Seder, child/student"
+        },
+        {
+          "amount": 150,
+          "currency": "USD",
+          "unit": "Tokyo American Club first Seder, overseas adult"
+        },
+        {
+          "amount": 95,
+          "currency": "USD",
+          "unit": "Tokyo American Club first Seder, overseas child under 12"
+        },
+        {
+          "amount": 100,
+          "currency": "USD",
+          "unit": "Tokyo American Club first Seder, Japan resident adult"
+        },
+        {
+          "amount": 65,
+          "currency": "USD",
+          "unit": "Tokyo American Club first Seder, Japan resident child under 12"
+        }
+      ],
+      "info": "https://www.chabad.jp/templates/articlecco_cdo/aid/7277078/jewish/1st-Night-Seder-RSVP.htm",
+      "ask": "Confirm Shabbos and Chol Hamoed meal availability. Omori hotels and walking estimates do not apply to Takanawa or the American Club venue. Check whether hotel keys and stairs are suitable for Yom Tov.",
+      "year": 2027
+    },
+    "sources": [
+      [
+        "First Seder at Takanawa",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/6821829/jewish/Seder-at-Chabad-1st-Night.htm"
+      ],
+      [
+        "First Seder at Tokyo American Club",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/7145082/jewish/Seder-at-the-Tokyo-American-Club-2027.htm"
+      ],
+      [
+        "Second Seder schedule (payment dates outdated)",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/6834003/jewish/2nd-Night-Seder-RSVP.htm"
+      ],
+      [
+        "Final days schedule (payment dates outdated)",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/6834005/jewish/Last-Days-of-Passover-at-Chabad-RSVP-2025.htm"
+      ],
+      [
+        "Hotel and visitor information for Takanawa",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/411232/jewish/Visitor-Info.htm"
+      ],
+      [
+        "Community information",
+        "https://www.chabad.jp/templates/articlecco_cdo/aid/6152381/jewish/About-Us.htm"
+      ]
+    ],
+    "checked": "2026-12-24"
   }
 ];
 export const communitiesForCity=id=>communityRecords.filter(c=>c.cityId===id);
