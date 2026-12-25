@@ -34,6 +34,7 @@ jobs:
           node circle-date-subscriptions.test.mjs
           node public-activity-limit.test.mjs
           node flex-travel.test.mjs
+          node activity-detail.test.mjs
           node pesach-search.test.mjs
           node site-chrome.test.mjs
           node planner-journal.test.mjs

@@ -1376,3 +1376,49 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .trip-plan-sheet .trip-plan-option-fields input[type=time]::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0;line-height:24px}
 #join .trip-plan-sheet .trip-plan-option-fields button{height:40px;min-height:40px;align-self:end}
 @media(max-width:350px){#join .trip-plan-sheet .trip-plan-option-fields{grid-template-columns:minmax(0,1fr) minmax(0,100px) 24px!important;gap:5px!important}}
+
+
+/* Focused activity detail: one obvious next action, quiet supporting controls. */
+#content .cc-focused-activity .cc-activity-detail.cc-post{display:grid;gap:10px;padding:13px 0!important;background:transparent;border:0!important;box-shadow:none}
+#content .cc-activity-detail .cc-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#content .cc-activity-detail .cc-detail-heading small,#join .living-offer-sheet .living-offer-head small{font:600 11px/1.35 system-ui;color:#617e90;letter-spacing:.02em;text-transform:none}
+#content .cc-activity-detail .cc-detail-heading h3,#join .living-offer-sheet .living-offer-head h2{font:700 clamp(23px,6vw,30px)/1.18 system-ui!important;color:#203f55;margin:3px 0 0!important;letter-spacing:-.025em;overflow-wrap:anywhere}
+#content .cc-activity-detail .cc-detail-host-row,#join .living-offer-sheet .living-offer-host{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0!important;min-width:0}
+#content .cc-activity-detail .cc-detail-host-row>.cc-participant-person,#join .living-offer-sheet .living-host-person{padding:3px 0!important;border:0!important;box-shadow:none;background:transparent!important;min-width:0;min-height:36px!important;gap:7px}
+#content .cc-activity-detail .cc-detail-host-row .cc-avatar,#join .living-offer-sheet .living-host-person .cc-avatar{width:32px!important;height:32px!important;min-width:32px!important}
+#content .cc-activity-detail .cc-detail-host-row strong,#join .living-offer-sheet .living-host-person strong{font-size:13px!important;color:#294b62}
+#content .cc-activity-detail .cc-detail-host-row .cc-participant-chevron{font-size:14px!important;color:#7591a3}
+#content .cc-activity-detail .cc-status,#join .living-offer-sheet .living-joined{font:650 11px/1.25 system-ui!important;white-space:normal;text-align:center;max-width:45%;padding:5px 8px!important;border:0!important;border-radius:20px;background:#eaf2f8;color:#315a75}
+#content .cc-activity-detail .cc-status-going,#join .living-offer-sheet .living-joined:not(.living-requested){background:#e1f1e8!important;color:#256344!important}
+#content .cc-activity-detail .cc-status-requested,#join .living-offer-sheet .living-requested{background:#f5ecda!important;color:#805c23!important}
+#content .cc-activity-detail .planned-activity-meta,#join .living-offer-sheet .planned-activity-meta{display:flex!important;align-items:center;flex-wrap:wrap;gap:6px 13px;padding:9px 10px!important;margin:0!important;border:0!important;border-radius:9px!important;background:#eaf2f8!important;color:#2f5774}
+#content .cc-activity-detail .planned-activity-meta>span,#join .living-offer-sheet .planned-activity-meta>span{display:flex!important;align-items:center;min-width:0;gap:5px;font:550 12px/1.35 system-ui!important;overflow-wrap:anywhere}
+#content .cc-activity-detail .planned-activity-meta svg,#join .living-offer-sheet .planned-activity-meta svg{width:16px!important;height:16px!important;flex:none;color:#557d96}
+#content .cc-activity-detail .cc-post-body{margin:0!important;line-height:1.5;font-size:14px!important;color:#425e70}
+#content .cc-activity-detail .cc-detail-actions,#join .living-offer-main-actions{display:grid;gap:4px;min-width:0}
+#content .cc-activity-detail.cc-post .cc-group-link,#join .living-offer-sheet .living-offer-groupchat,#join .living-offer-sheet .living-offer-request{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px!important;width:100%;box-sizing:border-box;border:0!important;border-radius:9px!important;background:#285d84!important;color:white!important;box-shadow:none!important;padding:9px 12px!important;margin:0!important;font:650 14px/1.3 system-ui!important}
+#content .cc-activity-detail.cc-post .cc-group-link svg,#join .living-offer-sheet .living-offer-groupchat svg{width:19px!important;height:19px!important;color:inherit!important}
+#content .cc-activity-detail.cc-post .cc-group-link>span[aria-hidden=true],#join .living-offer-sheet .living-offer-groupchat>span[aria-hidden=true]{color:white!important;font-size:18px}
+#content .cc-activity-detail .cc-join{border:0!important;margin:0!important;padding:0!important;border-radius:0!important;background:transparent!important}
+#content .cc-activity-detail .cc-join>summary{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px!important;padding:9px 12px!important;border-radius:9px!important;background:#285d84!important;color:#fff!important;font:650 14px/1.3 system-ui!important;cursor:pointer}
+#content .cc-activity-detail .cc-join[open] .planned-join-fields{margin:8px 0 0}
+#content .cc-activity-detail .cc-group-locked{background:transparent!important;border:0!important;padding:5px 0!important;margin:0!important;min-height:0!important;color:#658093}
+#content .cc-activity-detail .cc-group-locked strong{font-weight:600;font-size:12px}
+#content .cc-activity-detail .cc-group-locked small{font-size:11px}
+#content .cc-activity-detail .cc-detail-secondary{display:flex;gap:6px;align-items:center}
+#content .cc-activity-detail .planned-message-host,#join .living-offer-sheet .planned-message-host{display:inline-flex!important;align-items:center;gap:7px;width:max-content;max-width:100%;min-height:40px!important;padding:4px 0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#285d84!important;font:600 13px/1.4 system-ui!important}
+#content .cc-activity-detail .cc-roster,#join .living-offer-roster{margin:2px 0 0!important;padding:10px 0!important;border-top:1px solid #dce7ee;border-bottom:1px solid #dce7ee}
+#content .cc-activity-detail .cc-roster-heading,#join .living-roster-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 5px;color:#294b62;font-size:13px}
+#content .cc-activity-detail .cc-roster-list,#join .living-offer-roster .living-offer-participants{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px 10px;margin:0!important}
+#content .cc-activity-detail .cc-roster-list .cc-participant-person,#join .living-offer-roster .living-offer-person{min-width:0;min-height:37px!important;padding:2px 0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:left}
+#content .cc-activity-detail .cc-roster-list .cc-avatar,#join .living-offer-roster .cc-avatar{height:27px!important;width:27px!important;min-width:27px!important}
+#content .cc-activity-detail .cc-roster-list strong,#join .living-offer-roster strong{overflow-wrap:anywhere}
+#content .cc-activity-detail .cc-questions,#content .cc-activity-detail .cc-rsvp-manage{margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #e3ebf0!important;background:transparent!important}
+#content .cc-activity-detail .cc-questions>summary,#content .cc-activity-detail .cc-rsvp-manage>summary{min-height:40px;padding:8px 0!important;font:600 13px/1.4 system-ui!important;color:#315c78}
+#content .cc-activity-detail .cc-pending-withdraw,#join .living-offer-sheet .living-offer-withdraw{font-size:12px!important;color:#a15a45!important;border:0!important;background:transparent!important;box-shadow:none!important;min-height:38px!important;padding:4px 0!important;text-align:left;margin:0!important;width:max-content}
+#join .living-offer-sheet{display:grid;gap:10px}
+#join .living-offer-sheet .living-offer-photo{margin:0!important}
+#join .living-offer-sheet .living-offer-photo img{max-height:150px!important;object-fit:cover}
+#join .living-offer-sheet .living-offer-description{font-size:13px!important;line-height:1.5;margin:0!important}
+#join .living-roster-heading small,#join .living-pending-note{font-size:11px;color:#617f90}
+@media(max-width:360px){#content .cc-activity-detail .cc-roster-list,#join .living-offer-roster .living-offer-participants{grid-template-columns:minmax(0,1fr)!important}#content .cc-activity-detail .cc-detail-heading h3,#join .living-offer-sheet .living-offer-head h2{font-size:23px!important}}
