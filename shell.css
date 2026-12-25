@@ -841,3 +841,8 @@ dialog.profile-photo-viewer::backdrop{background:#111c23eb}
 .profile-gallery-grid[data-count="1"] figure{border-radius:13px;aspect-ratio:1.65}
 .traveler-card .traveler-heading{align-items:center;gap:12px}.traveler-card .traveler-avatar{width:64px;height:64px;flex:0 0 64px}
 .traveler-card .traveler-heading h3{font-family:Georgia,serif;font-size:25px;line-height:1.1;margin:0}
+
+/* Hide the entire fixed mobile navigation while swiping up into content; show it on the reverse gesture. */
+.hn-app nav#nav{transition:transform .22s ease,opacity .18s ease,visibility 0s;will-change:transform}
+.hn-app nav#nav.hn-nav-hidden{transform:translate(-50%,calc(100% + 16px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .22s ease,opacity .18s ease,visibility 0s .22s}
+@media(prefers-reduced-motion:reduce){.hn-app nav#nav,.hn-app nav#nav.hn-nav-hidden{transition:none!important}}
