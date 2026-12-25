@@ -625,3 +625,26 @@
 #content #publicRoutePreview .share-preview-day p{margin:3px 0;font-size:12px;line-height:1.4;}
 #content #shareActions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
 #content #shareActions button{min-height:38px;padding:6px 10px;font-size:12px;}
+
+/* Publishing visibility controls: eye / crossed eye, semantic native checkbox. */
+#content .story-content-selection{border:0;border-radius:0;border-top:1px solid #dedfd8;padding:8px 0!important;margin:16px 0 10px}
+#content .story-selection-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#content .story-selection-heading h4{font:500 18px/1.3 Georgia,serif;color:#193c50;margin:0}
+#content .story-selection-heading>small{color:#73868c;font-size:11px}
+#content .story-content-choice{position:relative;display:flex!important;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:9px 0!important;margin:0!important;border-bottom:1px solid #e8e5de}
+#content .story-content-choice>span:first-child{flex:1;min-width:0}
+#content .story-content-choice>span:first-child strong{font:600 12px/1.35 system-ui;color:#284e65}
+#content .story-content-choice>span:first-child small{font:400 15px/1.45 Georgia,serif;color:#355363;white-space:pre-wrap;overflow-wrap:anywhere}
+#content .story-content-choice img{width:112px;height:80px;max-width:100%;object-fit:cover;border-radius:3px}
+#content .story-eye-control{position:relative;flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;color:#436d83;min-width:44px;gap:0}
+#content .story-eye-control>input{position:absolute!important;inset:0!important;opacity:0!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;cursor:pointer;z-index:2}
+#content .story-eye-control svg{width:23px;height:23px}
+#content .story-eye-control .story-eye-on{display:none}
+#content .story-eye-control .story-eye-off{display:grid;color:#8a999d}
+#content .story-eye-control input:checked~.story-eye-on{display:grid}
+#content .story-eye-control input:checked~.story-eye-off{display:none}
+#content .story-eye-control:has(input:focus-visible){outline:2px solid #7b9eac;outline-offset:-4px;border-radius:50%}
+#content .story-activity-group>small{display:block;font:600 11px/1.3 system-ui;color:#73868c;margin:10px 0 1px}
+#content .story-activity-choice{min-height:44px;padding:0!important}
+#content .story-headline-toggle{border:0!important;background:none!important;box-shadow:none!important;color:#345d72;font:600 12px/1.3 system-ui;min-height:44px;padding:0!important}
+#content #storyHeadlineFields[hidden]{display:none!important}
