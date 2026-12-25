@@ -49,7 +49,7 @@ export function dates(start,end) {
   return result;
 }
 
-export function changeTripDates(trip,start,end){const next=dates(start,end);if(!next.length||next.length>30)throw Error('Choose a valid trip of up to 30 days.');if((trip.stays||[]).some(s=>s.checkin<start||s.checkout>end))throw Error('Update accommodation dates before shortening this trip.');const old=Object.keys(trip.days).sort();if(old.length>next.length&&old.slice(next.length).some(k=>trip.days[k].length))throw Error('Move activities out of days you would remove first.');const selectedIndex=Math.max(0,old.indexOf(trip.selectedDay));return {...trip,selectedDay:next[Math.min(selectedIndex,next.length-1)],dayMeta:Object.fromEntries(next.flatMap((d,i)=>trip.dayMeta?.[old[i]]?[[d,structuredClone(trip.dayMeta[old[i]])]]:[])),dayNotes:Object.fromEntries(next.flatMap((d,i)=>trip.dayNotes?.[old[i]]?[[d,trip.dayNotes[old[i]]]]:[])),journal:{...(trip.journal||{}),expanded:[next[Math.min(selectedIndex,next.length-1)]]},days:Object.fromEntries(next.map((d,i)=>[d,structuredClone(trip.days[old[i]]||[])]))};}
+export function changeTripDates(trip,start,end){const next=dates(start,end);if(!next.length||next.length>30)throw Error('Choose a valid trip of up to 30 days.');if((trip.stays||[]).some(s=>s.checkin<start||s.checkout>end))throw Error('Update accommodation dates before shortening this trip.');const old=Object.keys(trip.days).sort();if(old.length>next.length&&old.slice(next.length).some(k=>trip.days[k].length))throw Error('Move activities out of days you would remove first.');const selectedIndex=Math.max(0,old.indexOf(trip.selectedDay));const privateDayNotes=trip.reviewPrivateNotes&&Object.fromEntries(Object.entries(trip.reviewPrivateNotes).map(([actor,notes])=>{const remapped={...notes};for(const d of old)delete remapped[d];old.forEach((d,i)=>{if(Object.hasOwn(notes,d))remapped[next[i]||d]=notes[d]});return [actor,remapped]}));const privateStops=trip.reviewPrivateStopNotes&&Object.fromEntries(Object.entries(trip.reviewPrivateStopNotes).map(([actor,notes])=>{const migrated={...notes};for(const [d,rows] of Object.entries(trip.days||{}))for(const r of rows)if(!Object.hasOwn(migrated,r.id)){const value=collabPrivateStopNote(trip,actor,d,r.id);if(value||Object.hasOwn(notes,d+'|'+r.id))migrated[r.id]=value;}return [actor,migrated]}));return {...trip,...(privateDayNotes?{reviewPrivateNotes:privateDayNotes}:{}),...(privateStops?{reviewPrivateStopNotes:privateStops}:{}),selectedDay:next[Math.min(selectedIndex,next.length-1)],dayMeta:Object.fromEntries(next.flatMap((d,i)=>trip.dayMeta?.[old[i]]?[[d,structuredClone(trip.dayMeta[old[i]])]]:[])),dayNotes:Object.fromEntries(next.flatMap((d,i)=>trip.dayNotes?.[old[i]]?[[d,trip.dayNotes[old[i]]]]:[])),journal:{...(trip.journal||{}),expanded:[next[Math.min(selectedIndex,next.length-1)]]},days:Object.fromEntries(next.map((d,i)=>[d,structuredClone(trip.days[old[i]]||[])]))};}
 function sharedStoryPhotos(photos){return Array.isArray(photos)?photos.filter(x=>typeof x==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x)&&x.length<600000).slice(0,4):[];}
 export function sharePreview(trip,audience){if(!['friend','circle','public'].includes(audience))return {audience:'private',title:trip.title,days:[]};const entries=Object.entries(trip.days);return {audience,title:trip.title,days:entries.map(([d,rows])=>rows.map(({name,time,tip,fee,currency,rating,storyText,storyPhotos})=>({name,time,...(tip?{tip}:{}),...(fee?{fee,currency}:{}),...(rating?{rating}:{}),...(storyText?{storyText:String(storyText).slice(0,1200)}:{}),...(sharedStoryPhotos(storyPhotos).length?{storyPhotos:sharedStoryPhotos(storyPhotos)}:{})}))),dayStories:entries.map(([d])=>{const m=trip.dayMeta?.[d]||{};return {base:m.base||'',title:m.title||'',storyText:String(m.storyText||'').slice(0,1200),storyPhotos:sharedStoryPhotos(m.storyPhotos)}})};}
 export function createTrip(state,{title,country,start,end},makeId){if(!state.member)throw Error('Join the demo before creating a private trip.');title=String(title||'').trim().slice(0,100);country=String(country||'').trim().slice(0,80);const tripDates=dates(start,end);if(!title||!country||!tripDates.length||tripDates.length>30)throw Error('Choose a trip name, destination and up to 30 valid days.');const t={id:makeId(),title,country,days:Object.fromEntries(tripDates.map(d=>[d,[]])),visibility:'private'};return {...state,trips:[...state.trips,t]};}
@@ -140,12 +140,34 @@ export function collabPlanSnapshot(trip){
  p.stays=(trip.stays||[]).map(r=>pickPlan(r,['id','name','checkin','checkout','status','address','lat','lng','source']));
  return p;
 }
-export function restoreCollabPlan(trip,snapshot){
- const existing=new Map(Object.values(trip.days||{}).flat().map(r=>[r.id,r]));
- const p=structuredClone(snapshot),days=Object.fromEntries(Object.entries(p.days||{}).map(([d,rows])=>[d,rows.map(r=>({...pickPlan(existing.get(r.id),['note','tip','storyText','storyPhotos','rating']),...r}))]));
- const dayMeta=Object.fromEntries(Object.entries(p.dayMeta||{}).map(([d,m])=>[d,{...pickPlan(trip.dayMeta?.[d],['storyText','storyPhotos']),...m}]));
- return {...trip,...p,days,dayMeta};
+// Durable local annotation archive is separate from the public/shared plan and version snapshots.
+const privateStopFields=['note','tip','storyText','storyPhotos','rating'];
+const privateDayFields=['storyText','storyPhotos'];
+export function retainCollabAnnotations(trip,previous=null){
+ if(!trip?.reviewShared)return trip;
+ const prior=trip.collabAnnotationArchive||previous?.collabAnnotationArchive||{},stops={...(prior.stops||{})},dayMeta={...(prior.dayMeta||{})};
+ for(const t of [previous,trip].filter(Boolean)){for(const r of Object.values(t.days||{}).flat()){if(!r.id)continue;const own=pickPlan(r,privateStopFields);if(Object.keys(own).length)stops[r.id]={...(stops[r.id]||{}),...own};}
+ for(const [d,m] of Object.entries(t.dayMeta||{})){const own=pickPlan(m,privateDayFields);if(Object.keys(own).length)dayMeta[d]={...(dayMeta[d]||{}),...own};}}
+ return {...trip,collabAnnotationArchive:{stops,dayMeta}};
 }
+export function collabPrivateStopNote(trip,actor,date,id){const notes=trip?.reviewPrivateStopNotes?.[actor]||{};if(Object.hasOwn(notes,id))return notes[id];if(Object.hasOwn(notes,date+'|'+id))return notes[date+'|'+id];return Object.entries(notes).filter(([k])=>k.endsWith('|'+id)).at(-1)?.[1]||'';}
+export function setCollabPrivateStopNote(trip,actor,id,value){const notes=trip.reviewPrivateStopNotes||{};return {...trip,reviewPrivateStopNotes:{...notes,[actor]:{...notes[actor],[id]:String(value||'').slice(0,1200)}}};}
+export function restoreCollabPlan(trip,snapshot){
+ const source=retainCollabAnnotations(trip),archive=source.collabAnnotationArchive||{},existing=new Map(Object.values(trip.days||{}).flat().map(r=>[r.id,r]));
+ const p=structuredClone(snapshot),days=Object.fromEntries(Object.entries(p.days||{}).map(([d,rows])=>[d,rows.map(r=>({...archive.stops?.[r.id],...pickPlan(existing.get(r.id),privateStopFields),...r}))]));
+ const dayMeta=Object.fromEntries(Object.entries(p.dayMeta||{}).map(([d,m])=>[d,{...archive.dayMeta?.[d],...pickPlan(trip.dayMeta?.[d],privateDayFields),...m}]));
+ return {...source,...p,days,dayMeta};
+}
+export function savePlanVersion(trip,{label='Saved version',author='',at=new Date().toISOString()}={}){
+ const snapshot=trip.reviewShared?collabPlanSnapshot(trip):structuredClone(trip);delete snapshot.versions;
+ return {...trip,versions:[...(trip.versions||[]),{label,snapshot,at,...(author?{author}:{})}]};
+}
+export function restorePlanVersion(trip,index,{author='',at=new Date().toISOString()}={}){
+ const v=trip.versions?.[index];if(!v?.snapshot)return trip;
+ const checkpoint=savePlanVersion(trip,{label:'Before restoring · '+v.label,author,at});
+ return trip.reviewShared?restoreCollabPlan(checkpoint,collabPlanSnapshot(v.snapshot)):{...structuredClone(v.snapshot),versions:checkpoint.versions};
+}
+export function copyPlanVersion(trip,index,id){const version=trip.versions?.[index];if(!version?.snapshot||!id)throw Error('Version unavailable.');const p=collabPlanSnapshot(version.snapshot);return {...p,id,title:(p.title||trip.title||'Trip')+' · Copy',visibility:'private'};}
 export function trackCollabChange(trip,previous,actor,at=new Date().toISOString()){
  if(!trip?.reviewShared||!Object.hasOwn(sharedNotePeople,actor))return trip;
  const next=collabPlanSnapshot(trip),old=previous&&collabPlanSnapshot(previous),entries=trip.changeLog||previous?.changeLog||[];
