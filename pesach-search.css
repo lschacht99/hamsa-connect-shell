@@ -963,3 +963,18 @@ body .hn-shared-floating-share{display:none!important}
 #searchFilters .pp-drawer-footer button{height:42px;min-height:42px;font-size:14px;padding:0 14px;white-space:nowrap;}
 #searchFilters .pp-drawer-footer .primary{flex:0 1 auto;}
 @media(max-width:560px){#searchFilters.pp-drawer{position:fixed;inset:auto 0 0;width:100%;max-width:100%;height:min(450px,92dvh);max-height:92dvh;transform:none;border-radius:16px 16px 0 0;}}
+
+/* Persistent, compact comparison selection stays above mobile tab bar. */
+#content:has(.pp-compare-tray){padding-bottom:115px!important}
+.pp-compare-tray{position:fixed;z-index:5;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 20px),440px);padding:7px 10px;border:1px solid #dce6ee;border-radius:12px;background:#fff;box-shadow:0 4px 18px #17364d24;color:#1d3d55;transition:bottom .2s ease}
+.pp-compare-head{display:flex;align-items:center;gap:8px;min-width:0}
+.pp-compare-status{font-size:12px;font-weight:650;line-height:1.2;flex:1;min-width:0}
+.pp-compare-tray button.pp-compare-open{min-height:32px;height:32px;white-space:nowrap;padding:0 12px;border:0;border-radius:8px;background:#214d71;color:#fff;font-size:13px;font-weight:650}
+.pp-compare-tray button.pp-compare-open:disabled{opacity:.45}
+.pp-compare-tray button.pp-compare-clear{width:28px;min-width:28px;min-height:32px;height:32px;padding:0;border:0;background:transparent;color:#214d71;font-size:22px;line-height:1}
+.pp-compare-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-top:4px}
+.pp-compare-chips button{display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;min-height:27px;height:27px;padding:0 6px;border:0;border-radius:6px;background:#eff4f8;color:#214d71;font-size:11px;line-height:1.2}
+.pp-compare-chips button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;text-align:left}
+.pp-compare-chips button span:last-child{font-size:15px;flex-shrink:0}
+body:has(nav#nav.hn-nav-hidden) .pp-compare-tray{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+@media(min-width:761px){body:not(.hn-app) .pp-compare-tray{bottom:22px}}
