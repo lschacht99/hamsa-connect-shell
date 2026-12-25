@@ -27,6 +27,7 @@ jobs:
         run: |
           node --version
           node state.test.mjs
+          node version-safety.test.mjs
           node place-index.test.mjs
           node render.test.mjs
           node map.test.mjs
