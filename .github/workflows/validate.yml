@@ -39,6 +39,7 @@ jobs:
           node circle-buddy-preferences.test.mjs
           node activity-detail.test.mjs
           node fictional-content.test.mjs
+          node story-publication.test.mjs
           node pesach-search.test.mjs
           node site-chrome.test.mjs
           node planner-journal.test.mjs

@@ -609,3 +609,19 @@
 #content .hn-connect-workspace .trip-journal .journal-stay-transition-label{font:600 10px/1.3 system-ui;white-space:nowrap;flex:none;color:#60778a}
 #content .hn-connect-workspace .trip-journal .journal-stay-transition strong{font:600 12px/1.25 system-ui;flex:1 1 0;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#244b63}
 #content .hn-connect-workspace .trip-journal .journal-stay-transition small{font:400 10px/1.25 system-ui;flex:none;white-space:nowrap;color:#768896}
+
+/* Public story content is opt-in and kept separate from the private planner. */
+#content .planner-publish-link{display:inline-flex;align-items:center;padding:4px 0!important;margin:2px 0 0!important;background:transparent!important;border:0!important;border-radius:0;color:#315f7f!important;font-size:13px!important;box-shadow:none!important;}
+#content .story-content-selection{margin:8px 0;border:1px solid #dce6ed;border-radius:9px;padding:8px!important;min-width:0;}
+#content .story-content-selection>summary{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:650;}
+#content .story-content-selection>summary small{font-size:11px;color:#647f90;font-weight:500;white-space:nowrap;}
+#content .story-content-choice{display:flex;gap:8px;align-items:flex-start;margin:8px 0!important;min-width:0;font-size:12px!important;}
+#content .story-content-choice input{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;margin:3px 0 0!important;flex:0 0 17px;}
+#content .story-content-choice span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;}
+#content .story-content-choice span small{color:#526d81;font-size:12px;line-height:1.4;font-weight:400;}
+#content .story-content-choice img{width:80px;height:56px;object-fit:cover;border-radius:5px;}
+#content #publicRoutePreview .share-preview-day>div{margin:5px 0;}
+#content #publicRoutePreview .share-preview-day>div>small{display:block;font-size:11px;}
+#content #publicRoutePreview .share-preview-day p{margin:3px 0;font-size:12px;line-height:1.4;}
+#content #shareActions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+#content #shareActions button{min-height:38px;padding:6px 10px;font-size:12px;}
