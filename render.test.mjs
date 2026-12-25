@@ -119,3 +119,5 @@ if(!run('#read/thailand-bangkok-north',false).includes('data-action="hotelDetail
 if(!run('#trips/saved-places',true,{savedPlaces:['hotel:thai-samui']}).includes('Thailand'))throw Error('A saved hotel should resolve in its country library.');
 
 const founderSri=run('#read/sri-lanka-coast-highlands',false),founderViet=run('#read/vietnam-north-central',false);if(!founderSri.includes('We saw so many elephants.')||!founderSri.includes('Leah · Demo note')||!founderSri.includes('Moshé · Demo note')||!founderSri.includes('data-photo-origin="traveler"')||!founderViet.includes('one of our favorite places in Vietnam')||!founderViet.includes('ninh-binh-early-morning-boat.webp'))throw Error('Editorial journeys must retain genuine founder journal notes/photos and explicitly mark demo notes.');
+
+const livingReaderControls=run('#community/upcoming-demo',false);if(!livingReaderControls.includes('story-activity-title')||!livingReaderControls.includes('aria-label="Activity details"'))throw Error('All itinerary reader variants use the same detail/bookmark/map controls; add to trip belongs in the drawer.');
