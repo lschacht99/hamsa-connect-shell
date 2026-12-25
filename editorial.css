@@ -937,3 +937,25 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .story-reader .reader-identity>.story-demo-disclosure{margin:0 0 7px;padding:0}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;outline-offset:2px;padding:0!important;color:#365b70!important;display:grid!important;place-items:center;min-width:42px!important;width:42px!important;height:42px!important}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful[aria-pressed=true]{color:#297778!important}
+
+/* Public accommodation cards share the quiet itinerary icon rhythm. */
+#content .reader-stay-row .reader-hotel-title{display:block;min-width:0;width:100%;text-align:left;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;padding:0!important;margin:0;min-height:26px}
+#content .reader-stay-row .reader-hotel-title strong{font:650 13px/1.25 system-ui;overflow-wrap:anywhere}
+#content .reader-stay-row .reader-icon{flex:0 0 34px}
+#join .hotel-detail-sheet .eyebrow{font-size:11px;text-transform:none;color:#6d8593;margin:0 42px 5px 0}
+#join .hotel-detail-sheet h2{font:600 26px/1.2 Georgia,serif;margin:0 40px 12px 0;padding:0}
+#join .hotel-description{font-size:14px;line-height:1.5;color:#294b62;margin:12px 0 8px}
+#join .hotel-address{font-size:12px;line-height:1.4;color:#637c8d;margin:4px 0 12px}
+#join .hotel-features{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 11px}
+#join .hotel-features span{font-size:11px;font-weight:550;color:#375e75;background:#edf4f7;border-radius:12px;padding:4px 8px}
+#join .hotel-times{display:flex;gap:28px;margin:12px 0}
+#join .hotel-times small,#join .hotel-times strong{display:block}
+#join .hotel-times small{font-size:11px;color:#658091;letter-spacing:0;text-transform:none}
+#join .hotel-times strong{color:#244b63;font:650 14px/1.5 system-ui}
+#join .hotel-detail-actions{display:flex;align-items:center;gap:8px;min-width:0;margin:10px 0 5px}
+#join .hotel-site-link{color:#2b667e;font-size:13px;font-weight:650;flex:1;min-width:0}
+#join .hotel-detail-actions .reader-icon{display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;background:transparent!important;border:0!important;box-shadow:none!important;padding:6px;color:#244b63}
+#join .hotel-fact-source{font:400 10px/1.3 system-ui;color:#718797;text-align:right;margin:3px 0}
+#join .hotel-fact-source a{color:inherit}
+#join .stay-catalog-info{border-top:1px solid #e1e8ed;padding-top:9px;margin-top:8px}
+#join .stay-catalog-info h3{font:650 14px/1.3 system-ui;color:#244b63;margin:0}
