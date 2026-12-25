@@ -195,3 +195,45 @@
 .v29-inbox .v29-settings summary svg{width:22px;height:22px;stroke-width:1.7}
 
 #content .connect-home .living-feed-card.connect-journey-card h3{font:600 16px/1.25 Georgia,serif!important;margin:3px 0!important}
+
+/* Connect entry: calm destination blues and warm ochre; inviting without extra chrome. */
+#content .connect-home{gap:12px}
+#content .connect-home .connect-page-head h1{font:700 28px/1.12 Georgia,serif!important;letter-spacing:-.02em;margin:0}
+#content .connect-home .connect-page-head p{font:400 13px/1.4 system-ui;color:#627c86;margin:4px 0 1px}
+#content .connect-home .connect-entry-pair{gap:8px}
+#content .connect-home .connect-entry-tile{display:grid;grid-template-columns:33px minmax(0,1fr);gap:8px;min-height:72px;padding:10px 8px;border:0;border-radius:12px;box-shadow:none;align-items:center}
+#content .connect-home .connect-entry-circles{background:#e5eff1;color:#254f63!important}
+#content .connect-home .connect-entry-buddies{background:#f5eddc;color:#574b37!important}
+#content .connect-home .connect-entry-tile>svg{width:33px;height:33px;box-sizing:border-box;padding:7px;border-radius:50%}
+#content .connect-home .connect-entry-circles>svg{background:#cfdfe5;color:#275b73}
+#content .connect-home .connect-entry-buddies>svg{background:#ebdbbb;color:#71562b}
+#content .connect-home .connect-entry-tile>div{gap:3px;min-width:0}
+#content .connect-home .connect-entry-tile strong{font-size:13px;line-height:1.18;font-weight:700;color:inherit}
+#content .connect-home .connect-entry-tile small{font-size:11px;line-height:1.25;color:inherit;opacity:.84}
+#content .connect-home .connect-entry-tile>span{display:none}
+#content .connect-home .connect-nearby-link{font-size:12px;min-height:30px;padding:0 2px;color:#416d60!important}
+#content .connect-home .connect-nearby-link>svg{color:#416d60}
+#content .connect-home .connect-journeys-head h2{font:600 21px/1.22 Georgia,serif!important;letter-spacing:-.015em;margin:0}
+#content .connect-home .connect-swipe-hint{font:500 10px/1.2 system-ui;white-space:nowrap;color:#627c86}
+#content .connect-home .connect-demo-caption{font:400 11px/1.35 system-ui;color:#607985}
+#content .connect-home .connect-journey-photo{height:137px}
+#content .connect-home .connect-journey-country{background:#fff8ed;color:#4e4a39}
+#content .connect-home .connect-journey-open{font:650 11px/1.25 system-ui;color:#245871;white-space:normal;text-align:right}
+#content .connect-home .connect-journey-footer .connect-traveler{flex:1;min-width:0;overflow-wrap:anywhere}
+#content .connect-home .connect-journey-footer .connect-journey-open>span{font-size:15px;vertical-align:-1px}
+#content .connect-home .connect-activity-item{gap:9px;padding:9px 2px;border-color:#e3ece6}
+#content .connect-home .connect-activity-avatar{width:37px;height:37px;min-width:37px;flex-basis:37px}
+#content .connect-home .connect-activity-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px}
+#content .connect-home .connect-activity-copy{display:grid;gap:3px;min-width:0}
+#content .connect-home .connect-going{color:#426e5d;font-weight:650}
+#content .connect-home .connect-going::before{content:"";display:inline-block;border-radius:50%;width:5px;height:5px;background:#6e9b80;margin-right:4px;vertical-align:2px}
+#content .connect-home .connect-activity-open{font:650 11px/1.25 system-ui;color:#315e75;white-space:nowrap}
+#content .connect-home .connect-activity-open>span{font-size:15px;vertical-align:-1px}
+#content .connect-home>a.connect-circle-entry[href="#retreats"]{background:#f3efe5!important;border:0!important;border-radius:12px!important;padding:10px 11px!important;color:#514b39!important}
+#content .connect-home>a.connect-circle-entry[href="#retreats"]>svg{width:23px;height:23px;color:#715f3b}
+@media(max-width:360px){
+ #content .connect-home .connect-entry-tile{grid-template-columns:27px minmax(0,1fr);gap:5px;padding:8px 6px}
+ #content .connect-home .connect-entry-tile>svg{width:27px;height:27px;padding:5px}
+ #content .connect-home .connect-entry-tile small{font-size:10px}
+ #content .connect-home .connect-journeys-head h2{font-size:19px!important}
+}
