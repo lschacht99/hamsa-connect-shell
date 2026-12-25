@@ -1,0 +1,5 @@
+.booking-hotel-action{display:grid;gap:3px;justify-items:start;margin:9px 0 5px;min-width:0}
+.booking-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-height:36px;padding:7px 12px;box-sizing:border-box;background:#244e6c;color:#fff!important;border-radius:7px;text-decoration:none;font-size:13px;line-height:1.25;font-weight:650;text-align:center}
+.booking-primary-link:hover,.booking-primary-link:focus-visible{background:#193951}
+.booking-affiliate-disclosure,.booking-listing-note{display:block;margin:4px 0;font-size:11px;line-height:1.35;color:#57798e;font-weight:400}
+.booking-hotel-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:2px}

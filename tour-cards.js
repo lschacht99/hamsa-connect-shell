@@ -104,5 +104,4 @@ export const tourBookableFacts={
     "checked": "2026-12-24"
   }
 };
-// Add only verified public partner URLs, never secret API keys. Direct listing as fallback in review.
-export const verifiedTourAffiliateLinks={};
+// Public affiliate referrals are maintained in booking-links.js, separately from factual research.
