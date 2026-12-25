@@ -62,8 +62,8 @@
 .profile-refined .profile-gallery-card .profile-gallery-thumb{aspect-ratio:4/3;border-radius:0;background:#edf3f7}
 .profile-refined .profile-gallery-card .profile-gallery-thumb .profile-photo-x{top:5px;right:5px;width:30px;height:30px;font-size:20px}
 .profile-refined .profile-form .profile-caption-label{margin:0!important;display:block;padding:0 7px;min-width:0}
-.profile-refined .profile-form .profile-caption-label input{width:100%;min-width:0;margin:0!important;padding:7px 0!important;border:0!important;border-radius:0!important;background:#fff!important;min-height:39px;font-size:16px;font-weight:400;color:#24475f}
-.profile-refined .profile-caption-label input::placeholder{color:#708896;font-size:12px}
+.profile-refined .profile-form .profile-caption-label textarea{width:100%;min-width:0;margin:0!important;padding:7px 0!important;border:0!important;border-radius:0!important;background:#fff!important;min-height:39px;font-size:16px;font-weight:400;color:#24475f}
+.profile-refined .profile-caption-label textarea::placeholder{color:#708896;font-size:12px}
 .profile-refined .profile-gallery-edit-grid .profile-gallery-add{aspect-ratio:4/3;background:#f4f8fb;border:1px dashed #aac4d4;border-radius:10px;color:#315b78;gap:4px;min-height:100px}
 .profile-refined .profile-gallery-edit-grid[data-count="0"] .profile-gallery-add{aspect-ratio:auto;min-height:112px}
 .profile-refined .profile-gallery-add strong{font-size:13px;font-weight:650}.profile-refined .profile-gallery-add small{font-size:11px}
@@ -98,3 +98,8 @@
 .traveler-card .profile-gallery-grid[data-count="1"] .profile-postcard:has(figcaption) .profile-gallery-open{aspect-ratio:16/9}
 .traveler-card .profile-postcard figcaption{padding:6px 4px 3px;font-size:12px;color:#4d6779;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:400px){.profile-refined .profile-edit-hero{padding:13px}.profile-refined .profile-identity-edit{grid-template-columns:84px minmax(0,1fr);gap:9px}.profile-refined .profile-form .profile-display-name input{font-size:21px}.profile-refined .profile-gallery-edit-grid{gap:7px}}
+
+.profile-refined .profile-identity-edit .profile-photo-thumb .reader-avatar{display:grid;place-items:center}
+.profile-refined .profile-form .profile-caption-label textarea{display:block;resize:none;min-height:52px;height:52px;line-height:1.32;overflow:auto;padding:6px 0!important}
+.profile-refined .profile-gallery-edit-grid[data-count="2"] .profile-gallery-add{grid-column:1/-1;aspect-ratio:auto;min-height:40px;flex-direction:row;gap:6px;padding:4px 10px!important}
+.profile-refined .profile-gallery-edit-grid[data-count="2"] .profile-gallery-add small{display:none}
