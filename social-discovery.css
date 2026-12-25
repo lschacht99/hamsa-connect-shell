@@ -1344,3 +1344,12 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .cc-compose-dialog .cc-place-input-label{display:block;margin-top:3px}
 #join .cc-compose-dialog input.cc-linked-place{background:#f4f7fa;color:#40576a;cursor:default}
 @media(max-width:350px){#join .cc-compose-dialog .cc-composer-dates{grid-template-columns:minmax(0,1fr)!important}#join .cc-compose-dialog .cc-time-field{max-width:100%}}
+
+/* Upcoming journeys: a concise list of open activities, separate from full itinerary. */
+.connect-journey-footer button.connect-journey-open{border:0;background:transparent;padding:0;min-height:32px;font:inherit;font-size:12px;color:#214d71;font-weight:650;text-align:right;box-shadow:none}
+.living-open-list{display:grid;min-width:0;gap:0}
+.living-open-list .living-open-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:12px 0;border:0;border-bottom:1px solid #e6edf2;background:transparent;text-align:left;box-shadow:none;color:#1d3d55}
+.living-open-row-copy{display:grid;gap:3px;min-width:0}
+.living-open-row-copy small{font-size:12px;color:#647888}
+.living-open-row-copy strong{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.living-open-full,.living-open-back{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:8px 0;background:transparent!important;border:0!important;color:#214d71;font-size:13px;font-weight:650}
