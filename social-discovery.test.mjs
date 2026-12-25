@@ -31,7 +31,7 @@ assert.equal(tomb.price,'VND 150,000');assert.equal(museum.price,'VND 40,000');
 assert.equal(tomb.photo,'./photos/discovery/tu-duc.webp');assert.equal(museum.photo,'./photos/discovery/ethnology.webp');
 const detailState=dispatchSocial(guest,'socialDetails',museum.id,real);
 const detailHTML=socialDiscoveryPage(detailState,real);
-assert.match(detailHTML,/VND 40,000/);assert.match(detailHTML,/2–3 hours/);assert.doesNotMatch(detailHTML,/Suggested planning estimate|Itinerary duration/);assert.match(detailHTML,/Visitor information &amp; price source/);assert(!detailHTML.includes('Read the original itinerary for context'));
+assert.match(detailHTML,/VND 40,000/);assert.match(detailHTML,/2–3 hours/);assert.doesNotMatch(detailHTML,/Suggested planning estimate|Itinerary duration/);assert.match(detailHTML,/Visitor info/);assert(!detailHTML.includes('Read the original itinerary for context'));
 const noWrongPhoto=real.find(x=>x.title==='Thuy Xuan incense craft village');assert.equal(noWrongPhoto.photo,'');
 const guestPlans=socialDiscoveryPage(dispatchSocial({...q,member:false},'socialDetails',a.id,rows),rows);
 assert(!guestPlans.includes('Request to join'));
@@ -69,3 +69,5 @@ let independentMatch=publishUpcoming(approved,'private-a',livingOptions,rows,'al
 const plainTour=activityDetailsMarkup({id:'tour',title:'Boat tour',place:'Thailand',category:'adventure',price:'Tour quote needed',priceType:'Confirm boat fare, park fee, meals and transfers',duration:'Half day'});assert.match(plainTour,/Tour quote needed/);assert.match(plainTour,/Half day/);assert.doesNotMatch(plainTour,/Confirm boat fare|Suggested planning estimate|Itinerary duration/);
 
 let quiet=publishUpcoming(approved,'private-a',livingOptions,rows,'alice');quiet=followUpcoming(quiet,'private-a','bob');quiet=publishUpcoming(quiet,'private-a',{...livingOptions,publicTitle:'Edited display title'},rows,'alice');assert.equal(upcomingFollowerUpdates(quiet,'bob').length,0);console.log('Followers are not notified of ordinary public itinerary title edits');
+
+const visitorDetails=activityDetailsMarkup({...rows[0],factSource:'https://www.tourismthailand.org/attraction/wat-arun-ratchawararam-ratchawaramahawihan'},{inline:true});assert.match(visitorDetails,/activity-visitor-link/);assert.match(visitorDetails,/Visitor info/);assert.doesNotMatch(visitorDetails,/Visitor information &amp; price source/);console.log('Verified visitor information is a direct visible link');

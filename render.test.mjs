@@ -136,3 +136,5 @@ console.log('Profile trip types and opt-in visibility passed');
 
 const visitedDemo=run('#profile/traveler-maya',false);if(!visitedDemo.includes('profile-flag-button')||!visitedDemo.includes('🇯🇵')||!visitedDemo.includes('aria-label="Japan"')||!visitedDemo.includes('profile-flag-reveal'))throw Error('Profile must display accessible country flags.');
 const visitedOwn=run('#profile',true,{profile:{name:'QA',countries:'Japan, France, UK, Unmapped place',review:'approved-demo'}});for(const v of ['🇯🇵','🇫🇷','🇬🇧','aria-label="United Kingdom"','profile-flag-unknown','Unmapped place'])if(!visitedOwn.includes(v))throw Error('Country aliases, flags and text fallback missing '+v);console.log('Visited country flags and unknown-country fallback passed');
+
+const flagsFaces=run('#community',false);if(!flagsFaces.includes('connect-entry-flags')||!flagsFaces.includes('connect-entry-faces')||!flagsFaces.includes('Example destinations'))throw Error('Connect flags and faces entry points missing');console.log('Connect flags and faces use existing destinations and demo public portraits');
