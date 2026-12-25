@@ -1560,3 +1560,15 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
  #content .trip-journal .journal-day-tools svg{width:15px!important;height:15px!important}
  #content .trip-journal .journal-day-tools .journal-inline-tools button,#content .trip-journal .journal-day-tools .journal-note-button{gap:3px;padding-inline:2px!important}
 }
+
+/* Single day entry, intentionally no flex action strip. All four options live in the existing drawer. */
+#content .hn-connect-workspace .trip-journal .journal-day-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;gap:6px!important;min-width:0;max-width:100%;padding-block:3px;overflow:visible}
+#content .trip-journal .journal-day-head .journal-day-toggle{width:100%;min-width:0;flex:none!important;display:flex!important;align-items:center;gap:5px!important}
+#content .trip-journal .journal-day-head .journal-add-day{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;align-self:center;min-width:60px;width:auto;min-height:44px;height:44px;max-width:100%;padding:0 6px!important;white-space:nowrap;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#274f6b;font:650 13px/1.2 system-ui;flex:none;box-sizing:border-box}
+#content .trip-journal .journal-add-day span{font-size:20px;line-height:1;font-weight:400}
+#content .trip-journal .journal-day-head:not(:has(.journal-add-day)){grid-template-columns:minmax(0,1fr)!important}
+#content .trip-journal .journal-existing-note{display:inline-flex!important;min-height:30px;padding:3px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#456880;font-size:11px;font-weight:600;box-shadow:none!important}
+#join .day-add-options{padding:0 12px 8px;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:0}
+#join .day-add-options button{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;min-width:0;padding:8px 3px!important;text-align:left;color:#264d68;font:600 14px/1.3 system-ui;border:0!important;border-bottom:1px solid #e5edf2!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#join .day-add-options button:last-child{border-bottom:0!important}
+#join .day-add-options button span{color:#76909f;font-size:20px;font-weight:400}
