@@ -300,3 +300,38 @@
  .profile-plan-view{font-size:10px}
  .profile-plan-copy strong{font-size:12px}
 }
+
+/* One conversation list with lightweight, familiar chat filters. */
+#content .unified-inbox-filters{display:flex;gap:7px;align-items:center;margin:3px 0 9px;overflow-x:auto;scrollbar-width:none}
+#content .unified-inbox-filters button{min-height:32px!important;padding:5px 12px!important;border:1px solid #e0e8eb!important;border-radius:99px!important;background:white!important;box-shadow:none!important;font:600 12px/1.2 system-ui;color:#42687a;white-space:nowrap}
+#content .unified-inbox-filters button[aria-pressed="true"]{background:#e5eff0!important;border-color:#d1e2e2!important;color:#2f5f6b}
+#content .unified-conversations{margin:0!important;padding:0!important;border:0!important}
+#content .unified-conversation-row{display:grid!important;grid-template-columns:43px minmax(0,1fr) auto!important;align-items:center;gap:9px;min-height:62px;padding:8px 0!important;text-decoration:none;border:0!important;border-bottom:1px solid #e8edef!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0;width:100%;text-align:left}
+#content .unified-conversation-row .v29-avatar{width:43px;height:43px;min-width:43px;border-radius:50%;display:grid;place-items:center}
+#content .unified-group-avatar{background:#e1ecec;color:#3c6a70}
+#content .unified-group-avatar svg{width:21px;height:21px}
+#content .unified-conversation-row .v29-person-copy{min-width:0;display:grid;gap:3px}
+#content .unified-conversation-row .v29-person-copy strong{font-size:14px;line-height:1.2;color:#24475b}
+#content .unified-conversation-row .v29-person-copy>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.25;color:#617985}
+#content .unified-conversation-row .unified-group-meta{font-size:10px;color:#638274;line-height:1.2}
+#content .unified-conversation-meta{display:grid;gap:4px;justify-items:end;align-content:center;min-width:0;white-space:nowrap}
+#content .unified-conversation-meta time,#content .unified-conversation-meta small{font:400 10px/1.2 system-ui;color:#70858c}
+#content .unified-unread-dot{width:7px;height:7px;border-radius:50%;background:#3d7d98;display:block}
+#content .cc-archived-chats summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;color:#4f7080;min-height:37px;font-size:13px;align-items:center}
+#content .cc-archived-chats summary>span{font-size:11px;color:#748d96}
+#content .unified-conversation-row[hidden]{display:none!important}
+#join .unified-direct-thread .cc-dialog-head{display:flex;gap:7px;align-items:center;min-width:0}
+#join .unified-direct-thread .cc-thread-person{flex:1;min-width:0;overflow:hidden}
+#join .unified-direct-thread .cc-thread-person h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#join .unified-direct-thread .cc-chat-header-actions{flex:none;display:flex;align-items:center;gap:4px}
+#join .unified-message-context{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 7px;width:100%;min-width:0;text-align:left;padding:6px 8px!important;margin:0 0 4px!important;background:#e7f0f2!important;border:0!important;border-left:2px solid #6a9cad!important;border-radius:6px!important;color:#315f73!important;box-shadow:none!important}
+#join .unified-message-context small,#join .unified-message-context strong{grid-column:1;overflow-wrap:anywhere}
+#join .unified-message-context small{font:400 10px/1.25 system-ui;color:#557f88}
+#join .unified-message-context strong{font:650 11px/1.3 system-ui}
+#join .unified-message-context>span{grid-column:2;grid-row:1/3;align-self:center;font-size:16px}
+#join .unified-selected-context{padding:5px 0 6px;margin:0}
+#join .unified-selected-context blockquote{max-height:54px;overflow:auto}
+#join .unified-block-confirm{border:1px solid #e9ddd0;background:#fff7ee;border-radius:9px;padding:9px;color:#635141;font-size:12px;line-height:1.35;margin:6px 0}
+#join .unified-block-confirm p{font-size:12px;margin:4px 0}
+#join .unified-block-confirm>div{display:flex;justify-content:flex-end;gap:7px}
+#join .unified-block-confirm button{min-height:30px!important;font-size:12px!important;padding:5px 9px!important}
