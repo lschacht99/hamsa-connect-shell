@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {circleFeedMarkup} from './circle-model.js';
+import {circleFeedMarkup,plannedActivityDateLead} from './circle-model.js';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(n,a,id)=>'<button data-action="'+a+'" data-id="'+esc(id)+'">'+esc(n)+'</button>';
 const info={id:'area-us-new-york-city',key:'United States'};
@@ -17,3 +17,5 @@ const pending=markup({...post,requests:[{actor:'local',status:'pending'}]});asse
 const host=markup(post,'maya');assert.match(host,/You’re hosting/);assert.match(host,/Activity settings/);
 const closed=markup({...post,closed:true,requests:[]});assert.match(closed,/This activity is closed/);assert(!closed.includes('Request to join'));
 console.log('Activity detail hierarchy and participant state regressions passed');
+
+assert.match(going,/planned-date-lead/);assert.match(going,/planned-calendar/);assert.match(going,/<small>Jan<\/small><strong>2<\/strong>/);assert.match(plannedActivityDateLead({date:'Date poll',esc}),/TBD/);assert.match(plannedActivityDateLead({iso:'2099-01-02',end:'2099-01-04',date:'Jan 2 – Jan 4',esc}),/Jan 2 – Jan 4/);
