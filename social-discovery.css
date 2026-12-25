@@ -1500,3 +1500,14 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .map-missing-note summary::before{content:"›";font-size:13px;line-height:1;color:#687d89}.map-missing-note[open] summary::before{transform:rotate(90deg)}.map-missing-note summary::-webkit-details-marker{display:none}
 .map-missing-note ul{margin:3px 0 4px!important;padding:0 0 0 13px!important;font-size:11px!important;line-height:1.4!important;max-height:100px;overflow:auto}
 .map-missing-note li{font-size:11px!important;margin:2px 0!important;padding:0!important;color:#687d89!important}
+
+/* One private note action per actual itinerary occurrence. */
+#content .journal-quick-note,#content .planner-visit-note .journal-quick-note,#join .journal-quick-note{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;flex:0 0 auto;min-width:0;min-height:30px!important;padding:3px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#486c83;font-size:11px;font-weight:600;white-space:nowrap}
+.journal-quick-note svg{width:15px;height:15px;flex:none}.journal-layout-compact .journal-card .journal-card-open{flex:1 1 auto;min-width:0;width:auto!important}
+.journal-visit-note-snippet{display:block!important;max-width:100%;font-size:11px!important;color:#607e90!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25!important}
+.journal-visit-note-snippet[hidden],.planner-visit-note [hidden]{display:none!important}
+#content .journal-layout-photos .journal-quick-note{position:absolute;right:3px;top:3px;color:#173b52;background:#fffffff0!important;border-radius:5px!important;min-height:26px!important;z-index:2;padding:3px 4px!important}
+#content .journal-layout-photos .journal-visit-note-snippet{display:none!important}
+#content .planner-visit-note{display:flex;align-items:center;gap:6px;padding:2px 0;min-width:0}
+#content .planner-visit-note small{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#607e90}
+#join .quick-visit-note textarea{display:block;width:100%;min-height:110px;max-width:100%;box-sizing:border-box;line-height:1.45;font-size:16px;resize:vertical}
