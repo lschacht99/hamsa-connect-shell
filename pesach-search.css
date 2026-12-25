@@ -943,3 +943,23 @@ body .hn-shared-floating-share{display:none!important}
 .pp.pesach-search{margin:0;min-width:0;--pp-terracotta:#315c80;--pp-sand:#e9f3ff}.pp.pesach-search .pp-shell{width:100%;max-width:1180px;margin-inline:auto}.pp.pesach-search .pp-intro{padding:16px 0 12px;background:white;border:0}.pp.pesach-search .pp-intro h1{font:500 clamp(32px,5vw,50px)/1.15 Georgia,serif;color:#1d3d55;margin:4px 0 5px;letter-spacing:-.035em}.pp.pesach-search .pp-intro p{color:#5c7283;font-size:14px}.pp.pesach-search .pp-intro .pp-kicker{color:#315c80;font-size:10px}.pp.pesach-search .pp-search-section{margin:0;padding:0}.pp.pesach-search .pp-search-panel{border-radius:8px;padding:13px;box-shadow:none}.pp.pesach-search .pp-listings{margin:16px 0}.pp.pesach-search .hn-search-kicker{display:none}.pp.pesach-search .hn-catalog-count{font:600 11px/1.4 system-ui;color:#5c7283}.pp.pesach-search .pp-card{border-radius:9px}.pp.pesach-search .pp-card-media img{display:block}.hn-app .pp.pesach-search .pp-intro{padding:8px 0 10px}.hn-app .pp.pesach-search .pp-intro h1{font-size:34px}.hn-app .pp.pesach-search .pp-intro p{font-size:13px}
 
 .pp.pesach-search header.pp-intro{position:static;display:block;z-index:auto;background:#fff!important;border:0!important;box-shadow:none}.pp.pesach-search .pp-search-section{position:static!important}.pp.pesach-search .pp-search-panel{position:static!important}.pp.pesach-search .pp-search-head{display:flex;align-items:center;justify-content:space-between}.pp.pesach-search .pp-search-head button{min-height:40px}.pp.pesach-search .pp-search-panel select{min-width:0}.pp.pesach-search .pp-results-bar{margin-top:0}
+
+/* Finder filter drawer: compact, mobile-safe, does not affect comparison or details drawers. */
+#searchFilters.pp-drawer{box-sizing:border-box;overflow:hidden;padding:0;border:0;margin:0;background:#fff;color:var(--pp-ink,#243b56);}
+#searchFilters .pp-drawer-inner{box-sizing:border-box;height:100%;min-height:0;max-height:100%;padding:0 16px;display:flex;flex-direction:column;gap:0;overflow:hidden;}
+#searchFilters .pp-drawer-top{flex:0 0 auto;align-items:center;gap:8px;padding:12px 0 10px;border-bottom:1px solid #dbe1e7;}
+#searchFilters .pp-drawer-top h2{font-size:23px;line-height:1.2;margin:0;}
+#searchFilters .pp-drawer-top .reader-icon{flex:0 0 36px;width:36px;height:36px;padding:8px;}
+#searchFilters .pp-drawer-body{display:flex;flex:1 1 auto;min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:auto;padding:12px 0;gap:12px;}
+#searchFilters .pp-filter-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;min-width:0;margin:0;padding:0;border:0;}
+#searchFilters .pp-field{display:grid;gap:4px;font-size:12px;line-height:1.25;min-width:0;margin:0;padding:0;}
+#searchFilters .pp-field select{max-width:100%;min-width:0;width:100%;min-height:40px;height:40px;box-sizing:border-box;padding:0 8px;font-size:16px;line-height:1.2;border:1px solid #cad6e2;border-radius:7px;background:#fff;}
+#searchFilters .pp-check{display:flex;align-items:center;gap:8px;min-width:0;min-height:32px;line-height:1.25;font-size:13px;margin:0;padding:0;}
+#searchFilters .pp-check input[type=checkbox]{width:17px;height:17px;min-width:17px;min-height:17px;flex:0 0 17px;margin:0;padding:0;}
+#searchFilters .pp-filter-location>.pp-check{grid-column:1/-1;}
+#searchFilters .pp-filter-section h3{grid-column:1/-1;font-size:14px;line-height:1.2;margin:0;}
+#searchFilters .pp-filter-section small{grid-column:1/-1;font-size:11px;line-height:1.3;margin:0;}
+#searchFilters .pp-drawer-footer{position:static;bottom:auto;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 max(12px,env(safe-area-inset-bottom));margin:0;background:#fff;border-top:1px solid #dbe1e7;}
+#searchFilters .pp-drawer-footer button{height:42px;min-height:42px;font-size:14px;padding:0 14px;white-space:nowrap;}
+#searchFilters .pp-drawer-footer .primary{flex:0 1 auto;}
+@media(max-width:560px){#searchFilters.pp-drawer{position:fixed;inset:auto 0 0;width:100%;max-width:100%;height:min(450px,92dvh);max-height:92dvh;transform:none;border-radius:16px 16px 0 0;}}
