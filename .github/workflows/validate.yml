@@ -27,6 +27,7 @@ jobs:
         run: |
           node --version
           node state.test.mjs
+          node story-publication.test.mjs
           node version-safety.test.mjs
           node unified-pending.test.mjs
           node place-index.test.mjs
