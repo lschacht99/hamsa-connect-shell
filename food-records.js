@@ -367,6 +367,12 @@ export const foodSeed=[
 ];
 foodSeed.push(["jp-tokyo-davids-deli","Japan","Tokyo","David’s Deli","kosher","Meat restaurant & takeaway","5-13-13 Mita, Minato City, Tokyo 108-0073, Japan","Advertises Glatt Kosher certification by Japan Kosher Services. Sun–Thu 11 AM–3 PM and 5–10 PM; Fri lunchtime; Shabbos sets for delivery.","https://ddkosher.jp/restaurant-info/"]);
 foodSeed.push(...[["kh-phnompenh-chabad","Cambodia","Phnom Penh","Chabad Cambodia","kosher","Restaurant, grocery & Shabbos meals","419 Preah Sisowath Quay, Phnom Penh, Cambodia","Fresh meals, nationwide delivery and Shabbos packages; order packages outside Phnom Penh by Thursday morning.","https://www.jewishcambodia.com/templates/articlecco_cdo/aid/2836298/jewish/Eat-Kosher-at-Chabad.htm"],["cz-prague-shalom","Czech Republic","Prague","Shalom Restaurant","kosher","Meat restaurant","Maiselova 18, Prague 1, Czech Republic","Supervised by the Chief Rabbinate of Prague. Shabbos meal 850 CZK per person, reserve by Thursday; advance payment and security check.","https://www.kehilaprag.cz/en/page/shalom-restaurant-kosher-store_369"]]);
+// Mexico: verified directly from the local Chabad directory and individual service pages.
+foodSeed.push(
+  ["mx-cozumel-chocolatte","Mexico","Cozumel","Chocolatte Espresso Bar","kosher","Dairy café","58 Calle 1 Sur, San Miguel de Cozumel, Mexico","Local Chabad lists supervision by American Kosher and Rabbi Dudi Caplin.","https://chabadcozumel.com/food/205/",{checked:"2026-12-25",whatsapp:"https://wa.me/529871040770"}],
+  ["mx-cozumel-fuego","Mexico","Cozumel","Fuego Restaurant","kosher","Meat restaurant","Centro, Cozumel, Quintana Roo, Mexico","Local Chabad lists American Kosher supervision; use the venue navigation link for its exact address.","https://chabadcozumel.com/food/2240/",{checked:"2026-12-25"}],
+  ["mx-cozumel-viva","Mexico","Cozumel","Viva Kosher","kosher","Meat & dairy catering","14 10a Avenida Sur, Cozumel, Mexico","Catering and private chefs; American Kosher under Rabbi Dudi Caplin, per local Chabad.","https://chabadcozumel.com/food/1403/",{checked:"2026-12-25",whatsapp:"https://wa.me/529871040770"}]
+);
 export const foodCommunity={
   "chabad-th-samui": [
     "Koh Samui",
@@ -382,8 +388,10 @@ export const foodCommunity={
   ],
   "chabad-mx-playa-brod": [
     "Playa del Carmen",
-    "Kosher market & Shabbos meals"
+    "Restaurant, kosher market & Shabbos meals"
   ],
+  "chabad-mx-cozumel": ["Cozumel", "Meat restaurant, grocery & Shabbos meals", "Chabad Cozumel · Alma"],
+  "chabad-mx-cancun": ["Cancún", "Shabbos meals by reservation"],
   "chabad-pe-cusco": [
     "Cusco",
     "Restaurant"

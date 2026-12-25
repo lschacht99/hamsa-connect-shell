@@ -138,3 +138,16 @@ const visitedDemo=run('#profile/traveler-maya',false);if(!visitedDemo.includes('
 const visitedOwn=run('#profile',true,{profile:{name:'QA',countries:'Japan, France, UK, Unmapped place',review:'approved-demo'}});for(const v of ['🇯🇵','🇫🇷','🇬🇧','aria-label="United Kingdom"','profile-flag-unknown','Unmapped place'])if(!visitedOwn.includes(v))throw Error('Country aliases, flags and text fallback missing '+v);console.log('Visited country flags and unknown-country fallback passed');
 
 const flagsFaces=run('#community',false);if(!flagsFaces.includes('connect-entry-flags')||!flagsFaces.includes('connect-entry-faces')||!flagsFaces.includes('Example destinations'))throw Error('Connect flags and faces entry points missing');console.log('Connect flags and faces use existing destinations and demo public portraits');
+
+const mexicoFood=run('#destination/mexico/food',false);for(const name of ['Chabad Cozumel · Alma','Chocolatte Espresso Bar','Fuego Restaurant','Viva Kosher','Chabad Cancun','Chabad Playa del Carmen · Rabbi Brod'])if(!mexicoFood.includes(name))throw Error('Mexico food missing '+name);
+function mexicoResearchTest(){new Function(js.slice(0,js.lastIndexOf('\nconst icons = {'))+`\n{
+const rows=foodRows('Mexico','','kosher');if(rows.length!==6||new Set(rows.map(r=>r.id)).size!==6)throw Error('Mexico food services must be stable, distinct and consolidated.');
+const co=rows.find(r=>r.id==='food:chabad-mx-cozumel'),cancun=rows.find(r=>r.id==='food:chabad-mx-cancun');if(!co||co.name!=='Chabad Cozumel · Alma'||!co.note.includes('grocer')||!co.note.includes('Alma')||!cancun.address.includes('KM 13'))throw Error('Primary-source community details missing');
+if(rows.some(r=>r.checked!=='2026-12-25'||Number.isFinite(r.lat)||Number.isFinite(r.lng)))throw Error('Do not fabricate Mexico map pins; preserve actual record verification date.');
+if(foodPlaces.find(r=>r.id==='food:th-bkk-ohr').checked!=='2026-12-24')throw Error('Existing records must not be silently re-dated.');
+const p=communityTravelInfo(foodAsActivity(co)),q=communityTravelInfo(foodAsActivity(cancun));
+if(!p.whatsapp.includes('529871040770')||!p.book.includes('chabadcozumel.com/shabbat')||!q.book.includes('SHABBAT-RESERVATIONS')||!q.shabbos.includes('Wednesday'))throw Error('Community contact and booking links missing');
+const detail=activityDetailsMarkup(foodAsActivity(co),{inline:true});if(!detail.includes('chabadcozumel.com/shabbat')||!detail.includes('WhatsApp'))throw Error('Cozumel drawer must show official registration/contact links');
+const g=communityTravelInfo({id:'chabad-mx-playa-goldberg',country:'Mexico'});if(g.address||!g.area.includes('confirm before visiting')||!g.area.includes('old 10th Avenue'))throw Error('Conflicting Playa relocation must not be mapped as confirmed.');
+}`)();}mexicoResearchTest();
+console.log('Mexico verified food rows, community links and unresolved address safeguards passed');
