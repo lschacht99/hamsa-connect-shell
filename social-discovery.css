@@ -1429,3 +1429,19 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join #circleBuddyPrefs[hidden]{display:none!important}.flex-religious-inputs h3 small{font-weight:400;color:#607481;margin-left:5px}
 
 #join .cc-applicant-profile>.cc-dialog-head .cc-dialog-x{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+
+#join .unified-pending-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;min-height:31px;border:0!important;border-radius:7px;background:#edf4f8!important;color:#294f67;font-size:12px;font-weight:650;box-shadow:none;flex:0 0 auto}
+#join .unified-context-compact{display:flex!important;align-items:center;justify-content:space-between;min-height:36px!important;gap:8px;width:100%;padding:5px 8px!important;border:0!important;border-radius:7px;background:#f5f8fa!important;box-shadow:none;text-align:left;flex:0 0 auto}
+#join .unified-context-compact>span:first-child{display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden}
+#join .unified-context-compact strong{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#join .unified-context-compact small{font-size:11px;color:#698394;white-space:nowrap}
+#join .unified-pending-sheet .cc-dialog-head{position:sticky;top:0;background:#fff;z-index:5;align-items:center;padding:5px 0}
+#join .unified-pending-list{display:grid;gap:0}
+#join .unified-pending-list article{border-bottom:1px solid #e0e8ee;padding:10px 0;min-width:0}
+#join .unified-request-title{display:grid;gap:3px;text-align:left;border:0;background:transparent;padding:0;min-height:0;box-shadow:none;width:100%}
+#join .unified-request-title small,#join .unified-pending-list article>small{font-size:12px;color:#647888}
+#join .unified-pending-list article p{font-size:13px;line-height:1.35;margin:4px 0}
+#join .unified-pending-actions{display:flex;gap:8px;margin-top:6px}
+#join .unified-pending-actions button{min-height:34px;padding:5px 12px;font-size:12px}
+
+#join .unified-pending-sheet .reader-icon{border:0!important;background:transparent!important;box-shadow:none!important;min-width:44px;min-height:44px}
