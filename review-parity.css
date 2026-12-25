@@ -335,3 +335,17 @@
 #join .unified-block-confirm p{font-size:12px;margin:4px 0}
 #join .unified-block-confirm>div{display:flex;justify-content:flex-end;gap:7px}
 #join .unified-block-confirm button{min-height:30px!important;font-size:12px!important;padding:5px 9px!important}
+
+/* Visited countries are optional, flag-only in public profiles. Tap to reveal a readable label. */
+#content .profile-visited-flags,#join .profile-visited-flags{min-width:0;max-width:100%;margin:10px 0}
+#content .profile-visited-flags h3,#join .profile-visited-flags h3{font:650 13px/1.3 system-ui;color:#294f65;margin:0 0 4px}
+#content .profile-flag-rail,#join .profile-flag-rail{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0;max-width:100%;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:1px 1px 3px}
+.profile-flag-rail::-webkit-scrollbar{display:none}
+#content .profile-flag-button,#join .profile-flag-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:35px;height:35px;min-width:35px;min-height:35px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;line-height:1;cursor:pointer;color:#41657a}
+#content .profile-country-flag,#join .profile-country-flag{font-size:25px;line-height:1;display:block;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#content .profile-flag-button:focus-visible,#join .profile-flag-button:focus-visible{outline:2px solid #7297aa;outline-offset:1px}
+#content .profile-flag-button[aria-pressed="true"],#join .profile-flag-button[aria-pressed="true"]{background:#e7f0f2!important}
+#content .profile-flag-button.profile-flag-unknown,#join .profile-flag-button.profile-flag-unknown{width:auto;max-width:140px;gap:4px;padding:0 5px!important}
+#content .profile-flag-fallback,#join .profile-flag-fallback{font:500 11px/1.25 system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#content .profile-flag-reveal,#join .profile-flag-reveal{display:block;margin:2px 0 0;padding:3px 5px;color:#476b7d;font:600 11px/1.3 system-ui}
+#content .profile-flag-reveal[hidden],#join .profile-flag-reveal[hidden]{display:none!important}

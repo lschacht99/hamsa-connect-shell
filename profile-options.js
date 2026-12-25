@@ -12,3 +12,9 @@ export function selectedCountries(v){const seen=new Set();return splitTags(v).ma
 export const activityTags=['Hiking','Camping','Cycling','Nature & wildlife','Museums & history','Food & markets','Beach & swimming','Photography','Skiing','Water sports','Volunteering','Jewish heritage','Arts & crafts','Road trips','City exploring'];
 export const travelStyleTags=['Laid back','Adventurous','Budget-friendly','Comfortable','Slow travel','Off the beaten path','City breaks','Nature escapes','Road trips','Group trips','Solo travel','Kosher travel'];
 export function tagOptions(values,value){return [...new Set([...values,...splitTags(value)])];}
+
+/** Only explicitly selected visited places; unknown entries remain honest textual fallbacks. */
+export function visitedFlagsMarkup(value,esc){
+ const selected=selectedCountries(value);if(!selected.length)return '';
+ return '<div class="profile-visited profile-visited-flags"><h3>Places I’ve been</h3><div class="profile-flag-rail" role="group" aria-label="Visited countries" tabindex="0">'+selected.map(name=>{const c=countryFor(name),label=c?.name||name;return '<button type="button" class="profile-flag-button'+(c?'':' profile-flag-unknown')+'" data-action="profileFlagReveal" data-id="'+esc(label)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" aria-pressed="false"><span class="profile-country-flag" aria-hidden="true">'+esc(c?.flag||'🌐')+'</span>'+(c?'':'<span class="profile-flag-fallback">'+esc(label)+'</span>')+'</button>'}).join('')+'</div><div class="profile-flag-reveal" role="status" aria-live="polite" hidden></div></div>';
+}
