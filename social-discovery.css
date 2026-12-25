@@ -609,7 +609,7 @@
 
 .company-demo-label{font-size:10px!important;color:#728697;letter-spacing:normal;text-transform:none;font-weight:400}
 
-#content .planner-visit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}#content .planner-visit-meta>small{font-size:11px;text-transform:none;letter-spacing:normal;color:#627e90}#content .planner-visit-actions{display:flex;align-items:center;gap:3px;flex:none}#content .planner-visit-actions .reader-icon{display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:7px;border:0!important;background:transparent!important;box-shadow:none!important;color:#254c66;text-decoration:none}#content .planner-visit-actions svg{width:20px;height:20px}
+:is(#content,.map-fullscreen-dialog) .planner-visit-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}:is(#content,.map-fullscreen-dialog) .planner-visit-meta>small{font-size:11px;text-transform:none;letter-spacing:normal;color:#627e90}:is(#content,.map-fullscreen-dialog) .planner-visit-actions{display:flex;align-items:center;gap:3px;flex:none}:is(#content,.map-fullscreen-dialog) .planner-visit-actions .reader-icon{display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:7px;border:0!important;background:transparent!important;box-shadow:none!important;color:#254c66;text-decoration:none}:is(#content,.map-fullscreen-dialog) .planner-visit-actions svg{width:20px;height:20px}
 
 #content .company-review small{font-size:11px;font-weight:400;letter-spacing:normal;text-transform:none}
 
@@ -1220,20 +1220,15 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #join .invite-result-actions{display:flex;gap:10px;flex-wrap:wrap}
 
 
-/* Native dialog block layout retains intrinsic content height on iOS Safari.
-   The close layer follows the scrolling dialog without contributing height. */
-#join[open]{box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
-#join[open]:has(.cc-group-dialog){overflow:hidden!important}
-#join .drawer-persistent-layer{position:sticky;top:0;z-index:50;height:0;min-height:0;pointer-events:none}
-#join .drawer-persistent-close{position:absolute!important;top:0;right:0;display:grid;place-items:center;width:38px!important;height:38px!important;min-height:38px!important;min-width:38px!important;padding:7px!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:50%;background:#fff!important;color:#193e56;pointer-events:auto;touch-action:manipulation}
-#join .drawer-persistent-close[hidden]{display:none!important}
-#join .drawer-persistent-close svg{width:22px;height:22px}
-#join.drawer-no-original-close #joinBody{padding-top:32px}
-#join .reader-detail-dialog>.reader-detail-close{position:sticky;top:0;right:auto;z-index:8;margin-left:auto;width:38px;height:0}
-#join .reader-detail-dialog>.reader-detail-close .reader-icon{margin:0;width:38px;height:38px;min-width:38px;min-height:38px}
-
 #content .cc-past-archive{margin:16px 0 0;border:0;color:#657986;font-size:12px}
 #content .cc-past-archive summary{background:transparent;border:0;padding:5px 0;font-size:12px;font-weight:500;cursor:pointer;color:#657986}
 #content .cc-past-archive>div{display:grid;gap:0}
 #content .cc-past-archive button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;width:100%;min-height:40px;padding:6px 0;background:transparent;border:0;border-bottom:1px solid #e4edf1;border-radius:0;box-shadow:none;color:#365971;font-size:13px}
 #content .cc-past-archive button small{white-space:nowrap;font-size:11px;color:#657986}
+
+/* Planner pin cards keep the actions on one horizontal row even in expanded maps. */
+:is(#content,.map-fullscreen-dialog) .planner-visit-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px;min-width:0}
+:is(#content,.map-fullscreen-dialog) .planner-visit-actions{display:flex!important;align-items:center!important;flex:0 0 auto;gap:3px}
+:is(#content,.map-fullscreen-dialog) .planner-visit-actions .reader-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:6px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;flex:none}
+:is(#content,.map-fullscreen-dialog) .planner-visit-meta>small{min-width:0;flex:1}
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){html body #join[open]{overscroll-behavior-y:none!important}}
