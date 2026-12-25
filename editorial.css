@@ -756,9 +756,9 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions .reader-bookmark[aria-pressed=false] svg{fill:none}
 
 /* Shared itineraries use a compact usefulness signal, separate from bookmarks. */
-.story-helpful{display:inline-flex!important;align-items:center;gap:6px;min-height:35px;min-width:44px;padding:4px 0!important;border:0!important;background:transparent!important;color:#416b83;box-shadow:none!important;font-size:12px;font-weight:650;text-transform:none;letter-spacing:normal}
+.story-helpful{display:inline-flex!important;align-items:center;gap:6px;min-height:35px;min-width:44px;padding:4px 0!important;border:0!important;background:transparent!important;color:#244e6c;box-shadow:none!important;font-size:12px;font-weight:650;text-transform:none;letter-spacing:normal}
 .story-helpful svg{width:19px;height:19px;flex:none}
-.story-helpful[aria-pressed=true]{color:#175d94}
+.story-helpful[aria-pressed=true]{color:#244e6c}
 .story-card-reactions{padding:0 12px 7px}
 .story-card-reactions:empty,.story-card-reactions:has(:only-child:empty){padding:0}
 .story-reader-feedback{margin-top:0;min-height:0}
@@ -935,8 +935,8 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .story-personal-album .profile-gallery-open,#content .living-reader .story-personal-album .profile-gallery-open{display:block;width:100%;height:100%;min-height:0!important;padding:0!important;overflow:hidden;border:0!important;box-shadow:none!important;background:transparent!important}
 #guideRoot .story-personal-album .profile-gallery-open img,#content .living-reader .story-personal-album .profile-gallery-open img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
 #guideRoot .story-reader .reader-identity>.story-demo-disclosure{margin:0 0 7px;padding:0}
-#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;outline-offset:2px;padding:0!important;color:#365b70!important;display:grid!important;place-items:center;min-width:42px!important;width:42px!important;height:42px!important}
-#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful[aria-pressed=true]{color:#297778!important}
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;outline-offset:2px;padding:0!important;color:#244e6c!important;display:grid!important;place-items:center;min-width:42px!important;width:42px!important;height:42px!important}
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.story-helpful[aria-pressed=true]{color:#244e6c!important}
 
 /* Public accommodation cards share the quiet itinerary icon rhythm. */
 #content .reader-stay-row .reader-hotel-title{display:block;min-width:0;width:100%;text-align:left;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;padding:0!important;margin:0;min-height:26px}
@@ -962,3 +962,5 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 
 /* Published, community and editorial routes share the same activity title and actions. */
 #content :is(.story-reader,.living-reader) .story-stop .story-activity-title{font:inherit;font-weight:inherit;display:block;min-width:0;max-width:100%;min-height:0;padding:0!important;margin:0;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0;color:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere}
+
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.reader-bookmark{color:#244e6c!important}
