@@ -1272,3 +1272,28 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 /* Only the group chat gets an opaque backdrop; do not change dialog geometry. */
 body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-dialog) #header,body:has(#join[open] .cc-group-dialog) #nav,body:has(#join[open] .cc-group-dialog) #site-footer{visibility:hidden!important}
 #join[open]:has(.cc-group-dialog)::backdrop{background:#fff!important}
+
+/* Keep the circle's useful controls close to its conversation feed. */
+#content .cc-circle-hero .cc-heading-actions{position:absolute;top:9px;right:10px}
+#content .cc-circle-hero .cc-heading-actions button{min-height:29px!important;padding:4px 10px!important;font-size:11px!important;font-weight:600!important;border:1px solid rgba(255,255,255,.72)!important;background:rgba(15,41,58,.24)!important;color:#fff!important;box-shadow:none!important;border-radius:999px!important}
+#content .cc-circle-hero{min-height:91px;padding:11px 12px;margin:5px 0 3px}
+#content .cc-circle-utility{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+#content .cc-circle-utility:empty{display:none}
+#content .cc-circle-utility .cc-area-picker{border:0;background:transparent;box-shadow:none;margin:0;min-width:0;max-width:100%}
+#content .cc-circle-utility .cc-area-picker>summary{gap:5px;min-height:32px;padding:4px 1px;font-size:12px}
+#content .cc-circle-utility .cc-area-picker>summary svg{width:15px;height:15px}
+#content .cc-circle-utility .cc-area-picker>summary span:nth-child(2){flex:none;max-width:142px}
+#content .cc-circle-utility .cc-area-picker .cc-area-chevron{font-size:14px}
+#content .cc-circle-utility .cc-area-picker[open]{flex:1 0 100%;border:1px solid #dce5ec;border-radius:9px;padding:0 7px;background:#fff}
+#content .cc-circle-utility .country-circle-link{min-height:32px;margin:0 0 0 auto;padding:4px 1px;font:500 12px/1.25 system-ui!important;gap:5px}
+#content .cc-circle-utility .country-circle-link svg{width:14px;height:14px}
+#content .cc-circle-shell .cc-workspace:has(.cc-compact-demo){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:7px;align-items:center}
+#content .cc-circle-shell .cc-workspace:has(.cc-compact-demo)>*{grid-column:1/-1;min-width:0}
+#content .cc-circle-shell .cc-workspace .cc-compact-demo{grid-column:2;grid-row:1;justify-content:flex-end;display:flex;align-self:stretch;margin:0;padding:0;border:0;background:transparent}
+#content .cc-circle-shell .cc-workspace:has(.cc-compact-demo)>.cc-new-post{grid-column:1;grid-row:1;width:100%;min-width:0;margin:0;padding:6px 8px;min-height:35px}
+#content .cc-circle-shell .cc-compact-demo .cc-demo-tools{margin:0;padding:0;border:0;background:transparent;min-width:0}
+#content .cc-circle-shell .cc-compact-demo .cc-demo-tools>summary{font:500 11px/1.2 system-ui;color:#617889;min-height:34px;padding:8px 2px;white-space:nowrap}
+#content .cc-circle-shell .cc-workspace:has(.cc-compact-demo .cc-demo-tools[open]) .cc-compact-demo{grid-column:1/-1;grid-row:1;justify-content:flex-start}
+#content .cc-circle-shell .cc-workspace:has(.cc-compact-demo .cc-demo-tools[open])>.cc-new-post{grid-column:1/-1;grid-row:2}
+#content .cc-circle-shell .cc-filter-bar{margin:5px 0 7px}
+@media(min-width:700px){#content .cc-circle-hero{min-height:115px}}
