@@ -17,7 +17,7 @@ const timedSriLanka=run('#read/sri-lanka-coast-highlands',false);if(!timedSriLan
 const foodGuideReview=run('#destination/thailand/food',false);if(!foodGuideReview.includes('Where to eat')||!foodGuideReview.includes('J Café')||!foodGuideReview.includes('Open food map')||foodGuideReview.includes('Govinda Italian Restaurant'))throw Error('Food directory must start in kosher filter with map and no vegan/vegetarian entries.');
 const foodCountry=run('#destination/thailand',false);if(!foodCountry.includes('#destination/thailand/food'))throw Error('Country food guide must be reachable.');
 
-const mealPlanner=run('#edit/demo',true);if(!mealPlanner.includes('data-action="journalMeal"'))throw Error('Itinerary must offer a compact add-meal control.');
+const mealPlanner=run('#edit/demo',true);if(!mealPlanner.includes('data-action="journalAddDay"'))throw Error('Itinerary must offer a single Add to day launcher.');
 const checkFoodInternals = new Function('structuredClone',js.slice(0,js.lastIndexOf('\nconst icons = {'))+`
 {
 const places=foodRows("Thailand","Bangkok","all");
