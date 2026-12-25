@@ -1422,3 +1422,10 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .living-offer-sheet .living-offer-description{font-size:13px!important;line-height:1.5;margin:0!important}
 #join .living-roster-heading small,#join .living-pending-note{font-size:11px;color:#617f90}
 @media(max-width:360px){#content .cc-activity-detail .cc-roster-list,#join .living-offer-roster .living-offer-participants{grid-template-columns:minmax(0,1fr)!important}#content .cc-activity-detail .cc-detail-heading h3,#join .living-offer-sheet .living-offer-head h2{font-size:23px!important}}
+
+/* Close glyphs retain touch target/focus ring but never a decorative outlined square. */
+#join :is(button.cc-dialog-x,button.reader-icon[aria-label^="Close"],button[aria-label="Close profile"],button[aria-label="Close details"],button[aria-label="Close"],button[data-action="journalClose"],button[data-action="circleComposeClose"]),dialog.pp-drawer :is(button[aria-label^="Close"],button.pp-close){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:44px!important;min-height:44px!important;display:inline-grid;place-items:center;color:#244a63}
+#join :is(button.cc-dialog-x,button.reader-icon[aria-label^="Close"],button[aria-label="Close profile"],button[aria-label="Close details"],button[aria-label="Close"],button[data-action="journalClose"],button[data-action="circleComposeClose"]):focus-visible,dialog.pp-drawer button[aria-label^="Close"]:focus-visible{outline:2px solid #527b9b!important;outline-offset:2px}
+#join #circleBuddyPrefs[hidden]{display:none!important}.flex-religious-inputs h3 small{font-weight:400;color:#607481;margin-left:5px}
+
+#join .cc-applicant-profile>.cc-dialog-head .cc-dialog-x{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;border:0!important;background:transparent!important;box-shadow:none!important}
