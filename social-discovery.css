@@ -1494,3 +1494,9 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .shared-review-view .journal-trip-header{scroll-margin-top:75px}
 #content .shared-review-view .shared-role-label{display:block;margin:7px 0 9px;color:#647888;font-size:12px}
 #content .shared-review-view .journal-card[draggable=false]{cursor:default}
+
+.map-missing-note{display:block!important;margin:4px 0!important;padding:0!important;border:0!important;background:transparent!important;color:#687d89!important;font:400 11px/1.35 system-ui!important;box-shadow:none!important;max-width:100%}
+.map-missing-note summary{font:400 11px/1.35 system-ui!important;display:inline-flex!important;align-items:center;gap:4px;min-height:20px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#687d89!important;cursor:pointer;list-style:none}
+.map-missing-note summary::before{content:"›";font-size:13px;line-height:1;color:#687d89}.map-missing-note[open] summary::before{transform:rotate(90deg)}.map-missing-note summary::-webkit-details-marker{display:none}
+.map-missing-note ul{margin:3px 0 4px!important;padding:0 0 0 13px!important;font-size:11px!important;line-height:1.4!important;max-height:100px;overflow:auto}
+.map-missing-note li{font-size:11px!important;margin:2px 0!important;padding:0!important;color:#687d89!important}
