@@ -1218,3 +1218,21 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #join .activity-invite-sheet #inviteError{font-size:12px;color:#a32c2c;margin:0}
 #join .invite-activity-submit{width:100%;min-height:42px}
 #join .invite-result-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* One stable scroll surface for the common activity, guide and account sheets.
+   The native dialog never scrolls off the viewport; a compact X remains accessible. */
+#join[open]{display:flex!important;flex-direction:column!important;overflow:hidden!important;min-height:0!important;box-sizing:border-box!important;overscroll-behavior:none!important}
+#join[open] #joinBody{flex:1 1 auto;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#join[open]:has(.cc-group-dialog) #joinBody{overflow:hidden}
+#join[open] .drawer-persistent-close{position:absolute!important;top:8px;right:10px;z-index:50;display:grid;place-items:center;width:38px!important;height:38px!important;min-height:38px!important;min-width:38px!important;padding:7px!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:50%;background:#fff!important;color:#193e56;touch-action:manipulation}
+#join .drawer-persistent-close[hidden]{display:none!important}
+#join .drawer-persistent-close svg{width:22px;height:22px}
+#join.drawer-no-original-close #joinBody{padding-top:32px}
+#join .reader-detail-dialog>.reader-detail-close{position:sticky;top:0;right:auto;z-index:8;align-self:start;margin-left:auto;width:38px;height:0}
+#join .reader-detail-dialog>.reader-detail-close .reader-icon{margin:0;width:38px;height:38px;min-width:38px;min-height:38px}
+@media(max-width:580px),(pointer:coarse) and (max-width:768px){
+ html.drawer-page-locked{overflow:hidden!important;overscroll-behavior:none!important}
+ html.drawer-page-locked body{position:fixed!important;top:var(--drawer-page-top,0px)!important;left:0!important;right:0!important;width:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+ html body #join[open]{max-height:calc(var(--modal-viewport-height,100dvh) - 8px)!important;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important}
+ html body #join[open]:has(.day-note-sheet,.stop-edit-sheet,.stay-edit-sheet){padding-bottom:0!important}
+}
