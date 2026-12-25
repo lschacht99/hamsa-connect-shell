@@ -1363,3 +1363,16 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 
 #join .living-profile-header{position:sticky;top:0;z-index:25;background:white;display:flex;align-items:center;justify-content:space-between;min-height:43px;padding:4px 0;box-shadow:0 1px 0 #e9eef2}
 #join .living-person-profile .cc-applicant-profile>.cc-dialog-head{position:static!important;box-shadow:none;min-height:0;padding:0!important}
+
+.living-owner-actions,.planner-public-sharing{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.living-owner-actions button,.planner-public-sharing button{font-size:12px;min-height:34px;padding:6px 10px}.planner-public-sharing{margin-top:6px;font-size:12px}.planner-public-sharing small{font-weight:650;color:#58788a}.planner-public-sharing a{color:#214d71;font-weight:650}
+
+.flex-travel-preferences{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0;font-size:11px;color:#526c78}.flex-travel-preferences span{border-radius:5px;background:#eef3f4;padding:3px 6px}.flex-religious-inputs{display:grid;gap:6px;margin-top:8px;border-top:1px solid #e0e8ee;padding-top:8px}.flex-religious-inputs h3{font-size:13px;margin:0;color:#274d66}.flex-preference-consent{display:flex!important;align-items:center;gap:7px;font-size:12px}.flex-preference-consent input{width:16px!important;min-width:16px}
+
+/* Private plan alternatives: native date/time controls share the same baseline and height. */
+#join .trip-plan-sheet .trip-plan-option-fields{grid-template-columns:minmax(0,1fr) minmax(0,108px) 28px!important;align-items:end!important;gap:7px!important;width:100%;min-width:0}
+#join .trip-plan-sheet .trip-plan-option-fields label{display:grid!important;grid-template-rows:16px 40px;gap:3px;min-width:0;margin:0!important;align-items:center}
+#join .trip-plan-sheet .trip-plan-option-fields label span{font-size:11px;line-height:16px;white-space:nowrap}
+#join .trip-plan-sheet .trip-plan-option-fields input{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:40px!important;min-height:40px!important;padding:6px 8px!important;font-size:16px!important;line-height:24px!important;margin:0!important}
+#join .trip-plan-sheet .trip-plan-option-fields input[type=time]::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0;line-height:24px}
+#join .trip-plan-sheet .trip-plan-option-fields button{height:40px;min-height:40px;align-self:end}
+@media(max-width:350px){#join .trip-plan-sheet .trip-plan-option-fields{grid-template-columns:minmax(0,1fr) minmax(0,100px) 24px!important;gap:5px!important}}
