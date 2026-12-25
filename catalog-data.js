@@ -875,3 +875,306 @@ Object.assign(details, {
     ]
   }
 });
+
+// Thailand second priority expansion: preserve all existing guide indices.
+const bethElishevaTravelStop=details.thailand.stops.find(p=>p.name==='Beth Elisheva Synagogue — Bangkok');
+Object.assign(bethElishevaTravelStop,{
+  "catalogKey": "th-bkk-beth-elisheva",
+  "communityId": "th-bkk-beth-elisheva",
+  "city": "Bangkok",
+  "address": "La Maison 22, 77 Soi Sai Nam Thip 2, Sukhumvit Soi 22, Bangkok",
+  "note": "The main community synagogue is under construction. Services and meals are temporarily across the street at La Maison 22; RSVP for Shabbos meals. Use the entrance from the side steps toward the front.",
+  "website": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436924/jewish/Beth-Elisheva-Center.htm",
+  "source": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436924/jewish/Beth-Elisheva-Center.htm",
+  "checked": "2026-12-25"
+});
+delete bethElishevaTravelStop.lat;delete bethElishevaTravelStop.lng;
+details.thailand.stops.push(...[
+  {
+    "catalogKey": "th-bkk-jim-thompson",
+    "name": "Jim Thompson House Museum",
+    "category": "heritage",
+    "city": "Bangkok",
+    "address": "6 Kasem San 2 Alley, Pathum Wan, Bangkok",
+    "note": "Thai teak houses and art collections assembled by the silk merchant; guided house tour.",
+    "source": "https://jimthompsonhouse.org/visitor-information/",
+    "website": "https://jimthompsonhouse.org/visitor-information/",
+    "checked": "2026-12-25",
+    "lat": 13.749166666666666,
+    "lng": 100.52833333333334,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q2916351",
+    "fee": 250,
+    "currency": "THB",
+    "priceType": "Adult admission",
+    "priceChecked": "2026-12-25",
+    "photo": "./photos/catalog/th-bkk-jim-thompson.webp",
+    "photoAlt": "Jim Thompson House Museum",
+    "credit": {
+      "author": "Don Ramey Logan",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_House_of_Jim_Thompson_photo_Don_Ramey_Logan.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-bkk-benjakitti",
+    "name": "Benjakitti Park",
+    "category": "nature",
+    "city": "Bangkok",
+    "address": "Ratchadaphisek Road, Khlong Toei, Bangkok",
+    "note": "Urban lake, elevated walkways, wetlands and gardens with a skyline backdrop.",
+    "source": "https://www.tourismthailand.org/attraction/benchakiti-park",
+    "website": "https://www.tourismthailand.org/attraction/benchakiti-park",
+    "checked": "2026-12-25",
+    "lat": 13.732222222222223,
+    "lng": 100.55583333333333,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q13022388",
+    "photo": "./photos/catalog/th-bkk-benjakitti.webp",
+    "photoAlt": "Benjakitti Park",
+    "credit": {
+      "author": "Poowang",
+      "source": "https://commons.wikimedia.org/wiki/File:Benjakitti_Park.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-bkk-national-museum",
+    "name": "Bangkok National Museum",
+    "category": "heritage",
+    "city": "Bangkok",
+    "address": "Na Phra That Road, Phra Nakhon, Bangkok",
+    "note": "Thai archaeological, art and history collections in the former Front Palace, opposite the Grand Palace.",
+    "source": "https://www.tourismthailand.org/Attraction/national-museum",
+    "website": "https://www.tourismthailand.org/Attraction/national-museum",
+    "checked": "2026-12-25",
+    "lat": 13.757826,
+    "lng": 100.492307,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q1255815",
+    "photo": "./photos/catalog/th-bkk-national-museum.webp",
+    "photoAlt": "Bangkok National Museum",
+    "credit": {
+      "author": "Supanut Arunoprayote",
+      "source": "https://commons.wikimedia.org/wiki/File:Bangkok_National_Museum.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-cm-queen-sirikit-garden",
+    "name": "Queen Sirikit Botanic Garden",
+    "category": "nature",
+    "city": "Chiang Mai",
+    "address": "100 Moo 9, Mae Raem, Mae Rim, Chiang Mai",
+    "note": "Glasshouses, forest trails and a 400-metre treetop canopy walkway in Mae Rim. Map point marks the glasshouse area.",
+    "source": "https://botanic.qsbg.org/about-us/contact-us",
+    "website": "https://botanic.qsbg.org/about-us/contact-us",
+    "checked": "2026-12-25",
+    "lat": 18.8867,
+    "lng": 98.861205,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2651.jpg",
+    "photo": "./photos/catalog/th-cm-queen-sirikit-garden.webp",
+    "photoAlt": "Queen Sirikit Botanic Garden",
+    "credit": {
+      "author": "Amada44",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2651.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-cm-sticky-falls",
+    "name": "Bua Tong Waterfall",
+    "category": "nature",
+    "city": "Chiang Mai",
+    "address": "Bua Tong Waterfall and Chet Si Fountain Forest Park, Mae Taeng, Chiang Mai",
+    "note": "Mineral-rich cascade in the forest with textured limestone steps and shaded paths. Use marked routes.",
+    "source": "https://www.tourismthailand.org/Attraction/buatong-waterfall-and-jedsee-fountain-forest-park",
+    "website": "https://www.tourismthailand.org/Attraction/buatong-waterfall-and-jedsee-fountain-forest-park",
+    "checked": "2026-12-25",
+    "lat": 19.069444444444443,
+    "lng": 99.07638888888889,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q141474237",
+    "photo": "./photos/catalog/th-cm-sticky-falls.webp",
+    "photoAlt": "Bua Tong Waterfall",
+    "credit": {
+      "author": "chootrong",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_(6).jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "licenseName": "CC BY 3.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-cm-doi-inthanon",
+    "name": "Doi Inthanon National Park",
+    "category": "nature",
+    "city": "Chiang Mai",
+    "address": "Doi Inthanon summit, Doi Inthanon National Park, Chiang Mai",
+    "note": "Thailand’s highest mountain, cloud forest, nature trails and waterfalls; allow a day for mountain roads and stops. Map pin marks the summit, not the entrance gate.",
+    "source": "https://www.tourismthailand.org/attraction/doi-inthanon-national-park",
+    "website": "https://www.tourismthailand.org/attraction/doi-inthanon-national-park",
+    "checked": "2026-12-25",
+    "lat": 18.58848,
+    "lng": 98.48746,
+    "coordinateSource": "https://www.openstreetmap.org/node/259288817",
+    "photo": "./photos/catalog/th-cm-doi-inthanon.webp",
+    "photoAlt": "Doi Inthanon National Park",
+    "credit": {
+      "author": "Vyacheslav Argenberg",
+      "source": "https://commons.wikimedia.org/wiki/File:Doi_Inthanon%2C_View_of_the_mountains%2C_Thailand.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-cm-mae-sa",
+    "name": "Mae Sa Waterfall",
+    "category": "nature",
+    "city": "Chiang Mai",
+    "address": "Mae Sa Waterfall, Mae Rim, Chiang Mai",
+    "note": "Forest waterfall in Mae Rim; a flexible shorter nature stop north of the city.",
+    "source": "https://www.tourismthailand.org/Attraction/mae-sa-waterfall",
+    "website": "https://www.tourismthailand.org/Attraction/mae-sa-waterfall",
+    "checked": "2026-12-25",
+    "lat": 18.906219999999998,
+    "lng": 98.89642,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q111449536",
+    "photo": "./photos/catalog/th-cm-mae-sa.webp",
+    "photoAlt": "Mae Sa Waterfall",
+    "credit": {
+      "author": "Iscreams",
+      "source": "https://commons.wikimedia.org/wiki/File:MAE_SA_WATERFALL.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-phuket-promthep",
+    "name": "Promthep Cape",
+    "category": "nature",
+    "city": "Phuket",
+    "address": "Laem Phromthep, Rawai, Phuket",
+    "note": "Southern Phuket headland with coastal pathways, a lighthouse and wide sunset views.",
+    "source": "https://www.tourismthailand.org/attraction/laem-phromthep",
+    "website": "https://www.tourismthailand.org/attraction/laem-phromthep",
+    "checked": "2026-12-25",
+    "lat": 7.759722222222222,
+    "lng": 98.30444444444444,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q13026486",
+    "photo": "./photos/catalog/th-phuket-promthep.webp",
+    "photoAlt": "Promthep Cape",
+    "credit": {
+      "author": "edwin.11",
+      "source": "https://commons.wikimedia.org/wiki/File:Laem_Phromthep_in_Phuket_(5733622568).jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-phuket-karon-viewpoint",
+    "name": "Karon Viewpoint",
+    "category": "nature",
+    "city": "Phuket",
+    "address": "Karon Viewpoint, Route 4030, Phuket",
+    "note": "Hillside panorama of Kata Noi, Kata and Karon bays on the coast road.",
+    "source": "https://www.tourismthailand.org/Attraction/karon-viewpoint",
+    "website": "https://www.tourismthailand.org/Attraction/karon-viewpoint",
+    "checked": "2026-12-25",
+    "lat": 7.797261111111111,
+    "lng": 98.30218888888889,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q123162334",
+    "photo": "./photos/catalog/th-phuket-karon-viewpoint.webp",
+    "photoAlt": "Karon Viewpoint",
+    "credit": {
+      "author": "ADwarf",
+      "source": "https://commons.wikimedia.org/wiki/File:Karon_View_Point_02.jpg",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licenseName": "Public domain",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-phuket-nai-harn",
+    "name": "Nai Harn Beach",
+    "category": "nature",
+    "city": "Phuket",
+    "address": "Nai Harn Beach, Rawai, Phuket",
+    "note": "Crescent-shaped southern beach with sea views and a sheltered bay. Swimming conditions vary.",
+    "source": "https://www.tourismthailand.org/attraction/hat-nai-han",
+    "website": "https://www.tourismthailand.org/attraction/hat-nai-han",
+    "checked": "2026-12-25",
+    "lat": 7.776338888888889,
+    "lng": 98.30567777777777,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/Category:Nai_Harn_Beach",
+    "photo": "./photos/catalog/th-phuket-nai-harn.webp",
+    "photoAlt": "Nai Harn Beach",
+    "credit": {
+      "author": "Phuket@photographer.net",
+      "source": "https://commons.wikimedia.org/wiki/File:Nai_Harn_beach%2C_Phuket_island%2C_Thailand.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-phuket-thai-hua",
+    "name": "Phuket Thai Hua Museum",
+    "category": "heritage",
+    "city": "Phuket",
+    "address": "Krabi Road, Talat Nuea, Phuket",
+    "note": "Museum of Hokkien migration, local trading history and customs in a former Chinese-language school.",
+    "source": "https://thai.tourismthailand.org/Attraction/%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%A0%E0%B8%B9%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%AB%E0%B8%B1%E0%B8%A7",
+    "website": "https://www.tourismthailand.org/attraction/phuket-thai-hua-museum",
+    "checked": "2026-12-25",
+    "lat": 7.885555555555555,
+    "lng": 98.38666666666667,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q64555724",
+    "fee": 200,
+    "currency": "THB",
+    "priceType": "International adult admission (TAT Thai listing)",
+    "priceChecked": "2026-12-25",
+    "photo": "./photos/catalog/th-phuket-thai-hua.webp",
+    "photoAlt": "Phuket Thai Hua Museum",
+    "credit": {
+      "author": "Supanut Arunoprayote",
+      "source": "https://commons.wikimedia.org/wiki/File:Phuket_Thai_Hua_School_(I).jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseName": "CC BY 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "th-phuket-chinpracha",
+    "name": "Chinpracha House Museum",
+    "category": "heritage",
+    "city": "Phuket",
+    "address": "98 Krabi Road, Talat Nuea, Phuket",
+    "note": "Historic Sino-European home with central courtyard, imported tiling and family furnishings.",
+    "source": "https://www.tourismthailand.org/Attraction/chinpracha-house-museum-ban-chinpracha",
+    "website": "https://www.tourismthailand.org/Attraction/chinpracha-house-museum-ban-chinpracha",
+    "checked": "2026-12-25",
+    "lat": 7.885647222222222,
+    "lng": 98.384,
+    "coordinateSource": "https://www.travelfish.org/sight_profile/thailand/southern_thailand/phuket/phuket/2412"
+  },
+  {
+    "catalogKey": "th-bkk-even-chen",
+    "communityId": "th-bkk-even-chen",
+    "name": "Even Chen Synagogue",
+    "city": "Bangkok",
+    "category": "jewish",
+    "address": "Hilton Garden Inn Bangkok Silom, fourth floor, 320 Silom Road, Bang Rak, Bangkok",
+    "note": "Sephardic synagogue in Silom, with Shabbos services and meals by advance arrangement. Weekday services are seasonal.",
+    "website": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
+    "source": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
+    "checked": "2026-12-25"
+  }
+]);

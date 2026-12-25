@@ -1036,3 +1036,36 @@ communityTravelRecords.push(...[
     "checked": "2026-12-25"
   }
 ]);
+
+// Bangkok's additional community options; official visitor information checked 2026-12-25.
+communityTravelRecords.push(...[
+  {
+    "id": "th-bkk-beth-elisheva",
+    "name": "Beth Elisheva Synagogue — Bangkok",
+    "country": "Thailand",
+    "aliases": [
+      "Beth Elisheva Synagogue",
+      "Beth Elisheva Synagogue — Bangkok"
+    ],
+    "address": "La Maison 22, 77 Soi Sai Nam Thip 2, Sukhumvit Soi 22, Bangkok",
+    "website": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436924/jewish/Beth-Elisheva-Center.htm",
+    "shabbos": "Services and meals temporarily at La Maison 22, across the street from the synagogue under construction. Reserve meals in advance.",
+    "prayers": "Daily and Shabbos services at the temporary venue. Bangkok mikvah is currently at Ohr Menachem Chabad.",
+    "book": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436924/jewish/Beth-Elisheva-Center.htm",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "th-bkk-even-chen",
+    "name": "Even Chen Synagogue",
+    "country": "Thailand",
+    "aliases": [
+      "Even Chen Synagogue"
+    ],
+    "address": "Hilton Garden Inn Bangkok Silom, fourth floor, 320 Silom Road, Bang Rak, Bangkok",
+    "website": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
+    "shabbos": "Shabbos services and meals by advance arrangement.",
+    "prayers": "Weekday services are seasonal; Shabbos services are held at the synagogue.",
+    "book": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
+    "checked": "2026-12-25"
+  }
+]);

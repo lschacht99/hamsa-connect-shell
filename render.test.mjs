@@ -157,3 +157,6 @@ console.log('Mexico verified food rows, community links and unresolved address s
 for(const [id,title] of [["portugal","Pena Palace"],["south-africa","Boulders Penguin Colony"],["peru","Machu Picchu"],["india","Palolem Beach"]]){const html=run("#destination/"+id+"/guide",false);if(!html.includes(title)||!html.includes("Places to explore")||!html.includes("guidePlaceDetails"))throw Error("Priority guide projection missing "+id);}
 for(const [id,name] of [["portugal","Genesis Lisbon"],["south-africa","Olive &amp; Fig"]])if(!run("#destination/"+id+"/food",false).includes(name))throw Error("Source-backed food directory missing "+id);
 console.log("Priority destination and kosher directory projections passed");
+const thailandResearch=run('#destination/thailand/guide',false);
+for(const name of ['Jim Thompson House Museum','Bua Tong Waterfall','Phuket Thai Hua Museum','Even Chen Synagogue','La Maison 22'])if(!thailandResearch.includes(name))throw Error('Thailand priority research absent: '+name);
+if(!run('#destination/thailand/food',false).includes('J Deli'))throw Error('Updated Bangkok kosher anchor missing adjacent meat restaurant.');

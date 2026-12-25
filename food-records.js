@@ -536,3 +536,10 @@ foodSeed.push(...[
     }
   ]
 ]);
+
+// The dairy café and J Deli next door use one Mille Malle anchor; no duplicate map pin.
+const milleMalleKosher=foodSeed.find(r=>r[0]==='th-bkk-jcafe');
+milleMalleKosher[5]='Meat deli · dairy café · grocery';
+milleMalleKosher[7]='J Café offers dairy meals and kosher groceries; the adjacent J Deli is a separate meat restaurant. Both are listed by Chabad Thailand at Mille Malle.';
+milleMalleKosher[8]='https://www.jewishthailand.com/templates/articlecco_cdo/aid/3202590/jewish/Kosher-Food-in-Thailand.htm';
+milleMalleKosher[9]={...milleMalleKosher[9],checked:'2026-12-25',certificationSource:'https://www.jewishthailand.com/templates/articlecco_cdo/aid/7643181/jewish/Chanukah-in-Thailand-2026.htm'};
