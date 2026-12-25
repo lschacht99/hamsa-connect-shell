@@ -1332,3 +1332,15 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join #circleDateError{font-size:12px;color:#a23836;margin:0;}
 #join .cc-date-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid #dce6ed;}
 #join .cc-date-footer button{min-height:40px;font-size:13px;margin:0;}
+
+/* Composer date inputs are not the date-subscription range chips. */
+#join .cc-compose-dialog .cc-composer-dates{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;gap:8px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;min-width:0;width:100%;box-sizing:border-box}
+#join .cc-compose-dialog :is(.cc-composer-dates label,.cc-time-field){display:grid;gap:4px;min-width:0;width:100%;margin:0;padding:0;font-size:13px}
+#join .cc-compose-dialog .cc-time-field{margin-top:8px;max-width:50%}
+#join .cc-compose-dialog :is(input[type=date],input[type=time]){display:block;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:36px!important;height:36px!important;padding:6px 8px!important;font-size:14px!important;appearance:auto;-webkit-appearance:auto}
+#join .cc-compose-dialog input:is([type=date],[type=time])::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0}
+#join .cc-compose-dialog .cc-place-field-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#join .cc-compose-dialog .cc-place-field-head .cc-linked-place-change{border:0;background:transparent;padding:2px 0;color:#214d71;min-height:28px;font-size:12px;font-weight:650}
+#join .cc-compose-dialog .cc-place-input-label{display:block;margin-top:3px}
+#join .cc-compose-dialog input.cc-linked-place{background:#f4f7fa;color:#40576a;cursor:default}
+@media(max-width:350px){#join .cc-compose-dialog .cc-composer-dates{grid-template-columns:minmax(0,1fr)!important}#join .cc-compose-dialog .cc-time-field{max-width:100%}}
