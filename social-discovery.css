@@ -1511,3 +1511,52 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .planner-visit-note{display:flex;align-items:center;gap:6px;padding:2px 0;min-width:0}
 #content .planner-visit-note small{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#607e90}
 #join .quick-visit-note textarea{display:block;width:100%;min-height:110px;max-width:100%;box-sizing:border-box;line-height:1.45;font-size:16px;resize:vertical}
+
+/* Planner day hierarchy: the title has room to breathe; actions remain visible. */
+#content .trip-journal .journal-toolbar{gap:6px;padding-block:4px;min-height:50px}
+#content .trip-journal .journal-toolbar-start{gap:4px;flex:1 1 auto}
+#content .trip-journal .journal-tools{gap:5px;flex:none}
+#content .trip-journal .journal-view-toggle{display:flex;align-items:center;gap:0;padding:2px;border:1px solid #d9e3ea;border-radius:9px;background:#f7f9fa;flex:none}
+#content .trip-journal .journal-view-toggle button{min-width:37px!important;width:37px!important;min-height:38px!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:#36566b!important}
+#content .trip-journal .journal-view-toggle button[aria-pressed=true]{background:#fff!important;color:#234d69!important;box-shadow:0 1px 3px #183c551f!important}
+#content .trip-journal .journal-tool:disabled{opacity:.35;cursor:default}
+#content .trip-journal .journal-tool:not(:disabled){color:#244b65}
+#content .trip-journal .journal-day-head{padding-block:3px;gap:8px!important}
+#content .trip-journal .journal-day-toggle{min-height:44px!important;padding-block:3px!important;gap:6px!important}
+#content .trip-journal .journal-day-label{min-width:0}
+#content .trip-journal .journal-day-label small{font-size:11px;line-height:1.3}
+#content .trip-journal .journal-day-city strong{font-size:19px;line-height:1.2}
+#content .trip-journal .journal-day-toggle>svg{width:17px;height:17px;flex:none}
+#content .trip-journal .journal-tool-label{font:600 11px/1.25 system-ui;white-space:nowrap;color:#36566b}
+#content .trip-journal .journal-day-tools .journal-inline-tools button,#content .trip-journal .journal-day-tools .journal-note-button{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:44px!important;max-width:none!important;min-height:38px!important;height:38px!important;padding:3px 5px!important;color:#36566b;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+#content .trip-journal .journal-day-tools svg{width:17px!important;height:17px!important;flex:none}
+#content .trip-journal .journal-day-tools .journal-bed-add b{display:none}
+#content .trip-journal .journal-day-tools .journal-inline-tools .journal-inline-add:first-child{color:#264f6c}
+#content .trip-journal .journal-day-tools .journal-note-button .note-dot{top:4px;right:4px}
+#content .trip-journal .journal-collapsed .journal-note-button .journal-tool-label,#content .trip-journal.journal-layout-photos .journal-tool-label{display:none}
+#content .trip-journal.journal-layout-compact .journal-card{align-items:center;gap:3px}
+#content .trip-journal.journal-layout-compact .journal-card-open{gap:7px!important;min-width:0}
+#content .trip-journal.journal-layout-compact .journal-stop-copy h3{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+#content .trip-journal.journal-layout-compact .journal-map-number{background:#edf3f6!important;color:#36566b!important;min-width:18px;height:18px;line-height:18px;font-weight:600}
+#content .trip-journal.journal-layout-compact .journal-quick-note{font-size:11px;min-height:36px!important;padding:2px 5px!important}
+#content .trip-journal.journal-layout-compact .journal-grip{width:30px!important;min-width:30px!important;color:#78909d;font-size:17px}
+#content .trip-journal .journal-day-route-link{font-size:11px;min-height:28px;margin:0 0 3px;padding:2px 4px;color:#456880}
+#content .trip-journal.journal-layout-photos .journal-card:has(.journal-grip) .journal-quick-note{right:43px}
+#content .trip-essentials-refined{margin-top:12px}
+#content .trip-essentials-refined .essential-summary,#content .trip-essentials-refined .essential-link{min-height:49px;padding-block:6px}
+@media(max-width:540px){
+ #content .hn-connect-workspace .trip-journal.journal-layout-compact .journal-open .journal-day-head:has(.journal-inline-tools){display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;padding-bottom:2px}
+ #content .trip-journal.journal-layout-compact .journal-open .journal-day-head:has(.journal-inline-tools) .journal-day-tools{justify-content:space-between;gap:3px;width:100%;min-width:0;border-top:1px solid #eaf0f3;padding-top:1px}
+ #content .trip-journal.journal-layout-compact .journal-open .journal-day-tools .journal-inline-tools{flex:1;justify-content:space-between;gap:1px}
+ #content .trip-journal .journal-day-tools .journal-inline-tools button,#content .trip-journal .journal-day-tools .journal-note-button{min-height:36px!important;height:36px!important;padding-inline:3px!important}
+ #content .trip-journal .journal-toolbar .journal-expand-all span{display:none}
+ #content .trip-journal .journal-toolbar .journal-expand-all{min-width:30px!important;width:30px!important}
+ #content .trip-journal .journal-toolbar .journal-tool{min-width:34px!important;width:34px!important}
+}
+@media(max-width:350px){
+ #content .trip-journal .journal-tools{gap:2px}
+ #content .trip-journal .journal-view-toggle button{min-width:33px!important;width:33px!important}
+ #content .trip-journal .journal-tool-label{font-size:10px}
+ #content .trip-journal .journal-day-tools svg{width:15px!important;height:15px!important}
+ #content .trip-journal .journal-day-tools .journal-inline-tools button,#content .trip-journal .journal-day-tools .journal-note-button{gap:3px;padding-inline:2px!important}
+}
