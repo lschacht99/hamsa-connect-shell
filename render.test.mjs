@@ -163,3 +163,5 @@ if(!run('#destination/thailand/food',false).includes('J Deli'))throw Error('Upda
 const japanGuide=run('#destination/japan/guide',false);for(const label of ['Shinjuku Gyoen','Port of Humanity Tsuruga Museum','Chabad Tokyo · Omori','Kobe Jewish Community'])if(!japanGuide.includes(label))throw Error('Japan guide missing '+label);
 if(japanGuide.includes('1-25-18 Sanno'))throw Error('Omori venue must be obtained directly from community');
 if(!run('#destination/japan/food',false).includes('Kobe Jewish Community · kosher store'))throw Error('Kobe kosher grocery absent');
+
+if(/id="hub-places"\s+open/.test(japanGuide))throw Error('Established destination guide places must remain compact by default');
