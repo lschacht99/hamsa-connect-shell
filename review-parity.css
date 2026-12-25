@@ -237,3 +237,66 @@
  #content .connect-home .connect-entry-tile small{font-size:10px}
  #content .connect-home .connect-journeys-head h2{font-size:19px!important}
 }
+
+/* Published routes are photo-led; dated plans are calendar-led, not lookalike editorial covers. */
+#content .explore-title .explore-purpose{color:#667d86;font:400 12px/1.35 system-ui;margin:4px 0 2px}
+/* The small gold editorial mark is anchored on the image, leaving the destination/day count uncluttered. */
+#content .published-guide-card .journey-pick{position:absolute!important;top:8px;left:8px;z-index:1;display:inline-flex!important;align-items:center!important;gap:4px!important;background:#fff5e2!important;border-radius:99px;padding:4px 7px!important;color:#73531d!important;font:650 10px/1.15 system-ui!important;box-shadow:0 1px 4px #1b26331b}
+#content .published-guide-card .journey-pick svg{flex:none;width:11px!important;height:11px!important;display:block}
+#content .connect-home .connect-journey-rail{grid-auto-columns:clamp(238px,76%,280px);gap:10px}
+#content .connect-home .living-feed-card.connect-plan-card{background:#fff;border:1px solid #dce9e7;box-shadow:0 1px 3px #213f4510}
+#content .connect-home .connect-plan-date{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 10px;background:#e8f1f3;color:#315b70;font:650 12px/1.2 system-ui}
+#content .connect-home .connect-plan-date>svg{width:15px;height:15px;flex:0 0 15px}
+#content .connect-home .connect-plan-date>span{min-width:0}
+#content .connect-home .connect-plan-date .connect-now-dot{color:#396b54;font:650 10px/1.2 system-ui!important;white-space:nowrap;margin-left:auto}
+#content .connect-home .connect-plan-now .connect-plan-date{background:#e6efe3;color:#42694f}
+#content .connect-home .connect-plan-body{display:grid;grid-template-columns:77px minmax(0,1fr);gap:9px;padding:9px 10px 7px;min-width:0;align-items:center}
+#content .connect-home .connect-plan-body .connect-journey-photo{height:66px;width:77px;border-radius:7px;overflow:hidden}
+#content .connect-home .connect-plan-body .connect-journey-photo>img{width:100%;height:100%;object-fit:cover}
+#content .connect-home .connect-plan-body .connect-journey-copy{padding:0;min-width:0}
+#content .connect-home .connect-plan-card h3{font:650 15px/1.2 system-ui!important;margin:3px 0!important;color:#294c5e}
+#content .connect-home .connect-plan-body .connect-journey-copy>small{font-size:11px!important}
+#content .connect-home .connect-plan-body .connect-plan-joining{color:#48715d;font-weight:600!important}
+#content .connect-home .connect-plan-card .connect-journey-footer{border-top:1px solid #e7eeed;padding:7px 10px;min-width:0;gap:5px}
+#content .connect-home .connect-plan-card .connect-journey-open{color:#285d73}
+#content .living-reader .living-plan-dates{display:flex;align-items:center;gap:7px;margin:7px 0 8px;padding:7px 9px;border-radius:8px;background:#e7f0f2;color:#2e566b;min-width:0}
+#content .living-reader .living-plan-dates svg{width:17px;height:17px;flex:none}
+#content .living-reader .living-plan-dates span{font:650 13px/1.3 system-ui;color:inherit}
+#content .living-reader .living-plan-dates small{margin-left:auto;font:600 11px/1.3 system-ui;color:#476c5d}
+#content .living-reader .g-reader-cover{height:clamp(100px,29vw,160px);overflow:hidden;border-radius:11px}
+#content .living-reader .g-reader-cover img{width:100%;height:100%;object-fit:cover}
+#content .profile-planning-list,#join .profile-planning-list{display:grid;gap:5px;margin:2px 0 9px;min-width:0}
+#content .profile-planning-trip,#join .profile-planning-trip{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 7px;background:#eef4f4;border-radius:9px;color:#294e61;text-decoration:none;min-width:0}
+#content .profile-plan-calendar,#join .profile-plan-calendar{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#dce9e9;color:#386275}
+.profile-plan-calendar>svg{width:19px;height:19px}
+.profile-plan-copy{display:grid;gap:3px;min-width:0}
+.profile-plan-copy strong{font:650 13px/1.25 system-ui;color:#28495a;overflow-wrap:anywhere}
+.profile-plan-copy small{font:400 11px/1.25 system-ui;color:#607b86;overflow-wrap:anywhere}
+.profile-plan-copy .profile-plan-dates{color:#315e70;font-weight:650}
+.profile-plan-view{font:650 10px/1.3 system-ui;color:#315d73;white-space:nowrap}
+.profile-plan-view>span{font-size:15px;vertical-align:-1px}
+#content .profile-published-rail .profile-journey-tile,#join .profile-published-rail .profile-journey-tile{flex-basis:clamp(150px,53%,196px)}
+#content .profile-published-rail .profile-journey-tile strong,#join .profile-published-rail .profile-journey-tile strong{font-size:15px}
+#content .profile-published-rail .cc-profile-content-photo,#join .profile-published-rail .cc-profile-content-photo{aspect-ratio:1.75}
+#content .profile-activity-subhead,#join .profile-activity-subhead{font:650 11px/1.3 system-ui;color:#6a8288;letter-spacing:0;text-transform:none;margin:6px 0 0}
+#content .profile-activity-list,#join .profile-activity-list{min-width:0;margin:0 0 8px}
+#content .profile-activity-list .cc-profile-activity-row,#join .profile-activity-list .cc-profile-activity-row{min-height:45px;gap:6px;padding:7px 0;min-width:0}
+#content .profile-activity-list .cc-profile-content-symbol,#join .profile-activity-list .cc-profile-content-symbol{width:28px;height:28px;flex:0 0 28px;background:#e8f0f1;color:#456c7b;border-radius:8px;display:grid;place-items:center}
+#content .profile-activity-list .cc-profile-content-symbol svg,#join .profile-activity-list .cc-profile-content-symbol svg{width:16px;height:16px}
+#content .profile-activity-list .profile-activity-past .cc-profile-content-symbol,#join .profile-activity-list .profile-activity-past .cc-profile-content-symbol{background:#f0f0eb;color:#727c70}
+#content .profile-activity-list .profile-activity-copy,#join .profile-activity-list .profile-activity-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#content .profile-activity-list .profile-activity-status,#join .profile-activity-list .profile-activity-status{flex:none;font:600 10px/1.3 system-ui;color:#6f8187;white-space:nowrap}
+#content .profile-activity-list .profile-activity-status.is-open,#join .profile-activity-list .profile-activity-status.is-open{background:#e7efe4;color:#42694e;border-radius:99px;padding:2px 6px}
+#content .profile-activity-list .profile-activity-arrow,#join .profile-activity-list .profile-activity-arrow{flex:none;font-size:17px;color:#7b9198}
+.profile-refined .profile-content-privacy{border-top:1px solid #e6edf0;padding:0;margin:0}
+.profile-refined .profile-content-privacy summary{display:flex;align-items:center;justify-content:space-between;gap:7px;cursor:pointer;color:#294b60;font-size:13px;font-weight:650;min-height:40px}
+.profile-refined .profile-content-privacy .profile-optin{display:flex;align-items:center;gap:7px;padding:5px 0!important;line-height:1.3;font-size:12px!important}
+.profile-refined .profile-content-privacy .profile-optin input{flex:none}
+.profile-privacy-divider{border-top:1px solid #e3eced;margin:4px 0}
+@media(max-width:360px){
+ #content .connect-home .connect-journey-rail{grid-auto-columns:clamp(218px,80%,260px)}
+ #content .profile-planning-trip,#join .profile-planning-trip{grid-template-columns:29px minmax(0,1fr) auto;gap:5px;padding:7px 5px}
+ #content .profile-plan-calendar,#join .profile-plan-calendar{width:29px;height:29px}
+ .profile-plan-view{font-size:10px}
+ .profile-plan-copy strong{font-size:12px}
+}
