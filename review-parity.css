@@ -100,6 +100,8 @@
 @media(max-width:400px){.profile-refined .profile-edit-hero{padding:13px}.profile-refined .profile-identity-edit{grid-template-columns:84px minmax(0,1fr);gap:9px}.profile-refined .profile-form .profile-display-name input{font-size:21px}.profile-refined .profile-gallery-edit-grid{gap:7px}}
 
 .profile-refined .profile-identity-edit .profile-photo-thumb .reader-avatar{display:grid;place-items:center}
-.profile-refined .profile-form .profile-caption-label textarea{display:block;resize:none;min-height:52px;height:52px;line-height:1.32;overflow:auto;padding:6px 0!important}
+.profile-refined .profile-form .profile-caption-label textarea{display:block;resize:none;min-height:60px;height:60px;line-height:1.32;overflow:auto;scrollbar-width:none;padding:6px 0!important}
 .profile-refined .profile-gallery-edit-grid[data-count="2"] .profile-gallery-add{grid-column:1/-1;aspect-ratio:auto;min-height:40px;flex-direction:row;gap:6px;padding:4px 10px!important}
 .profile-refined .profile-gallery-edit-grid[data-count="2"] .profile-gallery-add small{display:none}
+
+.profile-refined .profile-caption-label textarea::-webkit-scrollbar{display:none}
