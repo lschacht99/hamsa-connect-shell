@@ -153,3 +153,7 @@ const detail=activityDetailsMarkup(foodAsActivity(co),{inline:true});if(!detail.
 const g=communityTravelInfo({id:'chabad-mx-playa-goldberg',country:'Mexico'});if(g.address||!g.area.includes('confirm before visiting')||!g.area.includes('old 10th Avenue'))throw Error('Conflicting Playa relocation must not be mapped as confirmed.');
 }`)();}mexicoResearchTest();
 console.log('Mexico verified food rows, community links and unresolved address safeguards passed');
+
+for(const [id,title] of [["portugal","Pena Palace"],["south-africa","Boulders Penguin Colony"],["peru","Machu Picchu"],["india","Palolem Beach"]]){const html=run("#destination/"+id+"/guide",false);if(!html.includes(title)||!html.includes("Places to explore")||!html.includes("guidePlaceDetails"))throw Error("Priority guide projection missing "+id);}
+for(const [id,name] of [["portugal","Genesis Lisbon"],["south-africa","Olive &amp; Fig"]])if(!run("#destination/"+id+"/food",false).includes(name))throw Error("Source-backed food directory missing "+id);
+console.log("Priority destination and kosher directory projections passed");

@@ -956,4 +956,83 @@ export const communityTravelRecords=[
   }
 ];
 const communityTravelKey=v=>String(v||'').normalize('NFKC').trim().toLowerCase();
-export function communityTravelInfo(a){const id=String(a?.canonicalRef||a?.id||'').replace(/^food:/,''),name=communityTravelKey(a?.title||a?.name),country=communityTravelKey(a?.country);const extra=communityTravelRecords.find(r=>r.id===id||communityTravelKey(r.country)===country&&[r.name,...r.aliases].some(n=>communityTravelKey(n)===name));const base=communityRecords.find(r=>r.id===(extra?.id||id)||communityTravelKey(r.country)===country&&communityTravelKey(r.name)===name);if(!base&&!extra)return null;return {...(base||{}),...(extra||{}),checked:extra?.checked||base?.checked||'2026-12-24'};}
+export function communityTravelInfo(a){const id=String(a?.communityId||a?.canonicalRef||a?.id||'').replace(/^food:/,''),name=communityTravelKey(a?.title||a?.name),country=communityTravelKey(a?.country);const extra=communityTravelRecords.find(r=>r.id===id||communityTravelKey(r.country)===country&&[r.name,...r.aliases].some(n=>communityTravelKey(n)===name));const base=communityRecords.find(r=>r.id===(extra?.id||id)||communityTravelKey(r.country)===country&&communityTravelKey(r.name)===name);if(!base&&!extra)return null;return {...(base||{}),...(extra||{}),checked:extra?.checked||base?.checked||'2026-12-24'};}
+
+// Visitor details supplementary to the existing canonical community record.
+communityTravelRecords.push(...[
+  {
+    "id": "pt-lisbon-shaare-tikvah",
+    "country": "Portugal",
+    "name": "Shaaré Tikvah Synagogue",
+    "aliases": [
+      "Shaaré Tikvah Synagogue"
+    ],
+    "address": "Rua Alexandre Herculano 59, Lisbon",
+    "website": "https://www.cilisboa.org/home/synagogue/?lang=en",
+    "shabbos": "Visitor registration required before Friday services. Friday dinner registration closes Thursday evening.",
+    "book": "https://www.cilisboa.org/home/casher/?lang=en",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "za-cpt-marais-shul",
+    "country": "South Africa",
+    "name": "Marais Road Shul",
+    "aliases": [
+      "Marais Road Shul"
+    ],
+    "address": "10 Marais Road, Sea Point, Cape Town",
+    "website": "https://maraisroadshul.com/visitors/",
+    "shabbos": "Visitor registration is required.",
+    "book": "https://maraisroadshul.com/visitors/",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "chabad-pt-cascais",
+    "country": "Portugal",
+    "name": "Casa Chabad Portugal",
+    "aliases": [
+      "Casa Chabad Portugal"
+    ],
+    "website": "https://www.chabadportugal.com/",
+    "shabbos": "Friday-night meals by reservation; center is in Cascais.",
+    "book": "https://www.chabadportugal.com/",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "chabad-pe-cusco",
+    "country": "Peru",
+    "name": "Chabad Cusco",
+    "aliases": [
+      "Chabad Cusco"
+    ],
+    "website": "https://chabadcusco.org/traveler/en",
+    "shabbos": "Kosher meals and Shabbos meals by reservation.",
+    "book": "https://chabadcusco.org/traveler/en",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "chabad-in-goa",
+    "country": "India",
+    "name": "Chabad Goa · Palolem",
+    "aliases": [
+      "Chabad Goa",
+      "Chabad Goa · Palolem"
+    ],
+    "website": "https://chabad-goa.com/en/",
+    "shabbos": "Seasonal operation. Reserve Shabbos meals in advance.",
+    "book": "https://chabad-goa.com/en/reservation-for-a-shabbat-meal/",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "chabad-za-capetown-travelers",
+    "country": "South Africa",
+    "name": "Chabad Cape Town for Israelis & Tourists",
+    "aliases": [
+      "Chabad Cape Town for Israelis & Tourists"
+    ],
+    "website": "https://www.chabadhousecapetown.com/",
+    "shabbos": "Donation-based Shabbos meals; register directly. Exact venue is not published.",
+    "book": "https://www.chabadhousecapetown.com/shabbatmeals",
+    "checked": "2026-12-25"
+  }
+]);

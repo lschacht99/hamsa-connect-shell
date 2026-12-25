@@ -56,3 +56,822 @@ details.cambodia={
     }
   ]
 };
+
+// Official-source priority-destination expansion, checked 2026-12-25.
+Object.assign(details, {
+  "portugal": {
+    "photos": [],
+    "stops": [
+      {
+        "catalogKey": "pt-sintra-pena",
+        "name": "Pena Palace",
+        "category": "heritage",
+        "city": "Sintra",
+        "address": "Palácio Nacional da Pena, Estrada da Pena, Sintra",
+        "note": "Romantic palace and forested grounds. The palace has timed entry; travel up from Sintra by bus or on foot.",
+        "source": "https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/",
+        "website": "https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/",
+        "checked": "2026-12-25",
+        "lat": 38.78777778,
+        "lng": -9.39055556,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q69513",
+        "photo": "./photos/catalog/pt-sintra-pena.webp",
+        "photoAlt": "Pena Palace",
+        "credit": {
+          "author": "Husond",
+          "source": "https://commons.wikimedia.org/wiki/File:Pena_Palace_front.JPG",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 20,
+        "currency": "EUR",
+        "priceType": "Adult essential palace and park visit",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "pt-sintra-moors",
+        "name": "Moorish Castle",
+        "category": "heritage",
+        "city": "Sintra",
+        "address": "Castelo dos Mouros, Sintra",
+        "note": "Granite battlements run along a ridge with views of Pena and the Atlantic. The climb and wall walk have many steps; private cars cannot reach the monument.",
+        "source": "https://www.parquesdesintra.pt/en/parks-monuments/the-moorish-castle/",
+        "website": "https://www.parquesdesintra.pt/en/parks-monuments/the-moorish-castle/",
+        "checked": "2026-12-25",
+        "lat": 38.79254167,
+        "lng": -9.38959722,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q1049008",
+        "photo": "./photos/catalog/pt-sintra-moors.webp",
+        "photoAlt": "Moorish Castle",
+        "credit": {
+          "author": "Ввласенко",
+          "source": "https://commons.wikimedia.org/wiki/File:Castelo_dos_Mouros._Sintra%2C_Portugal.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 12,
+        "currency": "EUR",
+        "priceType": "Adult admission",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "pt-sintra-regaleira",
+        "name": "Quinta da Regaleira",
+        "category": "heritage",
+        "city": "Sintra",
+        "address": "Rua Barbosa du Bocage, Sintra",
+        "note": "Gardens, underground passages and the spiraling Initiation Well. Timed tickets; snacks are prohibited within the grounds.",
+        "source": "https://www.regaleira.pt/en/visitas",
+        "website": "https://www.regaleira.pt/en/visitas",
+        "checked": "2026-12-25",
+        "lat": 38.79635278,
+        "lng": -9.39603056,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q2630165",
+        "fee": 20,
+        "currency": "EUR",
+        "priceType": "Adult self-guided admission, 2026 tariff",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "pt-lisbon-castle",
+        "name": "Castelo de São Jorge",
+        "category": "heritage",
+        "city": "Lisbon",
+        "address": "Rua de Santa Cruz, Lisbon",
+        "note": "Hilltop fortifications overlooking Alfama and the Tagus. The entry ticket includes a collection of archaeological discoveries.",
+        "source": "https://castelodesaojorge.pt/en/information/useful-information/",
+        "website": "https://castelodesaojorge.pt/en/information/useful-information/",
+        "checked": "2026-12-25",
+        "lat": 38.71389,
+        "lng": -9.13333,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q636780",
+        "fee": 17,
+        "currency": "EUR",
+        "priceType": "Adult admission",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "pt-lisbon-belem",
+        "name": "Belém Tower",
+        "category": "heritage",
+        "city": "Lisbon",
+        "address": "Avenida Brasília, Belém, Lisbon",
+        "note": "Sixteenth-century river fort and landmark of the Lisbon waterfront; combine with the riverside promenade.",
+        "source": "https://www.visitlisboa.com/en/places/torre-de-belem",
+        "website": "https://www.visitlisboa.com/en/places/torre-de-belem",
+        "checked": "2026-12-25",
+        "lat": 38.69138889,
+        "lng": -9.21583333,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q215003",
+        "photo": "./photos/catalog/pt-lisbon-belem.webp",
+        "photoAlt": "Belém Tower",
+        "credit": {
+          "author": "Adriao",
+          "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_em_Lisboa.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-lisbon-jeronimos",
+        "name": "Jerónimos Monastery",
+        "category": "heritage",
+        "city": "Lisbon",
+        "address": "Praça do Império, Lisbon",
+        "note": "Manueline architecture and UNESCO heritage complex in Belém. A separate church is part of the complex.",
+        "source": "https://www.visitlisboa.com/en/about-turismo-lisboa/associates/jeronimos-monastery",
+        "website": "https://www.visitlisboa.com/en/about-turismo-lisboa/associates/jeronimos-monastery",
+        "checked": "2026-12-25",
+        "lat": 38.697846,
+        "lng": -9.205601,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q272781",
+        "photo": "./photos/catalog/pt-lisbon-jeronimos.webp",
+        "photoAlt": "Jerónimos Monastery",
+        "credit": {
+          "author": "Holger Uwe Schmitt",
+          "source": "https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-lisbon-oceanario",
+        "name": "Oceanário de Lisboa",
+        "category": "sights",
+        "city": "Lisbon",
+        "address": "Doca dos Olivais, Parque das Nações, Lisbon",
+        "note": "Large indoor aquarium with an accessible route through four marine habitats, useful on rainy days. Rates depend on entry time.",
+        "source": "https://oceanario.pt/en/plan-your-visit/",
+        "website": "https://oceanario.pt/en/plan-your-visit/",
+        "checked": "2026-12-25",
+        "lat": 38.763526,
+        "lng": -9.09375,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q652806",
+        "photo": "./photos/catalog/pt-lisbon-oceanario.webp",
+        "photoAlt": "Oceanário de Lisboa",
+        "credit": {
+          "author": "Alvesgaspar",
+          "source": "https://commons.wikimedia.org/wiki/File:Lisboa_June_2014-8a.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-lisbon-commerce",
+        "name": "Praça do Comércio",
+        "category": "sights",
+        "city": "Lisbon",
+        "address": "Praça do Comércio, Baixa, Lisbon",
+        "note": "Spacious riverside square framed by arcades, a convenient starting point for walking through historic Lisbon.",
+        "source": "https://www.visitlisboa.com/en/lisbon-stories/15-route-du-tage/pois?page=1",
+        "website": "https://www.visitlisboa.com/en/lisbon-stories/15-route-du-tage/pois?page=1",
+        "checked": "2026-12-25",
+        "lat": 38.7075,
+        "lng": -9.13638889,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q999002"
+      },
+      {
+        "catalogKey": "pt-cascais-boca",
+        "name": "Boca do Inferno",
+        "category": "nature",
+        "city": "Cascais",
+        "address": "Boca do Inferno, Cascais",
+        "note": "Ocean-carved cliff arch and viewpoints connected to central Cascais by a coastal promenade.",
+        "source": "https://www.visitcascais.com/en/partners/boca-do-inferno",
+        "website": "https://www.visitcascais.com/en/partners/boca-do-inferno",
+        "checked": "2026-12-25",
+        "lat": 38.69104167,
+        "lng": -9.43100278,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q888949",
+        "photo": "./photos/catalog/pt-cascais-boca.webp",
+        "photoAlt": "Boca do Inferno",
+        "credit": {
+          "author": "Beatriznog10",
+          "source": "https://commons.wikimedia.org/wiki/File:A_dram%C3%A1tica_'Boca_do_Inferno'.JPG",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-sintra-roca",
+        "name": "Cabo da Roca",
+        "category": "nature",
+        "city": "Colares",
+        "address": "Cabo da Roca, Azóia, Colares, Sintra",
+        "note": "Atlantic headland at the western edge of mainland Europe, with cliff views and exposed paths.",
+        "source": "https://www.visitlisboa.com/en/places/cape-roca",
+        "website": "https://www.visitlisboa.com/en/places/cape-roca",
+        "checked": "2026-12-25",
+        "lat": 38.78083333,
+        "lng": -9.50055556,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q169175",
+        "photo": "./photos/catalog/pt-sintra-roca.webp",
+        "photoAlt": "Cabo da Roca",
+        "credit": {
+          "author": "Kent Wang",
+          "source": "https://commons.wikimedia.org/wiki/File:Coasts_of_Cabo_da_Roca_13.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseName": "CC BY 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-lisbon-shaare-tikvah",
+        "name": "Shaaré Tikvah Synagogue",
+        "category": "jewish",
+        "city": "Lisbon",
+        "address": "Rua Alexandre Herculano 59, Lisbon",
+        "note": "Historic Sephardic synagogue inaugurated in 1904, now home to the Lisbon Jewish community. Advance visitor registration required for services; guided visits are arranged via the community.",
+        "source": "https://www.cilisboa.org/home/synagogue/?lang=en",
+        "website": "https://www.cilisboa.org/home/synagogue/?lang=en",
+        "checked": "2026-12-25",
+        "lat": 38.7203,
+        "lng": -9.1532,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q3113484",
+        "photo": "./photos/catalog/pt-lisbon-shaare-tikvah.webp",
+        "photoAlt": "Shaaré Tikvah Synagogue",
+        "credit": {
+          "author": "Boaz Gabriel Canhoto",
+          "source": "https://commons.wikimedia.org/wiki/File:Fachada_da_sinagoga_Shaare_Tikva%2C_em_Lisboa.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pt-cascais-casa-chabad",
+        "name": "Casa Chabad Portugal",
+        "category": "jewish",
+        "city": "Cascais",
+        "address": "Rua Aristides de Sousa Mendes 105, Cascais",
+        "note": "Community prayers and Friday-night meals by reservation. The center is in Cascais, not central Lisbon.",
+        "source": "https://www.chabadportugal.com/",
+        "website": "https://www.chabadportugal.com/",
+        "checked": "2026-12-25",
+        "communityId": "chabad-pt-cascais"
+      }
+    ],
+    "practical": [
+      {
+        "title": "Kosher food in Lisbon",
+        "note": "Genesis, Portuel and Kosher IN offer restaurant, grocery and meal-order options across Lisbon. Casa Chabad’s takeaway page directs visitors to Genesis; do not assume delivery is active.",
+        "source": "https://www.cilisboa.org/home/casher/?lang=en",
+        "sourceLabel": "Lisbon Jewish community kosher information"
+      },
+      {
+        "title": "Shabbos in Lisbon",
+        "note": "Shaaré Tikvah asks visitors to register before Friday services. The community’s Friday dinner registration closes on Thursday evening.",
+        "source": "https://www.cilisboa.org/home/casher/?lang=en",
+        "sourceLabel": "Dinner reservations"
+      },
+      {
+        "title": "Sintra day trips",
+        "note": "Palace visits use timed tickets, and some hill roads are closed to private cars. Buy park/monument tickets directly and use public buses or walking routes.",
+        "source": "https://www.parquesdesintra.pt/en/plan-your-visit/opening-times-and-prices/",
+        "sourceLabel": "Official Sintra ticket information"
+      }
+    ]
+  },
+  "south-africa": {
+    "photos": [],
+    "stops": [
+      {
+        "catalogKey": "za-cpt-cableway",
+        "name": "Table Mountain Aerial Cableway",
+        "category": "nature",
+        "city": "Cape Town",
+        "address": "Tafelberg Road, Cape Town",
+        "note": "Cable car to the summit for trails and city views. Weather can close service; the operator sells tickets valid across a seven-day window.",
+        "source": "https://www.tablemountain.net/plan-your-visit/ticket-prices/",
+        "website": "https://www.tablemountain.net/plan-your-visit/ticket-prices/",
+        "checked": "2026-12-25",
+        "lat": -33.9533,
+        "lng": 18.4032,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q7673149",
+        "photo": "./photos/catalog/za-cpt-cableway.webp",
+        "photoAlt": "Table Mountain Aerial Cableway",
+        "credit": {
+          "author": "Fazielah Williams",
+          "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_Aerial_Cableway_2016.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 475,
+        "currency": "ZAR",
+        "priceType": "Online adult return, July 2026–June 2027",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-boulders",
+        "name": "Boulders Penguin Colony",
+        "category": "nature",
+        "city": "Simon’s Town",
+        "address": "Boulders Beach, Simon’s Town",
+        "note": "Raised boardwalks let visitors observe the African penguin colony without interfering with the birds. Cash-free conservation gate.",
+        "source": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+        "website": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+        "checked": "2026-12-25",
+        "lat": -34.197,
+        "lng": 18.451,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q895056",
+        "photo": "./photos/catalog/za-cpt-boulders.webp",
+        "photoAlt": "Boulders Penguin Colony",
+        "credit": {
+          "author": "Gail J. Cohen",
+          "source": "https://commons.wikimedia.org/wiki/File:Boulders_Beach_penguins.jpg",
+          "license": "https://creativecommons.org/licenses/by/3.0/",
+          "licenseName": "CC BY 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 282,
+        "currency": "ZAR",
+        "priceType": "International adult conservation entry, Nov 2026–Oct 2027",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-cape-point",
+        "name": "Cape Point and Cape of Good Hope",
+        "category": "nature",
+        "city": "Cape Peninsula",
+        "address": "Old Cape Point Lighthouse, Table Mountain National Park",
+        "note": "Coastal reserve with lighthouse viewpoints and wildlife. Treat it as a half-day peninsula outing; no swimming at Diaz Beach. Map pin marks the Old Cape Point Lighthouse; the conservation fee covers reserve entry.",
+        "source": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+        "website": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+        "checked": "2026-12-25",
+        "lat": -34.35361,
+        "lng": 18.49011,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q10966939",
+        "photo": "./photos/catalog/za-cpt-cape-point.webp",
+        "photoAlt": "Cape Point and Cape of Good Hope",
+        "credit": {
+          "author": "Diego Delso",
+          "source": "https://commons.wikimedia.org/wiki/File:Cape_Point%2C_Sud%C3%A1frica%2C_2018-07-23%2C_DD_105.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 592,
+        "currency": "ZAR",
+        "priceType": "International adult conservation entry, Nov 2026–Oct 2027",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-kirstenbosch",
+        "name": "Kirstenbosch Botanical Garden",
+        "category": "nature",
+        "city": "Cape Town",
+        "address": "Rhodes Drive, Newlands, Cape Town",
+        "note": "Native plants, mountain scenery and elevated tree-canopy walkway; steep upper paths have limited accessibility.",
+        "source": "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/",
+        "website": "https://www.sanbi.org/gardens/kirstenboch/visitor-information/information/",
+        "checked": "2026-12-25",
+        "lat": -33.9875,
+        "lng": 18.4325,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q289277",
+        "photo": "./photos/catalog/za-cpt-kirstenbosch.webp",
+        "photoAlt": "Kirstenbosch Botanical Garden",
+        "credit": {
+          "author": "Didier B (Sam67fr)",
+          "source": "https://commons.wikimedia.org/wiki/File:Kirstenbosch_-_View_from_the_Botanical_Gardens.jpg",
+          "license": "https://creativecommons.org/licenses/by/2.5/",
+          "licenseName": "CC BY 2.5",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "fee": 270,
+        "currency": "ZAR",
+        "priceType": "International adult outside Africa and SADC, 2026–2027",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-robben-ferry",
+        "name": "Robben Island Museum tour",
+        "category": "heritage",
+        "city": "Cape Town",
+        "address": "Nelson Mandela Gateway, V&A Waterfront",
+        "note": "Depart from the waterfront for a guided heritage visit to the island, including a return ferry. Allow about 3.5 hours.",
+        "source": "https://www.robben-island.org.za/tour-types/",
+        "website": "https://www.robben-island.org.za/tour-types/",
+        "checked": "2026-12-25",
+        "lat": -33.90647222,
+        "lng": 18.42252778,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q55619049",
+        "photo": "./photos/catalog/za-cpt-robben-ferry.webp",
+        "photoAlt": "Robben Island Museum tour",
+        "credit": {
+          "author": "Moheen Reeyad",
+          "source": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_Gateway_to_Robben_Island_(01).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        },
+        "minutes": 210
+      },
+      {
+        "catalogKey": "za-cpt-jewish-museum",
+        "name": "South African Jewish Museum",
+        "category": "heritage",
+        "city": "Cape Town",
+        "address": "88 Hatfield Street, Gardens, Cape Town",
+        "note": "Exhibitions trace South African Jewish migration, community and cultural history. Bring valid photo identification. Closed on Shabbos and Jewish holidays.",
+        "source": "https://www.sajewishmuseum.co.za/copy-of-tours",
+        "website": "https://www.sajewishmuseum.co.za/copy-of-tours",
+        "checked": "2026-12-25",
+        "lat": -33.93179166666666,
+        "lng": 18.415469444444444,
+        "coordinateSource": "https://www.sajewishmuseum.co.za/copy-of-tours",
+        "fee": 300,
+        "currency": "ZAR",
+        "priceType": "Standard adult admission",
+        "priceChecked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-holocaust-centre",
+        "name": "Cape Town Holocaust & Genocide Centre",
+        "category": "heritage",
+        "city": "Cape Town",
+        "address": "88 Hatfield Street, Gardens, Cape Town",
+        "note": "Permanent memorial and educational exhibitions at the Jewish campus. Bring photo ID; closed on Shabbos and Jewish holidays.",
+        "source": "https://ctholocaust.co.za/visit/",
+        "website": "https://ctholocaust.co.za/visit/",
+        "checked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-marais-shul",
+        "name": "Marais Road Shul",
+        "category": "jewish",
+        "city": "Cape Town",
+        "address": "10 Marais Road, Sea Point, Cape Town",
+        "note": "Community synagogue in Sea Point; visitors complete its registration form in advance.",
+        "source": "https://maraisroadshul.com/visitors/",
+        "website": "https://maraisroadshul.com/visitors/",
+        "checked": "2026-12-25"
+      },
+      {
+        "catalogKey": "za-cpt-chabad-travelers",
+        "name": "Chabad Cape Town for Israelis & Tourists",
+        "category": "jewish",
+        "city": "Cape Town",
+        "address": "",
+        "note": "Visitor support, Shabbos reservations and current kosher-food guidance. The community does not publish its precise venue address; contact it directly.",
+        "source": "https://www.chabadhousecapetown.com/",
+        "website": "https://www.chabadhousecapetown.com/",
+        "checked": "2026-12-25",
+        "communityId": "chabad-za-capetown-travelers"
+      }
+    ],
+    "practical": [
+      {
+        "title": "Kosher restaurants and groceries",
+        "note": "The city’s Jewish community is concentrated around Sea Point and Gardens. Kosher SA/Beth Din maintains the certification directory. Some supermarkets have dedicated kosher counters, not an entirely kosher store.",
+        "source": "https://www.koshersa.co.za/kosher-shopping-dining/",
+        "sourceLabel": "Kosher SA directory"
+      },
+      {
+        "title": "Shabbos around Sea Point",
+        "note": "Register with a synagogue or traveler Chabad before your visit. Ask in advance if you plan meals or accommodation around Chabad, since their exact venue is not public.",
+        "source": "https://www.chabadhousecapetown.com/shabbatmeals",
+        "sourceLabel": "Community information"
+      },
+      {
+        "title": "Cape Peninsula admission",
+        "note": "Different rates apply to South African residents, SADC nationals and other visitors. Cape Point and Boulders are cash-free.",
+        "source": "https://www.sanparks.org/parks/table-mountain/rates-entry-fees",
+        "sourceLabel": "Official park tariffs"
+      }
+    ]
+  },
+  "peru": {
+    "photos": [],
+    "stops": [
+      {
+        "catalogKey": "pe-cusco-machu-picchu",
+        "name": "Machu Picchu",
+        "category": "heritage",
+        "city": "Machu Picchu",
+        "address": "Historic Sanctuary of Machu Picchu, Cusco Region",
+        "note": "Inca citadel above the Urubamba valley. Choose a specific entry circuit and route in advance; arrive via the authorized transport and ticket system.",
+        "source": "https://www.machupicchu.gob.pe/circuits-and-routes/?lang=en",
+        "website": "https://www.machupicchu.gob.pe/circuits-and-routes/?lang=en",
+        "checked": "2026-12-25",
+        "lat": -13.16333333,
+        "lng": -72.54555556,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q676203",
+        "photo": "./photos/catalog/pe-cusco-machu-picchu.webp",
+        "photoAlt": "Machu Picchu",
+        "credit": {
+          "author": "Martin St-Amant (S23678)",
+          "source": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-cusco-sacsay",
+        "name": "Sacsayhuamán",
+        "category": "heritage",
+        "city": "Cusco",
+        "address": "Parque Arqueológico de Saqsayhuamán, Cusco",
+        "note": "Huge precisely fitted zigzag stone walls above Cusco. Included on Cusco Tourist Ticket circuit I.",
+        "source": "https://cosituc.gob.pe/sacsayhuaman/",
+        "website": "https://cosituc.gob.pe/sacsayhuaman/",
+        "checked": "2026-12-25",
+        "lat": -13.507778,
+        "lng": -71.982222,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q828336",
+        "photo": "./photos/catalog/pe-cusco-sacsay.webp",
+        "photoAlt": "Sacsayhuamán",
+        "credit": {
+          "author": "Leon Petrosyan",
+          "source": "https://commons.wikimedia.org/wiki/File:Sacsayhuaman_Inca.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-valley-ollantay",
+        "name": "Ollantaytambo archaeological park",
+        "category": "heritage",
+        "city": "Ollantaytambo",
+        "address": "Parque Arqueológico de Ollantaytambo, Sacred Valley",
+        "note": "Terraced Inca fortress and village; steps climb through monumental stonework. Included on Cusco Tourist Ticket circuit III.",
+        "source": "https://www.culturacusco.gob.pe/parques/ollantaytambo/",
+        "website": "https://www.culturacusco.gob.pe/parques/ollantaytambo/",
+        "checked": "2026-12-25",
+        "lat": -13.256091,
+        "lng": -72.266366,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q135702608",
+        "photo": "./photos/catalog/pe-valley-ollantay.webp",
+        "photoAlt": "Ollantaytambo archaeological park",
+        "credit": {
+          "author": "EdsonFuentesMera",
+          "source": "https://commons.wikimedia.org/wiki/File:Vista_Superior_de_Ollantaytambo.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-valley-pisac",
+        "name": "Pisac archaeological park",
+        "category": "heritage",
+        "city": "Pisac",
+        "address": "Parque Arqueológico de Pisaq, Sacred Valley",
+        "note": "Inca terraces and ruins along the ridge above the town. Included on Cusco Tourist Ticket circuit III.",
+        "source": "https://cosituc.gob.pe/pisac/",
+        "website": "https://cosituc.gob.pe/pisac/",
+        "checked": "2026-12-25",
+        "lat": -13.408886,
+        "lng": -71.842872,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q131548937",
+        "photo": "./photos/catalog/pe-valley-pisac.webp",
+        "photoAlt": "Pisac archaeological park",
+        "credit": {
+          "author": "PsamatheM",
+          "source": "https://commons.wikimedia.org/wiki/File:15-Pisac-nX-3.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-cusco-qorikancha",
+        "name": "Qorikancha Site Museum",
+        "category": "heritage",
+        "city": "Cusco",
+        "address": "Plazoleta de Santo Domingo, Cusco",
+        "note": "Archaeological museum with Inca cultural collections next to the Qorikancha complex. The separate monastery is not the same ticket; museum is on Cusco Tourist Ticket circuit II.",
+        "source": "https://cosituc.gob.pe/tarifario-2/",
+        "website": "https://cosituc.gob.pe/tarifario-2/",
+        "checked": "2026-12-25",
+        "lat": -13.5210213,
+        "lng": -71.9759671,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q111234533",
+        "photo": "./photos/catalog/pe-cusco-qorikancha.webp",
+        "photoAlt": "Qorikancha Site Museum",
+        "credit": {
+          "author": "Ordzonhyd Rudyard Tarco Palomino",
+          "source": "https://commons.wikimedia.org/wiki/File:Entrada_del_Museo_Qorikancha_02.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "licenseName": "CC BY 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-valley-moray",
+        "name": "Moray archaeological complex",
+        "category": "heritage",
+        "city": "Maras",
+        "address": "Moray, Sacred Valley, Cusco Region",
+        "note": "Concentric agricultural terraces in the Sacred Valley; combined visits with nearby villages are practical. Included on Cusco Tourist Ticket circuit III.",
+        "source": "https://www.peru.travel/attractions/cusco-s-archaeological-sites",
+        "website": "https://www.peru.travel/attractions/cusco-s-archaeological-sites",
+        "checked": "2026-12-25",
+        "lat": -13.32925278,
+        "lng": -72.19644167,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q1814201",
+        "photo": "./photos/catalog/pe-valley-moray.webp",
+        "photoAlt": "Moray archaeological complex",
+        "credit": {
+          "author": "Draceane",
+          "source": "https://commons.wikimedia.org/wiki/File:Moray%2C_2023_(13).jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "pe-cusco-chabad",
+        "name": "Chabad Cusco",
+        "category": "jewish",
+        "city": "Cusco",
+        "address": "Calle Vitoque 631, Cusco",
+        "note": "Kosher dining and Shabbos meals; a useful anchor for food and Jewish travel planning in the Andes.",
+        "source": "https://chabadcusco.org/traveler/en",
+        "website": "https://chabadcusco.org/traveler/en",
+        "checked": "2026-12-25",
+        "communityId": "chabad-pe-cusco"
+      }
+    ],
+    "practical": [
+      {
+        "title": "Kosher meals in Cusco",
+        "note": "Chabad offers kosher dining and Shabbos meals. Ask about packed meals for excursions and reserve before leaving the city.",
+        "source": "https://chabadcusco.org/traveler/en",
+        "sourceLabel": "Traveler information"
+      },
+      {
+        "title": "Cusco Tourist Ticket",
+        "note": "Standard international visitor pass PEN 130 covers 16 locations for 10 days. Individual circuits cost PEN 70 and last one or two days. This is a shared admission pass, not a fee at every stop. Machu Picchu is separate.",
+        "source": "https://cosituc.gob.pe/tarifario-2/",
+        "sourceLabel": "Official Cusco pass tariff"
+      },
+      {
+        "title": "Altitude in Cusco",
+        "note": "Cusco is around 3,400m above sea level. Allow time to adjust before strenuous trails or high-altitude outings.",
+        "source": "https://www.peru.travel/destinations/cusco",
+        "sourceLabel": "Peru travel information"
+      }
+    ]
+  },
+  "india": {
+    "photos": [],
+    "stops": [
+      {
+        "catalogKey": "in-goa-palolem",
+        "name": "Palolem Beach",
+        "category": "nature",
+        "city": "Palolem",
+        "address": "Palolem Beach, Canacona, Goa",
+        "note": "Crescent-shaped bay near the main South Goa traveler base. Fishing boats operate from the beach; coastal activities depend on conditions.",
+        "source": "https://www.goa.gov.in/places/palolem-beach/",
+        "website": "https://www.goa.gov.in/places/palolem-beach/",
+        "checked": "2026-12-25",
+        "lat": 15.009987,
+        "lng": 74.023216,
+        "coordinateSource": "https://commons.wikimedia.org/wiki/File:Rocks_on_Palolem_Beach_South_Goa.jpg",
+        "photo": "./photos/catalog/in-goa-palolem.webp",
+        "photoAlt": "Palolem Beach",
+        "credit": {
+          "author": "Vachary",
+          "source": "https://commons.wikimedia.org/wiki/File:Rocks_on_Palolem_Beach_South_Goa.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "in-goa-agonda",
+        "name": "Agonda Beach",
+        "category": "nature",
+        "city": "Agonda",
+        "address": "Agonda Beach, Canacona, Goa",
+        "note": "Long palm-lined cove north of Palolem. The government’s visitor guide warns against swimming far offshore.",
+        "source": "https://www.goa.gov.in/places/agonda-beach/",
+        "website": "https://www.goa.gov.in/places/agonda-beach/",
+        "checked": "2026-12-25",
+        "lat": 15.04328,
+        "lng": 73.98524,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q142642346",
+        "photo": "./photos/catalog/in-goa-agonda.webp",
+        "photoAlt": "Agonda Beach",
+        "credit": {
+          "author": "Mahabalaindia",
+          "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Agonda_Beach.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "in-goa-cabo",
+        "name": "Cabo de Rama Fort",
+        "category": "heritage",
+        "city": "Canacona",
+        "address": "Cabo de Rama Fort, Canacona, Goa",
+        "note": "Ruined coastal fort above the Arabian Sea, a scenic extension of an Agonda outing.",
+        "source": "https://www.goa.gov.in/places/agonda-beach/",
+        "website": "https://www.goa.gov.in/places/agonda-beach/",
+        "checked": "2026-12-25",
+        "lat": 15.08861111,
+        "lng": 73.92194444,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q5015741",
+        "photo": "./photos/catalog/in-goa-cabo.webp",
+        "photoAlt": "Cabo de Rama Fort",
+        "credit": {
+          "author": "Klaus Nahr from Germany",
+          "source": "https://commons.wikimedia.org/wiki/File:Cabo_da_Rama_839.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "licenseName": "CC BY-SA 2.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "in-goa-aguada",
+        "name": "Fort Aguada",
+        "category": "heritage",
+        "city": "Sinquerim",
+        "address": "Fort Aguada, Sinquerim, Candolim, Goa",
+        "note": "Portuguese-era coastal fort on the Mandovi River headland, with panoramic sea views.",
+        "source": "https://nri.goa.gov.in/forts/",
+        "website": "https://nri.goa.gov.in/forts/",
+        "checked": "2026-12-25",
+        "lat": 15.492288,
+        "lng": 73.773647,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q4991900",
+        "photo": "./photos/catalog/in-goa-aguada.webp",
+        "photoAlt": "Fort Aguada",
+        "credit": {
+          "author": "Drmarathe",
+          "source": "https://commons.wikimedia.org/wiki/File:Fort_Aguada_Goa.JPG",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "licenseName": "CC BY-SA 3.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "in-goa-dudhsagar",
+        "name": "Dudhsagar Falls",
+        "category": "nature",
+        "city": "Dharbandora",
+        "address": "Dudhsagar Falls, Bhagwan Mahavir Wildlife Sanctuary, Goa",
+        "note": "Tiered falls in the forested Western Ghats. Access varies by season and local restrictions; use authorized transport only.",
+        "source": "https://kushavati.goa.gov.in/tourist-place/dudhsagar-waterfalls/",
+        "website": "https://kushavati.goa.gov.in/tourist-place/dudhsagar-waterfalls/",
+        "checked": "2026-12-25",
+        "lat": 15.31276944,
+        "lng": 74.31416111,
+        "coordinateSource": "https://www.wikidata.org/wiki/Q37545",
+        "photo": "./photos/catalog/in-goa-dudhsagar.webp",
+        "photoAlt": "Dudhsagar Falls",
+        "credit": {
+          "author": "Hsp wiki",
+          "source": "https://commons.wikimedia.org/wiki/File:Doodhsagar_Fall.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "licenseName": "CC BY-SA 4.0",
+          "changes": "Resized and converted to WebP; displayed cropped to fit."
+        }
+      },
+      {
+        "catalogKey": "in-goa-chabad",
+        "name": "Chabad Goa · Palolem",
+        "category": "jewish",
+        "city": "Palolem",
+        "address": "Main Street, near Old Syndicate Bank, Palolem, Canacona, Goa",
+        "note": "Seasonal Chabad with a kosher meat restaurant and Shabbos/holiday meals when operating. Confirm the 2027 Pesach season before choosing a stay.",
+        "source": "https://chabad-goa.com/en/our-activities/",
+        "website": "https://chabad-goa.com/en/our-activities/",
+        "checked": "2026-12-25",
+        "communityId": "chabad-in-goa"
+      }
+    ],
+    "practical": [
+      {
+        "title": "Kosher food and Shabbos in Goa",
+        "note": "The Palolem Chabad advertises Glatt kosher meat with Lubavitch shechita and advance Shabbos meal reservations. Its operating season may end after the Seder; do not assume full Pesach coverage.",
+        "source": "https://chabad-goa.com/en/elementor-5647/",
+        "sourceLabel": "Kosher restaurant"
+      },
+      {
+        "title": "Getting around Palolem",
+        "note": "Use Canacona station for local rail access or travel by taxi/bus from Margao; confirm current directions with Chabad.",
+        "source": "https://chabad-goa.com/en/contact/",
+        "sourceLabel": "Community directions"
+      },
+      {
+        "title": "Waterfall access",
+        "note": "Dudhsagar lies inside a protected wildlife area. Check district and forest information for seasonal restrictions or vehicle access before booking.",
+        "source": "https://goafdc.goa.gov.in/waterfalls/",
+        "sourceLabel": "Goa Forest Development Corporation"
+      }
+    ]
+  }
+});

@@ -30,6 +30,7 @@ jobs:
           node version-safety.test.mjs
           node unified-pending.test.mjs
           node place-index.test.mjs
+          node catalog-expansion.test.mjs
           node render.test.mjs
           node map.test.mjs
           node circle.test.mjs

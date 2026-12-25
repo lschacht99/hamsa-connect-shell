@@ -409,3 +409,130 @@ export const foodCommunity={
     "Shabbos meals by reservation"
   ]
 };
+
+// Source-backed Lisbon, Porto and Cape Town expansion, checked 2026-12-25.
+foodSeed.push(...[
+  [
+    "pt-lisbon-genesis",
+    "Portugal",
+    "Lisbon",
+    "Genesis Lisbon",
+    "kosher",
+    "Meat restaurant · grocery · takeaway",
+    "Campo Pequeno 41, Lisbon, Portugal",
+    "The Lisbon Jewish community identifies supervision by Rabbi Suiza (CIL) and Rabbi Rosenfeld (Chabad).",
+    "https://www.genesislisboa.com/",
+    {
+      "certificationSource": "https://www.cilisboa.org/home/casher/?lang=en",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "pt-lisbon-portuel",
+    "Portugal",
+    "Lisbon",
+    "Portuel Kosher Store · Lisbon",
+    "kosher",
+    "Packaged kosher groceries",
+    "Rua Gomes Freire 146 A, Lisbon, Portugal",
+    "Imported packaged products with individual kosher certifications.",
+    "https://portuel.com/pages/contact",
+    {
+      "certificationSource": "https://portuel.com/pages/kashrut",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "pt-porto-portuel",
+    "Portugal",
+    "Vila Nova de Gaia",
+    "Portuel Kosher Store · Porto",
+    "kosher",
+    "Packaged kosher groceries",
+    "Rua Diogo de Silves 57, Vila Nova de Gaia, Portugal",
+    "Portuguese retailer offers imported packaged products with individual kosher certifications.",
+    "https://portuel.com/pages/contact",
+    {
+      "certificationSource": "https://portuel.com/pages/kashrut",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "pt-lisbon-kosherin",
+    "Portugal",
+    "Lisbon",
+    "Kosher IN Portugal",
+    "kosher",
+    "Meal orders · grocery",
+    "Rua do Salitre 175 A, Lisbon, Portugal",
+    "Listed by the Lisbon Jewish community. Provider describes prepared meals and groceries; supervision specifics are not independently verified.",
+    "https://kosherinportugal.pt/",
+    {
+      "certificationSource": "https://www.cilisboa.org/home/casher/?lang=en",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "za-cpt-press",
+    "South Africa",
+    "Cape Town",
+    "The Press Bar & Grill",
+    "kosher",
+    "Meat restaurant",
+    "299 Main Road, Sea Point, Cape Town, South Africa",
+    "Listed as meat/pareve by Kosher SA in April 2026. The operator gives the current street address.",
+    "https://www.thepressbar.co.za/",
+    {
+      "certificationSource": "https://www.koshersa.co.za/wp-content/uploads/2026/04/April-2026-Kosher-SA-Newsletter.pdf#page=5",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "za-cpt-riteve",
+    "South Africa",
+    "Cape Town",
+    "Café Riteve",
+    "kosher",
+    "Dairy café",
+    "88 Hatfield Street, Gardens, Cape Town, South Africa",
+    "At the Jewish museum campus. Community information lists dairy/pareve (not Chalav Yisrael).",
+    "https://caferiteve.co.za/",
+    {
+      "certificationSource": "https://www.chabadhousecapetown.com/kosher",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "za-cpt-coffee-time",
+    "South Africa",
+    "Cape Town",
+    "Coffee Time",
+    "kosher",
+    "Dairy café",
+    "20 Breda Street, Gardens, Cape Town, South Africa",
+    "Community directory lists dairy/pareve; café supports Astra’s employment initiative.",
+    "https://astrajse.com/coffee-time/",
+    {
+      "certificationSource": "https://www.chabadhousecapetown.com/kosher",
+      "checked": "2026-12-25"
+    }
+  ],
+  [
+    "za-cpt-olive-fig",
+    "South Africa",
+    "Cape Town",
+    "Olive & Fig",
+    "kosher",
+    "Dairy restaurant",
+    "Premier Hotel Cape Town, 1 Marais Road, Sea Point, Cape Town, South Africa",
+    "Cape Beth Din; dairy and pescatarian menu. Hotel location offers a useful Sea Point meal option.",
+    "https://www.premierhotels.co.za/sea-point/kosher-facilities",
+    {
+      "certificationSource": "https://www.koshersa.co.za/wp-content/uploads/2026/11/November-2026-Kosher-SA-Newsletter-1.pdf#page=1",
+      "lat": -33.912574,
+      "lng": 18.389208,
+      "coordinateSource": "https://www.premierhotels.co.za/sea-point/contact",
+      "checked": "2026-12-25"
+    }
+  ]
+]);
