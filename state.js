@@ -194,3 +194,24 @@ export function visibleTripPlans(t,actor){return tripPlanPolls(t).filter(x=>x.au
 export function createTripPlanPoll(t,actor,raw,id){if(!t?.reviewShared||!Object.hasOwn(sharedNotePeople,actor))throw Error('Only trip members can propose plans.');const title=String(raw.title||'').trim().slice(0,100),day=raw.day;if(!title||!Object.hasOwn(t.days,day))throw Error('Choose a day and give the plan a title.');const options=(raw.options||[]).filter(o=>String(o.label||'').trim()).map(o=>({label:String(o.label).trim().slice(0,100),time:String(o.time||'')}));if(!options.length||options.length>5||options.some(o=>o.time&&!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(o.time))||new Set(options.map(o=>o.label+'|'+o.time)).size!==options.length)throw Error('Choose one to five distinct activities and valid times.');const audience=[...new Set([actor,...(raw.audience||[]).filter(a=>Object.hasOwn(sharedNotePeople,a))])];if(audience.length<2)throw Error('Choose at least one friend.');return {...t,tripPlanPolls:[...tripPlanPolls(t),{id,owner:actor,day,title,options,audience,votes:{},status:'open'}]};}
 export function voteTripPlanPoll(t,actor,id,index){const poll=visibleTripPlans(t,actor).find(x=>x.id===id&&x.status==='open');if(!poll||!Number.isInteger(index)||!poll.options[index])throw Error('This poll is unavailable.');const votes={...poll.votes};if(votes[actor]===index)delete votes[actor];else votes[actor]=index;return {...t,tripPlanPolls:tripPlanPolls(t).map(x=>x.id===id?{...x,votes}:x)};}
 export function confirmTripPlanPoll(t,actor,id,index,stopId){const p=visibleTripPlans(t,actor).find(x=>x.id===id&&x.status==='open');if(!p||!(actor==='local'||actor===p.owner)||actor==='eli'&&t.id!==sharedNotesDemoId||!p.options[index]||!t.days[p.day])throw Error('The trip owner or an editor who proposed the plan can add it.');const option=p.options[index],rows=[...t.days[p.day]],stop={id:stopId,name:option.label,time:option.time,note:'',category:'activity',fromTripPlan:id};const before=option.time?rows.findIndex(x=>x.time&&x.time>option.time):-1;if(before<0)rows.push(stop);else rows.splice(before,0,stop);return {...t,days:{...t.days,[p.day]:rows},tripPlanPolls:tripPlanPolls(t).map(x=>x.id===id?{...x,status:'decided',chosen:index,addedStopId:stopId}:x)};}
+
+/** Local private notebook: references existing day/visit notes instead of copying them. */
+export function tripNotebookRows(trip,actor='local'){
+ const scope=trip.reviewShared?actor:'local',rows=(trip.privateNotebook?.[scope]||[]).filter(n=>String(n.text||'').trim()).map(n=>({key:'trip|'+n.id,kind:'trip',label:'Trip note',text:n.text}));
+ for(const date of Object.keys(trip.days||{}).sort()){
+  const text=trip.reviewShared?trip.reviewPrivateNotes?.[scope]?.[date]:trip.dayNotes?.[date];
+  if(String(text||'').trim())rows.push({key:'day|'+date,kind:'day',date,label:'Day notes',text});
+  for(const r of trip.days[date]||[]){const text=trip.reviewShared?collabPrivateStopNote(trip,scope,date,r.id):r.note;if(String(text||'').trim())rows.push({key:'stop|'+date+'|'+r.id,kind:'stop',date,label:r.name,text});}
+ }
+ return rows;
+}
+export function saveTripNotebookNote(trip,actor,key,value,attachment='',makeId=()=>Date.now().toString()){
+ const text=String(value||'').trim(),scope=trip.reviewShared?actor:'local';if(text.length>1200)throw Error('Keep notes under 1,200 characters.');
+ const existing=key?tripNotebookRows(trip,scope).find(n=>n.key===key):null;if(key&&!existing)throw Error('This note is no longer available.');
+ const dest=key||attachment||'trip|'+makeId(),[kind,date,id]=dest.split('|');
+ if(kind==='trip'){const rows=trip.privateNotebook?.[scope]||[];return {...trip,privateNotebook:{...trip.privateNotebook,[scope]:[...rows.filter(n=>n.id!==date),...(text?[{id:date,text}]:[])]}};}
+ if(!trip.days?.[date])throw Error('Choose an existing day.');
+ if(kind==='day'){const prior=trip.reviewShared?trip.reviewPrivateNotes?.[scope]?.[date]:trip.dayNotes?.[date],next=!key&&prior&&text?prior+'\n'+text:text;if(next.length>1200)throw Error('This day note is full; edit it before adding more.');return trip.reviewShared?{...trip,reviewPrivateNotes:{...trip.reviewPrivateNotes,[scope]:{...trip.reviewPrivateNotes?.[scope],[date]:next}}}:{...trip,dayNotes:{...trip.dayNotes,[date]:next}};}
+ if(kind==='stop'){const r=trip.days[date].find(r=>r.id===id);if(!r)throw Error('Choose an existing activity.');const prior=trip.reviewShared?collabPrivateStopNote(trip,scope,date,id):r.note,next=!key&&prior&&text?prior+'\n'+text:text;if(next.length>1200)throw Error('This activity note is full; edit it before adding more.');return trip.reviewShared?setCollabPrivateStopNote(trip,scope,id,next):{...trip,days:{...trip.days,[date]:trip.days[date].map(r=>r.id===id?{...r,note:next}:r)}};}
+ throw Error('Invalid note attachment.');
+}

@@ -79,3 +79,11 @@ console.log('Optional, sanitized social profile links and privacy gates passed')
 const displayNameAPI=await import('./state.js');assert.equal(displayNameAPI.travelerDisplayName({name:'Example Person',nameFormat:'full'}),'Example Person');assert.equal(displayNameAPI.travelerDisplayName({name:'Example Person',nameFormat:'initial'}),'Example P.');assert.equal(displayNameAPI.publicTravelerProfile({name:'Example Person',showOnStories:true,nameFormat:'initial'}).name,'Example P.');assert.equal(displayNameAPI.publicTravelerProfile({name:'Example Person',showOnStories:true,nameFormat:'full'}).name,'Example Person');console.log('Full display name and surname-initial privacy passed');
 
 const picked={...other,id:'picked',editorialPick:true},popular={...other,id:'popular',helpfulCount:3};assert.equal(displayNameAPI.rankSharedTrips([other,picked],[])[0].id,'picked');assert.equal(displayNameAPI.rankSharedTrips([picked,popular],[])[0].id,'popular');
+
+const {tripNotebookRows,saveTripNotebookNote,sharePreview:notebookSharePreview}=await import('./state.js');
+let nt={id:'notebook',title:'Test private notes',days:{'2027-01-01':[{id:'s',name:'Temple',note:'old reminder'}]},dayNotes:{'2027-01-01':'old day'}};
+assert.equal(tripNotebookRows(nt).length,2);nt=saveTripNotebookNote(nt,'local','','secret general','',()=> 'n');assert.equal(tripNotebookRows(nt).length,3);
+nt=saveTripNotebookNote(nt,'local','','extra','stop|2027-01-01|s');assert.equal(nt.days['2027-01-01'][0].note,'old reminder\nextra');nt=saveTripNotebookNote(nt,'local','trip|n','edited');assert.equal(tripNotebookRows(nt)[0].text,'edited');
+assert.ok(!JSON.stringify(notebookSharePreview(nt,'public')).includes('edited'));nt=saveTripNotebookNote(nt,'local','trip|n','');assert.equal(tripNotebookRows(nt).length,2);
+const sharedNoteTrip={...nt,reviewShared:true,reviewPrivateNotes:{eli:{'2027-01-01':'Eli only'}}};const ownNote=saveTripNotebookNote(sharedNoteTrip,'rachel','','Rachel only','',()=> 'r');assert.ok(!JSON.stringify(tripNotebookRows(ownNote,'eli')).includes('Rachel only'));assert.ok(!JSON.stringify(tripNotebookRows(ownNote,'rachel')).includes('Eli only'));assert.equal(tripNotebookRows(ownNote,'rachel')[0].text,'Rachel only');
+console.log('Private notebook aggregates existing notes without disclosure or duplicate storage');
