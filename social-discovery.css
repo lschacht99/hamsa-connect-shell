@@ -1480,3 +1480,17 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .date-led-detail .planned-about .living-offer-photo{margin-top:9px!important}
 #content .trip-plan-shortcut{border:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 @media(max-width:350px){#content .date-led-detail .planned-date-lead,#join .date-led-detail .planned-date-lead{grid-template-columns:50px minmax(0,1fr) minmax(0,80px)!important;gap:6px!important}.date-led-detail .planned-date-location .planned-date{font-size:14px}.date-led-detail .planned-date-host strong{font-size:11px!important}}
+
+
+/* Richer fictional profiles and journey notes: preserve paragraph breaks and readable full detail. */
+#content .cc-post .cc-post-body{white-space:pre-line;overflow-wrap:anywhere}
+#content .cc-post:not(.cc-activity-detail):has(.cc-post-open) .cc-post-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#content .cc-activity-detail .cc-post-body{display:block!important;max-height:none!important;overflow:visible!important;white-space:pre-line}
+.cc-profile-bio{display:block;min-width:0;margin:10px 0 12px;color:#3d586d}
+.cc-profile-bio h3{font-size:15px;margin:0 0 5px}
+.cc-profile-bio p{white-space:pre-line!important;overflow-wrap:anywhere;line-height:1.55!important;font-size:14px!important;max-height:none!important;overflow:visible!important;margin:0}
+#content .journey-intro,#content .story-quote p,#join .story-quote p{white-space:pre-line;overflow-wrap:anywhere}
+
+#content .shared-review-view .journal-trip-header{scroll-margin-top:75px}
+#content .shared-review-view .shared-role-label{display:block;margin:7px 0 9px;color:#647888;font-size:12px}
+#content .shared-review-view .journal-card[draggable=false]{cursor:default}
