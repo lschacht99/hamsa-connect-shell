@@ -1,4 +1,4 @@
-import {circleDateFilterPost,circleAlertMatches} from './circle-date-subscriptions.js?v=20261225-circleDates';
+import {circleDateFilterPost,circleAlertMatches} from './circle-date-subscriptions.js?v=20261225-stateScopes';
 import {visitedFlagsMarkup} from './profile-options.js?v=20261225-profileFlags';
 // Original circle post and poll input validators, no network service or sample user data.
 export const circlePostTypes=Object.freeze({discussion:'Discussion',companions:'Travel buddies',activity:'Activity',shabbos:'Shabbos',trip:'Trip',local_event:'Local event'});
@@ -47,7 +47,7 @@ export function sampleCirclePosts(){
 }
 // Local areas share the same circle and activity model as country circles.
 export const localCircleAreas=[
- {id:'area-nyc',label:'New York City',country:'United States',region:'New York metro',zone:'America/New_York',aliases:'NYC Brooklyn Manhattan Queens New York'},
+ {id:'area-nyc',label:'New York City',country:'United States',region:'New York metro',zone:'America/New_York',aliases:'NYC Brooklyn Manhattan Queens Bronx Staten Island New York'},
  {id:'area-nj',label:'Central New Jersey',country:'United States',region:'New Jersey · Lakewood & nearby',zone:'America/New_York',aliases:'New Jersey NJ Lakewood Toms River'},
  {id:'area-dc',label:'Washington, DC',country:'United States',region:'DC metro · Northern Virginia & Maryland',zone:'America/New_York',aliases:'DC Washington Silver Spring'},
  {id:'area-baltimore',label:'Baltimore',country:'United States',region:'Baltimore metro, Maryland',zone:'America/New_York',aliases:'Baltimore Maryland'},
@@ -58,6 +58,7 @@ export const localCircleAreas=[
  {id:'area-uk-edinburgh',label:'Edinburgh',country:'United Kingdom',region:'Scotland',zone:'Europe/London',aliases:'Edinburgh UK Scotland'},
  {id:'area-us-florida',label:'Florida',country:'United States',region:'Florida',zone:'America/New_York',aliases:'Florida FL'},
  {id:'area-us-new-york-state',label:'New York State',country:'United States',region:'New York',zone:'America/New_York',aliases:'New York State Upstate NY'},
+ ...[['Washington','America/Los_Angeles'],['Massachusetts','America/New_York'],['Pennsylvania','America/New_York'],['Georgia','America/New_York'],['Illinois','America/Chicago'],['Texas','America/Chicago'],['California','America/Los_Angeles'],['Colorado','America/Denver'],['Nevada','America/Los_Angeles'],['Arizona','America/Phoenix'],['Oregon','America/Los_Angeles'],['Michigan','America/Detroit'],['Minnesota','America/Chicago'],['Maryland','America/New_York']].map(([region,zone])=>({id:'area-us-'+region.toLowerCase()+'-state',label:region+' State',country:'United States',region,zone,aliases:region+' State'})),
  {id:'area-provence',label:'Provence & Côte d’Azur',country:'France',region:'Southern France',zone:'Europe/Paris',aliases:'South of France Provence Nice Marseille Riviera'},
  ...[['Boston','Massachusetts'],['Philadelphia','Pennsylvania'],['Miami','Florida'],['Orlando','Florida'],['Tampa','Florida'],['Atlanta','Georgia'],['Chicago','Illinois'],['Dallas','Texas'],['Houston','Texas'],['Austin','Texas'],['Los Angeles','California'],['San Francisco','California'],['San Diego','California'],['Seattle','Washington'],['Denver','Colorado'],['Las Vegas','Nevada'],['Phoenix','Arizona'],['Albany','New York'],['Portland','Oregon'],['Pittsburgh','Pennsylvania'],['Detroit','Michigan'],['Minneapolis','Minnesota']].map(([label,region])=>({id:'area-us-'+label.toLowerCase().replaceAll(' ','-'),label,country:'United States',region,zone:({California:'America/Los_Angeles',Washington:'America/Los_Angeles',Oregon:'America/Los_Angeles',Nevada:'America/Los_Angeles',Arizona:'America/Phoenix',Colorado:'America/Denver',Illinois:'America/Chicago',Texas:'America/Chicago',Minnesota:'America/Chicago',Michigan:'America/Detroit'}[region]||'America/New_York'),aliases:label+' '+region})),
  ...[['Lyon','Auvergne-Rhône-Alpes'],['Marseille','Provence'],['Bordeaux','Nouvelle-Aquitaine'],['Strasbourg','Grand Est'],['Toulouse','Occitanie'],['Lille','Hauts-de-France'],['Montpellier','Occitanie'],['Nantes','Pays de la Loire']].map(([label,region])=>({id:'area-fr-'+label.toLowerCase(),label,country:'France',region,aliases:label})),
@@ -67,7 +68,7 @@ export const localCircleAreas=[
 // Place identity is distinct from the user's free-text meeting description.
 const circlePlaceKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const circleCountryAliases={'usa':'United States','us':'United States','united states of america':'United States','uk':'United Kingdom','great britain':'United Kingdom'};
-const circleCityAliases={'nyc':'area-nyc','brooklyn':'area-nyc','manhattan':'area-nyc','queens':'area-nyc','new york':'area-nyc','lakewood':'area-nj','toms river':'area-nj','nj':'area-nj','dc':'area-dc','washington dc':'area-dc','silver spring':'area-dc'};
+const circleCityAliases={'nyc':'area-nyc','brooklyn':'area-nyc','manhattan':'area-nyc','queens':'area-nyc','bronx':'area-nyc','staten island':'area-nyc','new york':'area-nyc','lakewood':'area-nj','toms river':'area-nj','nj':'area-nj','dc':'area-dc','washington dc':'area-dc','silver spring':'area-dc'};
 export function circlePlaceMatches(query,countryNames,limit=8){
  const q=circlePlaceKey(query);if(!q)return [];
  const countries=countryNames.map(country=>({country,label:country,area:'',terms:[country,...Object.keys(circleCountryAliases).filter(k=>circleCountryAliases[k]===country)]})),areas=localCircleAreas.filter(a=>countryNames.includes(a.country)).map(a=>({country:a.country,label:a.label,area:a.id,terms:[a.label,a.label+' '+a.country,a.label+' '+a.region,...Object.keys(circleCityAliases).filter(k=>circleCityAliases[k]===a.id)]}));
