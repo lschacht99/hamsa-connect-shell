@@ -1202,3 +1202,19 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 .activity-request-caption .cc-dialog-x{padding:0!important;border:0;background:none;box-shadow:none;min-height:24px!important;color:#60798d;font-size:20px!important}
 .activity-request-compose .cc-chat-input{display:flex;align-items:end;gap:7px}
 .activity-request-compose textarea{flex:1;min-width:0;width:100%;font-size:13px;resize:vertical}
+
+/* Direct invitation, not another trip-wide publishing flow. */
+#content .activity-plans-heading,#join .activity-plans-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+#content .activity-plans-heading h3,#join .activity-plans-heading h3{margin:0}
+#content .activity-invite-link,#join .activity-invite-link,#join .stop-invite-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;color:#2d627f;border:0;background:none;border-radius:0;box-shadow:none;font-size:12px;font-weight:650;padding:4px 0;min-height:32px}
+#content .activity-invite-link svg,#join .activity-invite-link svg,#join .stop-invite-link svg{width:19px;height:19px;flex:none}
+#join .stop-invite-link{font-size:13px;margin:0 0 8px}
+#join .invite-linked-place{display:flex;align-items:center;gap:6px;color:#47677c;font-size:13px;margin:4px 0 12px}
+#join .invite-linked-place svg{width:17px;height:17px;flex:none}
+#join .activity-invite-sheet .day-note-content{display:grid;gap:10px;min-width:0}
+#join .activity-invite-sheet .invite-date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#join .activity-invite-sheet .invite-date-fields input{font-size:13px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+#join .activity-invite-sheet .invite-private-note{font-size:12px;color:#657786;margin:0;line-height:1.4}
+#join .activity-invite-sheet #inviteError{font-size:12px;color:#a32c2c;margin:0}
+#join .invite-activity-submit{width:100%;min-height:42px}
+#join .invite-result-actions{display:flex;gap:10px;flex-wrap:wrap}
