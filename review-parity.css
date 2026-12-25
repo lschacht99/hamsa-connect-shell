@@ -105,3 +105,42 @@
 .profile-refined .profile-gallery-edit-grid[data-count="2"] .profile-gallery-add small{display:none}
 
 .profile-refined .profile-caption-label textarea::-webkit-scrollbar{display:none}
+
+/* Profile polish: keep the editor inside the actual mobile viewport, including Safari's
+   intrinsic image/form widths; use a simple editorial identity instead of a colored panel. */
+@media(max-width:700px){
+ html:has(.hn-app #content .profile-refined),body.hn-app:has(#content .profile-refined){width:100%;max-width:100%;overflow-x:clip}
+ body.hn-app:has(#content .profile-refined) :is(#content,#header){width:100%;max-width:100%;min-width:0}
+ body.hn-app:has(#content .profile-refined) #content{overflow-x:clip}
+ .hn-app #content .profile-refined .profile-layout{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+ .profile-refined .profile-layout>*,.profile-refined .profile-editor-section,.profile-refined .profile-edit-hero,.profile-refined .profile-account,.profile-refined #profileCardPreview{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .profile-refined :is(.profile-gallery-edit-grid,.profile-gallery-grid,.profile-gallery-card,.profile-postcard,.profile-gallery-open,.profile-gallery-thumb){min-width:0;max-width:100%}
+ .profile-refined :is(.profile-gallery-open,.profile-gallery-thumb) img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover}
+ .profile-refined .profile-title-row{margin-bottom:5px;gap:5px}
+ .profile-refined .profile-title-row h1{font-size:clamp(20px,5.5vw,26px)}
+}
+.profile-refined .profile-edit-hero{background:none!important;border:0!important;border-radius:0;padding:0 0 14px!important;margin:0 0 17px;border-bottom:1px solid #e2ebef!important;box-shadow:none!important}
+.profile-refined .profile-identity-edit{grid-template-columns:92px minmax(0,1fr);gap:13px}
+.profile-refined .profile-identity-edit .profile-photo-thumb{height:76px;width:76px;min-width:76px;min-height:76px}
+.profile-refined .profile-identity-edit .profile-photo-thumb img,.profile-refined .profile-identity-edit .profile-photo-thumb .reader-avatar{height:76px;width:76px}
+.profile-refined .profile-identity-edit .profile-photo-upload{font-size:11px;min-height:30px}
+.profile-refined .profile-photo-x{width:25px!important;height:25px!important;min-height:25px!important;padding:0!important;font-size:16px!important;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #1d3d5520}
+.profile-refined .profile-form .profile-display-name input{min-height:33px;font-size:24px}
+.profile-refined .profile-form .profile-bio-edit{margin:9px 0 0!important}
+.profile-refined .profile-form .profile-bio-edit textarea{border:0!important;border-bottom:1px solid #dce6ee!important;border-radius:0!important;background:transparent!important;padding:6px 0!important;height:52px;min-height:52px;resize:vertical;line-height:1.4;box-shadow:none!important}
+.profile-refined .profile-editor-section{margin:0 0 15px;padding:0 0 12px}
+.profile-refined .profile-editor-section h2,.profile-refined .profile-settings h2{font:600 20px/1.2 Georgia,serif;margin:0 0 7px}
+.profile-refined .profile-section-intro{font-size:12px;margin-bottom:8px}
+.profile-refined .profile-gallery-card{border:0!important;border-radius:9px;box-shadow:none;background:none}
+.profile-refined .profile-gallery-card .profile-gallery-thumb{border-radius:9px;overflow:hidden}
+.profile-refined .profile-form .profile-caption-label{padding:0 2px}
+.profile-refined .profile-form .profile-caption-label textarea{height:49px;min-height:49px;padding:6px 1px!important;border-bottom:1px solid #e4ebef!important;background:transparent!important}
+.profile-refined .profile-settings>label,.profile-refined .profile-name-choice>label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;margin:0!important;padding:6px 0;border-bottom:1px solid #e6edf0;font-size:13px;color:#547083;line-height:1.25}
+#content .profile-refined .profile-settings>label input,#content .profile-refined .profile-name-choice select{max-width:58%;min-width:0;width:auto;flex:1 1 0;border:0!important;background:none!important;box-shadow:none!important;padding:5px 1px!important;margin:0!important;border-radius:0!important;text-align:right;font-size:16px!important;min-height:34px;line-height:1.25;color:#24475f}
+#content .profile-refined .profile-name-choice select{appearance:none;-webkit-appearance:none;text-align-last:right;cursor:pointer}
+.profile-refined .profile-name-choice>small{display:block;font-size:11px;line-height:1.4;letter-spacing:0;text-transform:none;color:#718693;font-weight:400;margin:4px 0 6px}
+.profile-refined .profile-form .profile-travel-preferences,.profile-refined .profile-form .profile-social-settings{border-top:1px solid #e6edf0}
+.profile-refined .profile-form details>summary{min-height:40px;padding:6px 0}
+.profile-refined .profile-privacy p{font-size:11px;line-height:1.4;margin:4px 0 0}
+.profile-refined .profile-form .profile-optin{gap:7px;font-size:12px!important}
+.profile-refined .profile-form [data-action=saveProfile]{width:100%;min-height:40px;border-radius:9px;font-size:13px;margin:0 0 12px}
