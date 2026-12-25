@@ -1178,3 +1178,262 @@ details.thailand.stops.push(...[
     "checked": "2026-12-25"
   }
 ]);
+
+// Japan priority additions, verified December 25, 2026.
+for(const [name,fields,removeCoordinates] of [
+  [
+    "Chabad Tokyo",
+    {
+      "catalogKey": "jp-tokyo-takanawa",
+      "communityId": "chabad-jp-tokyo-takanawa",
+      "city": "Tokyo",
+      "address": "1-5-23 Takanawa, Minato-ku, Tokyo 108-0074",
+      "note": "Takanawa center: Friday dinner and Shabbos lunch by reservation; weekday kosher food orders from Chana’s Place and nearby David’s Deli.",
+      "source": "https://www.chabad.jp/templates/articlecco_cdo/aid/3438546/jewish/Shabbat-Services.htm",
+      "website": "https://www.chabad.jp/",
+      "coordinateSource": "https://www.openstreetmap.org/node/7097742679",
+      "checked": "2026-12-25"
+    },
+    false
+  ],
+  [
+    "Jewish Community of Japan",
+    {
+      "catalogKey": "jp-tokyo-jcj",
+      "communityId": "jp-tokyo-jcj",
+      "city": "Tokyo",
+      "address": "3-8-4 Hiroo, Shibuya-ku, Tokyo 150-0012",
+      "note": "Pluralistic Jewish community affiliated with Masorti Olami; Shabbos services and kosher meals by advance inquiry. Visitors must arrange access via the office.",
+      "source": "https://jccjapan.jp/access/",
+      "website": "https://jccjapan.jp/",
+      "checked": "2026-12-25"
+    },
+    true
+  ],
+  [
+    "Chabad Kyoto",
+    {
+      "catalogKey": "jp-kyoto-chabad",
+      "communityId": "jp-kyoto-chabad",
+      "city": "Kyoto",
+      "address": "30-3 Okazaki Tennocho, Sakyo-ku, Kyoto 606-8335",
+      "note": "Friday and Shabbos day meals by reservation ($40 per person as published). Weekday meals require advance order, ideally at least three days; the restaurant is not yet open for walk-ins.",
+      "source": "https://www.chabadkyoto.com/shabbat",
+      "website": "https://www.chabadkyoto.com/",
+      "checked": "2026-12-25"
+    },
+    true
+  ],
+  [
+    "Kobe Jewish Community",
+    {
+      "catalogKey": "jp-kobe-community",
+      "communityId": "jp-kobe-community",
+      "city": "Kobe",
+      "address": "4-12-12 Kitanocho, Chuo-ku, Kobe 650-0002",
+      "note": "Jewish community and Chabad in historic Kitano. Friday and Shabbos day services and meals by advance reservation; kosher shop offers packaged food including delivery elsewhere in Japan.",
+      "source": "https://jewishkobeosaka.com/our-services/shabbat-meals-reservation/",
+      "website": "https://jewishkobeosaka.com/",
+      "lat": 34.699364,
+      "lng": 135.187088,
+      "coordinateSource": "https://cja.huji.ac.il/sch/browser.php?id=30591&mode=set",
+      "checked": "2026-12-25"
+    },
+    false
+  ]
+]){const stop=details.japan.stops.find(p=>p.name===name);Object.assign(stop,fields);if(removeCoordinates){delete stop.lat;delete stop.lng;}}
+details.japan.stops.push(...[
+  {
+    "catalogKey": "jp-tokyo-shinjuku-gyoen",
+    "name": "Shinjuku Gyoen National Garden",
+    "category": "nature",
+    "city": "Tokyo",
+    "address": "11 Naito-machi, Shinjuku-ku, Tokyo",
+    "note": "Large landscaped garden with Japanese, English and French-style sections; seasonal blossoms and greenhouses. Spring peak dates can require advance planning.",
+    "source": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
+    "website": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
+    "lat": 35.68716944444444,
+    "lng": 139.71064444444443,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q776863",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-shinjuku-gyoen.webp",
+    "photoAlt": "Shinjuku Gyoen National Garden",
+    "credit": {
+      "author": "Kakidai",
+      "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_National_Garden_-_sakura_3.JPG",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    },
+    "fee": 500,
+    "currency": "JPY",
+    "priceType": "Adult admission",
+    "priceChecked": "2026-12-25"
+  },
+  {
+    "catalogKey": "jp-tokyo-hamarikyu",
+    "name": "Hama-rikyu Gardens",
+    "category": "nature",
+    "city": "Tokyo",
+    "address": "1-1 Hamarikyuteien, Chuo-ku, Tokyo",
+    "note": "Edo-era landscape garden with tidal ponds, wooded paths and Shiodome skyline views.",
+    "source": "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/outline.html",
+    "website": "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/outline.html",
+    "lat": 35.66,
+    "lng": 139.762,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q1033333",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-hamarikyu.webp",
+    "photoAlt": "Hama-rikyu Gardens",
+    "credit": {
+      "author": "Chris 73 / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamarikyu_Garden_as_seen_from_Shiodome.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseName": "CC BY-SA 3.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    },
+    "fee": 300,
+    "currency": "JPY",
+    "priceType": "Adult admission",
+    "priceChecked": "2026-12-25"
+  },
+  {
+    "catalogKey": "jp-tokyo-edo-open-air",
+    "name": "Edo-Tokyo Open-Air Architectural Museum",
+    "category": "heritage",
+    "city": "Tokyo",
+    "address": "3-7-1 Sakura-cho, Koganei City, Tokyo",
+    "note": "Walk through relocated historic homes, shops and other structures in Koganei Park. A western Tokyo half-day for architecture and urban history.",
+    "source": "https://www.tatemonoen.jp/english/raien/holiday.php",
+    "website": "https://www.tatemonoen.jp/english/raien/holiday.php",
+    "lat": 35.71582222222222,
+    "lng": 139.5126138888889,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q1051229",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-edo-open-air.webp",
+    "photoAlt": "Edo-Tokyo Open-Air Architectural Museum",
+    "credit": {
+      "author": "Fumiya Fujihara",
+      "source": "https://commons.wikimedia.org/wiki/File:Alley_in_the_Edo-Tokyo_Open_Air_Architectural_Museum.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "licenseName": "CC BY 2.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    },
+    "fee": 400,
+    "currency": "JPY",
+    "priceType": "Adult admission",
+    "priceChecked": "2026-12-25"
+  },
+  {
+    "catalogKey": "jp-tokyo-hokusai",
+    "name": "Sumida Hokusai Museum",
+    "category": "heritage",
+    "city": "Tokyo",
+    "address": "2-7-2 Kamezawa, Sumida-ku, Tokyo",
+    "note": "Museum devoted to the ukiyo-e artist behind The Great Wave. The learning room has high-definition replicas; originals appear in rotating exhibitions.",
+    "source": "https://hokusai-museum.jp/modules/Page/pages/view/1111Copyright?lang=en",
+    "website": "https://hokusai-museum.jp/modules/Page/pages/view/1111Copyright?lang=en",
+    "lat": 35.69633,
+    "lng": 139.80049,
+    "coordinateSource": "https://www.openstreetmap.org/way/444853841",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-hokusai.webp",
+    "photoAlt": "Sumida Hokusai Museum",
+    "credit": {
+      "author": "Kakidai",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Sumida_Hokusai_Museum_2.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    },
+    "fee": 400,
+    "currency": "JPY",
+    "priceType": "Adult education room admission; special exhibitions separate",
+    "priceChecked": "2026-12-25"
+  },
+  {
+    "catalogKey": "jp-tokyo-metropolitan-view",
+    "name": "Tokyo Metropolitan Government Building observatory",
+    "category": "sights",
+    "city": "Tokyo",
+    "address": "2-8-1 Nishi Shinjuku, Shinjuku City, Tokyo",
+    "note": "Free skyline views from 202 metres above the city. The official site lists current observatory access.",
+    "source": "https://www.gotokyo.org/en/spot/74/",
+    "website": "https://www.gotokyo.org/en/spot/74/",
+    "lat": 35.68951111111111,
+    "lng": 139.69171111111112,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q111973",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-metropolitan-view.webp",
+    "photoAlt": "Tokyo Metropolitan Government Building observatory",
+    "credit": {
+      "author": "Kakidai",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Metropolitan_Government_Building_2024.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "jp-tokyo-skytree",
+    "name": "Tokyo Skytree",
+    "category": "sights",
+    "city": "Tokyo",
+    "address": "1-1-2 Oshiage, Sumida City, Tokyo",
+    "note": "Observation decks at 350 and 450 metres. Ticket prices vary by date since April 2026; choose a timed entry.",
+    "source": "https://global-official-ticket.tokyo-skytree.jp/en",
+    "website": "https://global-official-ticket.tokyo-skytree.jp/en",
+    "lat": 35.710055555555556,
+    "lng": 139.81072222222224,
+    "coordinateSource": "https://www.wikidata.org/wiki/Q57965",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tokyo-skytree.webp",
+    "photoAlt": "Tokyo Skytree",
+    "credit": {
+      "author": "Akonnchiroll",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2023.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseName": "CC0 1.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    }
+  },
+  {
+    "catalogKey": "jp-tsuruga-humanity",
+    "name": "Port of Humanity Tsuruga Museum",
+    "category": "heritage",
+    "city": "Tsuruga",
+    "address": "23-1 Kanegasaki-cho, Tsuruga, Fukui 914-0072",
+    "note": "Museum at the port through which Jewish refugees with transit visas issued by Chiune Sugihara arrived in Japan. Testimonies and artifacts trace their journeys and the local residents who helped them.",
+    "source": "https://tsuruga-museum.jp/en/",
+    "website": "https://tsuruga-museum.jp/en/",
+    "lat": 35.66363,
+    "lng": 136.07231,
+    "coordinateSource": "https://www.openstreetmap.org/way/547692365",
+    "checked": "2026-12-25",
+    "photo": "./photos/catalog/jp-tsuruga-humanity.webp",
+    "photoAlt": "Port of Humanity Tsuruga Museum",
+    "credit": {
+      "author": "運動会プロテインパワー",
+      "source": "https://commons.wikimedia.org/wiki/File:Port_of_Humanity_Tsuruga_Museum_2022.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0",
+      "changes": "Resized and converted to WebP; displayed cropped to fit."
+    },
+    "fee": 500,
+    "currency": "JPY",
+    "priceType": "Adult admission",
+    "priceChecked": "2026-12-25"
+  },
+  {
+    "catalogKey": "jp-tokyo-omori",
+    "communityId": "chabad-jp-tokyo-omori",
+    "name": "Chabad Tokyo · Omori",
+    "category": "jewish",
+    "city": "Tokyo",
+    "address": "",
+    "note": "Separate Chabad center in Omori, with kosher catering by advance request and Shabbos services/meals. The center provides its exact venue on request; arrange your visit before choosing lodging.",
+    "website": "https://chabadjapan.org/address/",
+    "source": "https://chabadjapan.org/what-is-chabad-japan-tokyo/",
+    "checked": "2026-12-25"
+  }
+]);

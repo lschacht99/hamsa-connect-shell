@@ -543,3 +543,25 @@ milleMalleKosher[5]='Meat deli · dairy café · grocery';
 milleMalleKosher[7]='J Café offers dairy meals and kosher groceries; the adjacent J Deli is a separate meat restaurant. Both are listed by Chabad Thailand at Mille Malle.';
 milleMalleKosher[8]='https://www.jewishthailand.com/templates/articlecco_cdo/aid/3202590/jewish/Kosher-Food-in-Thailand.htm';
 milleMalleKosher[9]={...milleMalleKosher[9],checked:'2026-12-25',certificationSource:'https://www.jewishthailand.com/templates/articlecco_cdo/aid/7643181/jewish/Chanukah-in-Thailand-2026.htm'};
+
+foodSeed.push([
+  "jp-kobe-chabad-store",
+  "Japan",
+  "Kobe",
+  "Kobe Jewish Community · kosher store",
+  "kosher",
+  "Kosher grocery · Shabbos meals by reservation",
+  "4-12-12 Kitanocho, Chuo-ku, Kobe 650-0002, Japan",
+  "The community sells imported and packaged kosher products, wine, snacks and frozen items; orders may be delivered around Japan. Shabbos meals by separate reservation.",
+  "https://jewishkobeosaka.com/our-services/kosher-store/",
+  {
+    "checked": "2026-12-25",
+    "certificationSource": "https://jewishkobeosaka.com/our-services/kosher-store/",
+    "lat": 34.699364,
+    "lng": 135.187088,
+    "coordinateSource": "https://cja.huji.ac.il/sch/browser.php?id=30591&mode=set"
+  }
+]);
+const jpKyotoFood=foodSeed.find(r=>r[0]==='jp-kyoto-chabad');
+jpKyotoFood[7]='Meals by advance order for pickup, dining by arrangement or delivery in Kyoto; request at least three days ahead. Kosher catering, not a walk-in restaurant.';
+jpKyotoFood[9]={...jpKyotoFood[9],checked:'2026-12-25',certificationSource:'https://www.chabadkyoto.com/kosher'};

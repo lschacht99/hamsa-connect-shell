@@ -160,3 +160,6 @@ console.log("Priority destination and kosher directory projections passed");
 const thailandResearch=run('#destination/thailand/guide',false);
 for(const name of ['Jim Thompson House Museum','Bua Tong Waterfall','Phuket Thai Hua Museum','Even Chen Synagogue','La Maison 22'])if(!thailandResearch.includes(name))throw Error('Thailand priority research absent: '+name);
 if(!run('#destination/thailand/food',false).includes('J Deli'))throw Error('Updated Bangkok kosher anchor missing adjacent meat restaurant.');
+const japanGuide=run('#destination/japan/guide',false);for(const label of ['Shinjuku Gyoen','Port of Humanity Tsuruga Museum','Chabad Tokyo · Omori','Kobe Jewish Community'])if(!japanGuide.includes(label))throw Error('Japan guide missing '+label);
+if(japanGuide.includes('1-25-18 Sanno'))throw Error('Omori venue must be obtained directly from community');
+if(!run('#destination/japan/food',false).includes('Kobe Jewish Community · kosher store'))throw Error('Kobe kosher grocery absent');

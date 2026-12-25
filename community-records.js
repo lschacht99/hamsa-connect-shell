@@ -1069,3 +1069,52 @@ communityTravelRecords.push(...[
     "checked": "2026-12-25"
   }
 ]);
+
+communityTravelRecords.push(...[
+  {
+    "id": "chabad-jp-tokyo-omori",
+    "country": "Japan",
+    "name": "Chabad Tokyo · Omori",
+    "aliases": [
+      "Chabad Tokyo · Omori"
+    ],
+    "website": "https://chabadjapan.org/",
+    "shabbos": "Contact for the venue and meal arrangements; exact address is provided by the center on request.",
+    "food": "Kosher catering by request, including delivery to hotels and other locations.",
+    "book": "https://chabadjapan.org/services/",
+    "order": "https://chabadjapan.org/kosher-japan/",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "jp-tokyo-jcj",
+    "country": "Japan",
+    "name": "Jewish Community of Japan",
+    "aliases": [
+      "Jewish Community of Japan"
+    ],
+    "address": "3-8-4 Hiroo, Shibuya-ku, Tokyo 150-0012",
+    "website": "https://jccjapan.jp/",
+    "shabbos": "The community offers Shabbos services and kosher meals. Visitors should arrange attendance with the office in advance; affiliated with Masorti Olami.",
+    "book": "https://jccjapan.jp/access/",
+    "checked": "2026-12-25"
+  },
+  {
+    "id": "jp-kobe-community",
+    "country": "Japan",
+    "name": "Kobe Jewish Community",
+    "aliases": [
+      "Kobe Jewish Community",
+      "Jewish Community Chabad Kobe & Osaka",
+      "Kobe Jewish Community · kosher store"
+    ],
+    "address": "4-12-12 Kitanocho, Chuo-ku, Kobe 650-0002",
+    "website": "https://jewishkobeosaka.com/",
+    "shabbos": "Reserve Friday evening or Shabbos morning meals; published adult rates are $45 and $40 respectively. Weekday minyan by special arrangement.",
+    "food": "Kosher grocer at the community center; packaged goods and frozen products, with delivery around Japan.",
+    "book": "https://jewishkobeosaka.com/our-services/shabbat-meals-reservation/",
+    "order": "https://jewishkobeosaka.com/our-services/kosher-store/",
+    "checked": "2026-12-25"
+  }
+]);
+Object.assign(communityTravelRecords.find(r=>r.id==='jp-kyoto-chabad'),{food:'Kosher meals by advance order for pickup, dining by arrangement or delivery in Kyoto; request at least three days ahead. Not a walk-in restaurant.',shabbos:'Friday dinner and Shabbos lunch by reservation; $40 per person as published.',checked:'2026-12-25'});
+Object.assign(communityTravelRecords.find(r=>r.id==='chabad-jp-tokyo-takanawa'),{food:'Chana’s Place kosher food orders and nearby David’s Deli.',order:'https://www.chanasplace.com/',checked:'2026-12-25'});
