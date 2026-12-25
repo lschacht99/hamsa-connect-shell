@@ -144,3 +144,18 @@
 .profile-refined .profile-privacy p{font-size:11px;line-height:1.4;margin:4px 0 0}
 .profile-refined .profile-form .profile-optin{gap:7px;font-size:12px!important}
 .profile-refined .profile-form [data-action=saveProfile]{width:100%;min-height:40px;border-radius:9px;font-size:13px;margin:0 0 12px}
+
+/* Mobile Connect's favorite-area rail may have dozens of chips. Never let its intrinsic
+   width enlarge the parent grid or the page viewport. Other rails remain scrollable. */
+#content .connect-home{grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:100%}
+#content .connect-home>*{min-width:0;max-width:100%}
+#content .connect-home .cc-local-entry{min-width:0;width:100%;max-width:100%}
+#content .connect-home .cc-local-entry>div:first-child strong{min-width:0;overflow-wrap:anywhere}
+#content .connect-home .cc-local-circles{min-width:0;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#content .connect-entry-pair{min-width:0;width:100%;max-width:100%}
+@media(max-width:700px){
+ html:has(body.hn-app){max-width:100%;overflow-x:clip}
+ body.hn-app{width:min(100%,460px);max-width:100%;overflow-x:clip}
+ body.hn-app :is(#header,#content){min-width:0;max-width:100%}
+ .hn-app #content .connect-home .connect-entry-tile>div{min-width:0;overflow-wrap:anywhere}
+}
