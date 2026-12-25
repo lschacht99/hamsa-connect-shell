@@ -159,3 +159,6 @@
  body.hn-app :is(#header,#content){min-width:0;max-width:100%}
  .hn-app #content .connect-home .connect-entry-tile>div{min-width:0;overflow-wrap:anywhere}
 }
+
+/* Pending connection requests are reversible before acceptance without a disruptive modal. */
+.connection-pending{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}.connection-pending .match-status{font-size:12px;font-weight:550}.connection-withdraw{background:transparent!important;border:0!important;box-shadow:none!important;padding:5px 1px!important;min-height:32px!important;font:600 12px/1.25 system-ui!important;color:#315d79!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.connection-withdraw:focus-visible{outline-offset:1px}
