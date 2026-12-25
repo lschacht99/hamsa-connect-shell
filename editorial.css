@@ -964,3 +964,9 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content :is(.story-reader,.living-reader) .story-stop .story-activity-title{font:inherit;font-weight:inherit;display:block;min-width:0;max-width:100%;min-height:0;padding:0!important;margin:0;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0;color:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere}
 
 #guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button.reader-bookmark{color:#244e6c!important}
+
+/* Keep the close affordance inside the reader drawer while the details scroll.
+   The zero-height wrapper overlays the existing top-right control without a new bar. */
+#join .reader-detail-dialog .reader-detail-close{position:sticky;top:0;right:auto;z-index:12;display:flex;justify-content:flex-end;align-items:flex-start;height:0;margin:0;pointer-events:none}
+#join .reader-detail-dialog .reader-detail-close .reader-icon{pointer-events:auto;flex:none}
+#join .activity-add-dialog>.line:first-child{position:sticky;top:0;z-index:12;background:#fff}
