@@ -13,6 +13,7 @@ export const pesachPicks={
  tokyo:{name:'JR-EAST HOTEL METS OMORI',reason:'Practical station-side base; Chabad lists a nine-minute walk.',walk:9,page:'https://www.hotelmets.jp/en/omori/',source:'https://chabadjapan.org/hotels-nearby/'}
 };
 export const pesachHotelExtras={
+ cascais:[{name:'Village Cascais Guest House',fit:'Value guesthouse',reason:'Simple private rooms and family rooms near the historic center.',source:'https://www.booking.com/hotel/pt/f3-hostels.html',address:'Avenida 25 de Abril, Lote 18 Nº 244, Cascais'}],
  chiangmai:[{name:'Shangri-La Chiang Mai',walk:3,page:'https://www.shangri-la.com/chiangmai/shangrila/',source:pesachPicks.chiangmai.source}],
  tokyo:[{name:'ENT TERRACE OMORI SANNO',walk:2,page:'https://ent-terrace.com/en/guest-house/omori_sanno/',source:pesachPicks.tokyo.source}]
 };
@@ -28,6 +29,25 @@ export function pesachHotelCatalog(city,research={}){
  for(const h of [...(city.hotels||[]),...(research.hotels||[]),...(research.shortlist||[]),...(pesachHotelExtras[city.id]||[])]){const key=pesachHotelKey(h.name);rows.set(key,{...rows.get(key),...h,key});}
  const pick=pesachPicks[city.id];if(pick){const key=pesachHotelKey(pick.name);rows.set(key,{...rows.get(key),...pick,key,pick:true});}
  return [...rows.values()].sort((a,b)=>Number(!!b.pick)-Number(!!a.pick)||(a.walk??999)-(b.walk??999));
+}
+// Value is an editorial comparison, not a claim that Pesach rates are the lowest.
+const pesachValueCandidates={
+ samui:{name:'Samui Green Hotel',evidence:'Existing value shortlist'},
+ phuket:{name:'ibis Phuket Patong',evidence:'Accor economy-brand accommodation',source:'https://all.accor.com/hotel/6538/index.en.shtml'},
+ playa:{name:'BFH Attraction Hotel',evidence:'Existing value shortlist'},
+ cusco:{name:'Cusco Oblitas Casa Hotel',evidence:'Existing central value shortlist'},
+ cascais:{name:'Village Cascais Guest House',evidence:'Three-star guesthouse, lower sampled published rates; Pesach price unverified',source:'https://www.booking.com/hotel/pt/f3-hostels.html'},
+ goa:{name:'Hotel My Soulmate',evidence:'Basic fan-cooled as well as air-conditioned room options',source:'https://www.booking.com/hotel/in/my-soulmate.html'},
+ capetown:{name:'Eighty2 on M',evidence:'Existing value-focused apartment shortlist'},
+ chiangmai:{name:'The Empress Chiang Mai',evidence:'Lower-priced comparison with Shangri-La; not a Pesach quote',source:'https://empresshotels.com/theEmpressChiangMaiHotel'},
+ tokyo:{name:'JR-EAST HOTEL METS OMORI',evidence:'Functional business hotel with multi-night discount plan',source:'https://www.hotelmets.jp/en/omori/'}
+};
+export function pesachHotelRecommendations(city,hotels){
+ const known=hotels.filter(h=>Number.isFinite(h.walk)&&h.walk>=0).sort((a,b)=>a.walk-b.walk);
+ const closest=known[0],value=pesachValueCandidates[city.id],budget=value&&hotels.find(h=>h.key===pesachHotelKey(value.name)),first=closest||hotels.find(h=>h.pick)||hotels[0];
+ if(!first)return {featured:[],rest:[]};
+ const selected=[first,...(budget&&budget.key!==first.key?[budget]:[])];
+ return {featured:selected.map(h=>({...h,recommendation:[...(h.key===closest?.key?['Closest to Chabad']:[]),...(h.key===budget?.key?['Budget option']:[]),...(h.key!==closest?.key&&h.key!==budget?.key?['Hamsa pick']:[])]})),rest:hotels.filter(h=>!selected.some(x=>x.key===h.key))};
 }
 const sample=[
  {city:'samui',hotel:'Samui Green Hotel',peer:'maya',status:'booked'},

@@ -565,3 +565,12 @@ foodSeed.push([
 const jpKyotoFood=foodSeed.find(r=>r[0]==='jp-kyoto-chabad');
 jpKyotoFood[7]='Meals by advance order for pickup, dining by arrangement or delivery in Kyoto; request at least three days ahead. Kosher catering, not a walk-in restaurant.';
 jpKyotoFood[9]={...jpKyotoFood[9],checked:'2026-12-25',certificationSource:'https://www.chabadkyoto.com/kosher'};
+
+foodSeed.push([
+ 'pe-lima-chabad', 'Peru', 'Lima', 'Beis Chabad Peru · kosher food', 'kosher',
+ 'Meat restaurant · dairy restaurant · kosher grocery',
+ 'Av. General Salaverry 3075, San Isidro, Lima 15076, Peru',
+ 'Chabad lists meat and dairy restaurants, a bakery, imported kosher products and delivery across Peru. Reserve Shabbos meals separately.',
+ 'https://jabadperu.com/en/kosher-food/',
+ { certificationSource:'https://jabadperu.com/en/kosher-food/', checked:'2026-12-26' }
+]);

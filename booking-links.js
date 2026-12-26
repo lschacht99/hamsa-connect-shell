@@ -20,6 +20,7 @@ const editorialHotelListings=Object.freeze({
 // 2026-12-25. Deliberately omit properties without a confirmed exact match.
 // Year-round and Pesach links are separate public references, not private stays.
 const cityHotelListings=Object.freeze({
+  'cascais|village cascais guest house':'https://www.booking.com/hotel/pt/f3-hostels.html',
   'samui|samui green hotel':'https://www.booking.com/hotel/th/samui-green.en-gb.html',
   'samui|buri rasa village samui':'https://www.booking.com/hotel/th/buri-rasa-koh-samui.html',
   'phuket|ibis phuket patong':'https://www.booking.com/hotel/th/ibis-patong-phuket.html',

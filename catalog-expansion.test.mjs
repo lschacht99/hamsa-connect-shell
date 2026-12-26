@@ -6,7 +6,7 @@ const keys=new Set(); let total=0,photos=0,mapped=0;
 for(const country of ['portugal','south-africa','peru','india']){
  for(const p of details[country].stops){
   assert(p.catalogKey&&!keys.has(p.catalogKey));keys.add(p.catalogKey);total++;
-  assert.match(p.source,/^https:\/\//);assert.equal(p.checked,'2026-12-25');
+  assert.match(p.source,/^https:\/\//);assert.match(p.checked,/^2026-12-(25|26)$/);
   if(Number.isFinite(p.lat)){mapped++;assert(Number.isFinite(p.lng));assert.match(p.coordinateSource,/^https:\/\//);}
   if(p.fee!==undefined){assert(p.fee>0&&p.currency&&p.priceType&&p.priceChecked===p.checked);}
   if(p.photo){photos++;assert(existsSync(p.photo));assert(statSync(p.photo).size<200000);assert(p.credit.author&&p.credit.licenseName&&p.credit.changes);assert.match(p.credit.source,/^https:\/\/commons.wikimedia.org\/wiki\/File:/);assert.match(p.credit.license,/^https:\/\/creativecommons.org\//);}
@@ -14,7 +14,7 @@ for(const country of ['portugal','south-africa','peru','india']){
 }
 const confidential=details['south-africa'].stops.find(p=>p.catalogKey==='za-cpt-chabad-travelers');assert(!confidential.address&&!Number.isFinite(confidential.lat));
 const food=[...foodRows('Portugal'),...foodRows('South Africa')].filter(r=>r.certificationSource);assert.equal(food.length,8);for(const r of food){assert.equal(r.diet,'kosher');assert(r.address);assert.match(foodMapUrl(r),/^https:\/\/www.google.com\/maps\//);assert.match(r.certificationSource,/^https:\/\//);}
-assert.equal(total,34);assert.equal(photos,24);console.log({total,photos,mapped,food:food.length});
+assert.equal(total,56);assert.equal(photos,24);console.log({total,photos,mapped,food:food.length});
 const thailand=details.thailand.stops.filter(p=>p.catalogKey);
 assert.equal(thailand.length,14);assert.equal(thailand.filter(p=>p.photo).length,11);assert.equal(thailand.filter(p=>Number.isFinite(p.lat)).length,12);assert.equal(new Set(thailand.map(p=>p.catalogKey)).size,14);
 for(const p of thailand){assert.match(p.source,/^https:\/\//);assert.equal(p.checked,'2026-12-25');if(Number.isFinite(p.lat))assert.match(p.coordinateSource,/^https:\/\//);if(p.photo){assert(existsSync(p.photo));assert(statSync(p.photo).size<200000);assert(p.credit.author&&p.credit.license&&p.credit.source);}if(p.fee)assert(p.currency==='THB'&&p.priceChecked&&p.priceType);}
@@ -28,3 +28,5 @@ const omori=japan.find(p=>p.catalogKey==='jp-tokyo-omori');assert(!omori.address
 for(const key of ['jp-tokyo-jcj','jp-kyoto-chabad']){const p=japan.find(r=>r.catalogKey===key);assert(p.address&&!Number.isFinite(p.lat));}
 const kobe=foodRows('Japan').find(r=>r.id==='food:jp-kobe-chabad-store');assert.equal(kobe.diet,'kosher');assert.equal(kobe.lat,34.699364);assert.match(kobe.certificationSource,/jewishkobeosaka.com/);
 console.log('Japan: eight new guide entries, four existing updated, seven licensed photos, five published fees, and one kosher store.');
+
+const peru=details.peru.stops;assert.equal(peru.length,29);assert.equal(peru.filter(r=>Number.isFinite(r.lat)).length,27);assert.equal(new Set(peru.map(r=>r.catalogKey)).size,29);assert(peru.some(r=>r.city==='Lima'&&r.catalogKey==='pe-lima-larco'&&r.fee===50));assert.equal(foodRows('Peru').find(r=>r.id==='food:pe-lima-chabad').diet,'kosher');console.log('Peru expansion: 21 new mapped activities, Lima community and kosher food.');

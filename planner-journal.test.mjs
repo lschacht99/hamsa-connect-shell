@@ -43,3 +43,7 @@ const viewerMarkup=journalView(t,{esc:v=>String(v??''),photo:()=>'',formatDate:v
 const withPrivateNote=journalView(t,{esc:v=>String(v??''),photo:()=>'',formatDate:v=>v,readOnly:true,allowPrivateNotes:true,noteForStop:(r,d)=>r.id==='a'?'My own reminder':''});assert.match(withPrivateNote,/data-action="quickVisitNoteOpen"/);assert.match(withPrivateNote,/My own reminder/);assert.ok(!withPrivateNote.includes('data-action="journalAdd"'));console.log('Private visit notes can be edited without shared-plan editing rights');
 
 assert.ok(!withPrivateNote.includes('journal-map-number'));assert.match(withPrivateNote,/journal-note-preview/);console.log('Timeline notes are previews only, without map numbers');
+
+const {pesachHotelRecommendations}=await import('./pesach-coordination.js');
+const cPick=pesachHotelRecommendations({id:'cusco'},[{key:'cusco oblitas casa hotel',name:'Cusco Oblitas Casa Hotel',walk:3,pick:true},{key:'other',name:'Other',walk:8}]);assert.deepEqual(cPick.featured[0].recommendation,['Closest to Chabad','Budget option']);assert.equal(cPick.rest.length,1);
+const pPick=pesachHotelRecommendations({id:'phuket'},[{key:'ibis phuket patong',name:'ibis Phuket Patong',walk:6,pick:true},{key:'other',name:'Other',walk:3}]);assert.equal(pPick.featured.length,2);assert.deepEqual(pPick.featured.map(h=>h.recommendation),[['Closest to Chabad'],['Budget option']]);

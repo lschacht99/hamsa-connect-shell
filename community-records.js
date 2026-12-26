@@ -1118,3 +1118,15 @@ communityTravelRecords.push(...[
 ]);
 Object.assign(communityTravelRecords.find(r=>r.id==='jp-kyoto-chabad'),{food:'Kosher meals by advance order for pickup, dining by arrangement or delivery in Kyoto; request at least three days ahead. Not a walk-in restaurant.',shabbos:'Friday dinner and Shabbos lunch by reservation; $40 per person as published.',checked:'2026-12-25'});
 Object.assign(communityTravelRecords.find(r=>r.id==='chabad-jp-tokyo-takanawa'),{food:'Chana’s Place kosher food orders and nearby David’s Deli.',order:'https://www.chanasplace.com/',checked:'2026-12-25'});
+
+communityTravelRecords.push({
+  id:'chabad-pe-lima', country:'Peru', name:'Chabad Lima', aliases:['Beis Chabad Peru','Chabad Lubavitch de Peru'],
+  address:'Av. General Salaverry 3075, San Isidro, Lima 15076',
+  website:'https://jabadperu.com/en/home/',
+  shabbos:'Friday night and Shabbos meals by advance registration; the official synagogue page lists current services.',
+  prayers:'Synagogue services and Torah classes; consult the official schedule.',
+  book:'https://jabadperu.com/en/shul/',
+  food:'Meat and dairy restaurants, bakery, kosher grocery and delivery across Peru.',
+  order:'https://jabadperu.com/en/kosher-food/',
+  checked:'2026-12-26'
+});

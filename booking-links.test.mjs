@@ -27,7 +27,7 @@ const hotels=example.flatMap(t=>t.stays||[]).filter(s=>s.suggested);
 assert.equal(hotels.filter(s=>hotelBookingLink('hotel:'+s.id,{})).length,5);
 assert.equal(hotelBookingLink('hotel:sl-weligama',{}),null);
 const cityHotels=independent.flatMap(c=>pesachHotelCatalog(c,cityResearch[c.id]||{}).map(h=>[c.id,h.name]));
-assert.equal(cityHotels.filter(([city,name])=>cityHotelBookingLink(city,name,{})).length,29);
+assert.equal(cityHotels.filter(([city,name])=>cityHotelBookingLink(city,name,{})).length,30);
 assert.equal(cityHotelBookingLink('samui','Buri Rasa Village Samui').providerName,'Booking.com');
 assert.match(cityHotelBookingLink('samui','Buri Rasa Village Samui').notice,/Adults only/);
 assert.equal(cityHotelBookingLink('playa','BFH Attraction Hotel'),null);
