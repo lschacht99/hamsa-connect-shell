@@ -133,3 +133,13 @@ export function cityHotelBookingLink(cityId,name,referrals){
   const booking=resolveBookingLink({key:'city-hotel:'+id+':booking',provider:'booking',scope:'exact',directUrl:cityHotelListings[id],checkedOn},referrals);
   return booking&&{...booking,notice:cityHotelNotices[id]||''};
 }
+
+// Only verified property/brand website hosts are exposed as hotel information.
+// Unknown hosts remain research-only until validated; never send traffic to other booking affiliates.
+const hotelWebsiteHosts=new Set(['samuigreenhotel.com','reservation.burirasa.com','bananafansea.com','all.accor.com','movenpick.accor.com','lunarpatong.com','hilton.com','anterahotel.com','hoteloblitasplazadearmascusco.com','costadelsolperu.com','tierravivahoteles.com','pestana.com','vilabicuda.com','sarovarhotels.com','eighty2onm.com','newmarkhotels.com','thehydehotel.com','empresshotels.com','shangri-la.com','hotelmets.jp','ent-terrace.com','khaosan-hotels.com','dusit.com','cinnamonhotels.com','ellaflowergardenresort.com']);
+export function officialHotelWebsite(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.port||u.username||u.password||!hotelWebsiteHosts.has(u.hostname.toLowerCase().replace(/^www\./,'')))return '';u.search='';u.hash='';return u.href;}catch{return '';}}
+export function namedBookingSearch(name,city,country){
+ if(!name||!city||!country)return null;
+ const u=new URL('https://www.booking.com/searchresults.html');u.searchParams.set('ss',[name,city,country].join(', '));
+ return {provider:'booking',providerName:'Booking.com',scope:'search',url:u.href,tracked:false,rel:'noopener noreferrer',disclosure:''};
+}

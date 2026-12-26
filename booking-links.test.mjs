@@ -56,3 +56,10 @@ assert.equal(resolveBookingLink(klookOffer).url,'https://www.klook.com/activity/
 assert.equal(resolveBookingLink({...klookOffer,productCode:456}),null);
 assert.equal(resolveBookingLink({key:'fixture',provider:'booking',scope:'exact',directUrl:'https://www.booking.com/searchresults.html?ss=other',checkedOn}),null);
 console.log('Booking link allowlists, exact targets, attribution, and safe fallback passed.');
+
+const {officialHotelWebsite,namedBookingSearch}=await import('./booking-links.js');
+assert.equal(officialHotelWebsite('https://bookasher.com/en/place/cusco/'),'');
+assert.equal(officialHotelWebsite('https://unknown-affiliate.example/hotel'),'');
+assert.equal(officialHotelWebsite('https://www.booking.com/hotel/pe/example.html'),'');
+assert.equal(officialHotelWebsite('https://www.hoteloblitasplazadearmascusco.com/?aid=123'),'https://www.hoteloblitasplazadearmascusco.com/');
+const search=namedBookingSearch('Cusco Oblitas Casa Hotel','Cusco','Peru');assert.equal(search.scope,'search');assert.equal(search.tracked,false);assert.equal(new URL(search.url).searchParams.get('ss'),'Cusco Oblitas Casa Hotel, Cusco, Peru');

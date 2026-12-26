@@ -1667,3 +1667,6 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .trip-notebook #notebookError{font:500 12px/1.4 system-ui;color:#a34736;margin:5px 0}
 
 #join .trip-notebook #notebookError.notebook-saved{color:#506c62;font-weight:600}
+
+/* Pesach suggestions use the shared activity details drawer and visible options. */
+.pesach-route-activity + .pesach-route-activity{border-top:1px solid #e0e7eb;margin-top:10px;padding-top:10px}.pesach-activity-name{border:0;background:none;text-align:left;padding:4px 0;color:inherit;cursor:pointer;font:inherit}.pesach-activity-name strong{color:#1b4057}.pesach-activity-name:focus-visible{outline:2px solid #346582;outline-offset:3px}.pesach-activity-name strong::after{content:" ›";font-weight:400;color:#6a8493}.pesach-route-day .pesach-route-activity:last-child{margin-bottom:0}

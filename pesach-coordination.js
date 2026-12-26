@@ -67,15 +67,30 @@ const alternateTitles={
  chiangmai:['Old city walking route','Night Bazaar neighborhood walk','Riverside and old city stroll'],
  tokyo:['Omori & neighborhood walk','Ueno Park & museums','Asakusa & riverside stroll']
 };
+// Distinct itinerary ideas, not bookable inventory or verified departure schedules.
+const primaryDescriptions={
+ cusco:['Explore the Inca sites and valley towns of Pisac and Ollantaytambo. Allow most of the day for the journey and ruins.','Visit the salt terraces outside Maras and the circular agricultural terraces at Moray.','Combine the Sacsayhuamán ruins above Cusco with the historic center and Qorikancha.'],
+};
+const alternateDescriptions={
+ samui:['Walk along the sand and coastal streets near Chaweng.','Spend a quieter afternoon swimming or relaxing by the sea.','Browse the waterfront lanes and shops in Fisherman’s Village.'],
+ phuket:['A relaxed afternoon on Patong Beach.','Choose a beach close to Kata and spend time by the water.','Walk past the colorful historical shophouses in Phuket Old Town.'],
+ playa:['Follow the pedestrian Quinta Avenida through central Playa del Carmen, then spend time at the beach.','A low-key beach day within reach of central Playa del Carmen.','Explore the local streets and plazas on foot.'],
+ cusco:['Walk the historic streets around Plaza de Armas and the cathedral square.','Explore the steep lanes, artisan shops and viewpoints of San Blas.','Browse the central square and nearby markets at an unhurried pace.'],
+ cascais:['Explore the seafront around Cascais and the marina.','Walk the seaside promenade and spend time on the beach.','Explore the old town streets and marina on foot.'],
+ goa:['Walk Palolem’s crescent beach and surrounding village.','Spend the day at one of the south Goa beaches.','Walk the village lanes and coastal paths of South Goa.'],
+ capetown:['Walk along the Atlantic promenade in Sea Point.','Explore the harborfront and shops at the V&A Waterfront.','Explore the landscaped native-plant gardens at the foot of Table Mountain.'],
+ chiangmai:['Walk the historic streets within Chiang Mai’s old city walls.','Explore the streets around the Night Bazaar area.','Walk near the Ping River and through the historic old city.'],
+ tokyo:['Explore the quieter residential streets around Omori.','Stroll through Ueno Park and choose a museum visit.','Walk the Asakusa streets and the Sumida River waterfront.']
+};
 export function pesachRoute(city,ideas=[]){return (routeTitles[city.id]||[]).flatMap((name,i)=>[
- {key:city.id+'-'+i,date:'2027-04-'+(25+i),name,description:ideas[i]?.why||'',source:ideas[i]?.featured?.sourceUrl||ideas[i]?.source||'',primary:true},
- {key:city.id+'-'+i+'-alt',date:'2027-04-'+(25+i),name:alternateTitles[city.id][i],description:'A flexible alternative for travelers who prefer a lighter day.',source:'',primary:false}
+ {key:city.id+'-'+i,date:'2027-04-'+(25+i),name,description:primaryDescriptions[city.id]?.[i]||ideas[i]?.why||'',source:ideas[i]?.featured?.sourceUrl||ideas[i]?.source||'',primary:true},
+ {key:city.id+'-'+i+'-alt',date:'2027-04-'+(25+i),name:alternateTitles[city.id][i],description:alternateDescriptions[city.id]?.[i]||'',source:'',primary:false}
 ]);}
 export function addPesachRoute(trip,city,route,makeId){
  if(!trip||trip.pesachIndependent!==city.id||trip.country!==city.country)throw Error('Choose a private Pesach trip for this destination.');
  const days={...trip.days};let added=0,missing=0;
  for(const stop of route){if(!Object.hasOwn(days,stop.date)){missing++;continue;}if(days[stop.date].some(x=>x.pesachRouteKey===stop.key))continue;
- days[stop.date]=[...days[stop.date],{id:makeId(),pesachRouteKey:stop.key,name:stop.name,country:city.country,description:stop.description,source:stop.source,category:'sights',note:'',time:''}];added++;}
+ days[stop.date]=[...days[stop.date],{id:makeId(),pesachRouteKey:stop.key,name:stop.name,country:city.country,description:stop.description,source:stop.source,category:stop.category||'sights',...(stop.catalogRef?{catalogRef:stop.catalogRef}:{}),...(Number.isFinite(stop.lat)&&Number.isFinite(stop.lng)?{lat:stop.lat,lng:stop.lng}:{}),...(stop.minutes?{minutes:stop.minutes}:{}),note:'',time:''}];added++;}
  return {trip:{...trip,days},added,missing};
 }
 
