@@ -94,10 +94,10 @@
 @keyframes dayArrivalGlow{0%{opacity:0;transform:translate(-50%,6px) scale(.94)}22%,73%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-3px) scale(1.02)}}
 @media(orientation:landscape) and (max-height:500px){.day-arrival{top:85px;font-size:31px}}
 @media(prefers-reduced-motion:reduce){.day-arrival.is-visible{animation:none;opacity:1;transform:translateX(-50%)}}
-</style>
+.gi-zoom-note{font:500 12px/1.2 system-ui,sans-serif;color:#54786c;margin:0 0 8px}</style>
 </head>
 <body>
-<main id="journey" tabindex="0" aria-label="Travel through Thailand one memory at a time. Swipe left or right to travel between stops; swipe up or down between days. Press and hold then drag to explore the map."><div id="realMap" aria-hidden="true" data-attribution-external="true"></div>
+<main id="journey" tabindex="0" aria-label="Travel through Thailand one memory at a time. Swipe left or right to travel between stops; swipe up or down between days. Pinch with two fingers to zoom and move them together to pan the map."><div id="realMap" aria-hidden="true" data-attribution-external="true"></div>
 <svg id="landscape" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600">
 <defs>
  <pattern id="ocean" width="24" height="19" patternUnits="userSpaceOnUse"><rect width="24" height="19" fill="#c6dfe0"/><path d="M3 9q4-3 8 0t8 0" fill="none" stroke="#86b5b4" stroke-width=".7" opacity=".35"/></pattern>
@@ -120,7 +120,7 @@
   <div class="gi-kicker">A new way to travel</div><h2 id="gestureIntroTitle">Follow the journey.</h2>
   <div class="gi-row"><svg class="gi-horizontal" viewBox="0 0 260 72" aria-hidden="true"><path class="gi-echo" d="M239 42Q183 13 121 31T21 41 M28 16L10 40l22 17 M219 21l25 21-22 17"/><path class="gi-ink" d="M245 37C180 9 126 54 20 35 M37 13L13 35l23 22 M222 15l24 22-27 20"/></svg><b>Swipe left or right</b><span>Follow the journey, stop by stop</span></div>
   <div class="gi-row"><svg class="gi-vertical" viewBox="0 0 85 80" aria-hidden="true"><path class="gi-echo" d="M39 72Q55 46 42 7 M20 27l21-20 22 17"/><path class="gi-ink" d="M45 70Q29 47 45 10 M20 34l25-26 24 26"/></svg><b>Swipe up or down</b><span>Jump between days</span></div>
-  <button class="gi-dismiss" type="button" id="gestureIntroHelp">Tap anywhere to begin</button>
+  <p class="gi-zoom-note">Pinch to zoom the map</p><button class="gi-dismiss" type="button" id="gestureIntroHelp">Tap anywhere to begin</button>
  </div>
 </dialog>
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
