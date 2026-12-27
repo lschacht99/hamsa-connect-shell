@@ -8,7 +8,7 @@ import {tourBookableFacts} from './tour-cards.js?v=20261227-bookings';
 import {tourBookingLink,cityTourBookingLink,hotelBookingLink,cityHotelBookingLink,officialHotelWebsite,namedBookingSearch} from './booking-links.js?v=20261226-hotelOptions';
 import {foodPlaces,foodKinds,foodLabels,foodRows,foodMapUrl,foodMapCsv,foodAsPlace,foodAsActivity,filterDayFood,localDayFood,insertTimedMeal,nearbyFood,foodShortlists,foodProposal,withEditorialMeals} from './food-catalog.js?v=20261226-peru';
 import {communitiesForCity,communityStatus,communityTravelInfo} from './community-records.js?v=20261227-tokyoPicker';
-import {pesachHotelCatalog,pesachHotelRecommendations,pesachHotelKey,hotelShareRecord,hotelSharing,removeHotelSharing,hotelPeople,hotelCounts,pesachRoute,pesachOutingResearch,addPesachRoute,destinationInterestRecord,destinationInterest,removeDestinationInterest,destinationPeople} from './pesach-coordination.js?v=20261227-pesachPhotos';
+import {pesachHotelCatalog,pesachHotelRecommendations,pesachHotelKey,hotelShareRecord,hotelSharing,removeHotelSharing,hotelPeople,hotelCounts,pesachRoute,pesachOutingResearch,addPesachRoute,destinationInterestRecord,destinationInterest,removeDestinationInterest,destinationPeople} from './pesach-coordination.js?v=20261227-mexicoPhotoLibrary';
 import {flexActors,flexRegions,flexBudgets,flexShabbos,flexKosher,flexDefaults,normalizeFlex,flexDateLabel,flexCandidates,flexConnectionsFor,flexRequest,flexWithdraw,flexRespond,flexThreadId} from './flex-travel.js?v=20261227-candidProfiles';
 import {countries,countryFor,countryLabel,selectedCountries,splitTags,tagOptions,activityTags,travelStyleTags,visitedFlagsMarkup} from './profile-options.js?v=20261225-profileFlags';
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
@@ -44,7 +44,7 @@ const icons = {
   };
 import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261225-thailand2';
 import {hotelPlaces,findStayHotel} from './hotel-catalog.js?v=20261224-hotelDetails';
-import {guides,programs,independent,details} from './catalog-data.js?v=20261227-pesachPhotos';
+import {guides,programs,independent,details} from './catalog-data.js?v=20261227-mexicoPhotoLibrary';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
 import {mapDayColor,mapModel,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261224-mealplan1';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';
@@ -468,6 +468,7 @@ function pesachHotels(c){return pesachHotelCatalog(c,cityResearch[c.id]||{});}
 const pesachApproved=()=>state.member&&state.profile.review==='approved-demo';
 // Curated local alternatives point to existing canonical guide places; no duplicate catalog entries.
 const pesachExtraPlaces={
+ playa:['Cobá archaeological site','San Gervasio archaeological site','Xcaret eco-park'],
 
  phuket:['Promthep Cape','Nai Harn Beach','Phuket Thai Hua Museum'],
  cusco:['Pisac archaeological park','Ollantaytambo archaeological park','Qorikancha Site Museum'],
@@ -478,6 +479,7 @@ const pesachExtraPlaces={
  tokyo:['Shinjuku Gyoen National Garden','Sumida Hokusai Museum','Tokyo Skytree']
 };
 const pesachSinglePlaceAliases={
+ 'playa-1':'Cozumel Reef National Park','playa-2':'Río Secreto',
  'samui-0':'Ang Thong Marine Park','phuket-0':'Phi Phi Islands','phuket-2':'Phuket Old Town',
  'chiangmai-0':'Doi Inthanon National Park','chiangmai-0-alt':'Chiang Mai Old City',
  'goa-0-alt':'Palolem Beach','tokyo-1':'Nikko','capetown-2':'Robben Island Museum tour',

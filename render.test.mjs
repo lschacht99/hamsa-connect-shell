@@ -172,3 +172,7 @@ for(const city of ['samui','phuket','playa','cusco','cascais','goa','capetown','
  if(total<6||missing||credits!==total)throw Error('Pesach photo coverage for '+city+': '+JSON.stringify({total,missing,credits}));
  console.log('Pesach '+city+' '+total+'/'+total+' activity cards with attributed photographs');
 }
+const mexicoGuide=run('#destination/mexico/guide/playa',false);
+for(const title of ['Cobá archaeological site','San Gervasio archaeological site','Punta Sur Eco Park','Xcaret eco-park','Xel-Há natural water park'])if(!mexicoGuide.includes(title))throw Error('Mexico guide missing '+title);
+const playaPesach=run('#pesach/independent-playa',false);
+if((playaPesach.match(/class="pesach-outing-card /g)||[]).length!==9)throw Error('Playa should show three main outings and six alternatives');

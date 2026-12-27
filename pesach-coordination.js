@@ -113,6 +113,10 @@ const alternateDescriptions={
 // Explicit activity-level visitor references. A city marketplace collection is
 // never a visitor source. Booking inventory is a separate, exact-product field.
 const routeVisitorSources={
+ 'playa-0':'https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum',
+ 'playa-1':'https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=4',
+ 'playa-2':'https://www.riosecreto.com/tours.asp',
+ 'playa-0-alt':'https://visitmexico.com/en/recomendacion/destino/118/2534/playa-del-carmen',
  'tokyo-0':'https://www.japan.travel/en/destinations/kanto/kanagawa/hakone-and-around/',
  'tokyo-1':'https://www.japan.travel/en/destinations/kanto/tochigi/nikko-area/',
  'tokyo-1-alt':'https://www.gotokyo.org/en/story/walks-and-tours/ueno/index.html',
