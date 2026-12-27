@@ -364,7 +364,6 @@
 #content .cc-participant-person>span:nth-child(2){min-width:0;flex:1;line-height:1.15}
 #content .cc-participant-person strong,#content .cc-participant-person small{display:block;text-transform:none;letter-spacing:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #content .cc-participant-person strong{font-size:13px;font-weight:650}#content .cc-participant-person small{font-size:11px;color:#6d8190;margin-top:2px}
-#content .cc-participant-chevron{font-size:18px;color:#7c94a4;flex:none}
 #content .cc-roster-more summary{padding:8px 0;color:#325e7c;font-size:12px;font-weight:650}
 #content .cc-join-privacy{display:block;font-size:11px;color:#687f8d;letter-spacing:normal;text-transform:none;margin:4px 0}
 @media(max-width:340px){#content .cc-roster-list{grid-template-columns:minmax(0,1fr)}}
@@ -1223,7 +1222,22 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #join .activity-invite-sheet .invite-private-note{font-size:12px;color:#657786;margin:0;line-height:1.4}
 #join .activity-invite-sheet #inviteError{font-size:12px;color:#a32c2c;margin:0}
 #join .invite-activity-submit{width:100%;min-height:42px}
-#join .invite-result-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* Keep the confirmation focused on success and the next action. */
+#join .invite-result-sheet{position:relative;display:grid;gap:14px;min-width:0;padding:8px 3px 1px;text-align:center}
+#join .invite-result-sheet>.reader-icon{position:absolute;right:-3px;top:-5px;z-index:1}
+#join .invite-result-status{display:grid;justify-items:center;gap:6px;padding:6px 27px 0;min-width:0}
+#join .invite-result-check{display:grid;place-items:center;width:35px;height:35px;border:1px solid #8eaea0;border-radius:50%;color:#356b54}
+#join .invite-result-check svg{display:block;width:23px;height:23px}
+#join .invite-result-status h2{margin:2px 0 0;font:500 25px/1.18 Georgia,serif;color:#1d3d55;overflow-wrap:anywhere}
+#join .invite-result-status h2:focus{outline:none}
+#join .invite-result-status p{margin:0;font:400 13px/1.45 system-ui;color:#536d7c;max-width:34ch}
+#join .invite-result-summary{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center;overflow-wrap:anywhere}
+#join .invite-result-summary strong{color:#224a61;font:650 16px/1.3 system-ui}
+#join .invite-result-summary small,#join .invite-result-summary span{color:#617c8c;font:400 12px/1.4 system-ui}
+#join .invite-result-actions{display:grid;gap:2px;min-width:0}
+#join .invite-result-actions>.primary{width:100%;min-height:44px;border-radius:8px;font:650 14px/1.3 system-ui}
+#join .invite-result-actions>.invite-result-done{justify-self:center;min-height:44px;padding:7px 14px;border:0;background:transparent;box-shadow:none;color:#365e78;font:600 13px/1.4 system-ui}
+@media(max-width:350px){#join .invite-result-sheet{gap:12px}#join .invite-result-status{padding-inline:22px}#join .invite-result-status h2{font-size:23px}}
 
 
 #content .cc-past-archive{margin:16px 0 0;border:0;color:#657986;font-size:12px}
@@ -1393,7 +1407,6 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .cc-activity-detail .cc-detail-host-row>.cc-participant-person,#join .living-offer-sheet .living-host-person{padding:3px 0!important;border:0!important;box-shadow:none;background:transparent!important;min-width:0;min-height:36px!important;gap:7px}
 #content .cc-activity-detail .cc-detail-host-row .cc-avatar,#join .living-offer-sheet .living-host-person .cc-avatar{width:32px!important;height:32px!important;min-width:32px!important}
 #content .cc-activity-detail .cc-detail-host-row strong,#join .living-offer-sheet .living-host-person strong{font-size:13px!important;color:#294b62}
-#content .cc-activity-detail .cc-detail-host-row .cc-participant-chevron{font-size:14px!important;color:#7591a3}
 #content .cc-activity-detail .cc-status,#join .living-offer-sheet .living-joined{font:650 11px/1.25 system-ui!important;white-space:normal;text-align:center;max-width:45%;padding:5px 8px!important;border:0!important;border-radius:20px;background:#eaf2f8;color:#315a75}
 #content .cc-activity-detail .cc-status-going,#join .living-offer-sheet .living-joined:not(.living-requested){background:#e1f1e8!important;color:#256344!important}
 #content .cc-activity-detail .cc-status-requested,#join .living-offer-sheet .living-requested{background:#f5ecda!important;color:#805c23!important}
@@ -1484,6 +1497,18 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .date-led-detail .planned-about{margin:0;padding:0}
 .date-led-detail .planned-about h4{font:500 19px/1.2 Georgia,"Times New Roman",serif;color:#173b52;margin:0 0 5px}
 .date-led-detail .planned-about .living-offer-photo{margin-top:9px!important}
+/* Host controls belong after the public activity description. */
+#content .cc-activity-detail .cc-host-settings{margin:1px 0 0!important;padding:0!important;border:0!important}
+#content .cc-activity-detail .cc-host-settings>summary{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;min-height:44px;list-style:none;cursor:pointer;font:550 13px/1.35 system-ui!important;color:#345d77}
+#content .cc-activity-detail .cc-host-settings>summary::-webkit-details-marker{display:none}
+#content .cc-activity-detail .cc-host-settings>summary::marker{content:""}
+#content .cc-activity-detail .cc-host-settings>summary svg{width:17px;height:17px;flex:none}
+#content .cc-activity-detail .cc-host-settings[open]>summary{color:#1d3d55}
+#content .cc-host-settings-body{display:grid;gap:4px;justify-items:start;margin:0 0 5px 24px;min-width:0;padding:0}
+#content .cc-host-settings-body p{margin:0;color:#657786;font:400 12px/1.45 system-ui;overflow-wrap:anywhere}
+#content .cc-host-settings-body .cc-text-action{min-height:44px;padding:6px 0;font:650 13px/1.4 system-ui}
+#content .cc-host-settings>summary:focus-visible,#content .cc-host-settings-body button:focus-visible{outline:2px solid #7896ab;outline-offset:3px}
+
 #content .trip-plan-shortcut{border:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 @media(max-width:350px){#content .date-led-detail .planned-date-lead,#join .date-led-detail .planned-date-lead{grid-template-columns:50px minmax(0,1fr) minmax(0,80px)!important;gap:6px!important}.date-led-detail .planned-date-location .planned-date{font-size:14px}.date-led-detail .planned-date-host strong{font-size:11px!important}}
 
