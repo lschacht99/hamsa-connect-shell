@@ -159,9 +159,9 @@
 @media(orientation:landscape) and (max-height:500px){#journey .vignette{background:radial-gradient(ellipse 350px 110px at 35px 24px,rgba(249,251,244,.64) 0%,rgba(249,251,244,.30) 45%,transparent 100%),linear-gradient(to bottom,rgba(249,251,244,.70),rgba(249,251,244,.25) 42px,transparent 100px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}}
 /* A deliberate chapter cut on vertical day jumps only. */
 #verticalChapter[hidden]{display:none!important}
-#verticalChapter{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:auto;touch-action:none;opacity:0;transition:opacity .38s ease;background:rgba(248,247,235,.56);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#244a4d}
+#verticalChapter{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .28s ease;background:rgba(248,247,235,.56);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#244a4d}
 #verticalChapter.is-visible{opacity:1}
-#verticalChapter .chapter-interlude{width:min(100%,560px);padding:20px;transform:translateY(7px);transition:transform .38s ease}
+#verticalChapter .chapter-interlude{width:min(100%,560px);padding:20px;pointer-events:none;transform:translateY(7px);transition:transform .28s ease}
 #verticalChapter.is-visible .chapter-interlude{transform:translateY(0)}
 .vertical-day-name{font:400 clamp(76px,19vw,128px)/.95 Georgia,serif;letter-spacing:-.075em;margin:0 0 24px}
 .vertical-day-city{font:400 clamp(25px,6.5vw,40px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 10px}
@@ -445,8 +445,8 @@ function revealArrivalDay(day){
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
 }
-let chapterLocked=false,chapterTimers=[],chapterTarget=null,chapterApplied=false,chapterTap=null;
-function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;chapterTarget=null;chapterApplied=false;chapterTap=null;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
+let chapterLocked=false,chapterTimers=[],chapterTarget=null,chapterApplied=false,chapterTap=null,chapterTouch=null;
+function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;chapterTarget=null;chapterApplied=false;chapterTap=null;chapterTouch=null;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
 function applyChapterArrival(){
  if(!chapterLocked||chapterTarget===null||chapterApplied)return;
  chapterApplied=true;
@@ -457,14 +457,14 @@ function dismissChapterArrival(){if(!chapterLocked)return;applyChapterArrival();
 function syncDayChapter(span,day){$('#dayChapterMoment').hidden=true;pendingChapterDay=null}
 function jumpDayChapter(index){
  if(chapterLocked||coverState||index<0||!memories[index])return false;
- const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=false;chapterTap=null;
+ const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=false;chapterTap=null;chapterTouch=null;
  stopMotion();interaction=false;$('#verticalDayName').textContent='Day '+m.day;$('#verticalDayCity').textContent=m.c.city;$('#verticalDayTitle').textContent=m.c.title;$('#verticalDayDate').textContent=m.c.date||'';$('#verticalDayDate').hidden=!m.c.date;
  panel.hidden=false;void panel.offsetWidth;panel.classList.add('is-visible');
  const later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay));
  // Change map while the title is fully visible, then hold the chapter long enough to read.
- later(applyChapterArrival,reduced?190:400);
- later(()=>panel.classList.remove('is-visible'),1660);
- later(()=>clearChapterArrival(),2050);
+ later(applyChapterArrival,reduced?190:290);
+ later(()=>panel.classList.remove('is-visible'),1110);
+ later(()=>clearChapterArrival(),1410);
  return true;
 }
 function renderDayCue(m){
@@ -501,9 +501,14 @@ let pointers=new Map(),gesture=null,blockClickUntil=0;
 // Only a fresh pointer-down on the chapter can dismiss it. The swipe's own
 // pointer-up and generated click have no matching fresh press here.
 const chapterPanel=$('#verticalChapter');
-chapterPanel.addEventListener('pointerdown',e=>{if(!chapterLocked||e.button>0||!e.isPrimary)return;e.stopPropagation();chapterTap={id:e.pointerId,x:e.clientX,y:e.clientY};try{chapterPanel.setPointerCapture(e.pointerId)}catch{}});
+chapterPanel.addEventListener('pointerdown',e=>{if(!chapterLocked||e.button>0||e.isPrimary===false)return;e.stopPropagation();chapterTap={id:e.pointerId,x:e.clientX,y:e.clientY};try{chapterPanel.setPointerCapture(e.pointerId)}catch{}});
 chapterPanel.addEventListener('pointerup',e=>{if(!chapterTap||chapterTap.id!==e.pointerId)return;e.preventDefault();e.stopPropagation();const tap=chapterTap;chapterTap=null;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=18)dismissChapterArrival()});
 chapterPanel.addEventListener('pointercancel',()=>{chapterTap=null});
+// Some touch browsers retarget pointer capture at a newly revealed overlay.
+// A separate fresh touchstart/end pair makes the same tap reliable there.
+chapterPanel.addEventListener('touchstart',e=>{if(!chapterLocked||e.touches.length!==1)return;const p=e.changedTouches[0];chapterTouch={id:p.identifier,x:p.clientX,y:p.clientY};e.stopPropagation()},{passive:true});
+chapterPanel.addEventListener('touchend',e=>{if(!chapterLocked||!chapterTouch)return;const p=Array.from(e.changedTouches).find(t=>t.identifier===chapterTouch.id);if(!p)return;const tap=chapterTouch;chapterTouch=null;e.stopPropagation();if(Math.hypot(p.clientX-tap.x,p.clientY-tap.y)<=18){e.preventDefault();dismissChapterArrival()}},{passive:false});
+chapterPanel.addEventListener('touchcancel',()=>{chapterTouch=null});
 chapterPanel.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
 
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
