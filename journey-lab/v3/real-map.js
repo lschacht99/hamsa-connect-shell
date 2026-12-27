@@ -107,6 +107,7 @@ function insertRoutes(data){
 }
 function activeStyle(current){
  if(!map||!ready)return;
+ if(renderer==='vector'&&!map.getLayer('journey-daily-line'))return;
  const m=typeof current==='number'?activeMemories[current]:current;
  const day=Number(m?.day??0),kind=m?.kind||'',detail=(latestCamera?.h||100)<125;
  const key=kind+(renderer==='raster'?'|'+detail:'');
