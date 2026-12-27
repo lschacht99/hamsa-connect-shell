@@ -52,8 +52,9 @@ function quietStyle(style){
    else if(/rail/.test(id))paint['line-color']='#b3bcb1';
    else if(/motorway|trunk_primary/.test(id))paint['line-color']='#faf6e5';
    else paint['line-color']='#fafbf3';
+   if(!/motorway|trunk_primary|rail/.test(id))paint['line-opacity']=.52;
   }
-  if(id==='building')Object.assign(paint,{'fill-color':'#dde2d8','fill-outline-color':'#d5ddd2'});
+  if(id==='building')Object.assign(paint,{'fill-color':'#dde2d8','fill-outline-color':'#d5ddd2','fill-opacity':.34});
   if(id==='building-3d')layout.visibility='none';
   if(src==='boundary'&&type==='line')paint['line-color']=id==='boundary_2'?'#9bad9e':'#b2c0b3';
   if(type==='symbol'){
@@ -170,11 +171,7 @@ async function rasterFallback({gen,chapters,memories,coordinates,onReady}){
  renderer='raster';map=L.map(host,{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,touchZoom:false,keyboard:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,zoomSnap:0,zoomDelta:.25,maxZoom:19,worldCopyJump:false});
  map.setView([initial.center[1],initial.center[0]],clamp(initial.zoom+1,0,19),{animate:false});
  const tile=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,updateWhenZooming:false,updateInterval:250,keepBuffer:2});
- const data=routeData(chapters,memories,coordinates);
- for(const [fc,transfer] of [[data.daily,false],[data.transfers,true]])for(const f of fc.features){
-  const points=f.geometry.coordinates.map(ll=>[ll[1],ll[0]]),halo=L.polyline(points,{interactive:false,stroke:true,color:'#fffef6',weight:6.7,opacity:0,lineCap:'round',lineJoin:'round'}).addTo(map),line=L.polyline(points,{interactive:false,stroke:true,color:f.properties.color,weight:3.5,opacity:0,dashArray:transfer?'6 9':'3 7',lineCap:'round',lineJoin:'round'}).addTo(map);
-  rasterRoutes.push({halo,line,day:f.properties.day,transfer});
- }
+ // The active path is drawn only by the animated journal overlay.
  await new Promise((resolve,reject)=>{let loaded=0,finished=false,timer=setTimeout(()=>finish(Error('OpenStreetMap tiles unavailable')),9500);
   function finish(e){if(finished)return;finished=true;clearTimeout(timer);e?reject(e):resolve()}
   tile.on('tileload',()=>loaded++);tile.once('load',()=>loaded?finish():finish(Error('Raster tiles failed')));
@@ -203,7 +200,7 @@ async function mount({host:target,chapters=[],memories=[],coordinates={},onReady
    await new Promise((resolve,reject)=>{
     let done=false;let timer=setTimeout(()=>finish(Error('OpenFreeMap tiles not ready')),14000);
     function finish(err){if(done)return;done=true;clearTimeout(timer);err?reject(err):resolve()}
-    map.once('load',()=>{if(done)return;try{if(gen!==generation){finish(Error('Map superseded'));return}insertRoutes(data);finish()}catch(e){finish(e)}})
+    map.once('load',()=>{if(done)return;try{if(gen!==generation){finish(Error('Map superseded'));return}finish()}catch(e){finish(e)}})
    });
    if(gen!==generation)return false;
    return completeMap(camera,onReady);
