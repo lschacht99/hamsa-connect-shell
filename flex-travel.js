@@ -1,16 +1,19 @@
+import {demoPeople} from './demo-people.js?v=20261227-candidProfiles';
 // Flexible travel intentions: deliberately separate from published itineraries and country circles.
 export const flexRegions=['Anywhere','Africa','Asia','Europe','North America','South America','Oceania'];
 export const flexShabbos=['Shabbos observant','Some Shabbos restrictions','No Shabbos restrictions'];
 export const flexKosher=['Strictly kosher','Kosher where available','No kosher requirement'];
 export const flexBudgets=['Any budget','Budget-conscious','Mid-range','Comfort-focused','Flexible'];
 export const flexDefaults=()=>({region:'Anywhere',when:'anytime',month:'',start:'',end:'',budget:'Any budget',audience:'all',note:'',shareTravelPreferences:false,shabbosLevel:'',kosherLevel:''});
-export const flexActors={local:{name:'Leah',identity:'woman'},maya:{name:'Maya Kaplan',identity:'woman'},rachel:{name:'Rachel S.',identity:'woman'},noa:{name:'Noa B.',identity:'woman'},eli:{name:'Eli R.',identity:'man'},dan:{name:'Daniel Levin',identity:'man'}};
+export const flexActors=Object.freeze(Object.fromEntries(Object.entries(demoPeople).map(([id,p])=>[id,{name:p.name,identity:p.identity}])));
 export const exampleFlexIntentions=[
  {peer:'rachel',regions:['Asia','Europe'],when:'month',month:'2027-03',budget:'Budget-conscious',audience:'women',note:'I have a few weeks free in March and would love to find someone to plan an adventure with.',style:'Culture · Walking',shareTravelPreferences:true,shabbosLevel:'Shabbos observant',kosherLevel:'Strictly kosher'},
  {peer:'eli',regions:['North America'],when:'range',start:'2027-05-07',end:'2027-05-24',budget:'Budget-conscious',audience:'men',note:'Open to a road trip or hiking somewhere new.',style:'Hiking · Outdoors'},
  {peer:'noa',regions:['Anywhere'],when:'anytime',budget:'Mid-range',audience:'all',note:'Happy to pick a destination together, especially somewhere with Jewish history.',style:'Culture · City breaks'},
  {peer:'dan',regions:['Asia','Africa'],when:'anytime',budget:'Flexible',audience:'all',note:'Nature, markets and a couple of weeks somewhere adventurous.',style:'Nature · Adventure',shareTravelPreferences:true,shabbosLevel:'Some Shabbos restrictions',kosherLevel:'Kosher where available'},
- {peer:'maya',regions:['Europe','Asia'],when:'range',start:'2027-04-01',end:'2027-04-20',budget:'Flexible',audience:'all',note:'I’m open to a trip in April; destination is flexible.',style:'Photography · Slow travel'}
+ {peer:'maya',regions:['Europe','Asia'],when:'range',start:'2027-04-01',end:'2027-04-20',budget:'Flexible',audience:'all',note:'I’m open to a trip in April; destination is flexible.',style:'Photography · Slow travel'},
+ {peer:'devorah',regions:['Europe','Asia'],when:'range',start:'2027-04-18',end:'2027-05-09',budget:'Comfort-focused',audience:'women',note:'A relaxed city break with other women; I love museums, gentle walks and a slower pace.',style:'Museums · Slow travel',shareTravelPreferences:true,shabbosLevel:'Shabbos observant',kosherLevel:'Strictly kosher'},
+ {peer:'shimon',regions:['Asia','Europe','Africa'],when:'month',month:'2027-05',budget:'Budget-conscious',audience:'all',note:'Interested in nature and Jewish history. Happy to plan with others and split local transport.',style:'Hiking · Jewish heritage',shareTravelPreferences:true,shabbosLevel:'Shabbos observant',kosherLevel:'Strictly kosher'}
 ];
 const dayOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x;
 const monthOK=x=>/^\d{4}-(0[1-9]|1[0-2])$/.test(x||'');

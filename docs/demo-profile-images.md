@@ -1,0 +1,3 @@
+# Fictional review traveler photos
+
+All demo portraits and example individual snapshots are synthetic images made for fictional review fixtures, not photos of real community members. These generated examples are never used for actual account photos. Stable demo actor IDs retain existing relationships; display names and independent compatible travel-buddy examples were refreshed. Individual local WebP assets avoid loading the previous large contact-sheet sprite. Source-backed real destination photos retain their original credits; generated illustrative photos do not claim to document real trips. No real photos, private profiles, or live backend are changed.

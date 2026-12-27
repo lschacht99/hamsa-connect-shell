@@ -11,7 +11,7 @@ assert.equal(next.sharedNotes.eli.text,trip.sharedNotes.eli.text);
 const again=updateSharedNote(next,'rachel',{text:'my shared comment',private:'SECRET',share:true});
 const publicStory=sharedNotesStory(source,again);
 assert.equal(publicStory.days['2000-02-01'][0].contributions.length,3);
-assert.equal(publicStory.days['2000-02-01'][0].contributions[1].author,'Rachel S.');
+assert.equal(publicStory.days['2000-02-01'][0].contributions[1].author,'Rochel Stein');
 assert(!JSON.stringify(publicStory).includes('SECRET'));
 assert(!JSON.stringify(publicStory).includes('2027-06-07'));
 assert(!JSON.stringify(publicStory).includes('not shared'));

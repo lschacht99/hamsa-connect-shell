@@ -130,7 +130,7 @@ export function addCatalogActivity(s,{tripId,date,activity,sourceStop,newTrip},m
 
 /* Shared-trip review: per-author consent. No real accounts or publishing. */
 export const sharedNotesDemoId='demo-shared-sri-lanka',sharedNotesStoryId='shared-story-sri-lanka';
-const sharedNotePeople={local:'Leah',rachel:'Rachel S.',eli:'Eli R.'};
+const sharedNotePeople={local:'Leah',rachel:'Rochel Stein',eli:'Eli Rosen'};
 export function seededSharedNotes(){
  return {local:{text:'Colombo was a lovely first stop. I would leave the morning flexible after the flight.',private:'My private arrival checklist.',share:true},rachel:{text:'The museum was my highlight. I would give it a little more time next time.',private:'My personal travel budget.',share:true},eli:{text:'I preferred the waterfront in the late afternoon. It was a nice way to slow down.',private:'Personal reminder for later.',share:true}};
 }
@@ -148,7 +148,7 @@ export function sharedNotesStory(source,trip){
  const original=trip||source;if(!original)return null;
  const days=Object.entries(original.days||{}).slice(0,3),base=source?.dayMeta||{},meta=original.dayMeta||{},contributions=sharedPublishedNotes(trip);
  const publicDays=Object.fromEntries(days.map(([d,rows],i)=>[advance('2000-02-01',i),rows.map((r,j)=>({id:'shared-visit-'+i+'-'+j,name:r.name,time:r.time||'',minutes:r.minutes||0,lat:r.lat,lng:r.lng,category:r.category,area:r.area,photo:r.photo||'',photoAlt:r.photoAlt||r.name,credit:r.credit||null,catalogRef:r.catalogRef||(source?.id+'|'+r.id),...(i===0&&r.name==='Colombo'?{contributions}:{} )}))]));
- return {id:sharedNotesStoryId,title:'Sri Lanka with friends',country:'Sri Lanka',kind:'local-story',sharedReviewStory:true,author:{name:'Leah, Rachel S. & Eli R.'},photo:source?.photo||'',intro:'Three friends, one itinerary, three perspectives. This fictional journey illustrates individual notes shared with the community.',days:publicDays,dayMeta:Object.fromEntries(days.map(([d],i)=>[advance('2000-02-01',i),{base:meta[d]?.base||base[d]?.base||'Sri Lanka',title:''}]))};
+ return {id:sharedNotesStoryId,title:'Sri Lanka with friends',country:'Sri Lanka',kind:'local-story',sharedReviewStory:true,author:{name:'Leah, Rochel Stein & Eli Rosen'},photo:source?.photo||'',intro:'Three friends, one itinerary, three perspectives. This fictional journey illustrates individual notes shared with the community.',days:publicDays,dayMeta:Object.fromEntries(days.map(([d],i)=>[advance('2000-02-01',i),{base:meta[d]?.base||base[d]?.base||'Sri Lanka',title:''}]))};
 }
 
 /* Collaborative plan history is intentionally separate from private or published notes. */

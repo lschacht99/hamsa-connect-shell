@@ -12,7 +12,7 @@ assert(!JSON.stringify(plan).includes('SECRET'));
 const changed={...seed,days:{'2027-06-07':[{...seed.days['2027-06-07'][0],time:'09:00'}]}};
 const tracked=trackCollabChange(changed,seed,'rachel','2027-01-02T13:00:00Z');
 assert.equal(tracked.changeLog.at(-1).label,'Updated Colombo');
-assert.equal(tracked.changeLog.at(-1).author,'Rachel S.');
+assert.equal(tracked.changeLog.at(-1).author,'Rochel Stein');
 assert.equal(trackCollabChange(tracked,tracked,'eli').changeLog.length,2);
 const restored=restoreCollabPlan(tracked,plan);
 assert.equal(restored.days['2027-06-07'][0].time,'08:00');
