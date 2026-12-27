@@ -1224,7 +1224,7 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #join .invite-activity-submit{width:100%;min-height:42px}
 /* Keep the confirmation focused on success and the next action. */
 #join .invite-result-sheet{position:relative;display:grid;gap:14px;min-width:0;padding:8px 3px 1px;text-align:center}
-#join .invite-result-sheet>.reader-icon{position:absolute;right:-3px;top:-5px;z-index:1}
+#join .invite-result-sheet>.reader-icon{position:absolute;right:0;top:0;z-index:1}
 #join .invite-result-status{display:grid;justify-items:center;gap:6px;padding:6px 27px 0;min-width:0}
 #join .invite-result-check{display:grid;place-items:center;width:35px;height:35px;border:1px solid #8eaea0;border-radius:50%;color:#356b54}
 #join .invite-result-check svg{display:block;width:23px;height:23px}
@@ -1235,7 +1235,7 @@ html:has(dialog.map-fullscreen-dialog[open]),body:has(dialog.map-fullscreen-dial
 #join .invite-result-summary strong{color:#224a61;font:650 16px/1.3 system-ui}
 #join .invite-result-summary small,#join .invite-result-summary span{color:#617c8c;font:400 12px/1.4 system-ui}
 #join .invite-result-actions{display:grid;gap:2px;min-width:0}
-#join .invite-result-actions>.primary{width:100%;min-height:44px;border-radius:8px;font:650 14px/1.3 system-ui}
+#join .invite-result-actions>.primary{width:100%;min-height:44px;border:0;border-radius:8px;font:650 14px/1.3 system-ui}
 #join .invite-result-actions>.invite-result-done{justify-self:center;min-height:44px;padding:7px 14px;border:0;background:transparent;box-shadow:none;color:#365e78;font:600 13px/1.4 system-ui}
 @media(max-width:350px){#join .invite-result-sheet{gap:12px}#join .invite-result-status{padding-inline:22px}#join .invite-result-status h2{font-size:23px}}
 
