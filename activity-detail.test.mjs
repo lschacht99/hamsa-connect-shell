@@ -19,3 +19,5 @@ const closed=markup({...post,closed:true,requests:[]});assert.match(closed,/This
 console.log('Activity detail hierarchy and participant state regressions passed');
 
 assert.match(going,/compact-date-lead/);assert.doesNotMatch(going,/planned-calendar|cc-detail-host-row/);assert.match(going,/Jan 2/);assert.match(plannedActivityDateLead({date:'Date poll',esc}),/Date poll/);assert.match(plannedActivityDateLead({iso:'2099-01-02',end:'2099-01-04',date:'Jan 2 – Jan 4',esc}),/Jan 2 – Jan 4/);assert.equal((going.match(/cc-roster-host"/g)||[]).length,1);assert.match(markup(post,'local',false),/cc-detail-host-row/);
+
+assert.doesNotMatch(host,/cc-question-expand/);assert.match(host,/<summary><svg[^>]*>.*?<span>Questions<\/span><\/summary>/);assert.match(host,/data-action="circleChatOpen"/);assert.doesNotMatch(open,/cc-question-expand/);
