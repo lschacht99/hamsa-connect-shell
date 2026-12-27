@@ -92,3 +92,22 @@ for(const url of ['https://www.viator.com/Tokyo/d334-ttd','https://www.viator.co
 const correct=activityDetailsMarkup({id:'fixture',title:tokyoWalk.name,country:'Japan',factSource:tokyoWalk.source},{inline:true});
 assert.match(correct,/gotokyo\.org\/en\/story\/walks-and-tours\/yanaka-and-nezu/);
 console.log('Pesach route visitor source separation and stable exact-product matches passed.');
+
+
+const {pesachOutingResearch}=await import('./pesach-coordination.js');
+const {cityGuideResearch}=await import('./travel-research-data.js');
+let linkedTips=0;
+for(const c of independent){
+ const ideas=cityTourResearch[c.id]?.tourIdeas||[];
+ for(const route of pesachRoute(c,ideas)){
+  if(route.primary)assert.ok(route.description.length>60,'Specific outing description: '+route.key);
+  const tip=pesachOutingResearch(c.id,route.key,cityTourResearch[c.id],cityGuideResearch[c.id]);
+  if(tip){linkedTips++;assert.ok(tip.source.startsWith('https://'));assert.ok(tip.text.length<240);}
+ }
+}
+assert.equal(linkedTips,17);
+assert.match(pesachOutingResearch('tokyo','tokyo-1',cityTourResearch.tokyo).source,/1tk3e3z/);
+assert.match(pesachOutingResearch('cascais','cascais-0',cityTourResearch.cascais).text,/25 km/);
+assert.equal(pesachOutingResearch('tokyo','tokyo-2',cityTourResearch.tokyo),null,'Never attach generic Fuji/Nikko notes to a city stroll');
+assert.equal(pesachOutingResearch('tokyo','samui-0',cityTourResearch.tokyo,cityGuideResearch.samui),null);
+console.log('All primary routes have specific descriptions; 17 explicitly attributed outing tips verified.');

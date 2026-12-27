@@ -78,7 +78,7 @@ const routeTitles={
 };
 const alternateTitles={
  samui:['Chaweng beach & coastal walk','A relaxing beach afternoon','Fisherman’s Village stroll'],
- phuket:['Patong beach & sunset','Beach day around Kata','Café-free old town photo walk'],
+ phuket:['Patong beach & sunset','Beach day around Kata','Old town architecture & photo walk'],
  playa:['Playa beach & Quinta Avenida walk','Quiet beach day near town','Explore local streets & parks'],
  cusco:['Cusco historic center walk','Slow morning around San Blas','Plaza de Armas & markets'],
  cascais:['Cascais waterfront walk','Beach and seaside promenade','Old town & marina stroll'],
@@ -89,6 +89,13 @@ const alternateTitles={
 };
 // Distinct itinerary ideas, not bookable inventory or verified departure schedules.
 const primaryDescriptions={
+ samui:['Take a boat to the limestone islands of Ang Thong, with time for kayaking, the Emerald Lake and island viewpoints.','Visit the sandy beach of Koh Madsum and snorkel around neighboring Koh Tan on a shorter boat outing.','Explore Samui’s interior and south coast: jungle trails, Na Muang Waterfall and island viewpoints.'],
+ phuket:['Spend the day among the Phi Phi limestone islands, with a boat ride, turquoise coves and snorkeling where allowed.','Explore Phang Nga Bay by boat and paddle through sea caves and limestone lagoons with a guide.','Walk through the old Sino-Portuguese shophouses, colorful streets and small galleries of Phuket Old Town.'],
+ playa:['Visit the coastal Maya ruins at Tulum, then swim in a freshwater cenote on the return toward Playa del Carmen.','Take the ferry to Cozumel and join a reef-snorkeling or glass-bottom-boat excursion from the island itself.','Explore the underground river and limestone caves of Río Secreto; choose an adventure package if you want the additional activities.'],
+ cascais:['Spend the day in Sintra, choosing two of its hillside palaces and gardens, with time to explore the town.','Walk the Cascais seafront and marina, with an optional sailing trip along the Atlantic coast.','Spend time on wide, windswept Guincho Beach; try a surf lesson if conditions suit your group.'],
+ goa:['Explore South Goa’s villages, heritage architecture and local markets on a route organized around one area rather than a long checklist.','Join a boat outing from the Palolem coast to enjoy the shoreline and look for marine wildlife from a respectful distance.','Visit a spice plantation on its own merits, with time to see how different spices grow rather than bundling in unrelated stops.'],
+ capetown:['Drive around the Cape Peninsula, taking time at Cape Point and the Boulders Beach penguin colony near Simon’s Town.','Explore Table Mountain’s views and trails; choose a route suited to the group or use the cableway when running.','Take the ferry to Robben Island and learn about its history through the museum’s guided visit.'],
+ chiangmai:['Explore Doi Inthanon’s waterfalls, twin pagodas and forest walkways up in the mountains outside Chiang Mai.','Visit a sanctuary focused on hands-off observation of elephants in their environment, rather than riding or performance.','Visit Doi Suthep and nearby hillside sites, then spend some time walking through the Old City.'],
  tokyo:['Spend the day exploring Hakone, the Lake Ashi area and viewpoints toward Mount Fuji.','Visit Nikko’s historic shrines and enjoy the forested mountain scenery.','Walk through Yanaka and Nezu, exploring the old Tokyo streets, neighborhood shops and preserved architecture.'],
  cusco:['Explore the Inca sites and valley towns of Pisac and Ollantaytambo. Allow most of the day for the journey and ruins.','Visit the salt terraces outside Maras and the circular agricultural terraces at Moray.','Combine the Sacsayhuamán ruins above Cusco with the historic center and Qorikancha.'],
 };
@@ -129,6 +136,38 @@ export function pesachRoute(city,ideas=[]){return (routeTitles[city.id]||[]).fla
  {key,date:'2027-04-'+(25+i),name,description:primaryDescriptions[city.id]?.[i]||idea?.why||'',source:routeVisitorSources[key]||'',featured:idea?.featured||null,primary:true},
  {key:key+'-alt',date:'2027-04-'+(25+i),name:alternateTitles[city.id][i],description:alternateDescriptions[city.id]?.[i]||'',source:routeVisitorSources[key+'-alt']||'',primary:false}];
 });}
+// Relevant excerpts of our November research, checked against the linked reports
+// on Dec 26. Keep the source in the canonical research collection, not duplicated
+// URLs or unverified blanket advice. The one-sentence summaries are editorial
+// paraphrases, not claimed firsthand experiences of Hamsa Nomads.
+const outingResearch={
+ 'samui-0':{guide:'ang-thong',sourceLabel:'Marine park trip guide',text:'The Emerald Lake and island viewpoints involve climbs; a larger boat can be a more sheltered alternative to a speedboat.'},
+ 'samui-1':{guide:'koh-madsum',sourceLabel:'Koh Madsum visitor guide',text:'Most boats leave from Thong Krut on the south coast, not Chaweng. Koh Tan snorkeling is often combined with Pig Island.'},
+ 'samui-2-alt':{guide:'fishermans-village',sourceLabel:'Market days explained',text:'The big Walking Street market is on Fridays, so a Tuesday visit is mainly about the village and waterfront.'},
+ 'phuket-0':{report:'1r3i6je',text:'A traveler liked a smaller sunrise tour’s quieter stops and service, but found the overall island itinerary less rewarding than expected.'},
+ 'playa-0':{report:'1wfy2x4',text:'A traveler recommended doing the ruins independently if that is the only stop, or using a small-group tour if combining them with a cenote and transport.'},
+ 'playa-1':{report:'1wfy2x4',text:'Take the passenger ferry independently and reserve your actual snorkeling trip on Cozumel, giving you more flexibility than a packaged island tour.'},
+ 'cusco-0':{report:'1twugg0',text:'One couple hired a driver for the Sacred Valley and stayed in Ollantaytambo; their trip report separates this from the later Cusco city day.'},
+ 'cusco-1':{report:'1twugg0',text:'The same couple visited Maras and Moray together on their Sacred Valley drive; keeping the nearby sites together avoids extra travel.'},
+ 'cusco-2':{report:'1twugg0',text:'The couple reserved a separate Cusco day for Qorikancha, Sacsayhuamán and San Pedro Market.'},
+ 'cascais-0':{report:'1uq9g7g',text:'A traveler covered three major Sintra sites and walked around 25 km, much of it uphill. Two sights make a gentler day.'},
+ 'goa-0':{report:'1q5mf6g',text:'One visitor spent much of a bundled sightseeing day in the car. Pick a compact route near your base instead.'},
+ 'goa-2':{report:'1q5mf6g',text:'A visitor regretted a brief spice tour added by their driver; choose a plantation and visit on your own terms rather than agreeing to a pressured extra stop.'},
+ 'capetown-0':{report:'1vgxzj3',label:'Local planning advice',text:'A local planning post recommends allowing time for both Cape Point and the penguin boardwalks, rather than adding lots of quick coastal stops.'},
+ 'chiangmai-0':{report:'1wjjlih',text:'A returning traveler preferred a private driver to a previous group tour for the flexibility to explore waterfalls and forest walks without unwanted shopping stops.'},
+ 'chiangmai-1':{report:'1xgucz1',label:'Traveler planning discussion',text:'Some sanctuaries are in the same mountain area as Doi Inthanon; compare locations before planning two long drives.'},
+ 'tokyo-0':{report:'1setlkp',text:'A spring traveler waited for a clearer forecast before committing to a changeable ticket and had a successful Fuji-viewing day.'},
+ 'tokyo-1':{report:'1tk3e3z',text:'A traveler took an early train from Tokyo and found a Nikko day trip worthwhile. Compare Asakusa and Tokyo Station departures rather than only the direct Shinjuku train.'}
+};
+export function pesachOutingResearch(cityId,key,cityTours={},cityGuide={}){
+ const tip=outingResearch[key];if(!tip||!key.startsWith(cityId+'-'))return null;
+ if(tip.guide){
+  const source=cityGuide.activities?.[tip.guide]?.sources?.find(([label])=>label===tip.sourceLabel)?.[1];
+  return source?{text:tip.text,source,label:'Travel guide'}:null;
+ }
+ const source=cityTours.travelerNotes?.find(n=>n.source?.includes('/comments/'+tip.report+'/'))?.source;
+ return source?{text:tip.text,source,label:tip.label||'Traveler report'}:null;
+}
 export function addPesachRoute(trip,city,route,makeId){
  if(!trip||trip.pesachIndependent!==city.id||trip.country!==city.country)throw Error('Choose a private Pesach trip for this destination.');
  const days={...trip.days};let added=0,missing=0;

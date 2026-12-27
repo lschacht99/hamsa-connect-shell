@@ -1672,3 +1672,6 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .pesach-route-activity + .pesach-route-activity{border-top:1px solid #e0e7eb;margin-top:10px;padding-top:10px}.pesach-activity-name{border:0;background:none;text-align:left;padding:4px 0;color:inherit;cursor:pointer;font:inherit}.pesach-activity-name strong{color:#1b4057}.pesach-activity-name:focus-visible{outline:2px solid #346582;outline-offset:3px}.pesach-activity-name strong::after{content:" ›";font-weight:400;color:#6a8493}.pesach-route-day .pesach-route-activity:last-child{margin-bottom:0}
 
 .pesach-no-plans{flex:1;min-width:0;font-size:.78rem;font-weight:600;line-height:1.2;color:#71818b;display:flex;align-items:center;min-height:38px}.pesach-walk-link{display:block;font-size:.74rem;margin-top:3px;color:#315e7c}.pesach-hotel-people summary .pesach-people-chevron{margin-left:2px}.pesach-hotel-people summary span::after{content:none!important}
+
+/* A single compact, attributed travel-research note in the shared activity drawer. */
+.pesach-outing-research{font-size:13px;line-height:1.5;color:#536574;margin:12px 0 8px;padding-left:11px;border-left:2px solid #c6d2d7}.pesach-outing-research strong{font-weight:600;color:#253b4a}.pesach-outing-research a{font-size:12px;color:#326784;white-space:nowrap}
