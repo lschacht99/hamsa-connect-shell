@@ -1,6 +1,6 @@
 /* Rich stop memories for the continuous journey prototype.
    All first-person writing is fictional demonstration content. Photographs are
-   licensed place images, not personal photos of Miri or evidence of a visit. */
+   licensed place images or clearly disclosed generated demo uploads, never evidence of an actual visit. */
 (function(){
 'use strict';
 const records={
@@ -193,17 +193,47 @@ const personalPhotos={
  'Mae Sa Waterfall':[{url:'../travel-journal/personal-photos/mae-sa.webp',caption:'Along the forest path'}],
  'Nai Harn Beach':[{url:'../travel-journal/personal-photos/nai-harn.webp',caption:'A very unhurried afternoon'}]
 };
-function cover(stop){return personalPhotos[stop?.name]?.[0]?.url||''}
-function coverAlt(stop){return personalPhotos[stop?.name]?.[0]?.caption||''}
+// Published demo contributions are attached to a particular visit, not a place.
+const people={miri:{name:'Miri Kaplan',short:'Miri',avatar:'../../assets/demo-avatar-maya.webp'},tamar:{name:'Tamar Ben-Ami',short:'Tamar',avatar:'../../assets/demo-avatar-noa.webp',initial:'T'}};
+const samplePerspectives={
+ 'day-1-visit-2':{intro:'Our first morning was all about finding our bearings by the water. We came away with different favorite details.',entry:{title:'The view I nearly missed',paragraphs:['Miri wanted to get closer to the temple, but I kept hanging back to watch the boats. From the edge of the river the whole skyline made more sense. I was glad we gave ourselves time to do both instead of hurrying through.'],tips:['Save a little time just for the crossing; the river is half the experience.']}},
+ 'day-1-visit-3':{entry:{title:'A welcome break',paragraphs:['My feet were already tired and I was very happy to sit down on a boat. I loved how ordinary life looked from the water: laundry, small houses and people getting on with their day.'],tips:['Check your return pier together before boarding.']}},
+ 'day-4-visit-2':{entry:{title:'Worth the early start',paragraphs:['I was the one who wanted to sleep in, and then I was the one telling Miri we should stay longer. The quiet mountain air was such a change from the rest of the trip.'],tips:['Bring a light layer if you are heading into the mountains early.']}},
+ 'day-6-visit-1':{intro:'By the last full day, neither of us wanted a packed schedule. We stayed close to the water and had time for our own small adventures.',entry:{title:'My favorite kind of afternoon',paragraphs:['I usually want to see everything, but here it was nice to stop checking the time. We took a long walk, found a shady spot, and talked about what we would do differently next trip.'],tips:['Check the sea conditions locally and stay near a safe, designated swimming area.']}}
+};
+const photoAuthorByVisit={'day-4-visit-2':'tamar','day-6-visit-1':'tamar'};
+const visitContributions=new Map(),sharedIntros=new Map();
+function seedVisits(stops){
+ for(const stop of stops){
+  const id=stop.visitId;if(!id||visitContributions.has(id))continue;
+  const base=baseEntry(stop),p=samplePerspectives[id],author=photoAuthorByVisit[id]||'miri';
+  const photos=(personalPhotos[stop.name]||[]).map(x=>({...x,generated:true}));
+  const rows={miri:{id:id+':miri',visitId:id,contributorId:'miri',visibility:'published',approved:true,...base,photos:author==='miri'?photos:[]}};
+  if(p?.entry||author==='tamar')rows.tamar={id:id+':tamar',visitId:id,contributorId:'tamar',visibility:'published',approved:true,title:p?.entry?.title||'',paragraphs:p?.entry?.paragraphs||[],tips:p?.entry?.tips||[],photos:author==='tamar'?photos:[]};
+  // A second sample photo is available specifically for this visit.
+  if(id==='day-1-visit-2'&&rows.tamar)rows.tamar.photos.push({url:'../travel-journal/personal-photos/wat-arun-tamar.png',caption:'A quieter moment by the river',generated:true});
+  visitContributions.set(id,rows);if(p?.intro)sharedIntros.set(id,p.intro)
+ }
+}
+function contributions(stop){
+ if(stop&&!stop.visitId){stop.visitId='legacy-'+String(stop.name)+'-'+String(stop.time||'');seedVisits([stop])}
+ const rows=visitContributions.get(stop?.visitId);
+ // Standalone review only: real author authentication/publication is not connected.
+ return rows?Object.values(rows).filter(x=>x.visibility==='published'&&x.approved===true):[];
+}
+function travelerPhotos(stop){return contributions(stop).flatMap(x=>(x.photos||[]).filter(p=>safeURL(p.url)).map(p=>({...p,personal:true,author:people[x.contributorId]?.name||'Traveler'})))}
+function cover(stop){return travelerPhotos(stop)[0]?.url||''}
+function coverAlt(stop){return travelerPhotos(stop)[0]?.caption||''}
 function buildGallery(stop,originalImageUrl,originalCredit){
  let record=records[stop?.name],items=[];
- if(!stop||record?.venue||(!stop.photo&&['food','hotel'].includes(stop.category)))return items;
- for(const p of (personalPhotos[stop.name]||[])){if(safeURL(p.url))items.push({...p,personal:true})}
+ if(!stop)return items;
+ items.push(...travelerPhotos(stop));
+ if(record?.venue||(!stop.photo&&['food','hotel'].includes(stop.category)))return items;
  let primary=String(originalImageUrl||'')||('photo'in stop&&stop.photo?'../../photos/'+stop.photo+'.webp':'');
  let c=normalizeCredit(originalCredit,stop);
  if(primary&&c&&!primary.startsWith('data:')&&safeURL(primary))items.push({url:primary,caption:stop.name,credit:c});
  for(const e of (extras[stop.name]||[])){const credit=normalizeCredit(e,stop);if(!credit||!safeURL(e.url)||items.some(x=>x.credit?.source===credit.source||x.url===e.url))continue;items.push({url:e.url,caption:e.caption||stop.name,credit})}
- return items.slice(0,4);
+ return items;
 }
 function creditsList(items){
  const places=items.filter(x=>x.credit);if(!places.length)return '';
@@ -211,10 +241,9 @@ function creditsList(items){
 }
 function galleryMarkup(items,stop,heading){
  if(!items.length)return '';
- return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>'+ escape(heading) +'</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+'</div>';
+ return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>'+ escape(heading) +'</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+(x.personal&&x.author?'<span class="jm-photo-author"> · '+escape(x.author)+'</span>':'')+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+'</div>';
 }
-function render(stop,originalImageUrl,originalCredit){
- if(!stop||!stop.name)return '';
+function baseEntry(stop){
  let r=records[stop.name]||{title:'A moment on the journey',paragraphs:[stop.note||'A little pause to enjoy the surroundings.'],tips:['Confirm current access and timings before visiting.','Plan enough time to enjoy the place at your own pace.']};
  let morning=r.morning&&/early morning|collect/i.test(stop.time||''),paragraphs=morning?r.morning:r.paragraphs,title=r.title;
  if(stop.category==='hotel'&&/check.?out|depart|leave/i.test(stop.time||'')){
@@ -224,9 +253,20 @@ function render(stop,originalImageUrl,originalCredit){
   title='Back to a familiar base';
   paragraphs=['Coming back after the day felt as lovely as heading out that morning. We had a chance to set down our bags, look back through the photographs and think about what had been our favorite part of the day. It is the little quiet moments like these that make the trip feel less exhausting.','I like having an uncomplicated evening plan on a trip. A place to settle down, prepare what we need for the next morning and make sure our food and transport are sorted lets us enjoy the next day more.'];
  }
- 
- let items=buildGallery(stop,originalImageUrl,originalCredit),personal=items.filter(x=>x.personal),place=items.filter(x=>!x.personal),catalog=window.JourneyCatalog?.renderPlace(stop)||'',site=safeURL(stop.website||r.website),context=r.context||stop.about;
- return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+(personal.length?galleryMarkup(personal,stop,'Traveler photos'):galleryMarkup(place,stop,'Place photos'))+'<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot"><img src="../../assets/demo-avatar-maya.webp" alt=""></span><span>Miri’s journal</span></div><h3>'+escape(title)+'</h3>'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</section><section class="jm-tips"><h3>What I’d tell a friend</h3><ul>'+r.tips.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul></section>'+(personal.length?galleryMarkup(place,stop,'Place photos'):'')+catalog+(!catalog&&context?'<p class="jm-context">'+escape(context)+'</p>':'')+(!catalog&&site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>' :'')+creditsList(items)+'</article>';
+
+ return {title,paragraphs,tips:r.tips||[]};
+}
+function noteMarkup(entry){
+ const p=people[entry.contributorId]||{name:'Traveler',short:'Traveler',initial:'T'};
+ if(!entry.paragraphs?.length&&!entry.title)return '';
+ return '<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot">'+(p.avatar?'<img src="'+escape(p.avatar)+'" alt="">':escape(p.initial||p.short[0]))+'</span><span>'+escape(p.name)+'</span></div>'+(entry.title?'<h3>'+escape(entry.title)+'</h3>':'')+(entry.paragraphs||[]).map(t=>'<p>'+escape(t)+'</p>').join('')+'</section>';
+}
+function render(stop,originalImageUrl,originalCredit){
+ if(!stop||!stop.name)return '';
+ const r=records[stop.name]||{},entries=contributions(stop),multi=entries.length>1,intro=sharedIntros.get(stop.visitId)||'';
+ const tips=entries.flatMap(entry=>(entry.tips||[]).map(t=>({text:t,author:people[entry.contributorId]?.short||'Traveler'})));
+ const items=buildGallery(stop,originalImageUrl,originalCredit),personal=items.filter(x=>x.personal),place=items.filter(x=>!x.personal),catalog=window.JourneyCatalog?.renderPlace(stop)||'',site=safeURL(stop.website||r.website),context=r.context||stop.about;
+ return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+(personal.length?galleryMarkup(personal,stop,'Traveler photos'):galleryMarkup(place,stop,'Place photos'))+(intro?'<p class="jm-shared-intro">'+escape(intro)+'</p>':'')+(multi?'<div class="jm-section-label">From our journals</div>':'')+entries.map(noteMarkup).join('')+(tips.length?'<section class="jm-tips"><h3>'+ (multi?'What we’d tell a friend':'What I’d tell a friend') +'</h3><ul>'+tips.map(t=>'<li>'+escape(t.text)+(multi?'<small class="jm-tip-author">'+escape(t.author)+'</small>':'')+'</li>').join('')+'</ul></section>':'')+(personal.length?galleryMarkup(place,stop,'Place photos'):'')+catalog+(!catalog&&context?'<p class="jm-context">'+escape(context)+'</p>':'')+(!catalog&&site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>':'')+creditsList(items)+'</article>';
 }
 function count(stop,originalImageUrl,originalCredit){return buildGallery(stop,originalImageUrl,originalCredit).length}
 const css=`
@@ -238,7 +278,7 @@ const css=`
 .jm-gallery::-webkit-scrollbar{display:none}.jm-slide{margin:0;flex:0 0 90%;scroll-snap-align:start;min-width:0;background:#eef0e9;border-radius:7px;overflow:hidden;position:relative}.jm-slide:only-child{flex-basis:100%}.jm-slide img{display:block;width:100%;height:clamp(180px,34svh,330px);object-fit:cover;pointer-events:none}.jm-slide figcaption{font:italic 13px/1.3 Georgia,serif;color:#526d64;padding:9px 12px 10px;min-height:33px}
 .jm-dots{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 4px}.jm-dots i{height:5px;width:5px;border-radius:50%;background:#b9cbbd}.jm-dots i.current{width:14px;border-radius:3px;background:#688f7d;transition:width .2s}
 .jm-gallery-wrap:not(:first-child){margin-top:6px}.jm-tips+.jm-gallery-wrap{margin-top:23px}.jm-gallery-caption>span:first-child{font-size:12px;font-weight:650;color:#365b58}.jm-credits{margin-top:24px;font-size:11px;color:#648072;padding:4px 22px 6px;line-height:1.4}.jm-credits summary{cursor:pointer}.jm-credits ol{padding-left:20px}.jm-credits li{margin:7px 0}.jm-credits a{color:#416d66;text-decoration:none;font-weight:600}
-.jm-note,.jm-tips{padding:13px 22px 0}.jm-author-line{display:flex;gap:9px;align-items:center;margin:0 0 13px;font-size:12px;color:#365b58;font-weight:650}.jm-author-line span:last-child{display:block;line-height:1.25}.jm-author-line small{font-size:10px;color:#7a8f82;font-weight:400;display:block;margin-top:3px}.jm-author-dot{width:33px;height:33px;border-radius:50%;overflow:hidden;display:block;background:#d4ded0;border:1px solid #c1d2c3;flex:none}.jm-author-dot img{height:100%;width:100%;object-fit:cover}.jm-memory h3{font:400 25px/1.12 Georgia,serif;color:#31535a;letter-spacing:-.025em;margin:4px 0 11px}.jm-note p{font:16px/1.62 Georgia,serif;color:#3c5d58;margin:0 0 13px}.jm-tips{margin:5px 15px 0;padding:15px 15px 8px;border-radius:8px;background:#edf2e6;border:1px solid #dce7d7}.jm-tips h3{font-size:22px;margin:0 0 10px}.jm-tips ul{padding-left:18px;margin:0}.jm-tips li{font-size:13px;line-height:1.48;color:#45645f;margin:0 0 10px}.jm-tips li::marker{color:#779a81}.jm-context{font-size:11px;line-height:1.45;color:#73867b;margin:16px 22px 5px}.jm-official{font-size:13px;color:#3b6664;display:inline-flex;align-items:center;gap:6px;font-weight:650;text-decoration:none;padding:10px 0;margin:2px 22px;border-bottom:1px solid #9cb6a2}
+.jm-note,.jm-tips{padding:13px 22px 0}.jm-author-line{display:flex;gap:9px;align-items:center;margin:0 0 13px;font-size:12px;color:#365b58;font-weight:650}.jm-author-line span:last-child{display:block;line-height:1.25}.jm-author-line small{font-size:10px;color:#7a8f82;font-weight:400;display:block;margin-top:3px}.jm-author-dot{width:33px;height:33px;border-radius:50%;overflow:hidden;display:block;background:#d4ded0;border:1px solid #c1d2c3;flex:none}.jm-author-dot{display:grid;place-items:center;font:650 14px system-ui;color:#365b58}.jm-photo-author{font:500 11px/1.2 system-ui;color:#6a8075}.jm-shared-intro{font:italic 17px/1.5 Georgia,serif;color:#466b69;margin:18px 22px 8px}.jm-section-label{font:700 10px/1 system-ui,sans-serif;color:#678579;text-transform:uppercase;letter-spacing:.1em;padding:18px 22px 0}.jm-note+.jm-note{margin:10px 22px 0;padding:17px 0 0;border-top:1px solid #c7d4c6}.jm-tip-author{display:inline;color:#678579;font:550 10px/1 system-ui;margin-left:7px;white-space:nowrap}.jm-author-dot img{height:100%;width:100%;object-fit:cover}.jm-memory h3{font:400 25px/1.12 Georgia,serif;color:#31535a;letter-spacing:-.025em;margin:4px 0 11px}.jm-note p{font:16px/1.62 Georgia,serif;color:#3c5d58;margin:0 0 13px}.jm-tips{margin:5px 15px 0;padding:15px 15px 8px;border-radius:8px;background:#edf2e6;border:1px solid #dce7d7}.jm-tips h3{font-size:22px;margin:0 0 10px}.jm-tips ul{padding-left:18px;margin:0}.jm-tips li{font-size:13px;line-height:1.48;color:#45645f;margin:0 0 10px}.jm-tips li::marker{color:#779a81}.jm-context{font-size:11px;line-height:1.45;color:#73867b;margin:16px 22px 5px}.jm-official{font-size:13px;color:#3b6664;display:inline-flex;align-items:center;gap:6px;font-weight:650;text-decoration:none;padding:10px 0;margin:2px 22px;border-bottom:1px solid #9cb6a2}
 .jm-catalog{margin:22px 22px 0;padding-top:17px;border-top:1px solid #c7d4c6;color:#365b58}.jm-catalog-heading span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#678579}.jm-catalog-heading h3{margin:5px 0 9px}.jm-catalog-summary{font-size:14px;line-height:1.55;margin:0 0 12px}.jm-catalog dl{margin:0}.jm-catalog dl div{padding:8px 0;border-top:1px solid #e4eae0;display:grid;grid-template-columns:minmax(88px,.85fr) 2fr;gap:12px}.jm-catalog dt{font-size:12px;font-weight:650}.jm-catalog dd{font-size:13px;line-height:1.45;margin:0}.jm-catalog-links{display:flex;flex-wrap:wrap;gap:8px 17px;margin:13px 0}.jm-catalog-links a{font-size:13px;text-decoration:none;color:#325f5a;font-weight:650;border-bottom:1px solid #9cb6a2}.jm-catalog small{font-size:10px;color:#6d8376}.jm-no-photo{margin:0 22px 4px;padding:16px 15px;background:#ecf0e3;border:1px solid #d8e5d7;border-radius:8px;display:flex;gap:11px;align-items:center;color:#47695d}.jm-venue-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#dce9d9;font-size:22px}.jm-no-photo strong{font:400 18px Georgia,serif;display:block}.jm-no-photo span:last-child{font-size:11px;line-height:1.35;display:block;margin-top:3px;color:#779084}
 @media(max-width:430px){.jm-head{padding:20px 17px 11px}.jm-gallery-caption{padding-left:17px;padding-right:17px}.jm-gallery{padding-left:17px;padding-right:17px;scroll-padding-inline:17px}.jm-slide{flex-basis:91%}.jm-slide img{height:clamp(190px,32svh,290px)}.jm-credits,.jm-note{padding-left:17px;padding-right:17px}.jm-note p{font-size:15.5px}.jm-memory h3{font-size:24px}.jm-tips{margin-left:10px;margin-right:10px}.jm-context{margin-left:17px;margin-right:17px}.jm-official{margin-left:17px;margin-right:17px}.jm-no-photo{margin-left:17px;margin-right:17px}}
 `;
@@ -251,5 +291,5 @@ function updateGallery(g){
 }
 document.addEventListener('scroll',e=>{let g=e.target;if(g?.matches?.('.jm-gallery'))updateGallery(g)},true);
 document.addEventListener('keydown',e=>{let g=e.target?.closest?.('.jm-gallery');if(!g||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.clientWidth*.88,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-window.JourneyMemoryJournal={render,count,cover,coverAlt};
+window.JourneyMemoryJournal={render,count,cover,coverAlt,seedVisits};
 })();

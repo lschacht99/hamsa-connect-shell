@@ -89,17 +89,17 @@
 
 /* One persistent day badge, integrated with the location header. */
 #journey .location{gap:7px}
-#journey .location .eyebrow{align-self:flex-start;display:flex;width:max-content;max-width:calc(100vw - 34px);align-items:center;gap:8px;padding:7px 12px 7px 9px;border:1px solid #234b54;border-left:4px solid var(--accent);border-radius:5px;background:#284e58;color:#fffdf5;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.105em;text-shadow:none;transform-origin:left center;box-shadow:0 2px 8px #244b5030;white-space:nowrap}
-#journey .location .eyebrow #dayArrivalStatus{display:none;padding-left:9px;border-left:1px solid currentColor;font-size:10px;letter-spacing:.10em}
-#journey .location .eyebrow.day-pulse #dayArrivalStatus{display:inline}
-#journey .location .eyebrow.day-pulse{background:#fff9e8;color:#284e58;border-color:#284e58;border-left-color:var(--accent)}
-#journey .location .eyebrow.day-pulse i{background:#284e58}
-#journey .location .eyebrow:not(.day-pulse) i{background:#f2d9ae}
-#journey .location .eyebrow i{width:6px;height:6px;flex:0 0 6px}
+#journey .location .eyebrow{align-self:flex-start;display:flex;align-items:baseline;gap:9px;padding:0 0 7px;border:0;border-radius:0;background:none;color:#254a50;font:500 24px/1.1 Georgia,serif;letter-spacing:-.025em;text-transform:none;text-shadow:0 1px 3px #f8fbf0;transform-origin:left center;box-shadow:none;white-space:nowrap;position:relative}
+#journey .location .eyebrow::after{content:'';height:2px;width:42px;position:absolute;left:0;bottom:0;background:var(--accent);transform-origin:left center}
+#journey .location .eyebrow #dayTotal{font:650 10px/1 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#4a6b68}
+#journey .location .eyebrow.day-pulse::after{animation:chapterUnderline 1.65s ease-out both}
+@keyframes chapterUnderline{0%{transform:scaleX(0);opacity:.3}45%{transform:scaleX(2.2);opacity:1}100%{transform:scaleX(1);opacity:1}}
+
+#journey .location .eyebrow i{display:none}
 #journey .location .eyebrow.day-pulse{animation:dayBadgePulse 1.8s ease-out both}
-@keyframes dayBadgePulse{0%{opacity:.6;transform:translateX(-8px);box-shadow:0 1px 4px #244b5030}16%{opacity:1;transform:translateX(0);box-shadow:0 0 0 3px #284e5833,0 4px 12px #244b5033}100%{opacity:1;transform:translateX(0);box-shadow:0 2px 8px #244b5030}}
-@media(max-width:650px){#journey .location .eyebrow{font-size:12px;padding:7px 10px 7px 8px;gap:7px}#journey .location .eyebrow #dayArrivalStatus{font-size:9px;padding-left:7px}}
-@media(prefers-reduced-motion:reduce){#journey .location .eyebrow.day-pulse{animation:none;background:#fff9e8;color:#284e58;box-shadow:0 0 0 2px #284e5833}}
+@keyframes dayBadgePulse{0%{opacity:.25;transform:translateY(5px);color:var(--accent)}24%{opacity:1;transform:translateY(0);color:var(--accent)}100%{opacity:1;transform:translateY(0);color:#254a50}}
+@media(max-width:650px){#journey .location .eyebrow{font-size:22px;gap:8px;padding-bottom:5px}#journey .location .eyebrow #dayTotal{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#journey .location .eyebrow.day-pulse{animation:none;color:var(--accent)}#journey .location .eyebrow.day-pulse::after{animation:none;width:73px}}
 .gi-zoom-note{font:500 12px/1.2 system-ui,sans-serif;color:#54786c;margin:0 0 8px}
 /* A wide feathered ivory veil keeps headers readable but preserves the map below. */
 #journey .vignette{background:radial-gradient(ellipse 430px 156px at 28px 37px,rgba(249,251,244,.66) 0%,rgba(249,251,244,.35) 44%,transparent 100%),linear-gradient(to bottom,rgba(249,251,244,.74) 0%,rgba(249,251,244,.34) 52px,rgba(249,251,244,.10) 96px,transparent 145px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}
@@ -127,8 +127,8 @@
 <g id="countryBase"></g><g id="cityDetails"></g><g id="countryLabels" class="country-labels"></g><g id="countryTransfers"></g><g id="dayRoutes"></g>
 </svg>
 <div class="vignette"></div><div id="markers"></div><svg id="motionTrail" hidden aria-hidden="true"><path id="motionHalo" fill="none" stroke="#fffdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path id="motionTrace" fill="none" stroke="#326f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="vehicle" id="vehicle" hidden></div><span id="travelModeLabel" hidden></span>
-<div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">From river to sea.</div><div class="byline">Miri’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
-<div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">DAY 01 OF 07</span><span id="dayArrivalStatus" aria-hidden="true"></span></div><strong id="cityLabel">Bangkok</strong><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
+<div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">From river to sea.</div><div class="byline">Miri & Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
+<div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1</span><span id="dayTotal">of 7</span></div><strong id="cityLabel">Bangkok</strong><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
 <div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
 <div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
@@ -142,8 +142,8 @@
  </div>
 </dialog>
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
-<dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. Miri’s sample personal uploads are AI-generated; real destination photos retain their original credits. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
-<script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-photoFallback"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
+<dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
+<script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-collaborativeJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
 <script>
 const chapters=[
  {day:1,city:'Bangkok',region:'Old Bangkok',title:'A city that wakes you up',subtitle:'The morning follows the river, then winds into Chinatown as the sky turns pink.',color:'#b76f51',mode:'Boat + walking',kind:'bangkok',quote:'“Every turn felt like a different little world.”',stops:[
@@ -226,6 +226,8 @@ const coordinates={
 };
 const cities={'Phuket Airport':geo(98.3091667,8.1125),'Bangkok Airport':geo(100.748889,13.685833),'Bangkok':geo(100.510,13.746),'Chiang Mai':geo(98.99,18.795),'Phuket':geo(98.36,7.88)};
 chapters.forEach(c=>c.stops.forEach(st=>{const xy=coordinates[st.name];if(xy){st.lng=xy[0];st.lat=xy[1]}}));
+for(const c of chapters)c.stops.forEach((s,i)=>s.visitId='day-'+c.day+'-visit-'+(i+1));
+window.JourneyMemoryJournal?.seedVisits?.(chapters.flatMap(c=>c.stops));
 const memories=[];for(const c of chapters){const total=(c.transport?1:0)+c.stops.length;let index=0;const transfer=()=>memories.push({kind:'transfer',c,from:cities[c.from],to:cities[c.to],name:c.title,day:c.day,index:index++,total});if(c.transport&&!c.transferLast)transfer();c.stops.forEach(stop=>memories.push({kind:'stop',c,s:stop,p:geo(...coordinates[stop.name]),name:stop.name,day:c.day,index:index++,total}));if(c.transport&&c.transferLast)transfer()}
 memories.forEach((m,i)=>m.id=i);
 const cityConfig={
@@ -371,14 +373,14 @@ function spanCamera(span,t){
  return{x:point.x+(start.x-seg.a.x)*(1-t)+(end.x-seg.b.x)*t,y:point.y+(start.y-seg.a.y)*(1-t)+(end.y-seg.b.y)*t,h:ht};
 }
 let lastArrivalDay=null,dayArrivalTimer=0;
-function dayLabelText(day){return 'DAY '+String(day).padStart(2,'0')+' OF '+String(chapters.length).padStart(2,'0')}
+function dayLabelText(day){return 'Day '+day}
 function resetDayArrival(day){lastArrivalDay=day;clearTimeout(dayArrivalTimer);$('#dayBadge').classList.remove('day-pulse')}
 function revealArrivalDay(day){
  if(coverState||!Number.isInteger(day))return;
  if(lastArrivalDay===null){lastArrivalDay=day;return}
  if(lastArrivalDay===day)return;
- const forward=day>lastArrivalDay;lastArrivalDay=day;clearTimeout(dayArrivalTimer);
- const cue=$('#dayBadge');cue.classList.remove('day-pulse');$('#dayLabel').textContent=dayLabelText(day);$('#dayArrivalStatus').textContent=forward?'NEW DAY':'EARLIER DAY';
+ lastArrivalDay=day;clearTimeout(dayArrivalTimer);
+ const cue=$('#dayBadge');cue.classList.remove('day-pulse');$('#dayLabel').textContent=dayLabelText(day);
  // Restart on the one frame that changes day, never during the subsequent scrub.
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
