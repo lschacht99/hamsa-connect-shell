@@ -1799,3 +1799,27 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .living-reader #livingFullPanel>.story-day:first-child{border-top:0!important;margin-top:0!important;padding-top:6px!important}
 .living-reader #livingFullPanel>.story-day:first-child .living-day-heading h3{margin-top:3px!important}
 @media(max-width:350px){.living-reader .living-leg-row{gap:6px!important}.living-reader .living-leg-row .living-leg-request-state{gap:4px}.living-reader .living-leg-request-state .living-leg-withdraw:before{margin-right:4px}}
+
+/* Compact, readable shared activity detail: text first, people once, quiet tools. */
+#content .compact-activity-detail.cc-post,#join .compact-activity-detail.living-offer-sheet{gap:12px!important}
+#content .compact-activity-detail .compact-date-lead,#join .compact-activity-detail .compact-date-lead{display:flex!important;flex-wrap:wrap;align-items:center!important;gap:8px 14px!important;border:0!important;padding:0!important;background:transparent!important}
+.compact-activity-detail .compact-date-lead .planned-date-location{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-width:0}
+.compact-activity-detail .compact-date-lead .planned-date-location>span{font:550 13px/1.4 system-ui!important;color:#425e70}
+.compact-activity-detail .compact-date-lead .planned-date-location svg{width:17px!important;height:17px!important}
+#content .compact-activity-detail .planned-about,#join .compact-activity-detail .planned-about{padding:0!important;margin:0!important}
+#content .compact-activity-detail .cc-roster,#join .compact-activity-detail .living-offer-roster{border-top:1px solid #dce7ee;border-bottom:0;padding:12px 0 0!important}
+#content .compact-activity-detail .cc-roster-list .cc-participant-person,#join .compact-activity-detail .living-offer-roster .living-offer-person{min-height:44px!important}
+#content .compact-activity-detail .compact-activity-actions{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 16px!important;padding:0;border-top:1px solid #dce7ee}
+#content .compact-activity-detail.cc-post .cc-group-link,#join .compact-activity-detail .living-offer-groupchat{display:inline-flex!important;width:max-content!important;max-width:100%;justify-content:flex-start!important;gap:7px;min-height:44px!important;padding:0!important;background:transparent!important;color:#315c78!important;border-radius:0!important;font:600 13px/1.4 system-ui!important;box-shadow:none!important}
+#content .compact-activity-detail.cc-post .cc-group-link>span[aria-hidden=true],#join .compact-activity-detail .living-offer-groupchat>span[aria-hidden=true]{display:none}
+#content .compact-activity-detail .cc-questions{flex:0 1 auto!important;max-width:100%}
+#content .compact-activity-detail .cc-questions[open]{flex-basis:100%!important}
+#content .compact-activity-detail .cc-questions>summary{display:flex!important;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;list-style:none;cursor:pointer;font-weight:600!important}
+#content .compact-activity-detail .cc-questions>summary::-webkit-details-marker{display:none}
+#content .compact-activity-detail .cc-questions>summary::marker{content:""}
+#content .compact-activity-detail .cc-questions>summary svg{width:18px;height:18px;flex:none}
+#content .compact-activity-detail .cc-question-expand{font-size:15px;line-height:1}
+#content .compact-activity-detail .cc-questions[open] .cc-question-expand{transform:rotate(180deg)}
+#content .compact-activity-detail .cc-group-locked{min-height:44px!important;align-self:center}
+#content .compact-activity-detail .cc-detail-actions:empty{display:none}
+#content .compact-activity-detail .cc-host-settings{border-top:1px solid #dce7ee!important;margin:0!important}

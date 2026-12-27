@@ -7,8 +7,8 @@ const post={id:'walk',key:'United States',owner:'maya',body:'A winter walk toget
 const markup=(p,actor='local',canPost=true)=>circleFeedMarkup(info,[p],actor,canPost,'all',true,{esc,btn,focused:p.id});
 const going=markup(post);
 assert.match(going,/cc-activity-detail/);assert.match(going,/You’re going/);assert.match(going,/cc-status-going/);
-assert(going.indexOf('Brooklyn winter waterfront walk')<going.indexOf('cc-detail-host-row'));
-assert(going.indexOf('data-action="circleChatOpen"')<going.indexOf('cc-roster'));
+assert(going.indexOf('Brooklyn winter waterfront walk')<going.indexOf('planned-about')&&going.indexOf('planned-about')<going.indexOf('cc-roster'));
+assert(going.indexOf('cc-roster')<going.indexOf('data-action="circleChatOpen"'));
 assert.equal((going.match(/<b>3 \/ 8<\/b> going/g)||[]).length,1);
 assert(!going.includes('<small>3 going</small>'));
 assert.match(going,/Message host/);assert.match(going,/Questions/);
@@ -18,4 +18,4 @@ const host=markup(post,'maya');assert.match(host,/You’re hosting/);assert.matc
 const closed=markup({...post,closed:true,requests:[]});assert.match(closed,/This activity is closed/);assert(!closed.includes('Request to join'));
 console.log('Activity detail hierarchy and participant state regressions passed');
 
-assert.match(going,/planned-date-lead/);assert.match(going,/planned-calendar/);assert.match(going,/<small>Jan<\/small><strong>2<\/strong>/);assert.match(plannedActivityDateLead({date:'Date poll',esc}),/TBD/);assert.match(plannedActivityDateLead({iso:'2099-01-02',end:'2099-01-04',date:'Jan 2 – Jan 4',esc}),/Jan 2 – Jan 4/);
+assert.match(going,/compact-date-lead/);assert.doesNotMatch(going,/planned-calendar|cc-detail-host-row/);assert.match(going,/Jan 2/);assert.match(plannedActivityDateLead({date:'Date poll',esc}),/Date poll/);assert.match(plannedActivityDateLead({iso:'2099-01-02',end:'2099-01-04',date:'Jan 2 – Jan 4',esc}),/Jan 2 – Jan 4/);assert.equal((going.match(/cc-roster-host"/g)||[]).length,1);assert.match(markup(post,'local',false),/cc-detail-host-row/);
