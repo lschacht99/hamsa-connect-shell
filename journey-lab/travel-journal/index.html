@@ -159,7 +159,7 @@
 @media(orientation:landscape) and (max-height:500px){#journey .vignette{background:radial-gradient(ellipse 350px 110px at 35px 24px,rgba(249,251,244,.64) 0%,rgba(249,251,244,.30) 45%,transparent 100%),linear-gradient(to bottom,rgba(249,251,244,.70),rgba(249,251,244,.25) 42px,transparent 100px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}}
 /* A deliberate chapter cut on vertical day jumps only. */
 #verticalChapter[hidden]{display:none!important}
-#verticalChapter{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:auto;touch-action:none;opacity:0;transition:opacity .38s ease;background:rgba(248,247,235,.83);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#244a4d}
+#verticalChapter{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:auto;touch-action:none;opacity:0;transition:opacity .38s ease;background:rgba(248,247,235,.56);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#244a4d}
 #verticalChapter.is-visible{opacity:1}
 #verticalChapter .chapter-interlude{width:min(100%,560px);padding:20px;transform:translateY(7px);transition:transform .38s ease}
 #verticalChapter.is-visible .chapter-interlude{transform:translateY(0)}
@@ -445,17 +445,24 @@ function revealArrivalDay(day){
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
 }
-let chapterLocked=false,chapterTimers=[];
-function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
+let chapterLocked=false,chapterTimers=[],chapterTarget=null,chapterApplied=false,chapterTap=null;
+function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;chapterTarget=null;chapterApplied=false;chapterTap=null;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
+function applyChapterArrival(){
+ if(!chapterLocked||chapterTarget===null||chapterApplied)return;
+ chapterApplied=true;
+ clearTimeout(dayLightTimer);$('#dayLight').classList.remove('day-light-forward','day-light-back');
+ lastArrivalDay=memories[chapterTarget].day;setTrail(anchor[chapterTarget]);
+}
+function dismissChapterArrival(){if(!chapterLocked)return;applyChapterArrival();clearChapterArrival();blockClickUntil=performance.now()+400}
 function syncDayChapter(span,day){$('#dayChapterMoment').hidden=true;pendingChapterDay=null}
 function jumpDayChapter(index){
  if(chapterLocked||coverState||index<0||!memories[index])return false;
- const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;
+ const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=false;chapterTap=null;
  stopMotion();interaction=false;$('#verticalDayName').textContent='Day '+m.day;$('#verticalDayCity').textContent=m.c.city;$('#verticalDayTitle').textContent=m.c.title;$('#verticalDayDate').textContent=m.c.date||'';$('#verticalDayDate').hidden=!m.c.date;
  panel.hidden=false;void panel.offsetWidth;panel.classList.add('is-visible');
  const later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay));
  // Change map while the title is fully visible, then hold the chapter long enough to read.
- later(()=>{clearTimeout(dayLightTimer);$('#dayLight').classList.remove('day-light-forward','day-light-back');lastArrivalDay=m.day;setTrail(anchor[index])},reduced?190:400);
+ later(applyChapterArrival,reduced?190:400);
  later(()=>panel.classList.remove('is-visible'),1660);
  later(()=>clearChapterArrival(),2050);
  return true;
@@ -491,6 +498,14 @@ window.JourneyRealMap?.mount({host:$('#realMap'),chapters,memories,coordinates,o
 // Horizontal dragging is a true scrub, in either direction across city boundaries.
 // Release adds a tiny speed-dependent glide; it never selects the next stop.
 let pointers=new Map(),gesture=null,blockClickUntil=0;
+// Only a fresh pointer-down on the chapter can dismiss it. The swipe's own
+// pointer-up and generated click have no matching fresh press here.
+const chapterPanel=$('#verticalChapter');
+chapterPanel.addEventListener('pointerdown',e=>{if(!chapterLocked||e.button>0||!e.isPrimary)return;e.stopPropagation();chapterTap={id:e.pointerId,x:e.clientX,y:e.clientY};try{chapterPanel.setPointerCapture(e.pointerId)}catch{}});
+chapterPanel.addEventListener('pointerup',e=>{if(!chapterTap||chapterTap.id!==e.pointerId)return;e.preventDefault();e.stopPropagation();const tap=chapterTap;chapterTap=null;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=18)dismissChapterArrival()});
+chapterPanel.addEventListener('pointercancel',()=>{chapterTap=null});
+chapterPanel.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
