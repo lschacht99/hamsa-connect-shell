@@ -649,10 +649,12 @@
 #content .story-headline-toggle{border:0!important;background:none!important;box-shadow:none!important;color:#345d72;font:600 12px/1.3 system-ui;min-height:44px;padding:0!important}
 #content #storyHeadlineFields[hidden]{display:none!important}
 
-/* Private itineraries: Notes, invitation and publication are quiet, one-line tools. */
+/* Private itineraries: two recognizable actions with the same thin icon style. */
 #content .planner-refined .journal-trip-header:has(+.planner-header-actions){padding-bottom:0!important;margin-bottom:0!important}
-#content .planner-refined .planner-header-actions{display:flex;align-items:center;gap:clamp(10px,3.3vw,21px);justify-content:flex-start;min-height:44px;padding:0 0 3px;margin:0 0 6px;border-bottom:1px solid #dfe8ed;min-width:0;flex-wrap:nowrap}
-#content .planner-refined .planner-header-actions>button{display:inline-flex!important;align-items:center;justify-content:flex-start;min-height:44px!important;min-width:0;width:auto!important;flex:0 0 auto;gap:3px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#2d5b76!important;box-shadow:none!important;font:600 12.5px/1.3 system-ui!important;white-space:nowrap}
+#content .planner-refined .journal-trip-header .planner-notebook-link{min-height:32px!important;margin:0!important}
+#content .planner-refined .planner-header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px 18px;max-width:410px;min-height:44px;padding:0;margin:0 0 3px;min-width:0;border:0}
+#content .planner-refined .planner-header-actions>button{display:flex!important;align-items:center;justify-content:flex-start;min-height:44px!important;min-width:0;width:100%!important;gap:7px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#2d5b76!important;box-shadow:none!important;font:600 13px/1.25 system-ui!important;text-align:left;white-space:nowrap}
+#content .planner-refined .planner-header-actions>button svg{width:19px!important;height:19px!important;flex:none;color:#315d79;stroke-width:1.7}
 #content .planner-refined .planner-header-actions>button small{font-size:10px;color:#69879a;font-weight:500}
 #content .planner-refined .planner-header-actions>button:focus-visible{outline:2px solid #476f89;outline-offset:2px}
-@media(max-width:350px){#content .planner-refined .planner-header-actions{gap:10px}#content .planner-refined .planner-header-actions>button{font-size:12px!important}}
+@media(max-width:350px){#content .planner-refined .planner-header-actions{gap:6px}#content .planner-refined .planner-header-actions>button{font-size:11.5px!important;gap:5px}#content .planner-refined .planner-header-actions>button svg{width:17px!important;height:17px!important}}
