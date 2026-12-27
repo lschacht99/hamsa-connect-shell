@@ -1841,3 +1841,21 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content #journal-transport .transport-mode-check{display:flex;align-items:center;justify-content:center;width:17px;height:17px;flex:none;visibility:hidden}
 #content #journal-transport .transport-mode-check svg{width:17px!important;height:17px!important;color:inherit}
 #content #journal-transport .transport-mode-option[aria-pressed=true] .transport-mode-check{visibility:visible}
+
+/* Planner activity drawer uses the normal activity information first. Private edits live below. */
+#join .planner-activity-sheet .day-note-header{padding:4px 14px!important;min-height:48px;gap:5px}
+#join .planner-activity-sheet .day-note-header small{font:600 12px/1.35 system-ui;color:#5d788b}
+#join .planner-activity-sheet .day-note-header .reader-icon{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+#join .planner-activity-sheet .planner-activity-jump{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:#315f7d;font:650 13px/1.25 system-ui;min-height:44px;padding:0 7px!important}
+#join .planner-activity-sheet .day-note-content>.activity-inline h2{padding-right:0;margin-top:2px}
+#join .planner-activity-sheet .planner-activity-plan{margin:17px 0 0;padding:14px 0 0;border-top:1px solid #dfe7ec;scroll-margin-top:58px;outline:none}
+#join .planner-activity-sheet .planner-activity-plan h3{font:600 19px/1.2 Georgia,serif;color:#1d3d55;margin:0 0 3px}
+#join .planner-activity-sheet .planner-activity-plan>.stop-invite-link{min-height:44px;margin:0 0 6px;color:#315c78}
+#join .planner-activity-sheet .day-note-section{padding:0;margin:8px 0 0}
+#join .planner-activity-sheet .day-note-section>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:8px;min-height:44px;padding:3px 0!important;font:600 13px/1.35 system-ui;color:#315c78}
+#join .planner-activity-sheet .day-note-section>summary::-webkit-details-marker{display:none}
+#join .planner-activity-sheet .day-note-section>summary::marker{content:""}
+#join .planner-activity-sheet .day-note-section>summary:after{content:"+";font:400 19px/1 system-ui;color:#5f7c8f}
+#join .planner-activity-sheet .day-note-section[open]>summary:after{content:"−"}
+#join .planner-activity-sheet .planner-activity-unavailable{font:400 12px/1.4 system-ui;color:#657d8a;margin:8px 0}
+#join .planner-activity-sheet .day-note-content textarea[data-field=note]{min-height:56px!important}
