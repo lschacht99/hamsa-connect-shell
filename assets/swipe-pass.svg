@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 86" role="img" aria-label="Pass">
+<path d="M7 13 Q15 5 38 6 L201 8 Q210 11 208 24 L208 64 Q208 78 196 79 L20 78 Q8 77 8 65 Z" fill="#f8f3e8" fill-opacity=".97" stroke="#a26b57" stroke-width="2"/>
+<g fill="none" stroke="#9c5d49" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 25 C55 18 58 56 32 57 H24"/>
+<path d="M35 46 21 57 35 68"/>
+<path d="M64 21 67 25 M69 16 76 14" stroke="#ad8550" stroke-width="2.5"/>
+</g><text x="91" y="57" font-family="Georgia,serif" font-size="39" fill="#924f3f">Pass</text>
+</svg>

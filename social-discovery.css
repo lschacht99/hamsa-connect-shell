@@ -1681,3 +1681,43 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 
 /* A single compact, attributed travel-research note in the shared activity drawer. */
 .pesach-outing-research{font-size:13px;line-height:1.5;color:#536574;margin:12px 0 8px;padding-left:11px;border-left:2px solid #c6d2d7}.pesach-outing-research strong{font-weight:600;color:#253b4a}.pesach-outing-research a{font-size:12px;color:#326784;white-space:nowrap}
+
+/* Chol Hamoed: compact editorial day spreads with exact, credited location imagery. */
+.pesach-route-days{gap:20px;margin-top:14px}
+.pesach-route-day{border:0;border-bottom:1px solid #dbe3e4;padding:0 0 16px;border-radius:0;background:transparent}
+.pesach-route-day h3{color:#27485a;font-size:.85rem;font-weight:650;letter-spacing:.02em;margin:0 0 8px}
+.pesach-route-day h4{font-size:.77rem;color:#536b74;font-weight:650;margin:12px 0 6px}
+.pesach-outing-card{min-width:0;overflow:hidden;background:transparent}
+.pesach-outing-open{display:block;width:100%;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:left;color:#18364b!important;font:inherit;min-width:0}
+.pesach-outing-open:focus-visible{outline:2px solid #315e7c;outline-offset:-2px}
+.pesach-outing-image{position:relative;overflow:hidden;border-radius:7px;background:#e8eae4;aspect-ratio:2.45/1;max-height:180px;margin-bottom:8px}
+.pesach-outing-image img{display:block;width:100%;height:100%;object-fit:cover}
+.pesach-outing-image .g-photo-fallback{padding:8px;color:#476273;font-size:.78rem}
+.pesach-outing-no-photo{display:flex;align-items:center;justify-content:center;gap:8px;color:#476273;background:linear-gradient(140deg,#ebe8df,#e3e9e5);font-size:.77rem}
+.pesach-outing-no-photo svg{width:24px;height:24px}
+.pesach-outing-primary .pesach-outing-open strong{font:normal 1.3rem/1.14 Georgia,serif;display:block;letter-spacing:-.02em}
+.pesach-outing-open p{margin:5px 0 2px!important;font-size:.82rem;line-height:1.44;color:#3c5564}
+.pesach-outing-credits{display:flex;flex-wrap:wrap;gap:0 4px;color:#71818a;font-size:.62rem;line-height:1.25;margin:3px 0}
+.pesach-outing-credit{color:inherit;text-decoration:none}
+.pesach-outing-credit+.pesach-outing-credit:before{content:"· ";display:inline}
+.pesach-outing-controls{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.pesach-outing-plans{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.pesach-outing-plan,.pesach-outing-add{border:0!important;background:transparent!important;box-shadow:none!important;color:#315e7c!important;display:flex;align-items:center;gap:5px;padding:0!important;text-align:left;font-size:.75rem!important;font-weight:550;min-height:36px}
+.pesach-outing-plan svg{height:16px;width:16px;flex:none}
+.pesach-outing-plan small{font-size:.64rem;font-weight:400}
+.pesach-outing-add{flex:0 0 36px;justify-content:center;font-size:1.4rem!important}
+.pesach-outing-rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(136px,48%,230px);gap:10px;overflow-x:auto;max-width:100%;padding-bottom:5px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.pesach-outing-alt{scroll-snap-align:start;border-bottom:1px solid #e0e5e4}
+.pesach-outing-alt .pesach-outing-image{aspect-ratio:2/1;max-height:100px;margin-bottom:5px}
+.pesach-outing-alt .pesach-outing-open strong{display:block;font-size:.82rem;line-height:1.24;color:#25475a}
+.pesach-outing-alt .pesach-outing-plan{font-size:.68rem!important}
+.pesach-outing-alt .pesach-outing-no-photo{font-size:.66rem}
+.pesach-outing-alt .pesach-outing-no-photo svg{width:18px;height:18px}
+.pesach-outing-alt .pesach-outing-add{flex-basis:29px;font-size:1.2rem!important}
+.pesach-outing-card .pesach-avatar-stack .pesach-person-avatar{width:21px;height:21px}
+@media(max-width:350px){.pesach-outing-rail{grid-auto-columns:calc(52% - 5px)}.pesach-outing-primary .pesach-outing-open strong{font-size:1.16rem}}
+
+/* Hand-drawn travel stamps: assets, not bulky button-like overlays. */
+.sd .sd-stamp,.e7.sd .sd-stamp{width:108px;height:43px;top:18px;left:16px;padding:0;border:0;border-radius:0;box-shadow:none;background-color:transparent;background-size:contain;background-repeat:no-repeat;background-position:center;font-size:0;color:transparent;letter-spacing:0;transform:rotate(-4deg);pointer-events:none}
+.sd .sd-stamp.is-save{background-image:url('./assets/swipe-save.svg')}
+.sd .sd-stamp.is-pass{left:auto;right:16px;background-image:url('./assets/swipe-pass.svg');transform:rotate(4deg)}
