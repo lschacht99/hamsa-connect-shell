@@ -1718,6 +1718,8 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 @media(max-width:350px){.pesach-outing-rail{grid-auto-columns:calc(52% - 5px)}.pesach-outing-primary .pesach-outing-open strong{font-size:1.16rem}}
 
 /* Hand-drawn travel stamps: assets, not bulky button-like overlays. */
-.sd .sd-stamp,.e7.sd .sd-stamp{width:124px;height:67px;top:18px;left:16px;padding:0;border:0;border-radius:0;box-shadow:none;background-color:transparent;background-size:contain;background-repeat:no-repeat;background-position:center;font-size:0;color:transparent;letter-spacing:0;transform:rotate(-4deg);pointer-events:none}
+.sd .sd-stamp,.e7.sd .sd-stamp{width:88px;height:48px;top:14px;left:12px;padding:0;border:0;border-radius:0;box-shadow:none;background-color:transparent;background-size:contain;background-repeat:no-repeat;background-position:center;font-size:0;color:transparent;letter-spacing:0;transform:rotate(-4deg);pointer-events:none}
 .sd .sd-stamp.is-save{background-image:url('./assets/hamsa-swipe-save-cool.webp')}
-.sd .sd-stamp.is-pass{left:auto;right:16px;background-image:url('./assets/hamsa-swipe-pass-cool.webp');transform:rotate(4deg)}
+.sd .sd-stamp.is-pass{left:auto;right:12px;background-image:url('./assets/hamsa-swipe-pass-cool.webp');transform:rotate(4deg)}
+
+@media(max-width:360px){.sd .sd-stamp,.e7.sd .sd-stamp{width:80px;height:44px}}
