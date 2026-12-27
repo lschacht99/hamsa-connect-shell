@@ -98,24 +98,49 @@
 @keyframes chapterUnderline{0%{transform:scaleX(0);opacity:.3}45%{transform:scaleX(2.2);opacity:1}100%{transform:scaleX(1);opacity:1}}
 
 #journey .location .eyebrow i{display:none}
+/* A new chapter takes the same bottom slot as the absent traveling memory card.
+   The first visited stop keeps its day-start line until the traveler moves on. */
+#dayChapterMoment[hidden],#memoryDayStart[hidden]{display:none!important}
+#dayChapterMoment{pointer-events:none}
+.chapter-moment-paper{border-left:3px solid var(--accent);padding:13px 17px 14px;background:#f9fcf4f5;box-shadow:0 6px 22px #2a545020;border-radius:6px;color:#254a50}
+.chapter-moment-paper span{display:block;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#56766e;margin-bottom:5px}
+.chapter-moment-paper strong{font:400 clamp(21px,4.4vw,29px)/1.13 Georgia,serif;letter-spacing:-.03em;display:block}
+#memoryDayStart{font:600 12px/1.25 system-ui,sans-serif;letter-spacing:.03em;color:#31565a;margin:0 0 8px;padding:0 0 6px;border-bottom:2px solid var(--accent);width:max-content;max-width:100%}
+.memory.chapter-opening{border-top:2px solid var(--accent)}
+.cover-active #dayChapterMoment{display:none!important}
+@media(max-width:650px){.chapter-moment-paper{padding:12px 15px}.chapter-moment-paper strong{font-size:23px}#memoryDayStart{font-size:12px;margin-bottom:6px;padding-bottom:5px}}
 /* The actual map viewport takes on dusk, then sunrise. The two real layers
    stay behind every map pin, card and control; no movement or pointer capture. */
 #dayLight{position:absolute;inset:0;z-index:4;pointer-events:none;isolation:isolate}
 .day-light-layer{position:absolute;inset:0;pointer-events:none;opacity:0}
 #dayLightDusk{background:linear-gradient(165deg,#26354e 0%,#59435e 48%,#a9674e 100%)}
 #dayLightMorning{background:radial-gradient(ellipse at 82% 95%,#fff2c2 0%,#ffd588 47%,#f8d5b5 100%)}
-#dayLight.day-light-forward #dayLightDusk{animation:viewportDusk 1.72s cubic-bezier(.3,.1,.3,1) both}
-#dayLight.day-light-forward #dayLightMorning{animation:viewportMorning 1.72s cubic-bezier(.3,.1,.3,1) both}
-#dayLight.day-light-back #dayLightDusk{animation:viewportDusk 1.72s cubic-bezier(.3,.1,.3,1) reverse both}
-#dayLight.day-light-back #dayLightMorning{animation:viewportMorning 1.72s cubic-bezier(.3,.1,.3,1) reverse both}
+#dayLight.day-light-forward #dayLightDusk{animation:viewportDusk 1.95s cubic-bezier(.3,.1,.3,1) both}
+#dayLight.day-light-forward #dayLightMorning{animation:viewportMorning 1.95s cubic-bezier(.3,.1,.3,1) both}
+#dayLight.day-light-back #dayLightDusk{animation:viewportDusk 1.95s cubic-bezier(.3,.1,.3,1) reverse both}
+#dayLight.day-light-back #dayLightMorning{animation:viewportMorning 1.95s cubic-bezier(.3,.1,.3,1) reverse both}
 @keyframes viewportDusk{0%{opacity:0}21%,30%{opacity:.39}51%,100%{opacity:0}}
 @keyframes viewportMorning{0%,31%{opacity:0}58%,65%{opacity:.48}100%{opacity:0}}
+/* A literal but restrained solar arc, like a weather map's day cycle. */
+.day-sun{position:absolute;left:15%;top:24%;width:clamp(58px,12vw,104px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.day-sun-set{background:radial-gradient(circle at 33% 31%,#ffe4a2 0%,#ffc16a 48%,#e98b47 83%,#d37448 100%);box-shadow:0 0 25px 12px #e9a06072,0 0 60px 17px #d986454a}
+.day-sun-rise{background:radial-gradient(circle at 33% 31%,#fffce1 0%,#ffebaa 42%,#ffc960 82%,#f8b351 100%);box-shadow:0 0 34px 12px #f8d77991,0 0 68px 18px #ffdc8763}
+#dayLight.day-light-forward #daySunSet{animation:sunSetArc 1.95s ease-in-out both}
+#dayLight.day-light-forward #daySunRise{animation:sunRiseArc 1.95s ease-in-out both}
+#dayLight.day-light-back #daySunSet{animation:sunSetArc 1.95s ease-in-out reverse both}
+#dayLight.day-light-back #daySunRise{animation:sunRiseArc 1.95s ease-in-out reverse both}
+@keyframes sunSetArc{0%{opacity:0;left:17%;top:22%}8%{opacity:1;left:25%;top:26%}28%{opacity:.98;left:74%;top:59%}43%,100%{opacity:0;left:94%;top:82%}}
+@keyframes sunRiseArc{0%,43%{opacity:0;left:8%;top:80%}53%{opacity:.94;left:15%;top:66%}70%{opacity:1;left:49%;top:33%}84%{opacity:.94;left:74%;top:19%}100%{opacity:0;left:90%;top:13%}}
 /* Reduced motion keeps the stationary tint crossfade, with a gentler peak. */
 @media(prefers-reduced-motion:reduce){
  #dayLight.day-light-forward #dayLightDusk,#dayLight.day-light-back #dayLightDusk{animation-name:gentleDusk}
  #dayLight.day-light-forward #dayLightMorning,#dayLight.day-light-back #dayLightMorning{animation-name:gentleMorning}
  @keyframes gentleDusk{0%{opacity:0}21%,30%{opacity:.25}51%,100%{opacity:0}}
  @keyframes gentleMorning{0%,31%{opacity:0}58%,65%{opacity:.32}100%{opacity:0}}
+ #dayLight.day-light-forward #daySunSet,#dayLight.day-light-back #daySunSet{animation-name:gentleSunSet;left:76%;top:63%}
+ #dayLight.day-light-forward #daySunRise,#dayLight.day-light-back #daySunRise{animation-name:gentleSunRise;left:24%;top:40%}
+ @keyframes gentleSunSet{0%{opacity:0}12%,28%{opacity:.75}43%,100%{opacity:0}}
+ @keyframes gentleSunRise{0%,43%{opacity:0}58%,78%{opacity:.8}100%{opacity:0}}
 }
 #journey .location .eyebrow.day-pulse{animation:dayBadgePulse 1.8s ease-out both}
 @keyframes dayBadgePulse{0%{opacity:.25;transform:translateY(5px);color:var(--accent)}24%{opacity:1;transform:translateY(0);color:var(--accent)}100%{opacity:1;transform:translateY(0);color:#254a50}}
@@ -147,12 +172,12 @@
 </defs>
 <g id="countryBase"></g><g id="cityDetails"></g><g id="countryLabels" class="country-labels"></g><g id="countryTransfers"></g><g id="dayRoutes"></g>
 </svg>
-<div class="vignette"></div><div id="dayLight" aria-hidden="true"><div class="day-light-layer" id="dayLightDusk"></div><div class="day-light-layer" id="dayLightMorning"></div></div><div id="markers"></div><svg id="motionTrail" hidden aria-hidden="true"><path id="motionHalo" fill="none" stroke="#fffdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path id="motionTrace" fill="none" stroke="#326f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="vehicle" id="vehicle" hidden></div><span id="travelModeLabel" hidden></span>
+<div class="vignette"></div><div id="dayLight" aria-hidden="true"><div class="day-light-layer" id="dayLightDusk"></div><div class="day-light-layer" id="dayLightMorning"></div><div class="day-sun day-sun-set" id="daySunSet"></div><div class="day-sun day-sun-rise" id="daySunRise"></div></div><div id="markers"></div><svg id="motionTrail" hidden aria-hidden="true"><path id="motionHalo" fill="none" stroke="#fffdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path id="motionTrace" fill="none" stroke="#326f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="vehicle" id="vehicle" hidden></div><span id="travelModeLabel" hidden></span>
 <div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1</span><span id="dayTotal">of 7</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
-<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
-<div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
+<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div id="memoryDayStart" class="memory-day-start" hidden></div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
+<div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>Swipe to travel</footer></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
  <div class="gi-sheet">
@@ -393,20 +418,40 @@ function spanCamera(span,t){
  const ht=h+Math.sin(Math.PI*t)*zoom;
  return{x:point.x+(start.x-seg.a.x)*(1-t)+(end.x-seg.b.x)*t,y:point.y+(start.y-seg.a.y)*(1-t)+(end.y-seg.b.y)*t,h:ht};
 }
-let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0;
+let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,entryCueMemory=null,chapterDirection='forward';
 function dayLabelText(day){return 'Day '+day}
-function resetDayArrival(day){lastArrivalDay=day;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
+function resetDayArrival(day){lastArrivalDay=day;pendingChapterDay=null;entryCueMemory=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;$('#memoryDayStart').hidden=true;memory.classList.remove('chapter-opening');clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
 function revealArrivalDay(day){
  if(coverState||!Number.isInteger(day))return;
  if(lastArrivalDay===null){lastArrivalDay=day;return}
  if(lastArrivalDay===day)return;
- const forward=day>lastArrivalDay;lastArrivalDay=day;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);
+ const forward=day>lastArrivalDay;lastArrivalDay=day;pendingChapterDay=day;entryCueMemory=null;chapterDirection=forward?'forward':'back';clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);
  const light=$('#dayLight');light.classList.remove('day-light-forward','day-light-back');
- void light.firstElementChild.offsetWidth;light.classList.add(forward?'day-light-forward':'day-light-back');dayLightTimer=setTimeout(()=>light.classList.remove('day-light-forward','day-light-back'),1800);
+ void light.firstElementChild.offsetWidth;light.classList.add(forward?'day-light-forward':'day-light-back');dayLightTimer=setTimeout(()=>light.classList.remove('day-light-forward','day-light-back'),2030);
  const cue=$('#dayBadge');cue.classList.remove('day-pulse');$('#dayLabel').textContent=dayLabelText(day);
+ const c=chapters.find(x=>x.day===day);if(c){$('#chapterTitle').textContent=c.title;$('#dayTotal').textContent=c.date?c.date+' · of '+chapters.length:'of '+chapters.length;$('#cityLabel').textContent=c.transport?c.from+' → '+c.to:c.city;journey.style.setProperty('--accent',c.color)}
  // Restart on the one frame that changes day, never during the subsequent scrub.
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
+}
+function syncDayChapter(span,day){
+ const m=span.from,isRest=span.kind==='rest';
+ const opening=$('#memoryDayStart'),moment=$('#dayChapterMoment');
+ if(isRest){
+  if(pendingChapterDay===day){entryCueMemory=m.id;pendingChapterDay=null}
+  if(entryCueMemory!==null&&entryCueMemory!==m.id)entryCueMemory=null;
+  const show=m.index===0||entryCueMemory===m.id;
+  const line=(entryCueMemory===m.id&&chapterDirection==='back'&&m.index!==0?'Back to ':'')+'Day '+day+(entryCueMemory===m.id&&chapterDirection==='back'&&m.index!==0?'':' begins');
+  if(show&&opening.textContent!==line)opening.textContent=line;opening.hidden=!show;memory.classList.toggle('chapter-opening',show);moment.hidden=true;
+ }else{
+  opening.hidden=true;memory.classList.remove('chapter-opening');
+  if(pendingChapterDay===day){
+   const c=chapters.find(x=>x.day===day),label=(chapterDirection==='back'?'Back to day ':'Day ')+day+(chapterDirection==='back'?'':' begins');
+   if($('#dayChapterMomentLabel').textContent!==label)$('#dayChapterMomentLabel').textContent=label;
+   if(c&&$('#dayChapterMomentTitle').textContent!==c.title)$('#dayChapterMomentTitle').textContent=c.title;
+   moment.hidden=false;
+  }else moment.hidden=true;
+ }
 }
 function renderDayCue(m){
  const next=m?memories[m.id+1]:null,atEnd=!!m&&(!next||next.day!==m.day),final=atEnd&&!next,el=$('#gestureNote');
@@ -423,7 +468,8 @@ function setTrail(value){
   current=span.from.id;journey.classList.add('in-transit');memoryPresentation(0,3);memoryZone.style.pointerEvents='none';memory.setAttribute('aria-hidden','true');memory.tabIndex=-1;
   paintFlow(span.seg,t);setCamera(spanCamera(span,t));$('#routeLabel').textContent=travelWords[span.seg.mode]||'On the way';
  }
- revealArrivalDay(span.from.day);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
+ const chapterDay=span.kind==='travel'&&span.to.day!==span.from.day&&t>=.5?span.to.day:span.from.day;
+ revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
 }
 function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=trailProgress}
 function animateTrail(target,duration=1100){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if(reduced){setTrail(trailTarget);return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*(1-Math.pow(1-t,3)));if(t<1)trailFrame=requestAnimationFrame(tick);else trailFrame=0}trailFrame=requestAnimationFrame(tick)}
