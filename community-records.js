@@ -1130,3 +1130,13 @@ communityTravelRecords.push({
   order:'https://jabadperu.com/en/kosher-food/',
   checked:'2026-12-26'
 });
+
+// Ordinary Tokyo travel, independently rechecked 2026-12-27. These are weekly rates, not Pesach prices.
+Object.assign(communityTravelRecords.find(r=>r.id==='chabad-jp-tokyo-takanawa'),{
+ address:'1-5-23 Takanawa, Minato-ku, Tokyo 108-0074',phone:'+81 3 5789 2846',
+ shabbos:'Advance reservation. Published standard rates: USD 54 for either dinner or lunch, USD 108 for all three meals. Special child/student/member and donation options for backpackers are on the official form.',
+ food:'Chana’s Place weekday kosher orders; David’s Deli is another nearby kosher restaurant. Chabad also lists packaged kosher products at National Azabu and Nissin World Delicatessen (general supermarkets, not kosher-certified stores).',
+ order:'https://www.chanasplace.com/',
+ checked:'2026-12-27'
+});
+Object.assign(communityTravelRecords.find(r=>r.id==='jp-tokyo-jcj'),{phone:'+81 3 3400 2559',checked:'2026-12-27'});

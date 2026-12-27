@@ -1724,3 +1724,29 @@ details.peru.stops.push(...[
 ]);
 // Floating islands shift; map point is the island group area, not a fixed landing.
 details.peru.stops.push({catalogKey:'pe-puno-uros',name:'Uros floating islands',category:'heritage',city:'Puno',note:'Reed-built floating islands near Puno on Lake Titicaca. Access by boat; meet island communities and see how totora reeds are woven and layered.',source:'https://www.peru.travel/attractions/uros-islands',website:'https://www.peru.travel/attractions/uros-islands',checked:'2026-12-26',lat:-15.819,lng:-69.9696,coordinateSource:'https://mapcarta.com/Uros_Islands'});
+
+// Tokyo visitor essentials, verified against the named venue and Tokyo's tourism board on 2026-12-27.
+// Existing guide indices are preserved so saved stops and published routes retain their references.
+for(const [name,fields] of [
+ ['Shibuya',{catalogKey:'jp-tokyo-shibuya-crossing',city:'Tokyo',note:'The crossing by Shibuya Station and Hachiko is a lively starting point for exploring Center-Gai and the surrounding streets.',source:'https://www.gotokyo.org/en/spot/78/index.html',website:'https://www.gotokyo.org/en/spot/78/index.html',lat:35.6595027778,lng:139.7005444444,coordinateSource:'https://www.wikidata.org/wiki/Q29344213',checked:'2026-12-27'}],
+ ['Asakusa / Sensō-ji',{catalogKey:'jp-tokyo-sensoji',city:'Tokyo',address:'2-3-1 Asakusa, Taito City, Tokyo',note:'Historic Buddhist temple with a five-story pagoda and Nakamise shopping street leading from Kaminarimon Gate.',source:'https://www.gotokyo.org/en/spot/15/',website:'https://www.gotokyo.org/en/spot/15/',lat:35.71444444,lng:139.79666667,coordinateSource:'https://www.wikidata.org/wiki/Q615183',checked:'2026-12-27'}],
+ ['Meiji Shrine / Harajuku',{catalogKey:'jp-tokyo-meiji-jingu',city:'Tokyo',address:'1-1 Yoyogi Kamizono-cho, Shibuya City, Tokyo',note:'A wooded approach leads to the Shinto shrine; adjacent Harajuku and Yoyogi Park are easy to explore on foot.',source:'https://www.gotokyo.org/en/spot/76/index.html',website:'https://www.gotokyo.org/en/spot/76/index.html',lat:35.67505,lng:139.69948,coordinateSource:'https://mapcarta.com/29355340',checked:'2026-12-27'}]
+])Object.assign(details.japan.stops.find(p=>p.name===name),fields);
+details.japan.stops.push({
+ catalogKey:'jp-tokyo-national-museum',name:'Tokyo National Museum',category:'heritage',city:'Tokyo',address:'13-9 Ueno Park, Taito-ku, Tokyo 110-8712',
+ note:'Japanese and Asian art and archaeology, from lacquerware and textiles to historic sculpture. Regular collection admission is separate from special exhibitions; normally closed Mondays.',
+ source:'https://www.tnm.jp/modules/r_free_page/index.php?id=113-1&lang=en',website:'https://www.tnm.jp/modules/r_free_page/index.php?id=113-1&lang=en',
+ lat:35.71888889,lng:139.77638889,coordinateSource:'https://commons.wikimedia.org/wiki/Institution:Tokyo_National_Museum',
+ fee:1000,currency:'JPY',priceType:'Adult collection exhibitions admission',priceChecked:'2026-12-27',checked:'2026-12-27'
+});
+
+// Rechecked 2027 operator rate sheets on 2026-12-27. Preserve program IDs and explicit occupancy;
+// post-holiday extensions and separate extras are not comparable full-stay room rates.
+const tulum2027=programs.find(p=>p.id==='P27-005');
+Object.assign(tulum2027,{checked:'2026-12-27',website:'https://gaya-tours.com/pages/pesach',prices:[
+ ['Tropical View King',16200],['Tropical View Two Queens',16800],['Garden King',17300],['Garden Two Queens',17900],['Partial Ocean View King',17300],['Partial Ocean View Two Queens',17900],['Ocean View King',18600],['Ocean View Two Queens',19200]
+].map(([label,amount])=>({label,occupancy:'2 adults',amount,currency:'USD',basis:'Total room, 10 nights',fees:'Add 5% gratuities',source:'https://gaya-tours.com/pages/pesach',lastChecked:'2026-12-27',soldOut:false}))});
+const rhodes2027=programs.find(p=>p.id==='P27-006');
+Object.assign(rhodes2027,{checked:'2026-12-27',start:'2027-04-20',end:'2027-04-30',nights:10,
+ summary:'A beachfront Rhodes resort with extensive pools and wellness facilities. Ten-night Pesach package; a 12-night option to May 2 is separately offered.',
+ prices:[['EUR',6900],['USD',7900]].map(([currency,amount])=>({label:'Deluxe or Premium Sea View',occupancy:'2 adults',amount,currency,basis:'Per couple; 10 nights',fees:'Add 4% staff tips and city tax',source:'https://koshertravelers.com/pesach/elysium-rhodes/',lastChecked:'2026-12-27',soldOut:false}))});
