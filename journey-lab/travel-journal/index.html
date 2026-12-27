@@ -157,19 +157,18 @@
 .gi-echo{stroke:#bc925c;opacity:.8}
 @media(max-width:650px){#journey .vignette{background:radial-gradient(ellipse 285px 139px at 25px 34px,rgba(249,251,244,.67) 0%,rgba(249,251,244,.32) 45%,transparent 100%),linear-gradient(to bottom,rgba(249,251,244,.72) 0%,rgba(249,251,244,.32) 48px,rgba(249,251,244,.09) 94px,transparent 140px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}.journey-tools{gap:5px}.gesture-help{width:25px;height:34px}}
 @media(orientation:landscape) and (max-height:500px){#journey .vignette{background:radial-gradient(ellipse 350px 110px at 35px 24px,rgba(249,251,244,.64) 0%,rgba(249,251,244,.30) 45%,transparent 100%),linear-gradient(to bottom,rgba(249,251,244,.70),rgba(249,251,244,.25) 42px,transparent 100px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}}
-/* Editorial chapter arrival appears only after a vertical day jump. */
-.memory-chapter[hidden]{display:none!important}
-.memory-chapter{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:3px 5px 3px;min-width:0;color:#244a4d}
-.memory-chapter .chapter-number{font:400 34px/1 Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
-.memory-chapter .chapter-name{font:italic 15px/1.25 Georgia,serif;color:#496b61;min-width:0}
-.chapter-arrived .location .chapter-title{visibility:hidden}
-.memory.chapter-arrival{row-gap:8px}
-.memory.chapter-arrival .memory-chapter{animation:chapter-arrival-in .5s ease both}
-.memory.chapter-arrival blockquote{-webkit-line-clamp:3}
-@keyframes chapter-arrival-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.memory-chapter{gap:10px;padding:3px 4px 2px}.memory-chapter .chapter-number{font-size:31px}.memory-chapter .chapter-name{font-size:14px}.memory.chapter-arrival{row-gap:8px}.memory.chapter-arrival.text-only-memory{gap:8px}}
-@media(max-height:500px){.memory-chapter .chapter-number{font-size:22px}.memory-chapter .chapter-name{font-size:13px}.memory.chapter-arrival blockquote{-webkit-line-clamp:2}}
-@media(prefers-reduced-motion:reduce){.memory.chapter-arrival .memory-chapter{animation:none}}
+/* A deliberate chapter cut on vertical day jumps only. */
+#verticalChapter[hidden]{display:none!important}
+#verticalChapter{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:auto;touch-action:none;opacity:0;transition:opacity .38s ease;background:rgba(248,247,235,.83);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#244a4d}
+#verticalChapter.is-visible{opacity:1}
+#verticalChapter .chapter-interlude{width:min(100%,560px);padding:20px;transform:translateY(7px);transition:transform .38s ease}
+#verticalChapter.is-visible .chapter-interlude{transform:translateY(0)}
+.vertical-day-name{font:400 clamp(76px,19vw,128px)/.95 Georgia,serif;letter-spacing:-.075em;margin:0 0 24px}
+.vertical-day-city{font:400 clamp(25px,6.5vw,40px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 10px}
+.vertical-day-title{font:italic clamp(16px,4vw,22px)/1.35 Georgia,serif;color:#41645c}
+.vertical-day-date{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;margin:0 0 20px}
+.vertical-day-date[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#verticalChapter{transition:opacity .18s linear;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(248,247,235,.94)}#verticalChapter .chapter-interlude{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -188,8 +187,8 @@
 <div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1</span><span id="dayTotal">of 7</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
-<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-chapter" id="memoryChapter" hidden><span class="chapter-number" id="memoryChapterDay"></span><span class="chapter-name" id="memoryChapterName"></span></div><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
-<div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
+<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
+<div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="verticalChapter" hidden role="status" aria-live="polite" aria-atomic="true"><div class="chapter-interlude"><div class="vertical-day-date" id="verticalDayDate" hidden></div><div class="vertical-day-name" id="verticalDayName"></div><div class="vertical-day-city" id="verticalDayCity"></div><div class="vertical-day-title" id="verticalDayTitle"></div></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>Swipe to travel</footer></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
  <div class="gi-sheet">
@@ -446,20 +445,20 @@ function revealArrivalDay(day){
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
 }
-let chapterArrivalTarget=null;
-function clearChapterArrival(){chapterArrivalTarget=null;$('#memoryChapter').hidden=true;memory.classList.remove('chapter-arrival');journey.classList.remove('chapter-arrived')}
-function syncDayChapter(span,day){
- // No transient floating chapter cards. The vertical target's ordinary memory card is the chapter.
- $('#dayChapterMoment').hidden=true;pendingChapterDay=null;
- const visible=span.kind==='rest'&&span.from.id===chapterArrivalTarget;
- if(visible){
-  const m=span.from,chapter=$('#memoryChapter');
-  const label='Day '+m.day+(m.c.date?' · '+m.c.date:'');
-  const name=m.kind==='transfer'?m.c.city:m.c.title;
-  if($('#memoryChapterDay').textContent!==label)$('#memoryChapterDay').textContent=label;
-  if($('#memoryChapterName').textContent!==name)$('#memoryChapterName').textContent=name;
-  chapter.hidden=false;memory.classList.add('chapter-arrival');journey.classList.add('chapter-arrived');
- }else{$('#memoryChapter').hidden=true;memory.classList.remove('chapter-arrival');journey.classList.remove('chapter-arrived')}
+let chapterLocked=false,chapterTimers=[];
+function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
+function syncDayChapter(span,day){$('#dayChapterMoment').hidden=true;pendingChapterDay=null}
+function jumpDayChapter(index){
+ if(chapterLocked||coverState||index<0||!memories[index])return false;
+ const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;
+ stopMotion();interaction=false;$('#verticalDayName').textContent='Day '+m.day;$('#verticalDayCity').textContent=m.c.city;$('#verticalDayTitle').textContent=m.c.title;$('#verticalDayDate').textContent=m.c.date||'';$('#verticalDayDate').hidden=!m.c.date;
+ panel.hidden=false;void panel.offsetWidth;panel.classList.add('is-visible');
+ const later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay));
+ // Change map while the title is fully visible, then hold the chapter long enough to read.
+ later(()=>{clearTimeout(dayLightTimer);$('#dayLight').classList.remove('day-light-forward','day-light-back');lastArrivalDay=m.day;setTrail(anchor[index])},reduced?190:400);
+ later(()=>panel.classList.remove('is-visible'),1660);
+ later(()=>clearChapterArrival(),2050);
+ return true;
 }
 function renderDayCue(m){
  const next=m?memories[m.id+1]:null,atEnd=!!m&&(!next||next.day!==m.day),final=atEnd&&!next,el=$('#gestureNote');
@@ -484,7 +483,7 @@ function animateTrail(target,duration=1100){stopTrail();const start=trailProgres
 function show(index,{initial=false,force=false}={}){if(coverState)return;index=Math.max(0,Math.min(memories.length-1,index));clearTimeout(endTimer);cancelAnimationFrame(frame);cancelAnimationFrame(transportFrame);frame=transportFrame=0;interaction=false;if(force||initial){stopTrail();setTrail(anchor[index]);return}animateTrail(anchor[index],Math.max(700,Math.min(6500,Math.abs(anchor[index]-trailProgress)*850)))}
 const axisHint='Slide along the journey · up for the next day';
 function targetIndex(axis,delta){const here=spanAt(trailProgress),m=here.from;if(axis==='x'){if(delta>0)return here.kind==='travel'?here.to.id:Math.min(memories.length-1,m.id+1);return here.kind==='travel'?m.id:Math.max(0,m.id-1)}return memories.findIndex(n=>n.day===m.day+delta)}
-function navigate(axis,delta){if(coverState)return false;clearChapterArrival();if(delta>0&&trailProgress>=anchor.at(-1)+rest*.28){showEnd();return true}const n=targetIndex(axis,delta);if(n<0)return false;if(axis==='y')chapterArrivalTarget=n;show(n);return true}
+function navigate(axis,delta){if(coverState||chapterLocked)return false;if(delta>0&&trailProgress>=anchor.at(-1)+rest*.28){showEnd();return true}const n=targetIndex(axis,delta);if(n<0)return false;if(axis==='y')return jumpDayChapter(n);show(n);return true}
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
@@ -495,32 +494,32 @@ let pointers=new Map(),gesture=null,blockClickUntil=0;
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
-journey.addEventListener('pointerdown',e=>{if(coverState||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,lastX:e.clientX,lastT:performance.now(),velocity:0}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
-journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';clearChapterArrival();try{journey.setPointerCapture(e.pointerId)}catch{}}
+journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,lastX:e.clientX,lastT:performance.now(),velocity:0}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
+journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';try{journey.setPointerCapture(e.pointerId)}catch{}}
  if(gesture.multi&&pointers.size===2){let q=midPointers(),a=gesture.mid;let h=Math.max(2,Math.min(2600,gesture.startCam.h*(a.dist/Math.max(5,q.dist)))),scale=gesture.startCam.h/H;setCamera({x:gesture.startCam.x-(q.x-a.x)*scale,y:gesture.startCam.y-(q.y-a.y)*scale,h});return}
  if(gesture.multi)return;
  if(gesture.axis==='x'){const now=performance.now(),elapsed=now-gesture.lastT;if(elapsed>0){gesture.velocity=(gesture.velocity*.5+(gesture.lastX-e.clientX)/elapsed*.5);gesture.lastX=e.clientX;gesture.lastT=now}setTrail(gesture.startProgress-dx/scrollScale());}
- else {const d=dy<0?1:-1,base=spanAt(gesture.startProgress).from,n=memories.findIndex(n=>n.day===base.day+d);if(n>=0){if(!gesture.dayTarget||gesture.dayDirection!==d){gesture.dayTarget=anchor[n];gesture.dayDirection=d}const fraction=Math.min(.92,Math.abs(dy)/Math.max(300,H*.75));setTrail(gesture.startProgress+(gesture.dayTarget-gesture.startProgress)*fraction)}}
+ else {const d=dy<0?1:-1,base=spanAt(gesture.startProgress).from;gesture.dayTarget=memories.findIndex(n=>n.day===base.day+d);gesture.dayDirection=d}
 },{passive:true});
 function pointerDone(e){if(!pointers.has(e.pointerId))return;let g=gesture;let dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;if(!g?.moved)return;blockClickUntil=performance.now()+400;if(g.multi)return;
- if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget!==undefined){chapterArrivalTarget=memories.find(m=>anchor[m.id]===g.dayTarget)?.id??null;animateTrail(g.dayTarget,1600)}else{clearChapterArrival();animateTrail(g.startProgress,320)}return}
+ if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget>=0)jumpDayChapter(g.dayTarget);return}
  const speed=performance.now()-g.lastT<100?g.velocity:0;const glide=Math.max(-.12,Math.min(.12,speed*.11));if(Math.abs(glide)>.008)animateTrail(trailProgress+glide,410);
  if(dx<0&&trailProgress>=trailLength-.005)showEnd()
 }
 journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{pointers.clear();gesture=null;interaction=false});
 journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
-let lastWheelNav=-1000;journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(e.ctrlKey){stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
+let lastWheelNav=-1000;journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(chapterLocked)return;if(e.ctrlKey){stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;
- if(horizontal){clearChapterArrival();stopTrail();setTrail(trailProgress+d/(e.deltaMode===1?18:scrollScale()));if(d>0&&trailProgress>=trailLength-.005)showEnd();return}
+ if(horizontal){stopTrail();setTrail(trailProgress+d/(e.deltaMode===1?18:scrollScale()));if(d>0&&trailProgress>=trailLength-.005)showEnd();return}
  const now=performance.now();if(Math.abs(e.deltaY)>10&&now-lastWheelNav>950){moveDay(Math.sign(e.deltaY));lastWheelNav=now}
 },{passive:false});
-document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key)&&!(e.key===' '&&document.activeElement?.matches('button,[role=button]'))){e.preventDefault();if(e.shiftKey){stopMotion();let amount=camera.h*.13;setCamera({...camera,x:camera.x+(e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0),y:camera.y+(e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0)});interaction=false}else if(e.key==='ArrowRight'||e.key==='ArrowLeft')moveStop(e.key==='ArrowRight'?1:-1);else moveDay(['ArrowUp','PageUp'].includes(e.key)?-1:1)}});
+document.addEventListener('keydown',e=>{if(chapterLocked){if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key))e.preventDefault();return}if(document.querySelector('dialog[open]'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key)&&!(e.key===' '&&document.activeElement?.matches('button,[role=button]'))){e.preventDefault();if(e.shiftKey){stopMotion();let amount=camera.h*.13;setCamera({...camera,x:camera.x+(e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0),y:camera.y+(e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0)});interaction=false}else if(e.key==='ArrowRight'||e.key==='ArrowLeft')moveStop(e.key==='ArrowRight'?1:-1);else moveDay(['ArrowUp','PageUp'].includes(e.key)?-1:1)}});
 function openStory(m){if(m.kind!=='stop')return;let s=m.s;const rich=$('#richMemory'),dialog=$('#storyDialog');if(window.JourneyMemoryJournal){rich.innerHTML='<button class="close" type="button" aria-label="Close memory">×</button>'+window.JourneyMemoryJournal.render(s,memoryPhoto(s),credits[s.photo]);rich.hidden=false;dialog.querySelector('.dialog-image').hidden=true;dialog.querySelector('.dialog-copy').hidden=true;dialog.removeAttribute('aria-labelledby');dialog.setAttribute('aria-label',s.name);rich.querySelector('.close').onclick=()=>dialog.close();dialog.showModal();dialog.scrollTop=0;return;}$('#storyImage').src=memoryPhoto(s);$('#storyImage').alt=memoryPhotoAlt(s);$('#storyMeta').textContent='DAY '+m.day+' · '+s.time;$('#storyTitle').textContent=s.name;$('#storyNote').textContent='“'+s.note+'”';$('#storyAbout').textContent=s.about;let c=credits[s.photo],holder=$('#storyCredit');holder.textContent=s.photo?'Licensed destination photo: ':'';dialog.querySelector('.dialog-image').hidden=!s.photo;if(c){let a=document.createElement('a');a.href=c.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.author+' · '+c.licenseName;holder.append(a)}if(s.website){let a=document.createElement('a');a.href=s.website;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' Official website';holder.append(document.createElement('br'),a)}$('#storyDialog').showModal()}
 memory.addEventListener('click',()=>{if(spanAt(trailProgress).kind==='rest')openStory(memories[current])});memory.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(spanAt(trailProgress).kind==='rest')openStory(memories[current])}});
-markerContainer.addEventListener('click',e=>{let b=e.target.closest('[data-memory]');if(!b)return;let i=+b.dataset.memory;if(i===current)openStory(memories[i]);else{clearChapterArrival();show(i)}});
+markerContainer.addEventListener('click',e=>{let b=e.target.closest('[data-memory]');if(!b)return;let i=+b.dataset.memory;if(i===current)openStory(memories[i]);else show(i)});
 $('#gestureHelpButton').onclick=()=>showGestureIntro(true);$('#overviewButton').onclick=()=>$('#overviewDialog').showModal();
 $('#overviewList').innerHTML=chapters.map(c=>{let items=memories.filter(m=>m.day===c.day);return '<div class="overview-row" style="--day-color:'+c.color+'"><span class="day-mark">'+c.day+'</span><div><strong>'+escape(c.city)+'</strong><small>'+escape(c.title)+'</small><small>Night: '+escape(c.night)+'</small></div><div class="overview-places">'+items.map(m=>'<button data-place="'+m.id+'">'+(m.kind==='stop'&&m.s.photo?'<img src="'+memoryPhoto(m.s)+'" alt="">':'')+escape(m.kind==='transfer'?m.c.mode:m.name)+'</button>').join('')+'</div></div>'}).join('');
-$('#overviewList').addEventListener('click',e=>{let b=e.target.closest('[data-place]');if(b){$('#overviewDialog').close();clearChapterArrival();show(+b.dataset.place)}});
+$('#overviewList').addEventListener('click',e=>{let b=e.target.closest('[data-place]');if(b){$('#overviewDialog').close();show(+b.dataset.place)}});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
 Object.entries(credits).forEach(([k,c])=>{let li=document.createElement('li'),a=document.createElement('a');a.href=c.source;a.rel='noopener noreferrer';a.target='_blank';a.textContent=k.split('/')[1]+' · '+c.author+' · '+c.licenseName;li.append(a);$('#creditsList').append(li)});
 </script>
