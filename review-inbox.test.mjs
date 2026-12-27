@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {inboxView,inboxMessage} from './review-inbox.js';
+import {shareResults,sharePickerMarkup} from './shared-travel-card.js';
 const choices=[{id:'route:japan',title:'Japan',href:'read/japan',kind:'Itinerary'},{id:'activity:fushimi',title:'Fushimi Inari',href:'activity/fushimi',kind:'Activity',activityId:'fushimi',meta:'Kyoto, Japan',photo:'./photos/discovery/fushimi.webp'}];
 assert.equal(inboxMessage('', 'private:secret',choices),null);
 const message=inboxMessage('hello','route:japan',choices,'2027-01-01T00:00:00Z');
@@ -31,4 +32,8 @@ const shared=inboxView(state,'shared',ctx);assert(shared.indexOf('Panel requests
 const updates=inboxView(state,'updates',ctx);assert.match(updates,/Panel updates/);assert.match(updates,/Panel requests/);assert.match(updates,/Panel shared/);assert.match(updates,/data-inbox-pref="mute"/);assert.match(updates,/data-inbox-pref="radar" checked/);assert(!updates.includes('Search messages'));
 const chats=inboxView(state,'',{...ctx,activityChats:[{id:'japan|sample',title:'Kyoto hike',subtitle:'Meet at 8'}]});assert(!chats.includes('Kyoto hike'));assert(!chats.includes('data-action="inboxCircleJump"'));const groupsPreview=inboxView(state,'',{...ctx,activityChats:[{id:'japan|group|local',title:'Accepted hike group',subtitle:'Meet at 8',kind:'privateActivity',meta:'Japan · 3 participants'}]});assert.match(groupsPreview,/Group chats/);assert.match(groupsPreview,/Accepted hike group/);assert.match(groupsPreview,/data-action="circleChatOpen"/);
 assert.deepEqual(calls,['requests','priority','replies','waiting','updates','shared','requests','priority','replies','waiting','updates','shared','requests','priority','replies','waiting','updates','shared']);assert.ok(updates.indexOf('Panel priority')<updates.indexOf('Panel replies'));assert.ok(updates.indexOf('Panel replies')<updates.indexOf('class="inbox-deferred inbox-other-updates"'));
+const manySaved=Array.from({length:12},(_,i)=>({id:'activity:'+i,title:'Hiking '+i,kind:'Activity',meta:'Japan',savedRank:i+1}));manySaved.push({...choices[1],savedRank:0});
+assert.equal((shareResults(manySaved,esc,'','saved').match(/class="hn-share-result"/g)||[]).length,4);
+assert(!shareResults(manySaved,esc,'','all').includes('Hiking'));assert.match(shareResults(manySaved,esc,'Fushimi','all'),/activity:fushimi/);
+assert(!shareResults(manySaved,esc,'Fushimi','saved').includes('activity:fushimi'));assert(!sharePickerMarkup('share',manySaved,esc).includes('<select'));
 console.log('Two independent destinations: messages only; notification center includes requests and updates');

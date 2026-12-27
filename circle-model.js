@@ -1,4 +1,4 @@
-import {shareItemMarkup,sharePickerMarkup} from './shared-travel-card.js?v=20261227-shareCards';
+import {shareItemMarkup,sharePickerMarkup} from './shared-travel-card.js?v=20261227-simpleSharePicker';
 import {demoPersonNames,demoPortraitIds} from './demo-people.js?v=20261227-candidProfiles';
 import {flexShabbos,flexKosher} from './flex-travel.js?v=20261227-candidProfiles';
 import {circleDateFilterPost,circleAlertMatches} from './circle-date-subscriptions.js?v=20261225-stateScopes';
