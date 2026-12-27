@@ -220,3 +220,6 @@
 #content .inbox-plan-badge{font-size:10px;background:#e7f2ee;color:#406b58;font-weight:650;padding:3px 6px;border-radius:5px}
 #content .inbox-plan-row .cc-message-person{border:0;background:transparent;box-shadow:none;min-height:36px}
 @media(max-width:400px){#content .v29-inbox .inbox-rsvp-row{grid-template-columns:33px minmax(0,1fr) 34px;gap:7px}#content .v29-inbox .inbox-rsvp-row .cc-profile-link,#content .v29-inbox .inbox-rsvp-row .cc-avatar{width:32px;height:32px;min-width:32px}}
+
+/* Keep timestamps legible on the light outgoing chat bubbles. */
+.v29-inbox .v29-bubble.mine .v29-time,.v29-inbox .v29-bubble.mine .v29-attachment-copy small{color:#526c81!important}

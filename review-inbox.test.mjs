@@ -10,7 +10,7 @@ const groups=[{id:'japan',key:'Japan',title:'Japan travel circle'},{id:'program-
 const ctx={esc,link:(n,p)=>'<a href="#'+p+'">'+n+'</a>',btn:(n,a)=>'<button data-action="'+a+'">'+n+'</button>',groups,choices,socialPanel:id=>{calls.push(id);return '<p>Panel '+id+'</p>'}};
 const state={messages:[message,inboxMessage('<script>','unknown',choices)],circleMessages:{Japan:[{body:'Legacy unsent draft'}]},inboxPrefs:{radar:true}};
 const list=inboxView(state,'',ctx);
-assert.match(list,/Search messages/);assert.match(list,/Message preview/);
+assert.match(list,/Search messages/);assert.match(list,/Miri Kaplan/);assert.match(list,/v29-avatar cc-portrait cc-portrait-maya/);
 assert.equal((list.match(/class="v29-tab"/g)||[]).length,0);
 assert.match(list,/<h1>Messages<\/h1>/);assert(!list.includes("Panel requests"));assert(!list.includes("Panel updates"));
 assert(!list.includes('href="#circle/japan"'));assert(!list.includes('href="#circle/program-sample"'));assert(!list.includes('href="#inbox/japan"'));
@@ -19,7 +19,7 @@ assert(!list.includes('class="v29-settings"'));
 assert.match(inboxView(state,'groups',ctx),/<h1>Messages<\/h1>/);
 assert(!inboxView(state,'groups',ctx).includes('href="#circle/japan"'));
 const thread=inboxView(state,'local',ctx);
-assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/Example conversation · local only/);assert.match(thread,/v29-bubble theirs/);
+assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/v29-thread-head.*v29-avatar cc-portrait cc-portrait-maya.*Miri Kaplan/);assert(!thread.includes("Example conversation · local only"));assert(!thread.includes("Review only · no messages are sent"));assert.match(thread,/v29-bubble theirs/);
 assert(!thread.includes('class="v29-tabs"'));assert.match(thread,/Back to messages/);
 assert.match(thread,/id="message"/);assert.match(thread,/<details class="v29-attach-details">.*?id="inboxAttachment"/);
 const legacy=inboxView(state,'japan',{...ctx,info:groups[0]});
