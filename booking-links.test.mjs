@@ -63,3 +63,32 @@ assert.equal(officialHotelWebsite('https://unknown-affiliate.example/hotel'),'')
 assert.equal(officialHotelWebsite('https://www.booking.com/hotel/pe/example.html'),'');
 assert.equal(officialHotelWebsite('https://www.hoteloblitasplazadearmascusco.com/?aid=123'),'https://www.hoteloblitasplazadearmascusco.com/');
 const search=namedBookingSearch('Cusco Oblitas Casa Hotel','Cusco','Peru');assert.equal(search.scope,'search');assert.equal(search.tracked,false);assert.equal(new URL(search.url).searchParams.get('ss'),'Cusco Oblitas Casa Hotel, Cusco, Peru');
+
+
+// A specific outing can never inherit a broad city tour catalog. Exact products
+// are matched by stable key, independent of the order of research results.
+const {pesachRoute}=await import('./pesach-coordination.js');
+const {visitorInformationUrl,activityDetailsMarkup}=await import('./social-discovery.js');
+const tokyo=independent.find(c=>c.id==='tokyo');
+const tokyoWalk=pesachRoute(tokyo,cityTourResearch.tokyo.tourIdeas).find(r=>r.key==='tokyo-2');
+assert.equal(tokyoWalk.source,'https://www.gotokyo.org/en/story/walks-and-tours/yanaka-and-nezu/index.html');
+assert.match(tokyoWalk.description,/Yanaka and Nezu/);
+assert.equal(tokyoWalk.featured,null);
+for(const c of independent){
+ const ideas=cityTourResearch[c.id]?.tourIdeas||[];
+ for(const r of pesachRoute(c,[...ideas].reverse())){
+  assert.equal(r.source?visitorInformationUrl(r.source):'',
+    r.source,'Route visitor source must not be a marketplace');
+  if(r.featured)assert.ok(tourBookingLink(r.featured)?.url.endsWith('-'+r.featured.productCode));
+ }
+}
+const reordered=pesachRoute(independent.find(c=>c.id==='samui'),[...cityTourResearch.samui.tourIdeas].reverse());
+assert.equal(reordered.find(r=>r.key==='samui-0').featured.productCode,'338950P1');
+for(const url of ['https://www.viator.com/Tokyo/d334-ttd','https://www.viator.com/tours/Tokyo/example/d334-123P1','https://www.klook.com/activity/1234-example/','https://www.booking.com/searchresults.html?ss=Tokyo']){
+ assert.equal(visitorInformationUrl(url),'');
+ const output=activityDetailsMarkup({id:'fixture',title:'Tokyo walk',country:'Japan',factSource:url,website:url},{inline:true});
+ assert.ok(!output.includes(url),'Legacy marketplace source must not leak into either visitor links or source footer');
+}
+const correct=activityDetailsMarkup({id:'fixture',title:tokyoWalk.name,country:'Japan',factSource:tokyoWalk.source},{inline:true});
+assert.match(correct,/gotokyo\.org\/en\/story\/walks-and-tours\/yanaka-and-nezu/);
+console.log('Pesach route visitor source separation and stable exact-product matches passed.');

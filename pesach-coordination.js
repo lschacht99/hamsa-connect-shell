@@ -89,6 +89,7 @@ const alternateTitles={
 };
 // Distinct itinerary ideas, not bookable inventory or verified departure schedules.
 const primaryDescriptions={
+ tokyo:['Spend the day exploring Hakone, the Lake Ashi area and viewpoints toward Mount Fuji.','Visit Nikko’s historic shrines and enjoy the forested mountain scenery.','Walk through Yanaka and Nezu, exploring the old Tokyo streets, neighborhood shops and preserved architecture.'],
  cusco:['Explore the Inca sites and valley towns of Pisac and Ollantaytambo. Allow most of the day for the journey and ruins.','Visit the salt terraces outside Maras and the circular agricultural terraces at Moray.','Combine the Sacsayhuamán ruins above Cusco with the historic center and Qorikancha.'],
 };
 const alternateDescriptions={
@@ -102,10 +103,32 @@ const alternateDescriptions={
  chiangmai:['Walk the historic streets within Chiang Mai’s old city walls.','Explore the streets around the Night Bazaar area.','Walk near the Ping River and through the historic old city.'],
  tokyo:['Explore the quieter residential streets around Omori.','Stroll through Ueno Park and choose a museum visit.','Walk the Asakusa streets and the Sumida River waterfront.']
 };
-export function pesachRoute(city,ideas=[]){return (routeTitles[city.id]||[]).flatMap((name,i)=>[
- {key:city.id+'-'+i,date:'2027-04-'+(25+i),name,description:primaryDescriptions[city.id]?.[i]||ideas[i]?.why||'',source:ideas[i]?.featured?.sourceUrl||ideas[i]?.source||'',primary:true},
- {key:city.id+'-'+i+'-alt',date:'2027-04-'+(25+i),name:alternateTitles[city.id][i],description:alternateDescriptions[city.id]?.[i]||'',source:'',primary:false}
-]);}
+// Explicit activity-level visitor references. A city marketplace collection is
+// never a visitor source. Booking inventory is a separate, exact-product field.
+const routeVisitorSources={
+ 'tokyo-0':'https://www.japan.travel/en/destinations/kanto/kanagawa/hakone-and-around/',
+ 'tokyo-1':'https://www.japan.travel/en/destinations/kanto/tochigi/nikko-area/',
+ 'tokyo-1-alt':'https://www.gotokyo.org/en/story/walks-and-tours/ueno/index.html',
+ 'tokyo-2':'https://www.gotokyo.org/en/story/walks-and-tours/yanaka-and-nezu/index.html',
+ 'tokyo-2-alt':'https://www.gotokyo.org/en/story/walks-and-tours/asakusa/index.html'
+};
+const routeTourKeys={
+ samui:['ang-thong','koh-madsum','samui-island-safari'],
+ phuket:['phi-phi-tour','phang-nga-kayak','phuket-heritage-tour'],
+ playa:['tulum-cenote-tour','cozumel-snorkel','rio-secreto'],
+ cusco:['sacred-valley-tour','maras-moray-tour','cusco-heritage-guide'],
+ cascais:['sintra-guided','cascais-cruise','guincho-surf'],
+ goa:['south-goa-guided','palolem-boat','goa-spice-tour'],
+ capetown:['cape-peninsula-tour','table-mountain-guided','robben-island-tour'],
+ chiangmai:['doi-inthanon-tour','elephant-sanctuary-tour','doi-suthep-guide'],
+ tokyo:['fuji-hakone-tour','nikko-tour','tokyo-city-guide']
+};
+export function pesachRoute(city,ideas=[]){return (routeTitles[city.id]||[]).flatMap((name,i)=>{
+ const key=city.id+'-'+i,idea=ideas.find(t=>t.key===routeTourKeys[city.id]?.[i]);
+ return [
+ {key,date:'2027-04-'+(25+i),name,description:primaryDescriptions[city.id]?.[i]||idea?.why||'',source:routeVisitorSources[key]||'',featured:idea?.featured||null,primary:true},
+ {key:key+'-alt',date:'2027-04-'+(25+i),name:alternateTitles[city.id][i],description:alternateDescriptions[city.id]?.[i]||'',source:routeVisitorSources[key+'-alt']||'',primary:false}];
+});}
 export function addPesachRoute(trip,city,route,makeId){
  if(!trip||trip.pesachIndependent!==city.id||trip.country!==city.country)throw Error('Choose a private Pesach trip for this destination.');
  const days={...trip.days};let added=0,missing=0;
