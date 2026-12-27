@@ -1,6 +1,6 @@
 /* Rich stop memories for the continuous journey prototype.
-   First-person writing and personal-style image examples are fictional. Real place
-   photographs retain their existing attribution; no trip or visit is claimed. */
+   All first-person writing is fictional demonstration content. Photographs are
+   licensed place images, not personal photos of Miri or evidence of a visit. */
 (function(){
 'use strict';
 const records={
@@ -181,37 +181,21 @@ const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const safeURL=value=>{try{let raw=String(value||'').trim();if(!raw)return '';let u=new URL(raw,document.baseURI);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}};
 function licenseLink(name){let m=String(name||'').match(/^CC (BY-SA|BY) ([\d.]+)/i);if(m)return 'https://creativecommons.org/licenses/'+m[1].toLowerCase()+'/'+m[2]+'/';if(/^CC0/i.test(name||''))return 'https://creativecommons.org/publicdomain/zero/1.0/';if(/^Public domain/i.test(name||''))return 'https://creativecommons.org/publicdomain/mark/1.0/';return ''}
 function normalizeCredit(c,stop){let o=c&&typeof c==='object'&&c.source&&c.author&&c.licenseName?c:sourceDefaults[stop?.photo];return o&&o.source&&o.author&&o.licenseName?{...o,license:o.license||licenseLink(o.licenseName)}:null}
-// Fictional personal uploads: generated from the existing demo traveler reference.
-// The journey overview discloses this; catalog destination photos retain separate credits.
-const personalPhotos={
- 'Wat Arun':[{url:'personal-photos/wat-arun.webp',caption:'First look across the river'}],
- 'Chao Phraya River':[{url:'personal-photos/chao-phraya.webp',caption:'Windy boat selfie'}],
- 'Yaowarat Chinatown':[{url:'personal-photos/yaowarat.webp',caption:'In the middle of Yaowarat after dark'}],
- 'Benjakitti Park':[{url:'personal-photos/benjakitti.webp',caption:'Our little walk through the park'}],
- 'Doi Suthep':[{url:'personal-photos/doi-suthep.webp',caption:'Up in the mountain air'}],
- 'Queen Sirikit Botanic Garden':[{url:'personal-photos/botanic-garden.webp',caption:'Taking our time in the gardens'}],
- 'Mae Sa Waterfall':[{url:'personal-photos/mae-sa.webp',caption:'Along the forest path'}],
- 'Nai Harn Beach':[{url:'personal-photos/nai-harn.webp',caption:'A very unhurried afternoon'}]
-};
-function cover(stop){return personalPhotos[stop?.name]?.[0]?.url||''}
-function coverAlt(stop){return personalPhotos[stop?.name]?.[0]?.caption||''}
 function buildGallery(stop,originalImageUrl,originalCredit){
  let record=records[stop?.name],items=[];
  if(!stop||record?.venue||(!stop.photo&&['food','hotel'].includes(stop.category)))return items;
- for(const p of (personalPhotos[stop.name]||[])){if(safeURL(p.url))items.push({...p,personal:true})}
  let primary=String(originalImageUrl||'')||('photo'in stop&&stop.photo?'../../photos/'+stop.photo+'.webp':'');
  let c=normalizeCredit(originalCredit,stop);
  if(primary&&c&&!primary.startsWith('data:')&&safeURL(primary))items.push({url:primary,caption:stop.name,credit:c});
- for(const e of (extras[stop.name]||[])){const credit=normalizeCredit(e,stop);if(!credit||!safeURL(e.url)||items.some(x=>x.credit?.source===credit.source||x.url===e.url))continue;items.push({url:e.url,caption:e.caption||stop.name,credit})}
+ for(const e of (extras[stop.name]||[])){const credit=normalizeCredit(e,stop);if(!credit||!safeURL(e.url)||items.some(x=>x.credit.source===credit.source||x.url===e.url))continue;items.push({url:e.url,caption:e.caption||stop.name,credit})}
  return items.slice(0,4);
 }
 function creditsList(items){
- const places=items.filter(x=>x.credit);if(!places.length)return '';
- return '<details class="jm-credits"><summary>Place photo credits</summary><ol>'+places.map(x=>'<li>'+escape(x.caption)+'<br><a href="'+escape(safeURL(x.credit.source))+'" target="_blank" rel="noopener noreferrer">'+escape(x.credit.author)+'</a> · '+(safeURL(x.credit.license)?'<a href="'+escape(safeURL(x.credit.license))+'" target="_blank" rel="noopener noreferrer">'+escape(x.credit.licenseName)+'</a>':escape(x.credit.licenseName))+(x.credit.changes?' · '+escape(x.credit.changes):'')+'</li>').join('')+'</ol></details>';
+ return '<details class="jm-credits"><summary>Photo credits</summary><ol>'+items.map(x=>'<li>'+escape(x.caption)+'<br><a href="'+escape(safeURL(x.credit.source))+'" target="_blank" rel="noopener noreferrer">'+escape(x.credit.author)+'</a> · '+(safeURL(x.credit.license)?'<a href="'+escape(safeURL(x.credit.license))+'" target="_blank" rel="noopener noreferrer">'+escape(x.credit.licenseName)+'</a>':escape(x.credit.licenseName))+(x.credit.changes?' · '+escape(x.credit.changes):'')+'</li>').join('')+'</ol></details>';
 }
 function galleryMarkup(items,stop){
- if(!items.length)return '<div class="jm-no-photo"><span class="jm-venue-icon" aria-hidden="true">'+(stop.category==='hotel'?'⌂':stop.category==='food'?'◉':'✈')+'</span><div><strong>'+escape(stop.category==='hotel'?'A place to stay':stop.category==='food'?'A meal stop':'Travel logistics')+'</strong><span>Venue photo unavailable.</span></div></div>';
- return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>'+ (items.some(x=>x.personal)?'Photo memories':'Place photos') +'</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+creditsList(items)+'</div>';
+ if(!items.length)return '<div class="jm-no-photo"><span class="jm-venue-icon" aria-hidden="true">'+(stop.category==='hotel'?'⌂':stop.category==='food'?'◉':'✈')+'</span><div><strong>'+escape(stop.category==='hotel'?'A place to stay':stop.category==='food'?'A meal stop':'Travel logistics')+'</strong><span>No verified venue photograph in this sample.</span></div></div>';
+ return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>Illustrative place photos</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+creditsList(items)+'</div>';
 }
 function render(stop,originalImageUrl,originalCredit){
  if(!stop||!stop.name)return '';
@@ -226,7 +210,7 @@ function render(stop,originalImageUrl,originalCredit){
  }
  
  let items=buildGallery(stop,originalImageUrl,originalCredit),site=safeURL(stop.website||r.website),context=r.context||stop.about;
- return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+galleryMarkup(items,stop)+'<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot"><img src="../../assets/demo-avatar-maya.webp" alt=""></span><span>Miri’s journal <small>Travel notes</small></span></div><h3>'+escape(title)+'</h3>'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</section><section class="jm-tips"><h3>What I’d tell a friend</h3><ul>'+r.tips.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul></section>'+(context?'<p class="jm-context">'+escape(context)+'</p>':'')+(site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>':'')+'</article>';
+ return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+galleryMarkup(items,stop)+'<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot"><img src="../../assets/demo-avatar-maya.webp" alt=""></span><span>Miri’s sample journal <small>Fictional travel memory</small></span></div><h3>'+escape(title)+'</h3>'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</section><section class="jm-tips"><h3>What I’d tell a friend</h3><ul>'+r.tips.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul></section>'+(context?'<p class="jm-context">'+escape(context)+'</p>':'')+(site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>':'')+'</article>';
 }
 function count(stop,originalImageUrl,originalCredit){return buildGallery(stop,originalImageUrl,originalCredit).length}
 const css=`
@@ -251,5 +235,5 @@ function updateGallery(g){
 }
 document.addEventListener('scroll',e=>{let g=e.target;if(g?.matches?.('.jm-gallery'))updateGallery(g)},true);
 document.addEventListener('keydown',e=>{let g=e.target?.closest?.('.jm-gallery');if(!g||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.clientWidth*.88,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-window.JourneyMemoryJournal={render,count,cover,coverAlt};
+window.JourneyMemoryJournal={render,count};
 })();
