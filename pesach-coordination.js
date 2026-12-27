@@ -172,7 +172,7 @@ export function addPesachRoute(trip,city,route,makeId){
  if(!trip||trip.pesachIndependent!==city.id||trip.country!==city.country)throw Error('Choose a private Pesach trip for this destination.');
  const days={...trip.days};let added=0,missing=0;
  for(const stop of route){if(!Object.hasOwn(days,stop.date)){missing++;continue;}if(days[stop.date].some(x=>x.pesachRouteKey===stop.key))continue;
- days[stop.date]=[...days[stop.date],{id:makeId(),pesachRouteKey:stop.key,name:stop.name,country:city.country,description:stop.description,source:stop.source,category:stop.category||'sights',...(stop.catalogRef?{catalogRef:stop.catalogRef}:{}),...(Number.isFinite(stop.lat)&&Number.isFinite(stop.lng)?{lat:stop.lat,lng:stop.lng}:{}),...(stop.minutes?{minutes:stop.minutes}:{}),note:'',time:''}];added++;}
+ days[stop.date]=[...days[stop.date],{id:makeId(),pesachRouteKey:stop.key,name:stop.name,country:city.country,description:stop.description,source:stop.source,category:stop.category||'sights',...(stop.catalogRef?{catalogRef:stop.catalogRef}:{}),...(Number.isFinite(stop.lat)&&Number.isFinite(stop.lng)?{lat:stop.lat,lng:stop.lng}:{}),...(stop.minutes?{minutes:stop.minutes}:{}),...(stop.photo&&stop.credit?.source&&stop.credit?.license?{photo:stop.photo,photoAlt:stop.photoAlt,credit:stop.credit}:{}),note:'',time:''}];added++;}
  return {trip:{...trip,days},added,missing};
 }
 

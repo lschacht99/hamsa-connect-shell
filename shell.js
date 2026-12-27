@@ -1,3 +1,4 @@
+import {pesachRoutePhotoSources} from './pesach-activity-photos.js?v=20261227-pesachPhotos';
 import {demoProfileSnapshot} from './demo-people.js?v=20261227-candidProfiles';
 import {publicActivityEntries,validatePublicActivityChange} from './public-activity-limit.js?v=20261225-activityLimit';
 import {placeIdentity,buildPlaceIndex} from './place-index.js?v=20261225-canonicalPlaces';
@@ -7,7 +8,7 @@ import {tourBookableFacts} from './tour-cards.js?v=20261227-bookings';
 import {tourBookingLink,cityTourBookingLink,hotelBookingLink,cityHotelBookingLink,officialHotelWebsite,namedBookingSearch} from './booking-links.js?v=20261226-hotelOptions';
 import {foodPlaces,foodKinds,foodLabels,foodRows,foodMapUrl,foodMapCsv,foodAsPlace,foodAsActivity,filterDayFood,localDayFood,insertTimedMeal,nearbyFood,foodShortlists,foodProposal,withEditorialMeals} from './food-catalog.js?v=20261226-peru';
 import {communitiesForCity,communityStatus,communityTravelInfo} from './community-records.js?v=20261227-tokyoPicker';
-import {pesachHotelCatalog,pesachHotelRecommendations,pesachHotelKey,hotelShareRecord,hotelSharing,removeHotelSharing,hotelPeople,hotelCounts,pesachRoute,pesachOutingResearch,addPesachRoute,destinationInterestRecord,destinationInterest,removeDestinationInterest,destinationPeople} from './pesach-coordination.js?v=20261226-outingResearch';
+import {pesachHotelCatalog,pesachHotelRecommendations,pesachHotelKey,hotelShareRecord,hotelSharing,removeHotelSharing,hotelPeople,hotelCounts,pesachRoute,pesachOutingResearch,addPesachRoute,destinationInterestRecord,destinationInterest,removeDestinationInterest,destinationPeople} from './pesach-coordination.js?v=20261227-pesachPhotos';
 import {flexActors,flexRegions,flexBudgets,flexShabbos,flexKosher,flexDefaults,normalizeFlex,flexDateLabel,flexCandidates,flexConnectionsFor,flexRequest,flexWithdraw,flexRespond,flexThreadId} from './flex-travel.js?v=20261227-candidProfiles';
 import {countries,countryFor,countryLabel,selectedCountries,splitTags,tagOptions,activityTags,travelStyleTags,visitedFlagsMarkup} from './profile-options.js?v=20261225-profileFlags';
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
@@ -43,7 +44,7 @@ const icons = {
   };
 import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261225-thailand2';
 import {hotelPlaces,findStayHotel} from './hotel-catalog.js?v=20261224-hotelDetails';
-import {guides,programs,independent,details} from './catalog-data.js?v=20261227-tokyoPicker';
+import {guides,programs,independent,details} from './catalog-data.js?v=20261227-pesachPhotos';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
 import {mapDayColor,mapModel,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261224-mealplan1';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';
@@ -487,16 +488,16 @@ function pesachRouteRows(c){
  const rows=pesachRoute(c,cityTourResearch[c.id]?.tourIdeas||cityResearch[c.id]?.guidedDays||[]);
  const linked=rows.map(r=>{const p=pesachRoutePlace(c,pesachSinglePlaceAliases[r.key]||r.name);return p?{...r,catalogRef:p.id,category:p.category,lat:p.lat,lng:p.lng,minutes:p.minutes}:r;});
  for(const [i,name] of (pesachExtraPlaces[c.id]||[]).entries()){if(!name)continue;const p=pesachRoutePlace(c,name);if(!p)continue;const date='2027-04-'+(25+i);if(linked.some(r=>r.date===date&&r.catalogRef===p.id))continue;linked.push({key:c.id+'-extra-'+i+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),date,name:p.name,description:p.description||'',source:p.factSource||p.website||'',catalogRef:p.id,category:p.category,lat:p.lat,lng:p.lng,minutes:p.minutes,primary:false});}
- return linked.sort((a,b)=>a.date.localeCompare(b.date));
+ return linked.sort((a,b)=>a.date.localeCompare(b.date)).map(r=>({...r,...(pesachOutingPhoto(c,r)||{})}));
 }
 // Only verified at-location photos; representative stops are explicitly captioned.
-const pesachRoutePhotoSources={"tokyo-0": {"photo": "./photos/catalog/pesach-tokyo-0.webp", "photoAlt": "Mount Fuji and Lake Ashi, Hakone", "credit": {"author": "Quercus acuta", "source": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_from_Hakone.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseName": "CC BY-SA 4.0", "changes": "resized and cropped to fit"}}, "tokyo-1": {"photo": "./photos/catalog/pesach-tokyo-1.webp", "photoAlt": "Yomeimon gate at Nikkō Tōshōgū shrine", "credit": {"author": "Bgabel", "source": "https://commons.wikimedia.org/wiki/File:JP-Nikko-Tosho-Gu-Yomeimon.jpg", "license": "https://creativecommons.org/licenses/by-sa/3.0/", "licenseName": "CC BY-SA 3.0", "changes": "resized and cropped to fit"}}, "tokyo-2": {"photo": "./photos/catalog/pesach-tokyo-2.webp", "photoAlt": "Yanaka Ginza shopping street", "credit": {"author": "Dick Thomas Johnson", "source": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_%2852492089292%29.jpg", "license": "https://creativecommons.org/licenses/by/2.0/", "licenseName": "CC BY 2.0", "changes": "resized and cropped to fit"}}};
-const pesachPhotoStops={'cusco-0':'Ollantaytambo archaeological park','cusco-1':'Moray archaeological complex','cusco-2':'Qorikancha Site Museum','cascais-0':'Pena Palace','goa-1':'Palolem Beach','capetown-0':'Boulders Penguin Colony','capetown-1':'Table Mountain Aerial Cableway'};
+const pesachPhotoStops={'goa-0':'Cabo de Rama Fort','goa-0-alt':'Palolem Beach','goa-1-alt':'Agonda Beach','phuket-2-alt':'Phuket Thai Hua Museum','chiangmai-0':'Doi Inthanon National Park','capetown-2':'Robben Island Museum tour','capetown-2-alt':'Kirstenbosch Botanical Garden','cusco-0':'Ollantaytambo archaeological park','cusco-1':'Moray archaeological complex','cusco-2':'Qorikancha Site Museum','cascais-0':'Pena Palace','goa-1':'Palolem Beach','capetown-0':'Boulders Penguin Colony','capetown-1':'Table Mountain Aerial Cableway'};
 function pesachOutingPhoto(c,r){
  const p=r.catalogRef&&getPlace(r.catalogRef),stop=pesachPhotoStops[r.key]&&pesachRoutePlace(c,pesachPhotoStops[r.key]),exact=tourBookableFacts[r.featured?.productCode];
  const catalog=[p,stop].find(q=>q?.photo&&q.credit?.source&&q.credit?.license);
  if(catalog)return {photo:catalog.photo,photoAlt:catalog.photoAlt||catalog.name,credit:catalog.credit,representative:catalog===stop?catalog.name:''};
- if(pesachRoutePhotoSources[r.key])return {...pesachRoutePhotoSources[r.key],representative:pesachRoutePhotoSources[r.key].photoAlt};
+ const fallback=pesachRoutePhotoSources[r.key]||pesachRoutePhotoSources[{'cascais-0-alt':'cascais-1'}[r.key]];
+ if(fallback)return {...fallback,representative:fallback.photoAlt};
  if(exact?.photo&&exact.source&&exact.license)return {photo:exact.photo,photoAlt:exact.alt,credit:{author:exact.author,source:exact.source,license:exact.license,licenseName:exact.licenseName},representative:exact.alt};
  return null;
 }
@@ -529,7 +530,7 @@ function pesachActivityGroups(c,r){const area=pesachCityArea(c),matches=p=>p.key
 function pesachOutingCard(c,r,primary=false){
  const id=esc(c.id+'|'+r.key),photo=pesachOutingPhoto(c,r),groups=pesachActivityGroups(c,r),area=pesachCityArea(c),cid=area?.id||circleCountryRoute(c.country);
  const media=photo?'<div class="pesach-outing-image">'+editorialPhoto(photo.photo,photo.photoAlt)+'</div>':'<div class="pesach-outing-image pesach-outing-no-photo" aria-label="No verified photo">'+icons.map+'<span>Explore '+esc(c.name)+'</span></div>';
- const credits=photo?'<a class="pesach-outing-credit" href="'+esc(photo.credit.source)+'" target="_blank" rel="noopener noreferrer" aria-label="Photo by '+esc(photo.credit.author||'source')+'">'+esc(photo.credit.author||'Photo source')+'</a><a class="pesach-outing-credit" href="'+esc(photo.credit.license)+'" target="_blank" rel="noopener noreferrer">'+esc(photo.credit.licenseName||'License')+'</a>':'';
+ const credits=photo?'<a class="pesach-outing-credit" href="'+esc(photo.credit.source)+'" target="_blank" rel="noopener noreferrer" aria-label="Photo by '+esc(photo.credit.author||'source')+'">'+esc(photo.credit.author||'Photo source')+'</a><a class="pesach-outing-credit" href="'+esc(photo.credit.license)+'" target="_blank" rel="noopener noreferrer">'+esc(photo.credit.licenseName||'License')+'</a> · <span>Resized/cropped</span>':'';
  const groupLinks=groups.map(g=>{const accepted=(g.requests||[]).filter(q=>q.status==='accepted'),n=1+accepted.length,peers=g.example?[g.owner,...accepted.map(q=>q.actor)].filter(peer=>circleDemoPeople[peer]).slice(0,3):[];return '<button class="pesach-outing-plan" data-action="circlePostOpen" data-id="'+esc(cid+'|'+g.id+'|'+(g.example?'demo':'local'))+'">'+(peers.length?'<span class="pesach-avatar-stack">'+peers.map(peer=>pesachHotelAvatar({example:true,peer})).join('')+'</span>':icons.community)+'<span>'+n+' going'+(g.example?' <small>· Example</small>':'')+'</span></button>';}).join('');
  return '<article class="pesach-outing-card '+(primary?'pesach-outing-primary':'pesach-outing-alt')+'"><button class="pesach-outing-open" data-action="pesachRouteDetails" data-id="'+id+'" aria-label="Details for '+esc(r.name)+'">'+media+'<strong>'+esc(r.name)+'</strong>'+(primary&&r.description?'<p>'+esc(r.description)+'</p>':'')+'</button>'+(credits?'<div class="pesach-outing-credits">'+(photo.representative?'<span>'+esc(photo.representative)+'</span> · ':'')+credits+'</div>':'')+'<div class="pesach-outing-controls"><div class="pesach-outing-plans">'+(groupLinks||'<button class="pesach-outing-plan" data-action="pesachActivityProposal" data-id="'+id+'" aria-label="Plan '+esc(r.name)+' with others">'+icons.community+'<span>'+(primary?'Plan with others':'Plan together')+'</span></button>')+'</div><button class="pesach-outing-add" data-action="pesachRouteSingle" data-id="'+id+'" aria-label="Add '+esc(r.name)+' to my trip">＋</button></div></article>';
 }
