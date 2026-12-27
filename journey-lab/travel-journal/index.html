@@ -85,7 +85,7 @@
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri’s travel journal · Thailand</small><h1 id="coverTitle">From river to sea.</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>An illustrated journey · swipe to travel</footer></article></section></main>
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>A fictional example journal, not a reservation or actual traveler history. The basemap uses OpenStreetMap data when available; route lines connect stops illustratively and are not turn-by-turn directions. Destination photographs are credited catalog images.</p><ul id="creditsList"></ul></details></div></dialog>
-<script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-noEmptyPhotos"></script>
+<script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-catalogLink"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
 <script>
 const chapters=[
  {day:1,city:'Bangkok',region:'Old Bangkok',title:'A city that wakes you up',subtitle:'The morning follows the river, then winds into Chinatown as the sky turns pink.',color:'#b76f51',mode:'Boat + walking',kind:'bangkok',quote:'“Every turn felt like a different little world.”',stops:[
@@ -139,8 +139,17 @@ chapters[4].stops.push(returning(hotelPhuket,'Night · return to hotel','Back to
 chapters[5].stops.push(returning(hotelPhuket,'Night · return to hotel','One last evening on the island.'));
 chapters.push({day:7,city:'Phuket',region:'Phuket',title:'The road home',subtitle:'One last goodbye before the journey home.',color:'#567d89',kind:'island',transport:'plane',transferLast:true,from:'Phuket Airport',to:'Bangkok Airport',mode:'Flight onward · illustrative connection',quote:'“Until the next adventure.”',stops:[returning(hotelPhuket,'Morning · check out','We packed our bags for the journey home.'),{name:'Phuket International Airport',category:'airport',time:'Departure · airport',about:'An illustrative departure from Phuket; not a booked flight or a scheduled itinerary.',note:'One last look at the island from the terminal.',website:'https://www.airportthai.co.th/en/'}]});
 const nights=['Rambuttri Village Inn & Plaza','Overnight train to Chiang Mai','Dusit Princess Chiang Mai','Dusit Princess Chiang Mai','ibis Phuket Patong','ibis Phuket Patong','Onward journey home'];
-const legModes=[['walk','boat','boat','boat','car','walk'],['walk','walk','car'],['car','walk','walk'],['walk','car','car','car','car'],['car','car','car'],['walk','walk','car'],['walk','car']];
-chapters.forEach((c,i)=>{c.night=nights[i];c.stops.forEach((st,j)=>{st.arriveBy=legModes[i][j]||'walk'})});
+// Explicit arrival modes for fictional itinerary legs; never infer walking by missing data.
+const demoArrivalModes={
+ 1:{'Wat Arun':'boat','Chao Phraya River':'boat','Yaowarat Chinatown':'boat','Ohr Menachem Chabad':'car','Rambuttri Village Inn & Plaza':'walk'},
+ 2:{'Rambuttri Village Inn & Plaza':'walk','Bangkok National Museum':'walk','Benjakitti Park':'car'},
+ 3:{'Dusit Princess Chiang Mai':'car','Chabad Chiang Mai':'walk'},
+ 4:{'Chabad Chiang Mai':'walk','Doi Suthep':'car','Queen Sirikit Botanic Garden':'car','Mae Sa Waterfall':'car','Dusit Princess Chiang Mai':'car'},
+ 5:{'ibis Phuket Patong':'car','Thai Hua Museum':'car'},
+ 6:{'Nai Harn Beach':'car','Promthep Cape':'car','ibis Phuket Patong':'car'},
+ 7:{'ibis Phuket Patong':'walk','Phuket International Airport':'car'}
+};
+chapters.forEach((c,i)=>{c.night=nights[i];c.stops.forEach(st=>{st.arriveBy=demoArrivalModes[c.day]?.[st.name]||'unknown';if(c.day===3&&/return to hotel/i.test(st.time))st.arriveBy='walk'})});
 function venueArt(s){const hotel=s.category==='hotel';const icon=s.category==='airport'?'<path d="M99 35v100m-65-30 65-51 65 51m-88 25 23-18 23 18"/>':hotel?'<path d="M26 84v45m140-45v45M26 114h140V91a12 12 0 0 0-12-12H39a13 13 0 0 0-13 13zM42 79V60a9 9 0 0 1 9-9h92a9 9 0 0 1 9 9v19M48 79h34V63h-25a9 9 0 0 0-9 9M94 79V63h24a9 9 0 0 1 9 9v7"/>':'<circle cx="99" cy="85" r="37"/><circle cx="99" cy="85" r="26"/><path d="M42 48v27m-8-27v18q0 11 8 11t8-11V48m-8 29v49M153 48q-12 13-12 32h12v46"/>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="180" viewBox="0 0 200 180"><rect width="200" height="180" fill="'+(hotel?'#dce5d8':'#e7dfc9')+'"/><g stroke="#486d67" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">'+icon+'</g></svg>')}
 function memoryPhoto(s){return s.photo?img(s.photo):venueArt(s)}
 function memoryPhotoAlt(s){return s.photo?s.name:(s.category==='hotel'?'Illustrated lodging marker':s.category==='airport'?'Illustrated airport marker':'Illustrated meal marker')}
@@ -158,6 +167,7 @@ const coordinates={
  'Thai Hua Museum':[98.386667,7.885556], 'Karon Viewpoint':[98.302189,7.797261], 'Nai Harn Beach':[98.305678,7.776339], 'Promthep Cape':[98.304444,7.759722]
 };
 const cities={'Phuket Airport':geo(98.3091667,8.1125),'Bangkok Airport':geo(100.748889,13.685833),'Bangkok':geo(100.510,13.746),'Chiang Mai':geo(98.99,18.795),'Phuket':geo(98.36,7.88)};
+chapters.forEach(c=>c.stops.forEach(st=>{const xy=coordinates[st.name];if(xy){st.lng=xy[0];st.lat=xy[1]}}));
 const memories=[];for(const c of chapters){const total=(c.transport?1:0)+c.stops.length;let index=0;const transfer=()=>memories.push({kind:'transfer',c,from:cities[c.from],to:cities[c.to],name:c.title,day:c.day,index:index++,total});if(c.transport&&!c.transferLast)transfer();c.stops.forEach(stop=>memories.push({kind:'stop',c,s:stop,p:geo(...coordinates[stop.name]),name:stop.name,day:c.day,index:index++,total}));if(c.transport&&c.transferLast)transfer()}
 memories.forEach((m,i)=>m.id=i);
 const cityConfig={
@@ -242,9 +252,10 @@ function travelArt(mode,color){
  else if(mode==='car')art='<g class="travel-bob"><path d="M6 43V31q1-6 7-8l8-11h24q6 0 10 11l8 4 3 16z" fill="'+color+'"/><path d="m23 15-6 10h15V15zm14 0v10h15l-5-9z" fill="#dcebe7"/><path d="M7 35h58M25 13V8h22v5" fill="none"/><rect x="25" y="5" width="22" height="6" rx="2" fill="'+gold+'"/><circle class="travel-wheel" cx="19" cy="43" r="8" fill="'+ink+'"/><circle class="travel-wheel" cx="54" cy="43" r="8" fill="'+ink+'"/><circle cx="19" cy="43" r="3.5" fill="'+paper+'"/><circle cx="54" cy="43" r="3.5" fill="'+paper+'"/><path d="M65 29h-5" stroke="#f1d094" stroke-width="4"/></g>';
  else if(mode==='boat')art='<g class="travel-bob"><path d="M4 36h60l-10 15H16Z" fill="'+color+'"/><path d="M14 35l8-12h28l8 12" fill="'+paper+'"/><path d="M24 24v10m12-10v10m12-10v10M34 23V11" fill="none"/><path d="M35 11l13 5-13 5" fill="'+gold+'"/><path d="M7 55q8 4 14 0t14 0 14 0 14 0" fill="none" stroke="#6a9ca0"/></g>';
  else if(mode==='train')art='<g class="travel-bob"><path d="M4 15h45l13 14v18H4z" fill="'+color+'"/><path d="M10 19h13v13H10zm19 0h14v13H29zm20 1 9 10h-9z" fill="#dcebe7"/><path d="M5 38h55M5 51h58" fill="none"/><circle cx="17" cy="47" r="6" fill="'+ink+'"/><circle cx="47" cy="47" r="6" fill="'+ink+'"/><circle cx="17" cy="47" r="2.5" fill="'+paper+'"/><circle cx="47" cy="47" r="2.5" fill="'+paper+'"/></g>';
+ if(!art)art='<circle cx="36" cy="32" r="9" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>';
  return '<svg viewBox="0 0 72 64" aria-hidden="true"><g stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
 }
-const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'On the night train',plane:'Above the clouds'};
+const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'On the night train',plane:'Above the clouds',unknown:'On the way'};
 function makeFlow(a,b,mode,color,bend=.23){
  if(!a||!b)return null;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.005)return null;
  const side=(dx<0?-1:1),arc=Math.min(.33,bend)*side;
@@ -254,7 +265,7 @@ function flowPoint(s,t){let u=1-t;return{x:u*u*u*s.a.x+3*u*u*t*s.p.x+3*u*t*t*s.q
 function paintFlow(seg,t){t=Math.max(0,Math.min(1,t));let swapped=!localSegment||localSegment.mode!==seg.mode||localSegment.a!==seg.a||localSegment.b!==seg.b;seg.t=t;localSegment=seg;transportPosition=flowPoint(seg,t);let a=flowPoint(seg,Math.max(0,t-.012)),b=flowPoint(seg,Math.min(1,t+.012));transportBearing=seg.mode==='plane'?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90:b.x<a.x?-1:1;if(swapped)vehicle.innerHTML=travelArt(seg.mode,seg.color);$('#motionTrace').setAttribute('stroke',seg.color);$('#travelModeLabel').textContent=travelWords[seg.mode]||'On the way'}
 function localPreview(from,to,t){
  const a=from?.p||from?.to,b=to?.p||to?.from;
- const mode=to.kind==='transfer'?'car':from.id>to.id?(from.s?.arriveBy||'walk'):(to.s?.arriveBy||'walk');
+ const mode=to.kind==='transfer'?'car':from.id>to.id?(from.s?.arriveBy||'unknown'):(to.s?.arriveBy||'unknown');
  let seg=localSegment&&localSegment.a===a&&localSegment.b===b?localSegment:makeFlow(a,b,mode,to.c.color,mode==='walk'?.16:.24);
  if(!seg){clearLocal();return}paintFlow(seg,t);
 }
@@ -279,7 +290,7 @@ function buildTimeline(){scrollSpans.length=0;anchor.length=0;trailLength=0;
   const m=memories[i];anchor[i]=trailLength+rest*.5;appendSpan('rest',m,m,rest);
   if(i===memories.length-1)break;
   const n=memories[i+1],a=pointOf(m),b=n.kind==='transfer'?n.from:n.p;
-  const mode=n.kind==='transfer'?'car':n.s?.arriveBy||'walk';
+  const mode=n.kind==='transfer'?'car':n.s?.arriveBy||'unknown';
   if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,Math.max(.52,Math.min(1.6,.48+Math.hypot(a.x-b.x,a.y-b.y)*.045)),makeFlow(a,b,mode,n.c.color,mode==='walk'?.16:.24),n.kind==='transfer'?'approach':'local');
   if(n.kind==='transfer')appendSpan('travel',m,n,Math.max(2.45,Math.min(4.4,Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/380)),makeFlow(n.from,n.to,n.c.transport,n.c.color,.25),'transfer');
  }
