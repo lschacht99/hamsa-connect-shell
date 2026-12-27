@@ -95,7 +95,7 @@ account=profileGenderAPI.updateTravelerProfile(account,'matchGender','woman');
 account=setDateMatch(account,trip.id,true,{audience:'women'},'local','2027-01-01');
 account=setDateMatch(account,'private-second',true,{audience:'all'},'local','2027-01-01');
 assert.deepEqual(socialState(account).upcoming.map(p=>p.matchIdentity),['woman','woman']);
-assert.equal(profileGenderAPI.publicTravelerProfile({...account.profile,showOnStories:true,showTravelPreferences:true}).matchGender,undefined);
+assert.equal(profileGenderAPI.publicTravelerProfile({...account.profile,name:'Fictional traveler',showOnStories:true,showTravelPreferences:true}).matchGender,undefined);
 account={...account,social:{...socialState(account),upcoming:[...socialState(account).upcoming,{id:'other',owner:'someone-else',matchIdentity:'man',visible:true,publicAudience:'women',matchAudience:'all'}]}};
 account=profileGenderAPI.updateTravelerProfile(account,'matchGender','');
 assert.equal(account.profile.matchGenderChosen,true);assert.deepEqual(socialState(account).upcoming.filter(p=>p.owner==='local').map(p=>[p.matchIdentity,p.matchAudience]),[['','women'],['','all']]);assert.equal(socialState(account).upcoming.find(p=>p.id==='other').matchIdentity,'man');assert.equal(canViewUpcoming(account,socialState(account).upcoming.find(p=>p.id==='other'),'local'),false);
