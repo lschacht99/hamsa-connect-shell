@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {inboxView,inboxMessage} from './review-inbox.js';
-const choices=[{id:'route:japan',title:'Japan',href:'read/japan',kind:'Itinerary'}];
+const choices=[{id:'route:japan',title:'Japan',href:'read/japan',kind:'Itinerary'},{id:'activity:fushimi',title:'Fushimi Inari',href:'activity/fushimi',kind:'Activity',activityId:'fushimi',meta:'Kyoto, Japan',photo:'./photos/discovery/fushimi.webp'}];
 assert.equal(inboxMessage('', 'private:secret',choices),null);
 const message=inboxMessage('hello','route:japan',choices,'2027-01-01T00:00:00Z');
 assert.deepEqual(message.attachment,choices[0]);
@@ -18,6 +18,8 @@ assert(!list.includes('Legacy unsent draft'));assert(!list.includes('href="#comm
 assert(!list.includes('class="v29-settings"'));
 assert.match(inboxView(state,'groups',ctx),/<h1>Messages<\/h1>/);
 assert(!inboxView(state,'groups',ctx).includes('href="#circle/japan"'));
+const sharedActivity=inboxMessage('', 'activity:fushimi',choices,'2027-01-01T01:00:00Z');assert.equal(sharedActivity.attachment.id,'activity:fushimi');
+const activityThread=inboxView({...state,messages:[sharedActivity]},'local',ctx);assert.match(activityThread,/data-action="guidePlaceDetails" data-id="fushimi"/);assert.match(activityThread,/Fushimi Inari/);assert.match(activityThread,/fushimi.webp/);assert.match(activityThread,/Search travel items/);
 const thread=inboxView(state,'local',ctx);
 assert.match(thread,/v29-bubble mine/);assert.match(thread,/href="#read\/japan"/);assert.match(thread,/&lt;script&gt;/);assert(!thread.includes('<script>'));assert.match(thread,/v29-thread-head.*v29-avatar cc-portrait cc-portrait-maya.*Miri Kaplan/);assert(!thread.includes("Example conversation · local only"));assert(!thread.includes("Review only · no messages are sent"));assert.match(thread,/v29-bubble theirs/);
 assert(!thread.includes('class="v29-tabs"'));assert.match(thread,/Back to messages/);
