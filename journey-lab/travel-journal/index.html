@@ -105,13 +105,13 @@
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow"><i></i><span id="dayLabel">Day 01 · Thailand</span></div><strong id="cityLabel">Bangkok</strong><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
 <div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
-<div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Slide along the journey · up for the next day</span></div>
+<div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri’s travel journal · Thailand</small><h1 id="coverTitle">From river to sea.</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>An illustrated journey · swipe to travel</footer></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
  <div class="gi-sheet">
   <div class="gi-kicker">A new way to travel</div><h2 id="gestureIntroTitle">Follow the journey.</h2>
-  <div class="gi-row"><svg class="gi-horizontal" viewBox="0 0 260 72" aria-hidden="true"><path class="gi-echo" d="M239 42Q183 13 121 31T21 41 M28 16L10 40l22 17 M219 21l25 21-22 17"/><path class="gi-ink" d="M245 37C180 9 126 54 20 35 M37 13L13 35l23 22 M222 15l24 22-27 20"/></svg><b>Swipe left or right</b><span>Travel through the stops in a day</span></div>
-  <div class="gi-row"><svg class="gi-vertical" viewBox="0 0 85 80" aria-hidden="true"><path class="gi-echo" d="M39 72Q55 46 42 7 M20 27l21-20 22 17"/><path class="gi-ink" d="M45 70Q29 47 45 10 M20 34l25-26 24 26"/></svg><b>Swipe up</b><span>Go to the next day</span></div>
+  <div class="gi-row"><svg class="gi-horizontal" viewBox="0 0 260 72" aria-hidden="true"><path class="gi-echo" d="M239 42Q183 13 121 31T21 41 M28 16L10 40l22 17 M219 21l25 21-22 17"/><path class="gi-ink" d="M245 37C180 9 126 54 20 35 M37 13L13 35l23 22 M222 15l24 22-27 20"/></svg><b>Swipe left or right</b><span>Follow the journey, stop by stop</span></div>
+  <div class="gi-row"><svg class="gi-vertical" viewBox="0 0 85 80" aria-hidden="true"><path class="gi-echo" d="M39 72Q55 46 42 7 M20 27l21-20 22 17"/><path class="gi-ink" d="M45 70Q29 47 45 10 M20 34l25-26 24 26"/></svg><b>Swipe up or down</b><span>Jump between days</span></div>
   <button class="gi-dismiss" type="button" id="gestureIntroHelp">Tap anywhere to begin</button>
  </div>
 </dialog>
@@ -346,7 +346,7 @@ function spanCamera(span,t){
 }
 function renderDayCue(m){
  const next=m?memories[m.id+1]:null,atEnd=!!m&&(!next||next.day!==m.day),final=atEnd&&!next,el=$('#gestureNote');
- const wording=atEnd?(final?'Journey complete · Slide left to finish':'Day '+m.day+' complete · Swipe up for Day '+next.day):'Slide along the journey · up for the next day';
+ const wording=atEnd?(final?'Journey complete · Slide left to finish':'Day '+m.day+' complete · Swipe up to jump to Day '+next.day):'Slide along the journey · up for the next day';
  journey.classList.toggle('at-day-end',atEnd);el.classList.toggle('day-end',atEnd);el.classList.toggle('journey-end',final);const label=el.querySelector('span');if(label.textContent!==wording)label.textContent=wording;
 }
 function setTrail(value){
