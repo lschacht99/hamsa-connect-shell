@@ -82,3 +82,22 @@ const plainTour=activityDetailsMarkup({id:'tour',title:'Boat tour',place:'Thaila
 let quiet=publishUpcoming(approved,'private-a',livingOptions,rows,'alice');quiet=followUpcoming(quiet,'private-a','bob');quiet=publishUpcoming(quiet,'private-a',{...livingOptions,publicTitle:'Edited display title'},rows,'alice');assert.equal(upcomingFollowerUpdates(quiet,'bob').length,0);console.log('Followers are not notified of ordinary public itinerary title edits');
 
 const visitorDetails=activityDetailsMarkup({...rows[0],factSource:'https://www.tourismthailand.org/attraction/wat-arun-ratchawararam-ratchawaramahawihan'},{inline:true});assert.match(visitorDetails,/activity-visitor-link/);assert.match(visitorDetails,/Visitor info/);assert.doesNotMatch(visitorDetails,/Visitor information &amp; price source/);console.log('Verified visitor information is a direct visible link');
+
+// Gender belongs to one private profile, not an independent trip setting.
+const profileGenderAPI=await import('./state.js');
+const fresh=profileGenderAPI.blank();
+assert.equal(fresh.profile.matchGenderChosen,false);
+const legacy=profileGenderAPI.load(JSON.stringify({...fresh,profile:{...fresh.profile,matchGender:'man',matchGenderChosen:undefined}}));assert.equal(legacy.profile.matchGender,'man');assert.equal(legacy.profile.matchGenderChosen,true);
+const declinedRecord=profileGenderAPI.load(JSON.stringify({...fresh,profile:{...fresh.profile,matchGender:'',matchGenderChosen:undefined}}));assert.equal(declinedRecord.profile.matchGenderChosen,true);
+const missingRecord=profileGenderAPI.load(JSON.stringify({...fresh,profile:{name:'Example'}}));assert.equal(missingRecord.profile.matchGenderChosen,false);
+let account={...fresh,member:true,profile:{...fresh.profile,review:'approved-demo'},trips:[trip,{...trip,id:'private-second'}]};
+account=profileGenderAPI.updateTravelerProfile(account,'matchGender','woman');
+account=setDateMatch(account,trip.id,true,{audience:'women'},'local','2027-01-01');
+account=setDateMatch(account,'private-second',true,{audience:'all'},'local','2027-01-01');
+assert.deepEqual(socialState(account).upcoming.map(p=>p.matchIdentity),['woman','woman']);
+assert.equal(profileGenderAPI.publicTravelerProfile({...account.profile,showOnStories:true,showTravelPreferences:true}).matchGender,undefined);
+account={...account,social:{...socialState(account),upcoming:[...socialState(account).upcoming,{id:'other',owner:'someone-else',matchIdentity:'man',visible:true,publicAudience:'women',matchAudience:'all'}]}};
+account=profileGenderAPI.updateTravelerProfile(account,'matchGender','');
+assert.equal(account.profile.matchGenderChosen,true);assert.deepEqual(socialState(account).upcoming.filter(p=>p.owner==='local').map(p=>[p.matchIdentity,p.matchAudience]),[['','women'],['','all']]);assert.equal(socialState(account).upcoming.find(p=>p.id==='other').matchIdentity,'man');assert.equal(canViewUpcoming(account,socialState(account).upcoming.find(p=>p.id==='other'),'local'),false);
+account=setDateMatch(account,trip.id,true,{audience:'men'},'local','2027-01-01');assert.equal(socialState(account).upcoming.find(p=>p.id===trip.id).matchIdentity,'');
+console.log('Private profile gender propagates consistently and can be declined');
