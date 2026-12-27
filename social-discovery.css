@@ -1722,3 +1722,8 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 .sd .sd-stamp.is-save,.sd .sd-stamp.is-pass{display:flex}
 .sd .sd-stamp.is-pass{left:auto;right:12px;color:#315e7c;transform:none}
 .sd .sd-stamp svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* Clear, compact outgoing trip-leg request action. */
+.living-leg-row .living-leg-request-state{display:flex;flex-direction:column;gap:0;align-items:flex-end;flex:none;margin-left:8px;max-width:42%}
+.living-leg-request-state .living-requested{font-size:12px!important;padding:0!important;background:none!important;color:#315e7c!important}
+.living-leg-row .living-leg-withdraw{border:0!important;padding:2px 0!important;background:transparent!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:2px;color:#315e7c!important;font-size:12px!important;font-weight:550;min-height:30px;white-space:nowrap}
