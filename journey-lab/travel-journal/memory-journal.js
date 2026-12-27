@@ -29,7 +29,7 @@ const records={
    'My favorite part was just taking in the breeze without needing to plan the next five minutes. I would absolutely build in some extra river time on a return trip, including a riverfront pause before heading to Chinatown.'
   ],
   tips:['Check the boat’s route and the actual pier name, not just the nearest river marker.','Carry small bills and keep valuables secure near busy boarding points.','Allow a little extra time for queues and the return crossing rather than chaining stops too tightly.'],
-  context:'Chao Phraya is a river corridor through Bangkok; the sample map pin is a representative observation point, not a confirmed boat departure pier.'
+  context:'Chao Phraya is a river corridor through Bangkok; the map pin is a representative observation point, not a confirmed boat departure pier.'
  },
  'Yaowarat Chinatown':{
   title:'A little neon at the end of the day',
@@ -102,7 +102,7 @@ const records={
    'There are beautiful architectural details around the hilltop site, but I also enjoyed the surrounding mountain setting. I would leave enough time for the road up and back; a view is much more enjoyable when you don’t have one eye on the clock.'
   ],
   tips:['Start early to avoid the hottest part of the day, and check visibility before setting out.','Wear comfortable shoes and bring a light layer for the higher elevation.','Treat religious spaces respectfully, follow posted access rules, and choose the exterior or public viewpoint areas that fit your visit.'],
-  context:'Mountain west of Chiang Mai. The nearby Wat Phra That Doi Suthep is a historic temple site; the sample journal focuses on the view and architecture.'
+  context:'Mountain west of Chiang Mai. The nearby Wat Phra That Doi Suthep is a historic temple site; the view and architecture are the focus here.'
  },
  'Queen Sirikit Botanic Garden':{
   title:'Lost in the greenhouses',
@@ -195,7 +195,7 @@ function creditsList(items){
 }
 function galleryMarkup(items,stop){
  if(!items.length)return '';
- return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>Illustrative place photos</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+creditsList(items)+'</div>';
+ return '<div class="jm-gallery-wrap"><div class="jm-gallery-caption"><span>Place photos</span><span class="jm-count" aria-live="polite">1 / '+items.length+'</span></div><div class="jm-gallery" tabindex="0" role="region" aria-label="Swipe gallery of '+escape(stop.name)+' photographs">'+items.map((x,i)=>'<figure class="jm-slide"><img decoding="async" '+(i?'loading="lazy"':'')+' src="'+escape(x.url)+'" alt="'+escape(x.caption)+'" draggable="false"><figcaption>'+escape(x.caption)+'</figcaption></figure>').join('')+'</div>'+(items.length>1?'<div class="jm-dots" aria-hidden="true">'+items.map((_,i)=>'<i class="'+(i===0?'current':'')+'"></i>').join('')+'</div>':'')+creditsList(items)+'</div>';
 }
 function render(stop,originalImageUrl,originalCredit){
  if(!stop||!stop.name)return '';
@@ -210,7 +210,7 @@ function render(stop,originalImageUrl,originalCredit){
  }
  
  let items=buildGallery(stop,originalImageUrl,originalCredit),catalog=window.JourneyCatalog?.renderPlace(stop)||'',site=safeURL(stop.website||r.website),context=r.context||stop.about;
- return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+galleryMarkup(items,stop)+'<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot"><img src="../../assets/demo-avatar-maya.webp" alt=""></span><span>Miri’s sample journal <small>Fictional travel memory</small></span></div><h3>'+escape(title)+'</h3>'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</section><section class="jm-tips"><h3>What I’d tell a friend</h3><ul>'+r.tips.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul></section>'+catalog+(!catalog&&context?'<p class="jm-context">'+escape(context)+'</p>':'')+(!catalog&&site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>':'')+'</article>';
+ return '<article class="jm-memory"><div class="jm-head"><span class="jm-kicker">'+escape(stop.time||'Travel memory')+'</span><h2>'+escape(stop.name)+'</h2></div>'+galleryMarkup(items,stop)+'<section class="jm-note"><div class="jm-author-line"><span class="jm-author-dot"><img src="../../assets/demo-avatar-maya.webp" alt=""></span><span>Miri’s journal</span></div><h3>'+escape(title)+'</h3>'+paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')+'</section><section class="jm-tips"><h3>What I’d tell a friend</h3><ul>'+r.tips.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul></section>'+catalog+(!catalog&&context?'<p class="jm-context">'+escape(context)+'</p>':'')+(!catalog&&site?'<a class="jm-official" href="'+escape(site)+'" target="_blank" rel="noopener noreferrer">'+escape(r.websiteLabel||'Official visitor information')+' <span aria-hidden="true">↗</span></a>':'')+'</article>';
 }
 function count(stop,originalImageUrl,originalCredit){return buildGallery(stop,originalImageUrl,originalCredit).length}
 const css=`
