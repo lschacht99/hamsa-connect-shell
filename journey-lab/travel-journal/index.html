@@ -99,16 +99,15 @@
 
 #journey .location .eyebrow i{display:none}
 /* A new chapter takes the same bottom slot as the absent traveling memory card.
-   The first visited stop keeps its day-start line until the traveler moves on. */
-#dayChapterMoment[hidden],#memoryDayStart[hidden]{display:none!important}
+   No day label is added to individual stop cards. */
+#dayChapterMoment[hidden]{display:none!important}
 #dayChapterMoment{pointer-events:none}
 .chapter-moment-paper{border-left:3px solid var(--accent);padding:13px 17px 14px;background:#f9fcf4f5;box-shadow:0 6px 22px #2a545020;border-radius:6px;color:#254a50}
 .chapter-moment-paper span{display:block;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#56766e;margin-bottom:5px}
 .chapter-moment-paper strong{font:400 clamp(21px,4.4vw,29px)/1.13 Georgia,serif;letter-spacing:-.03em;display:block}
-#memoryDayStart{font:600 12px/1.25 system-ui,sans-serif;letter-spacing:.03em;color:#31565a;margin:0 0 8px;padding:0 0 6px;border-bottom:2px solid var(--accent);width:max-content;max-width:100%}
-.memory.chapter-opening{border-top:2px solid var(--accent)}
 .cover-active #dayChapterMoment{display:none!important}
-@media(max-width:650px){.chapter-moment-paper{padding:12px 15px}.chapter-moment-paper strong{font-size:23px}#memoryDayStart{font-size:12px;margin-bottom:6px;padding-bottom:5px}}
+@media(max-width:650px){.chapter-moment-paper{padding:12px 15px}.chapter-moment-paper strong{font-size:23px}}
+@media(max-width:650px){#journey.real-map-ready #gestureNote:not(.day-end){display:none}#journey.real-map-ready #gestureNote.day-end{bottom:calc(max(5px,env(safe-area-inset-bottom)) + 18px)}}
 /* The actual map viewport takes on dusk, then sunrise. The two real layers
    stay behind every map pin, card and control; no movement or pointer capture. */
 #dayLight{position:absolute;inset:0;z-index:4;pointer-events:none;isolation:isolate}
@@ -176,7 +175,7 @@
 <div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1</span><span id="dayTotal">of 7</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
-<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div id="memoryDayStart" class="memory-day-start" hidden></div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
+<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
 <div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>Swipe to travel</footer></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
@@ -418,14 +417,14 @@ function spanCamera(span,t){
  const ht=h+Math.sin(Math.PI*t)*zoom;
  return{x:point.x+(start.x-seg.a.x)*(1-t)+(end.x-seg.b.x)*t,y:point.y+(start.y-seg.a.y)*(1-t)+(end.y-seg.b.y)*t,h:ht};
 }
-let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,entryCueMemory=null,chapterDirection='forward';
+let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,chapterDirection='forward';
 function dayLabelText(day){return 'Day '+day}
-function resetDayArrival(day){lastArrivalDay=day;pendingChapterDay=null;entryCueMemory=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;$('#memoryDayStart').hidden=true;memory.classList.remove('chapter-opening');clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
+function resetDayArrival(day){lastArrivalDay=day;pendingChapterDay=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
 function revealArrivalDay(day){
  if(coverState||!Number.isInteger(day))return;
  if(lastArrivalDay===null){lastArrivalDay=day;return}
  if(lastArrivalDay===day)return;
- const forward=day>lastArrivalDay;lastArrivalDay=day;pendingChapterDay=day;entryCueMemory=null;chapterDirection=forward?'forward':'back';clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);
+ const forward=day>lastArrivalDay;lastArrivalDay=day;pendingChapterDay=day;chapterDirection=forward?'forward':'back';clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);
  const light=$('#dayLight');light.classList.remove('day-light-forward','day-light-back');
  void light.firstElementChild.offsetWidth;light.classList.add(forward?'day-light-forward':'day-light-back');dayLightTimer=setTimeout(()=>light.classList.remove('day-light-forward','day-light-back'),2030);
  const cue=$('#dayBadge');cue.classList.remove('day-pulse');$('#dayLabel').textContent=dayLabelText(day);
@@ -435,23 +434,14 @@ function revealArrivalDay(day){
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
 }
 function syncDayChapter(span,day){
- const m=span.from,isRest=span.kind==='rest';
- const opening=$('#memoryDayStart'),moment=$('#dayChapterMoment');
- if(isRest){
-  if(pendingChapterDay===day){entryCueMemory=m.id;pendingChapterDay=null}
-  if(entryCueMemory!==null&&entryCueMemory!==m.id)entryCueMemory=null;
-  const show=m.index===0||entryCueMemory===m.id;
-  const line=(entryCueMemory===m.id&&chapterDirection==='back'&&m.index!==0?'Back to ':'')+'Day '+day+(entryCueMemory===m.id&&chapterDirection==='back'&&m.index!==0?'':' begins');
-  if(show&&opening.textContent!==line)opening.textContent=line;opening.hidden=!show;memory.classList.toggle('chapter-opening',show);moment.hidden=true;
- }else{
-  opening.hidden=true;memory.classList.remove('chapter-opening');
-  if(pendingChapterDay===day){
-   const c=chapters.find(x=>x.day===day),label=(chapterDirection==='back'?'Back to day ':'Day ')+day+(chapterDirection==='back'?'':' begins');
-   if($('#dayChapterMomentLabel').textContent!==label)$('#dayChapterMomentLabel').textContent=label;
-   if(c&&$('#dayChapterMomentTitle').textContent!==c.title)$('#dayChapterMomentTitle').textContent=c.title;
-   moment.hidden=false;
-  }else moment.hidden=true;
- }
+ const moment=$('#dayChapterMoment');
+ if(span.kind==='rest'){pendingChapterDay=null;moment.hidden=true;return}
+ if(pendingChapterDay===day){
+  const c=chapters.find(x=>x.day===day),label='Day '+day;
+  if($('#dayChapterMomentLabel').textContent!==label)$('#dayChapterMomentLabel').textContent=label;
+  if(c&&$('#dayChapterMomentTitle').textContent!==c.title)$('#dayChapterMomentTitle').textContent=c.title;
+  moment.hidden=false;
+ }else moment.hidden=true;
 }
 function renderDayCue(m){
  const next=m?memories[m.id+1]:null,atEnd=!!m&&(!next||next.day!==m.day),final=atEnd&&!next,el=$('#gestureNote');
