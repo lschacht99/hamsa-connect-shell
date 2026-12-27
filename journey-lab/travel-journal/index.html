@@ -108,6 +108,19 @@
 .cover-active #dayChapterMoment{display:none!important}
 @media(max-width:650px){.chapter-moment-paper{padding:12px 15px}.chapter-moment-paper strong{font-size:23px}}
 @media(max-width:650px){#journey.real-map-ready #gestureNote:not(.day-end){display:none}#journey.real-map-ready #gestureNote.day-end{bottom:calc(max(5px,env(safe-area-inset-bottom)) + 18px)}}
+/* Vertical-only chapter preview follows the finger from the existing memory edge. */
+#dayPull[hidden]{display:none!important}
+#dayPull{position:absolute;z-index:14;left:max(22px,env(safe-area-inset-left));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 8px);width:min(480px,calc(100vw - 44px));padding:15px 19px 17px;background:linear-gradient(180deg,#f8efd2,#fbfcf4 73%);border:1px solid #aabb9b;border-top:2px solid var(--pull-color,#769780);border-radius:16px 16px 8px 8px;box-shadow:0 -5px 26px #34575027;color:#284a50;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,100%,0);opacity:0}
+.day-pull-handle{width:35px;height:3px;border-radius:2px;background:#a4ab92;margin:-6px auto 10px}
+.day-pull-direction{float:right;font:400 27px/1 Georgia,serif;color:#56796b;margin:10px 1px 0 8px}
+.day-pull-kicker{font:700 10px/1.3 system-ui,sans-serif;color:#53736b;letter-spacing:.14em;text-transform:uppercase}
+#dayPullDay{font:400 32px/1.04 Georgia,serif;letter-spacing:-.04em;display:block;margin:5px 0 6px}
+.day-pull-title{font:400 19px/1.2 Georgia,serif;letter-spacing:-.02em}
+#journey.day-pull-active #memoryZone{transform:translate3d(0,calc(-1 * var(--pull-lift,0px)),0)!important}
+#journey.day-pull-active #gestureNote{visibility:hidden}
+#journey.cover-active #dayPull{display:none!important}
+@media(max-width:650px){#dayPull{left:max(12px,env(safe-area-inset-left));width:calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 13px);padding:13px 15px 15px}#dayPullDay{font-size:31px}.day-pull-title{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#dayPull,#journey.day-pull-active #memoryZone{will-change:auto}}
 /* The actual map viewport takes on dusk, then sunrise. The two real layers
    stay behind every map pin, card and control; no movement or pointer capture. */
 #dayLight{position:absolute;inset:0;z-index:4;pointer-events:none;isolation:isolate}
@@ -176,7 +189,7 @@
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1</span><span id="dayTotal">of 7</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
 <div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
-<div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
+<div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="dayPull" class="day-pull" hidden aria-hidden="true"><div class="day-pull-handle"></div><span id="dayPullDirection" class="day-pull-direction" aria-hidden="true">↑</span><div id="dayPullKicker" class="day-pull-kicker">Next chapter</div><strong id="dayPullDay">Day 2</strong><div id="dayPullTitle" class="day-pull-title"></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
 <section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>Swipe to travel</footer></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
  <div class="gi-sheet">
@@ -417,9 +430,9 @@ function spanCamera(span,t){
  const ht=h+Math.sin(Math.PI*t)*zoom;
  return{x:point.x+(start.x-seg.a.x)*(1-t)+(end.x-seg.b.x)*t,y:point.y+(start.y-seg.a.y)*(1-t)+(end.y-seg.b.y)*t,h:ht};
 }
-let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,chapterDirection='forward';
+let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,chapterDirection='forward',dayPullState=null,dayPullTimer=0;
 function dayLabelText(day){return 'Day '+day}
-function resetDayArrival(day){lastArrivalDay=day;pendingChapterDay=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
+function resetDayArrival(day){hideDayPull();lastArrivalDay=day;pendingChapterDay=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
 function revealArrivalDay(day){
  if(coverState||!Number.isInteger(day))return;
  if(lastArrivalDay===null){lastArrivalDay=day;return}
@@ -433,8 +446,23 @@ function revealArrivalDay(day){
  void cue.offsetWidth;cue.classList.add('day-pulse');
  dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
 }
+function hideDayPull(){
+ clearTimeout(dayPullTimer);dayPullState=null;const panel=$('#dayPull');panel.hidden=true;panel.style.transition='none';panel.style.opacity='0';panel.style.transform='translate3d(0,100%,0)';journey.classList.remove('day-pull-active');journey.style.removeProperty('--pull-lift');
+}
+function paintDayPull(targetId,direction,dist,{settling=false}={}){
+ const target=memories[targetId];if(!target||coverState)return;
+ const panel=$('#dayPull'),c=target.c,p=settling?1:Math.max(.07,Math.min(1,Math.abs(dist)/115));
+ if(!dayPullState||dayPullState.targetId!==targetId||dayPullState.direction!==direction){
+  $('#dayPullKicker').textContent=(direction>0?'Next chapter':'Previous chapter')+' · '+c.city;
+  $('#dayPullDay').textContent='Day '+c.day;$('#dayPullTitle').textContent=c.title;$('#dayPullDirection').textContent=direction>0?'↑':'↓';
+  panel.style.setProperty('--pull-color',c.color);
+ }
+ dayPullState={targetId,direction,phase:settling?'settling':'dragging',day:c.day};panel.hidden=false;panel.style.transition=settling&&!reduced?'transform .25s ease-out, opacity .25s ease-out':'none';panel.style.transform='translate3d(0,'+((1-p)*100)+'%,0)';panel.style.opacity=String(.66+p*.34);journey.classList.add('day-pull-active');journey.style.setProperty('--pull-lift',Math.round(p*65)+'px');$('#dayChapterMoment').hidden=true;
+ if(settling){clearTimeout(dayPullTimer);dayPullTimer=setTimeout(hideDayPull,2400)}
+}
 function syncDayChapter(span,day){
  const moment=$('#dayChapterMoment');
+ if(dayPullState){moment.hidden=true;if(dayPullState.phase==='settling'&&span.kind==='rest'&&span.from.id===dayPullState.targetId){pendingChapterDay=null;hideDayPull();}return;}
  if(span.kind==='rest'){pendingChapterDay=null;moment.hidden=true;return}
  if(pendingChapterDay===day){
   const c=chapters.find(x=>x.day===day),label='Day '+day;
@@ -465,8 +493,8 @@ function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=t
 function animateTrail(target,duration=1100){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if(reduced){setTrail(trailTarget);return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*(1-Math.pow(1-t,3)));if(t<1)trailFrame=requestAnimationFrame(tick);else trailFrame=0}trailFrame=requestAnimationFrame(tick)}
 function show(index,{initial=false,force=false}={}){if(coverState)return;index=Math.max(0,Math.min(memories.length-1,index));clearTimeout(endTimer);cancelAnimationFrame(frame);cancelAnimationFrame(transportFrame);frame=transportFrame=0;interaction=false;if(force||initial){stopTrail();setTrail(anchor[index]);return}animateTrail(anchor[index],Math.max(700,Math.min(6500,Math.abs(anchor[index]-trailProgress)*850)))}
 const axisHint='Slide along the journey · up for the next day';
-function targetIndex(axis,delta){const here=spanAt(trailProgress),m=here.from;if(axis==='x'){if(delta>0)return here.kind==='travel'?here.to.id:Math.min(memories.length-1,m.id+1);return here.kind==='travel'?m.id:Math.max(0,m.id-1)}return memories.findIndex(n=>n.day===m.day+delta)}
-function navigate(axis,delta){if(coverState)return false;if(delta>0&&trailProgress>=anchor.at(-1)+rest*.28){showEnd();return true}const n=targetIndex(axis,delta);if(n<0)return false;show(n);return true}
+function targetIndex(axis,delta){const here=spanAt(trailProgress),m=here.from;if(axis==='x'){if(delta>0)return here.kind==='travel'?here.to.id:Math.min(memories.length-1,m.id+1);return here.kind==='travel'?m.id:Math.max(0,m.id-1)}return memories.findIndex(n=>n.day===(lastArrivalDay||m.day)+delta)}
+function navigate(axis,delta){if(coverState)return false;if(delta>0&&trailProgress>=anchor.at(-1)+rest*.28){showEnd();return true}const n=targetIndex(axis,delta);if(n<0)return false;if(axis==='y')paintDayPull(n,delta,115,{settling:true});else hideDayPull();show(n);return true}
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
@@ -477,23 +505,23 @@ let pointers=new Map(),gesture=null,blockClickUntil=0;
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
-journey.addEventListener('pointerdown',e=>{if(coverState||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,lastX:e.clientX,lastT:performance.now(),velocity:0}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
+journey.addEventListener('pointerdown',e=>{if(coverState||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){hideDayPull();stopMotion();gesture={startDay:lastArrivalDay||spanAt(trailProgress).from.day,startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,lastX:e.clientX,lastT:performance.now(),velocity:0}}else if(pointers.size===2){hideDayPull();let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
 journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';try{journey.setPointerCapture(e.pointerId)}catch{}}
  if(gesture.multi&&pointers.size===2){let q=midPointers(),a=gesture.mid;let h=Math.max(2,Math.min(2600,gesture.startCam.h*(a.dist/Math.max(5,q.dist)))),scale=gesture.startCam.h/H;setCamera({x:gesture.startCam.x-(q.x-a.x)*scale,y:gesture.startCam.y-(q.y-a.y)*scale,h});return}
  if(gesture.multi)return;
  if(gesture.axis==='x'){const now=performance.now(),elapsed=now-gesture.lastT;if(elapsed>0){gesture.velocity=(gesture.velocity*.5+(gesture.lastX-e.clientX)/elapsed*.5);gesture.lastX=e.clientX;gesture.lastT=now}setTrail(gesture.startProgress-dx/scrollScale());}
- else {const d=dy<0?1:-1,base=spanAt(gesture.startProgress).from,n=memories.findIndex(n=>n.day===base.day+d);if(n>=0){if(!gesture.dayTarget||gesture.dayDirection!==d){gesture.dayTarget=anchor[n];gesture.dayDirection=d}const fraction=Math.min(.92,Math.abs(dy)/Math.max(300,H*.75));setTrail(gesture.startProgress+(gesture.dayTarget-gesture.startProgress)*fraction)}}
+ else {const d=dy<0?1:-1,baseDay=gesture.startDay||spanAt(gesture.startProgress).from.day,n=memories.findIndex(n=>n.day===baseDay+d);if(n>=0){if(gesture.dayTarget===undefined||gesture.dayDirection!==d){gesture.dayTarget=anchor[n];gesture.dayTargetId=n;gesture.dayDirection=d}paintDayPull(n,d,dy);const fraction=Math.min(.92,Math.abs(dy)/Math.max(300,H*.75));setTrail(gesture.startProgress+(gesture.dayTarget-gesture.startProgress)*fraction)}else {gesture.dayTarget=undefined;gesture.dayTargetId=undefined;hideDayPull();setTrail(gesture.startProgress)}}
 },{passive:true});
 function pointerDone(e){if(!pointers.has(e.pointerId))return;let g=gesture;let dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;if(!g?.moved)return;blockClickUntil=performance.now()+400;if(g.multi)return;
- if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget!==undefined)animateTrail(g.dayTarget,1600);return}
+ if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget!==undefined&&g.dayTargetId!==undefined){paintDayPull(g.dayTargetId,g.dayDirection,115,{settling:true});animateTrail(g.dayTarget,1600)}else {hideDayPull();animateTrail(g.startProgress,320)}return}
  const speed=performance.now()-g.lastT<100?g.velocity:0;const glide=Math.max(-.12,Math.min(.12,speed*.11));if(Math.abs(glide)>.008)animateTrail(trailProgress+glide,410);
  if(dx<0&&trailProgress>=trailLength-.005)showEnd()
 }
-journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{pointers.clear();gesture=null;interaction=false});
+journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{const g=gesture;pointers.clear();gesture=null;interaction=false;hideDayPull();if(g?.axis==='y'&&!g.multi)animateTrail(g.startProgress,320)});
 journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
 let lastWheelNav=-1000;journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(e.ctrlKey){stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;
- if(horizontal){stopTrail();setTrail(trailProgress+d/(e.deltaMode===1?18:scrollScale()));if(d>0&&trailProgress>=trailLength-.005)showEnd();return}
+ if(horizontal){hideDayPull();stopTrail();setTrail(trailProgress+d/(e.deltaMode===1?18:scrollScale()));if(d>0&&trailProgress>=trailLength-.005)showEnd();return}
  const now=performance.now();if(Math.abs(e.deltaY)>10&&now-lastWheelNav>950){moveDay(Math.sign(e.deltaY));lastWheelNav=now}
 },{passive:false});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key)&&!(e.key===' '&&document.activeElement?.matches('button,[role=button]'))){e.preventDefault();if(e.shiftKey){stopMotion();let amount=camera.h*.13;setCamera({...camera,x:camera.x+(e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0),y:camera.y+(e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0)});interaction=false}else if(e.key==='ArrowRight'||e.key==='ArrowLeft')moveStop(e.key==='ArrowRight'?1:-1);else moveDay(['ArrowUp','PageUp'].includes(e.key)?-1:1)}});
