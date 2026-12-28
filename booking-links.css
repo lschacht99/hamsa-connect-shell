@@ -32,3 +32,61 @@
 .lodging-map-host{height:16rem;background:#eef0ed;border-radius:.4rem;overflow:hidden}
 #lodgingMapPanel{margin:.4rem 0}
 #lodgingMapSelection{padding:.35rem 0;font-size:.88rem}
+
+/* Full-page stays: map first, research and booking cards below. */
+.stays-page{max-width:850px;margin:auto;padding:1rem 0 2rem;min-width:0;color:inherit}
+.stays-page .cc-back{margin-bottom:.6rem;display:inline-block}
+.stays-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 .75rem}
+.stays-heading .eyebrow{margin:0 0 .1rem;font-size:.72rem}
+.stays-heading h1{margin:0;font-size:clamp(1.8rem,5vw,2.45rem);line-height:1.02}
+.stay-search-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:start;margin-bottom:.7rem}
+.stay-destination{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;min-width:0;border:1px solid #dcded7;border-radius:.4rem;padding:0 .65rem;background:#fff}
+.stay-destination svg,.stay-date-fields summary svg,.stay-map-legend svg,.stay-proximity>svg{width:1rem;height:1rem;flex:none}
+.stay-destination input{width:100%;min-width:0;padding:.55rem 0;border:0!important;background:none;font-size:1rem;box-shadow:none!important}
+.stay-date-fields{position:relative;min-width:0}
+.stay-date-fields summary{list-style:none;display:flex;gap:.45rem;align-items:center;padding:.45rem .55rem;border:1px solid #dcded7;border-radius:.4rem;background:#fff;font-size:.79rem;white-space:nowrap;overflow:hidden;cursor:pointer}
+.stay-date-fields summary::-webkit-details-marker{display:none}
+.stay-date-fields[open]{grid-column:1/-1}
+.stay-date-fields .lodging-grid{margin:.5rem 0;gap:.4rem}
+.stay-date-fields .lodging-grid label{display:grid;gap:.15rem;min-width:0;font-size:.75rem}
+.stay-date-fields .lodging-grid input,.stay-date-fields .lodging-grid select{width:100%;min-width:0;font-size:.9rem;box-sizing:border-box;padding:.4rem}
+.stay-sort select{border:1px solid #dcded7;border-radius:.4rem;padding:.45rem .35rem;max-width:100%;font-size:.79rem}
+.stay-map-top{display:flex;justify-content:space-between;align-items:center;gap:.3rem;margin:.4rem 0}
+.stay-map-legend{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.68rem;color:#5b635f}
+.stay-map-legend span{display:flex;align-items:center;gap:.15rem;white-space:nowrap}
+.stay-map-legend span:nth-child(1){color:#466c78}.stay-map-legend span:nth-child(2){color:#386b9a}.stay-map-legend span:nth-child(3){color:#b26b35}
+.stays-page .lodging-map-toggle{font-size:.75rem;white-space:nowrap}
+.stays-page #lodgingMapPanel{margin:0}
+.stays-page .lodging-map-host{height:clamp(210px,37vh,350px);border-radius:.5rem}
+.stay-map-attribution{display:block;font-size:.64rem;color:#666;text-align:right;margin-top:.2rem}
+.stay-result-heading{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin:1.1rem 0 .35rem}
+.stay-result-heading h2{font-size:1.05rem;margin:0;font-weight:650}
+.stay-result-heading small{font-size:.68rem;text-align:right;color:#666}
+.stay-card{border-bottom:1px solid #e0e2da;display:grid;gap:.45rem;padding:.65rem 0;min-width:0}
+.stay-card-main{display:flex;justify-content:space-between;align-items:start;gap:.35rem;min-width:0}
+.stay-card-main>div:first-child{min-width:0}
+.stay-card .stay-kind{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#67756d}
+.stay-card h3{font-size:1.06rem;margin:.1rem 0 0;font-weight:650;line-height:1.25}
+.stay-name{border:0;background:none;font:inherit;font-weight:inherit;padding:0;text-align:left;color:inherit}
+.stay-card-icons{display:flex;gap:.05rem;flex-shrink:0}
+.stay-card-icons .reader-icon{width:30px;height:30px;min-width:30px;padding:5px}
+.stay-card-icons svg{width:17px;height:17px}
+.stays-page .lodging-nearby{display:grid;gap:.3rem}
+.stays-page .stay-proximity{display:flex;gap:.4rem;align-items:center;min-width:0;font-size:.81rem}
+.stay-proximity span{flex:1;min-width:0;line-height:1.25}
+.stay-proximity small{display:inline;font-size:.7rem;color:#65716b;margin-left:.4rem}
+.stay-proximity .guide-resource-link{flex:none;font-size:.68rem;padding:0;gap:.15rem}
+.stay-proximity .guide-resource-link svg{width:12px;height:12px}
+.stay-card-footer{display:flex;align-items:center;justify-content:flex-end;gap:.65rem}
+.stay-card-footer .stay-add{font-size:.8rem;text-decoration:none;padding:.4rem 0;border:0;background:none}
+.stay-rate-link{display:inline-flex;align-items:center;gap:.35rem;color:#fff!important;background:#245b64;border-radius:.35rem;padding:.42rem .7rem;font-size:.8rem;text-decoration:none;font-weight:600}
+.stay-date-warning,.stay-empty{font-size:.82rem;color:#666}
+#lodgingMapSelection{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.45rem .3rem;font-size:.8rem;background:#f3f4ef}
+#lodgingMapSelection[hidden]{display:none}
+#lodgingMapSelection>div{display:flex;gap:.5rem;align-items:center}
+.stay-map-card-jump{font-size:.75rem;padding:.25rem .4rem;background:none;border:0;text-decoration:underline}
+@media(min-width:750px){.stay-search-strip{grid-template-columns:minmax(0,1fr) auto auto}.stay-destination{grid-column:auto}.stay-date-fields[open]{grid-column:2/4}.stay-card{padding:.8rem 0}}
+
+.stay-walk-source{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+
+#lodgingMapSelection{flex-wrap:wrap}#lodgingMapSelection>.lodging-nearby{width:100%;flex-basis:100%}

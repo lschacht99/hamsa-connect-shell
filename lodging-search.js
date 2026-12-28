@@ -64,13 +64,16 @@ export function lodgingRank(rows,sort='recommended'){
 
 // Candidate pins are limited to the visible curated results and their verified
 // nearby public anchors. No route segments, traveler stays or unknown pins.
-export function lodgingMapPoints(rows,limit=12){
+export function lodgingMapPoints(rows,limit=12,publicPlaces=[],city=null){
  const out=[],seen=new Set();
- const add=p=>{if(!hasPin(p))return;const key=[p.category,p.name,p.lat,p.lng].join('|');if(!seen.has(key)){seen.add(key);out.push({...p,index:out.length,number:0})}};
- for(const h of rows.filter(hasPin).slice(0,limit)){
+ const add=p=>{if(!hasPin(p))return;const key=[norm(p.name),p.lat,p.lng].join('|');if(!seen.has(key)){seen.add(key);out.push({...p,index:out.length,number:0})}else if(p.foodPin){const found=out.find(x=>[norm(x.name),x.lat,x.lng].join('|')===key);if(found)found.hasKosherFood=true;}};
+ const hotels=rows.filter(hasPin).slice(0,limit);
+ for(const h of hotels){
   add({...h,category:'hotel'});
   if(h.nearby?.community)add({...h.nearby.community,category:'jewish'});
   if(h.nearby?.food)add({...h.nearby.food,category:'food',foodPin:true});
  }
+ const nearby=publicPlaces.filter(p=>p.address&&hasPin(p)&&(p.category==='food'&&p.diet==='kosher'||p.category==='jewish'&&/chabad|synagogue|beit habad|shul/i.test(p.name)&&!/museum|cemetery|memorial/i.test(p.name))).map(p=>({p,km:Math.min(...hotels.filter(h=>norm(h.country)===norm(p.country)).map(h=>foodDistanceKm(h,p)))})).filter(x=>x.km<=5||(!hotels.length&&city&&norm(x.p.country)===norm(city.country)&&norm(x.p.city||x.p.base)===norm(city.name))).sort((a,b)=>a.km-b.km).slice(0,24);
+ for(const {p} of nearby)add({...p,...(p.category==='food'?{foodPin:true}:{})});
  return out;
 }

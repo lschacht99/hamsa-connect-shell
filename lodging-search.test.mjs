@@ -22,3 +22,10 @@ test('source checked Samui and Paris pins share canonical records and exact book
  assert.equal(paris.length,3);assert.equal(lodgingRank(paris,'budget').length,3);
  assert(samui.find(h=>h.name==='Samui Green Hotel').budgetSource);
 });
+
+test('full stays map shows multiple nearby public Jewish and kosher points only',()=>{
+ const h={name:'Hotel',country:'Thailand',lat:10,lng:100,coordinateSource:'public'},p={country:'Thailand',address:'Public visitor address',lat:10.01,lng:100,coordinateSource:'public'};
+ const points=lodgingMapPoints([h],12,[{...p,name:'Chabad',category:'jewish'},{...p,name:'Synagogue',category:'jewish',lat:10.02},{...p,name:'Kosher cafe',category:'food',diet:'kosher',lat:10.03},{...p,name:'Kosher market',category:'food',diet:'kosher',lat:10.04},{...p,name:'Vegan bar',category:'food',diet:'vegan'},{...p,name:'Far Chabad',category:'jewish',lat:11},{...p,name:'Private synagogue',category:'jewish',address:''}]);
+ assert.deepEqual(points.map(p=>p.name),['Hotel','Chabad','Synagogue','Kosher cafe','Kosher market']);
+ assert(points.every(p=>p.number===0));
+});
