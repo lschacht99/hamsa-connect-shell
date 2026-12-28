@@ -21,3 +21,33 @@ assert.match(focused(future,'eli'),/Withdraw request/);assert(!focused(future,'e
 assert.match(focused(future,'maya'),/cc-host-settings/);assert(!focused(future,'maya').includes('cc-member-settings'));
 console.log('Grouped saves, attachment-only permission, question empty/history states and participation roles passed');
 
+
+// Regression: question card identity is tied to the actual question pair, not an arbitrary member ID.
+const {circleInboxQuestionPeer,circleInboxQuestionMarkup,circleInboxRequestMarkup}=await import('./circle-model.js');
+const q={id:'q-shimon',actor:'shimon',body:'Please',status:'pending'};
+const travelPost={id:'nine-arch-test',key:'Sri Lanka',owner:'noa',proposal:{kind:'activity',title:'Nine Arch Bridge sunrise walk',start:'2099-01-01'},body:'Sunrise walk',questions:[q],requests:[{actor:'shimon',status:'pending'}]};
+const question={p:travelPost,q,incoming:true,person:'Shimon Abecassis',cid:'sri-lanka',mode:'demo'};
+assert.equal(circleInboxQuestionPeer(travelPost,q.id,'noa',{signedIn:true}),'shimon');
+assert.equal(circleInboxQuestionPeer(travelPost,q.id,'shimon',{signedIn:true}),'noa');
+assert.equal(circleInboxQuestionPeer(travelPost,q.id,'eli',{signedIn:true}),'');
+assert.equal(circleInboxQuestionPeer(travelPost,'unknown','noa',{signedIn:true}),'');
+assert.equal(circleInboxQuestionPeer(travelPost,q.id,'noa',{signedIn:false}),'');
+assert.equal(circleInboxQuestionPeer(travelPost,q.id,'noa',{signedIn:true,mode:'local'}),'');
+for(const key of ['demo|noa|shimon','demo|shimon|noa']){
+ const prefs={[key]:{blockedAt:'2026-12-28T00:00:00Z'}};
+ assert.equal(circleInboxQuestionPeer(travelPost,q.id,'noa',{signedIn:true,prefs}),'');
+ assert(!circleInboxQuestionMarkup(question,{esc,actor:'noa',signedIn:true,contactPrefs:prefs}).includes('data-action="inboxQuestionProfile"'));
+}
+const questionCard=circleInboxQuestionMarkup(question,{esc,actor:'noa',signedIn:true});
+assert.equal((questionCard.match(/data-action="inboxQuestionProfile"/g)||[]).length,2);
+assert.match(questionCard,/cc-portrait-shimon/);assert.match(questionCard,/Shimon Abecassis/);
+assert.match(questionCard,/data-id="sri-lanka\|nine-arch-test\|q-shimon\|demo"/);
+assert.match(questionCard,/data-action="circleDemoJump" data-id="nine-arch-test"/);
+assert.match(questionCard,/data-action="inboxQuestionAnswer"/);assert.match(questionCard,/data-action="inboxQuestionDismiss"/);
+assert(!circleInboxQuestionMarkup(question,{esc,actor:'noa',signedIn:false}).includes('data-action="inboxQuestionProfile"'));
+const request={p:travelPost,r:travelPost.requests[0],incoming:true,cid:'sri-lanka',demo:true};
+const ctx={esc,btn:(n,a,id)=>'<button data-action="'+a+'" data-id="'+esc(id)+'">'+esc(n)+'</button>',actor:'noa',signedIn:true};
+assert.equal((circleInboxRequestMarkup(request,ctx).match(/data-action="circleRequestProfile"/g)||[]).length,2);
+assert(!circleInboxRequestMarkup(request,{...ctx,contactPrefs:{'demo|shimon|noa':{blockedAt:'x'}}}).includes('data-action="circleRequestProfile"'));
+assert(!circleInboxRequestMarkup(request,{...ctx,signedIn:false}).includes('data-action="circleRequestProfile"'));
+console.log('Inbox question and join-request profile actions are separate, identity-bound, signed-in and block-aware');
