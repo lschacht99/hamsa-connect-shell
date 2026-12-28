@@ -240,6 +240,7 @@
 @media(max-width:430px){#journeyCover.journey-opening article{padding:calc(max(24px,env(safe-area-inset-top)) + 34px) max(23px,env(safe-area-inset-right)) calc(max(28px,env(safe-area-inset-bottom)) + 24px) max(23px,env(safe-area-inset-left))}#journeyCover.journey-opening h1{font-size:clamp(37px,10vw,47px);line-height:1.02;margin:10px 0 24px}#journeyCover.journey-opening small{font-size:13px}}
 @media(max-height:550px){#journeyCover.journey-opening article{padding-top:48px;padding-bottom:max(17px,env(safe-area-inset-bottom))}#journeyCover.journey-opening h1{font-size:clamp(27px,7vh,53px);margin:7px 0 14px}#journeyCover.journey-opening #coverButton{min-height:42px;padding:9px 16px}}
 @media(prefers-reduced-motion:reduce){#journeyCover.cover-entering,#journeyCover.journey-opening img{transition:none}}
+#journey.cover-active:has(#journeyCover.journey-opening img[data-cover-ready="true"]) #realMapAttribution{visibility:hidden}
 </style>
 </head>
 <body>
