@@ -51,3 +51,15 @@ console.log('Immersive suggested routes:', immersiveSuggestions.length, 'of', su
 
 assert(suggestions.every(t=>typeof t.cardBlurb==='string'&&t.cardBlurb.length>=60&&t.cardBlurb.length<=115),'All Hamsa route cards carry concise editorial copy');
 assert.equal(new Set(suggestions.map(t=>t.cardBlurb)).size,suggestions.length,'Route blurbs must be distinct');
+
+// Mexico has all real visits mapped, the Shabbos chapter is explicitly identified,
+// and the route carries a practical suggested rhythm rather than invented clock times.
+import { buildPublishedJourney } from './published-journey.js';
+const mx=suggestions.find(t=>t.title==='Mexico City: Jewish Heritage & Pyramids');
+assert(mx&&Object.values(mx.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)));
+const mexicoJourney=buildPublishedJourney(mx,{legs:routeLegs(mx)});
+assert(mexicoJourney&&mexicoJourney.chapters[3].shabbos===true);
+assert.equal(mexicoJourney.chapters[2].shabbos,false,'Friday visit to Chabad is not itself Shabbos');
+assert(mexicoJourney.chapters[0].stops.some(s=>s.time.includes('Dinner')));
+assert(mexicoJourney.chapters[1].stops.some(s=>s.time==='Morning'));
+assert(mexicoJourney.chapters[1].stops.some(s=>s.time==='Afternoon'));

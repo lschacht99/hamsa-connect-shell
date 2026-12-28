@@ -1,6 +1,6 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-routeEditorial';
+import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-journeyRhythm';
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
 const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
@@ -103,6 +103,33 @@ export function preferredRouteWeekday(days=[]){
  return starts.size===1?routeWeekdays[[...starts][0]]:'';
 }
 function dateAt(i){const d=new Date(Date.UTC(2000,0,3+i));return d.toISOString().slice(0,10)}
+// Suggested rhythm is editorial planning, not a claim about reservation times or opening hours.
+function routeDayRhythm(day,rows){
+ const note=key(day.note||day.notes),isShabbos=/^(sat|saturday|shabbos|shabbat)$/.test(key(day.weekday))||day.shabbosRest===true;
+ const arrival=/\b(arrival|arrive|settle)\b/.test(note),departure=/\bdeparture\b/.test(note),fullDay=/\bfull day\b|\bday trip\b/.test(note);
+ const hasMorning=/\bmorning\b|\bgo early\b/.test(note),hasEvening=/\bevening\b|\bnight\b/.test(note),hasAfternoon=/\bafternoon\b/.test(note);
+ const stores=/grocery|groceries|butcher|bakery|food shop|delivery|cater/;
+ const dine=/restaurant|cafe|dining/;
+ return rows.map((r,i)=>{
+  const subtype=key(r.researchSubtype),isFood=r.category==='food',grocery=isFood&&stores.test(subtype),restaurant=isFood&&dine.test(subtype)&&!grocery;
+  let suggestedPeriod='',mealType='';
+  if(isShabbos){if(/shabbos meals|shabbat meals|shabbos lunch|shabbat lunch/.test(note)&&r.category==='jewish')mealType='Shabbos meals';}
+  else if(grocery){mealType='Kosher food stop';suggestedPeriod=arrival?'After arrival':i===0?'Morning':i===rows.length-1?'Afternoon':'';}
+  else if(restaurant){
+   mealType=arrival&&i===rows.length-1?'Dinner':rows.length>1&&i===rows.length-1?'Dinner':i>0?'Lunch':'Meal stop';
+   suggestedPeriod=mealType==='Dinner'?'Evening':mealType==='Lunch'?'Midday':'';
+  }else if(departure&&rows.length===1){suggestedPeriod=hasMorning?'Morning':'';}
+  else if(fullDay&&rows.length===1){suggestedPeriod='Full day';}
+  else if(arrival&&rows.length===1){suggestedPeriod='After arrival';}
+  else if(hasMorning&&i===0){suggestedPeriod='Morning';}
+  else if(hasAfternoon&&rows.length===1){suggestedPeriod='Afternoon';}
+  else if(hasEvening&&rows.length===1&&!/before evening|return before evening/.test(note)){suggestedPeriod='Evening';}
+  else if(rows.length>1){suggestedPeriod=i===0?'Morning':i===rows.length-1?'Afternoon':'Midday';}
+  else if(!arrival&&!departure){suggestedPeriod='Daytime';}
+  // A Shabbos meal is never added as an invented booking; actual route notes still show arrangements.
+  const {researchSubtype,...stop}=r;return {...stop,...(suggestedPeriod?{suggestedPeriod}:{}),...(mealType?{mealType}:{})};
+ });
+}
 export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodPlaces=[]){
  const placeById=new Map(researchPlaces.map(r=>[r.id,r])),existing=new Map(),out=[];
  for(const g of guides)for(const [i,row] of (details[g.id]?.stops||[]).entries()){
@@ -116,10 +143,11 @@ export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodP
    const date=dateAt(i);dates[date]=[];
    for(const [j,id] of (d.placeIds||[]).entries()){
     const prior=existing.get(id),p=placeById.get(id)||prior?.p,catalogRef=guideRefs[id]||foodRefs[id]||prior?.ref;if(!p||!catalogRef){good=false;continue}
-    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
+    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),researchSubtype:p.subtype||p.service||"",description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
     dates[date].push(tripStop);
    }
-   dayMeta[date]={base:d.city||r.country,title:d.title||d.city||'Day plan',description:[d.note,d.transport&&d.transport!=='None'?'Getting around: '+d.transport:'',d.overnight&&d.overnight!=='Departure'?'Overnight: '+d.overnight:''].filter(Boolean).join(' · '),foodPlanNote:i===0?[r.foodPlan,r.shabbosPlan].filter(Boolean).join(' '):''};
+   dates[date]=routeDayRhythm(d,dates[date]);
+   dayMeta[date]={...((d.shabbosRest===true||/^(sat|saturday|shabbos|shabbat)$/i.test(String(d.weekday||'')))?{shabbos:true}:{}),base:d.city||r.country,title:d.title||d.city||'Day plan',description:[d.note,d.transport&&d.transport!=='None'?'Getting around: '+d.transport:'',d.overnight&&d.overnight!=='Departure'?'Overnight: '+d.overnight:''].filter(Boolean).join(' · '),foodPlanNote:i===0?[r.foodPlan,r.shabbosPlan].filter(Boolean).join(' '):''};
   }
   if(!good||!Object.keys(dates).length)continue;
   const g=guides.find(x=>countryKey(x.title)===countryKey(r.country));if(!g)continue;

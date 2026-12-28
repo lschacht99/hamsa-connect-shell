@@ -451,7 +451,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #guideRoot .g-directory-intro>.g-search input{font-size:16px;background:white;border-color:#a7bfd2}
 #guideRoot .g-itinerary-track{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
 #guideRoot .g-editorial-card{flex:0 0 min(81%,340px);scroll-snap-align:start;background:transparent;border:0;box-shadow:none}
-#guideRoot .g-editorial-card img{height:auto;aspect-ratio:1.95;object-fit:cover;border-radius:8px}
+#guideRoot .g-editorial-card>a>img{height:auto;aspect-ratio:1.95;object-fit:cover;border-radius:8px}
 #guideRoot .g-editorial-card h3,.atlas-countries h3{font:600 22px/1.1 Georgia,serif}
 .g-itinerary-section:not(:has(.g-editorial-card+.g-editorial-card)) .g-itinerary-nav{display:none}
 #guideRoot .chapter-bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:56px;z-index:5;background:#ffffff;border-bottom:1px solid #a7bfd2;padding:5px 0}
@@ -986,3 +986,8 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 
 /* The Hamsa editorial byline uses the real brand mark rather than a traveler avatar. */
 .reader-author.hamsa-editorial-author{gap:8px;color:#234658}.reader-author.hamsa-editorial-author .hamsa-editorial-mark{width:36px;height:36px;object-fit:contain;flex:none;border-radius:0;background:transparent}.reader-author.hamsa-editorial-author.reader-author-small .hamsa-editorial-mark{width:30px;height:30px}.reader-author.hamsa-editorial-author strong{color:#234658;font:750 12px/1.2 system-ui;letter-spacing:.03em}.reader-author.hamsa-editorial-author.reader-author-small strong{font-size:12px}
+
+#guideRoot .g-editorial-card .reader-author.hamsa-editorial-author>.hamsa-editorial-mark,#content #exploreJourneys .g-editorial-card .reader-author.hamsa-editorial-author>.hamsa-editorial-mark{width:36px;height:36px;min-width:36px;min-height:36px;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:0;flex:0 0 36px}
+.story-stop-rhythm{display:block;font:600 11px/1.4 system-ui;letter-spacing:.04em;color:#638074;margin-bottom:4px}.story-stop-rhythm + .story-meal-type{margin-top:1px}
+
+.story-suggested-rhythm{font:500 11px/1.4 system-ui;color:#678477;display:block;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.06em}

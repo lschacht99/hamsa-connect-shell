@@ -1,4 +1,4 @@
-import {projectResearchCommunities} from './research-catalog.js?v=20261228-routeEditorial';
+import {projectResearchCommunities} from './research-catalog.js?v=20261228-journeyRhythm';
 // Public community records. Stable IDs are shared by destination guides, Pesach, and future itinerary links.
 // Keep timeless contact details separate from year-specific holiday offerings; prices belong to a given year.
 // No private addresses, private correspondence or inferred 2027 attendance.
