@@ -6,11 +6,12 @@
 .journey-launch-copy{min-width:0}.journey-launch-copy strong{font:600 14px/1.25 system-ui;letter-spacing:0;text-transform:none}
 .journey-launch-arrow{font:400 21px/1 system-ui;flex:none;margin-left:5px}
 .published-author-preview{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 0}.published-author-preview small{font-weight:600;color:#4e7469;flex-basis:100%}.published-author-preview .reader-journey-launch{margin:0}.published-list-preview{border:0;padding:7px 0;background:none;color:#244a4d;font:600 13px system-ui;cursor:pointer}
-/* A compact, readable caption is placed directly on the cover, which remains visible. */
-#guideRoot .reader-journey-hero{position:relative;isolation:isolate}
-#guideRoot .reader-journey-hero .reader-journey-cover-launch{display:flex;position:absolute;right:10px;bottom:10px;z-index:1;width:auto;max-width:calc(100% - 20px);min-height:44px;margin:0;padding:8px 11px;gap:7px;background:rgba(250,248,239,.96);color:#234953;border:1px solid rgba(27,62,65,.14);border-radius:7px;box-shadow:0 2px 8px #102c352b;white-space:nowrap;text-align:left}
-#guideRoot .reader-journey-hero .reader-journey-cover-launch:hover{background:#fffdf5;color:#183c47}
-#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-art{color:#547e72}
-#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-arrow{font-size:18px;margin-left:3px}
-#guideRoot .reader-journey-hero .reader-journey-cover-launch:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:360px){#guideRoot .reader-journey-hero .reader-journey-cover-launch{right:8px;bottom:8px;padding:8px 10px}.journey-launch-copy strong{font-size:13px}}
+/* The photograph itself is the invitation: a quiet editorial caption, no badge or sparkles. */
+#guideRoot .reader-journey-hero{position:relative;isolation:isolate;overflow:hidden}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch{display:flex;position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;min-height:0;margin:0;padding:12px 13px;align-items:flex-end;justify-content:flex-end;gap:8px;background:linear-gradient(to top,rgba(14,35,44,.75) 0%,rgba(14,35,44,.32) 26%,transparent 55%);color:#fff;border:0;border-radius:inherit;box-shadow:none;white-space:nowrap;text-align:right;text-shadow:0 1px 4px #102b36a0}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch:hover{background:linear-gradient(to top,rgba(14,35,44,.82),rgba(14,35,44,.36) 26%,transparent 55%);color:#fff}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-art{display:none}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-copy strong{font:600 14px/1.15 system-ui;letter-spacing:.005em;color:white}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-arrow{font:400 20px/1 system-ui;margin-left:0;color:white}
+#guideRoot .reader-journey-hero .reader-journey-cover-launch:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:360px){#guideRoot .reader-journey-hero .reader-journey-cover-launch{padding:10px 11px}#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-copy strong{font-size:13px}}

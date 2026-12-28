@@ -251,6 +251,46 @@
 #shabbosGlow{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:linear-gradient(165deg,rgba(40,43,64,.75) 0%,rgba(119,66,67,.24) 44%,rgba(239,184,102,.22) 100%)}#shabbosGlow.shabbos-arriving{animation:shabbosGlow 1.25s ease both}@keyframes shabbosGlow{0%,100%{opacity:0}35%,58%{opacity:.82}}#shabbosMoment{position:absolute;z-index:15;top:42%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff0ce;text-shadow:0 2px 8px #302c28;pointer-events:none;animation:shabbosMoment 1.25s ease both}#shabbosMoment[hidden],#shabbosMarker[hidden]{display:none}#shabbosMoment svg{width:47px;height:47px;filter:drop-shadow(0 0 12px #f9ce79)}#shabbosMoment span{font:600 25px Georgia,serif;letter-spacing:.025em}@keyframes shabbosMoment{0%,100%{opacity:0;transform:translate(-50%,-50%)}28%,68%{opacity:1;transform:translate(-50%,-50%)}}#shabbosMarker{display:inline-flex;align-items:center;gap:5px;color:#5d4c2e;font:600 12px/1.2 system-ui;letter-spacing:.028em;background:#f5e6bcdd;border:1px solid #ba9965;border-radius:6px;padding:4px 7px;margin:3px 0 5px;width:max-content}#shabbosMarker svg{width:15px;height:16px;color:#77532e}@media(prefers-reduced-motion:reduce){#shabbosGlow.shabbos-arriving,#shabbosMoment{animation:none}#shabbosMoment{display:none}}
 
 #verticalShabbosCandles{margin:0 auto 10px;color:#875c34;width:48px;height:51px;filter:drop-shadow(0 0 16px #f2c17d)}#verticalShabbosCandles[hidden]{display:none}#verticalShabbosCandles svg{width:100%;height:auto}#verticalChapter.shabbos-chapter{background:radial-gradient(ellipse at 50% 38%,rgba(250,222,172,.87),rgba(248,246,233,.82) 46%,rgba(244,243,230,.73) 100%)}#verticalChapter.shabbos-chapter .vertical-day-name{font-size:clamp(54px,13.5vw,94px);letter-spacing:-.045em;margin-bottom:20px}
+
+/* Compact activity sheets in the immersive reader. Keep the storytelling layer distinct from visit facts. */
+#richMemory:has(.published-memory)>.close{position:sticky;top:8px;right:auto;width:44px;height:44px;min-width:44px;margin:8px 8px -44px auto;border:0;border-radius:50%;background:#f9fcf4ee;color:#315958;box-shadow:none;font:400 25px/1 Georgia,serif}
+#richMemory:has(.published-memory)>.close:focus-visible{outline:2px solid #4a7969;outline-offset:1px}
+#storyDialog .published-memory{padding:20px 18px 22px}
+#storyDialog .published-memory h2{font-size:clamp(25px,6vw,32px);line-height:1.12;padding-right:25px;margin:7px 0 12px}
+#storyDialog .published-meta{padding-right:34px;font-size:10px;letter-spacing:.08em}
+#storyDialog .published-day-journal{margin:0 0 12px;padding:0 0 6px}
+#storyDialog .published-day-journal summary{font-size:12px;font-weight:650;min-height:36px;line-height:1.35}
+#storyDialog .published-day-journal-body h3{font-size:18px;line-height:1.25;margin:2px 0 7px}
+#storyDialog .published-day-journal-body>p{font-size:13px;line-height:1.5;margin:5px 0}
+.published-day-travel{display:grid;gap:5px;margin:9px 0 5px;font-size:12px;color:#557267}
+.published-day-travel>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:7px}
+.published-day-travel b{font-weight:650}
+#storyDialog .published-gallery{margin:12px 0 16px}
+#storyDialog .published-gallery h3{font-size:11px;font-weight:600;margin:0 0 8px;color:#557267;letter-spacing:.02em}
+#storyDialog .published-gallery-rail figure{background:transparent}
+#storyDialog .published-gallery-rail img{max-height:clamp(136px,29svh,215px);background:transparent;border-radius:7px}
+#storyDialog .published-gallery.single-photo .published-gallery-rail{display:block;overflow:visible}
+#storyDialog .published-gallery.single-photo figure{display:table;margin:0 auto;max-width:100%;width:auto;background:transparent;text-align:center}
+#storyDialog .published-gallery.single-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(135px,29svh,215px);margin:0 auto;object-fit:contain;border-radius:7px;background:transparent}
+#storyDialog .published-gallery-rail figcaption{font-size:11px;padding:4px 0;color:#607a71}
+#storyDialog .published-place-detail{margin:14px 0 0;padding-top:13px}
+#storyDialog .published-place-detail h3{font-size:14px;font-weight:650}
+#storyDialog .published-place-detail>p{font-size:14px;line-height:1.5;margin:7px 0 10px}
+.published-visit-facts,.published-visit-notes dl{margin:8px 0 0}
+.published-visit-facts>div,.published-visit-notes dl>div{display:grid;grid-template-columns:minmax(87px,32%) minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid #d8e3d6;font:400 13px/1.42 system-ui;color:#385951}
+.published-visit-facts dt,.published-visit-notes dt{font-weight:650;color:#345e55}
+.published-visit-facts dd,.published-visit-notes dd{margin:0;overflow-wrap:anywhere}
+.published-visit-notes{margin:12px 0 0}
+.published-visit-notes h4{font:650 12px/1.4 system-ui;color:#365e56;margin:0}
+.published-visit-notes details>summary{font-size:12px;color:#365e58;font-weight:600;cursor:pointer;padding:8px 0}
+.published-visit-links{display:flex;gap:7px 14px;flex-wrap:wrap;margin-top:5px}
+.published-visit-links a{font-size:13px;line-height:1.4;font-weight:650;text-underline-offset:3px;padding:8px 0}
+#storyDialog .published-place-actions{margin-top:7px;gap:5px 13px}
+#storyDialog .published-place-actions .published-place-map{margin-left:0}
+#storyDialog .published-credits{margin-top:17px;line-height:1.45}
+#storyDialog .published-credits li{margin:5px 0;overflow-wrap:anywhere}
+.published-checked{font-size:11px;color:#607a71}
+
 </style>
 </head>
 <body>
@@ -283,7 +323,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="../v3/real-map.js?v=20261228-routeMapFix"></script><script src="../travel-journal/memory-journal.js?v=20261227-compactJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261228-journeyPins2"></script>
+<script src="../travel-journal/published-mode.js?v=20261228-journeyDetails"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
