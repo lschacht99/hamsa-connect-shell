@@ -1943,3 +1943,8 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .living-attendance-settings>summary svg{width:17px;height:17px;flex:none}
 #join .living-attendance-settings>.cc-host-settings-body{position:absolute;right:0;top:100%;z-index:20;display:grid;border:1px solid #dce7ee;background:#fff;border-radius:8px;box-shadow:0 6px 18px #244e6c20;box-sizing:border-box}
 #join .living-attendance-settings:not([open])>.cc-host-settings-body{display:none}
+
+/* Activity catalog plans are neutral and compact; date is separate from participation. */
+#content .activity-plan-meta,#join .activity-plan-meta{letter-spacing:normal;text-transform:none;font-size:12px}
+#content .activity-plan-copy,#join .activity-plan-copy{min-width:0;flex:1 1 auto}
+#content .activity-plan-cta,#join .activity-plan-cta{flex:0 0 auto}
