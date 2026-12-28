@@ -1897,3 +1897,34 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .cc-member-settings>.cc-host-settings-body{position:absolute;right:0;top:100%;z-index:12;width:max-content;max-width:min(210px,80vw);background:white;border:1px solid #dce7ee;border-radius:8px;box-shadow:0 6px 18px #244e6c20;padding:3px 10px;margin:0;box-sizing:border-box}
 #content .cc-member-settings:not([open])>.cc-host-settings-body{display:none}
 #content .cc-member-settings .cc-leave-action{white-space:normal;text-align:left;min-height:42px}
+
+/* Compact date alerts: native selections with enough room for iPhone date fields. */
+#join .circle-date-sheet{min-width:0;width:100%;box-sizing:border-box;display:grid;gap:10px}
+#join .circle-date-sheet .cc-date-explain{font:400 13px/1.45 system-ui!important;margin:0;color:#567180}
+#join .circle-date-sheet .cc-date-ranges{display:grid;gap:10px;min-width:0}
+#join .circle-date-sheet .cc-date-selected{display:grid;gap:0;border-top:1px solid #e2ebf0;border-bottom:1px solid #e2ebf0}
+#join .circle-date-sheet .cc-date-range{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:3px 0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#join .circle-date-sheet .cc-date-range+.cc-date-range{border-top:1px solid #edf2f5!important}
+#join .circle-date-sheet .cc-date-range>span{flex:1;min-width:0;text-align:left;font:600 13px/1.4 system-ui;overflow-wrap:anywhere}
+#join .circle-date-sheet .cc-date-remove{display:grid!important;place-items:center;flex:0 0 36px;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:7px!important;margin:0!important;color:#628096}
+#join .circle-date-sheet .cc-date-remove svg{width:17px;height:17px}
+#join .circle-date-sheet .cc-date-entry-switch{display:flex;gap:4px;align-items:center;border-bottom:1px solid #e2ebf0;margin:0;min-width:0}
+#join .circle-date-sheet .cc-date-entry-switch button{flex:1;min-width:0;min-height:36px!important;padding:5px 6px!important;margin:0!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#688192!important;font:550 13px/1.3 system-ui!important;white-space:normal}
+#join .circle-date-sheet .cc-date-entry-switch button[aria-pressed=true]{border-bottom-color:#285d84!important;color:#285d84!important;font-weight:700!important}
+#join .circle-date-sheet .cc-date-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;min-width:0}
+#join .circle-date-sheet :is(.cc-date-add,.cc-date-inputs) label{font:550 12px/1.3 system-ui!important;letter-spacing:0!important;text-transform:none!important;display:grid;gap:5px;min-width:0;margin:0!important}
+#join .circle-date-sheet :is(.cc-date-add,.cc-date-inputs) :is(select,input){font:400 16px/1.35 system-ui!important;color:#244b62!important;background:#fff!important;border:1px solid #d6e3eb!important;border-radius:7px!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box;min-height:43px!important;height:43px!important;padding:6px 9px!important;margin:0!important}
+#join .circle-date-sheet .cc-date-inputs input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+#join .circle-date-sheet :is(.cc-date-add,.cc-date-inputs) button{font:650 13px/1.3 system-ui!important;min-height:43px!important;padding:7px 12px!important;margin:0!important;color:#315d79!important;background:#edf4f8!important;border:1px solid #d6e3eb!important;border-radius:7px!important;box-shadow:none!important;white-space:nowrap}
+#join .circle-date-sheet .cc-date-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;margin:0!important;min-width:0}
+#join .circle-date-sheet .cc-date-inputs button{grid-column:1/-1;justify-self:end}
+#join .circle-date-sheet .cc-date-help{font:400 11.5px/1.4 system-ui!important;letter-spacing:0!important;text-transform:none!important;color:#647e8e;margin:0!important}
+#join .circle-date-sheet #circleDateError:empty{display:none}
+@media(max-width:360px){#join .circle-date-sheet .cc-date-inputs{grid-template-columns:minmax(0,1fr)}#join .circle-date-sheet .cc-date-inputs button{justify-self:end}}
+
+/* Shared country/city picker: actual SVG chevron aligns with label and location pin. */
+#content .cc-area-picker>summary{display:flex!important;align-items:center!important;gap:6px}
+#content .cc-area-picker>summary>svg:first-child,#content .cc-area-picker>summary>.cc-area-chevron{display:block;align-self:center;flex:none;margin:0;vertical-align:middle;transform-origin:center center}
+#content .cc-area-picker>summary>.cc-area-chevron{width:16px!important;height:16px!important;color:#6c8597}
+#content .cc-circle-utility .cc-area-picker>summary>.cc-area-chevron{width:13px!important;height:13px!important}
+#content .cc-area-picker[open]>summary>.cc-area-chevron{transform:rotate(180deg)}
