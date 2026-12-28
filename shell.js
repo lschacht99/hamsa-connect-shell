@@ -50,11 +50,11 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261228-thailandGuide';
+import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261228-thaiLinks';
 import {hotelPlaces,findStayHotel,researchHotels} from './hotel-catalog.js?v=20261228-hotelPins';
 import {lodgingBookingSearch,lodgingDatedBooking,lodgingNearby,lodgingDistanceLabel,lodgingDirections,lodgingCatalog,lodgingRank,validStayDates,lodgingMapPoints} from './lodging-search.js?v=20261228-thailandGuide';
 import {verifiedHotelLocations} from './verified-map-locations.js?v=20261228-research';
-import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261228-visitorDepth';
+import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261228-thaiLinks';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
 import {mapDayColor,mapModel,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261228-stayFinder';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';
@@ -634,7 +634,7 @@ function lodgingWalkSource(h,city){
 }
 function publicLodgingPlaces(){return availablePlaces().filter(p=>['food','guide','editorial'].includes(p.origin));}
 function lodgingNearbyMarkup(h,places){
- const near=h.nearby||lodgingNearby(h,places),walk=h.walkEvidence,comm=near.community,food=near.food;
+ const near=h.nearby||lodgingNearby(h,places),walk=h.walkEvidence,food=near.food,comm=near.community||((walk&&food&&walk.name.toLowerCase()===food.name.toLowerCase())?food:null);
  const row=(kind,p,source,walkUrl='')=>'<div class="stay-proximity">'+guideGlyph(kind)+'<span>'+esc(p.name)+'<small>'+(walkUrl?'<a class="stay-walk-source" target="_blank" rel="noopener noreferrer" aria-label="Published walking time, source" href="'+esc(walkUrl)+'">'+esc(source)+'</a>':esc(source))+'</small></span>'+guideResourceLink('Walking directions to '+p.name,lodgingDirections(h,p),'map','Walk')+'</div>';
  const sameAnchor=walk&&comm&&walk.name.toLowerCase()===comm.name.toLowerCase(),sameVenue=comm&&food&&comm.name.toLowerCase()===food.name.toLowerCase()&&Math.abs(comm.lat-food.lat)<.0002&&Math.abs(comm.lng-food.lng)<.0002;const commRow=comm?row('community',sameVenue?{...comm,name:comm.name+' · kosher food'}:comm,sameAnchor?'About '+walk.minutes+' min walk':lodgingDistanceLabel(comm.distanceKm),sameAnchor?walk.url:''):walk?'<div class="stay-proximity">'+guideGlyph('community')+'<span>'+esc(walk.name)+'<small>'+esc('About '+walk.minutes+' min walk')+'</small></span></div>':'';
  return (commRow||food)?'<div class="lodging-nearby">'+commRow+(food&&!sameVenue?row('food',food,lodgingDistanceLabel(food.distanceKm)):'')+'</div>':'';
