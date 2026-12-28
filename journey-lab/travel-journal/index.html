@@ -191,7 +191,7 @@
 .memory .memory-position{font:600 11px/1.2 system-ui;color:#58766a;white-space:nowrap;flex:none}
 .memory.transit-memory .memory-bottom{display:none}.memory.text-only-memory{padding:16px 19px}
 .location .eyebrow::after{width:28px}
-#journeyCover article{border-radius:9px;padding:22px;box-shadow:0 18px 60px #163d392f}
+#journey.cover-active,#journeyCover{touch-action:pan-y}#journeyCover article{border-radius:9px;padding:22px;box-shadow:0 18px 60px #163d392f;max-height:calc(100svh - 44px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 #journeyCover img{border-radius:5px}
 #journeyCover h1{font-size:clamp(31px,8vw,51px);line-height:1.02;letter-spacing:-.045em}
 #journeyCover p{color:#375f58}#journeyCover small{letter-spacing:.12em;color:#3c665c}#journeyCover footer{color:#547468}
@@ -239,7 +239,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-editorialJourney2"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261227-editorialJourney"></script>
+<script src="../travel-journal/published-mode.js?v=20261227-editorialJourney3"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
@@ -315,7 +315,7 @@ const credits={"discovery/wat-arun":{"author":"Medelam","source":"https://common
 const $=s=>document.querySelector(s);const svgNS='http://www.w3.org/2000/svg';const img=p=>'../../photos/'+p+'.webp';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo=(lng,lat)=>({x:(lng-96)*100,y:(22-lat)*100});
-const coordinates={
+let coordinates={
  'Phuket International Airport':[98.3091667,8.1125],
  'Rambuttri Village Inn & Plaza':[100.49626,13.76149], 'Ohr Menachem Chabad':[100.4932958,13.7617471], 'Dusit Princess Chiang Mai':[98.999905,18.783507], 'Chabad Chiang Mai':[98.9993219,18.7767996], 'ibis Phuket Patong':[98.299751,7.902177],
  'Wat Arun':[100.4889,13.7437], 'Chao Phraya River':[100.4919,13.7443], 'Yaowarat Chinatown':[100.5096,13.7408],
@@ -323,19 +323,19 @@ const coordinates={
  'Doi Suthep':[98.9216,18.8048], 'Queen Sirikit Botanic Garden':[98.861205,18.8867], 'Mae Sa Waterfall':[98.89642,18.90622],
  'Thai Hua Museum':[98.386667,7.885556], 'Karon Viewpoint':[98.302189,7.797261], 'Nai Harn Beach':[98.305678,7.776339], 'Promthep Cape':[98.304444,7.759722]
 };
-const cities={'Phuket Airport':geo(98.3091667,8.1125),'Bangkok Airport':geo(100.748889,13.685833),'Bangkok':geo(100.510,13.746),'Chiang Mai':geo(98.99,18.795),'Phuket':geo(98.36,7.88)};
-if(published){for(const k of Object.keys(coordinates))delete coordinates[k];for(const k of Object.keys(cities))delete cities[k];for(const c of chapters){const place=c.stops.find(s=>!s.unmapped)||c.stops[0];if(!cities[c.city])cities[c.city]=geo(place.lng,place.lat);for(const st of c.stops)if(!st.unmapped)coordinates[st.name]=[st.lng,st.lat]}for(const k of Object.keys(credits))delete credits[k]}
+let cities={'Phuket Airport':geo(98.3091667,8.1125),'Bangkok Airport':geo(100.748889,13.685833),'Bangkok':geo(100.510,13.746),'Chiang Mai':geo(98.99,18.795),'Phuket':geo(98.36,7.88)};
+if(published){coordinates=Object.create(null);cities=Object.create(null);for(const c of chapters){const place=c.stops.find(s=>!s.unmapped)||c.stops[0];if(!cities[c.city])cities[c.city]=geo(place.lng,place.lat);for(const st of c.stops)if(!st.unmapped)coordinates[st.name]=[st.lng,st.lat]}for(const k of Object.keys(credits))delete credits[k]}
 if(!published)chapters.forEach(c=>c.stops.forEach(st=>{const xy=coordinates[st.name];if(xy){st.lng=xy[0];st.lat=xy[1]}}));
 for(const c of chapters)c.stops.forEach((s,i)=>s.visitId='day-'+c.day+'-visit-'+(i+1));
 window.JourneyMemoryJournal?.seedVisits?.(chapters.flatMap(c=>c.stops));
 const memories=[];for(const c of chapters){const total=(c.transport?1:0)+c.stops.length;let index=0;const transfer=()=>memories.push({kind:'transfer',c,from:cities[c.from],to:cities[c.to],name:c.title,day:c.day,index:index++,total});if(c.transport&&!c.transferLast)transfer();c.stops.forEach(stop=>memories.push({kind:'stop',c,s:stop,p:published?geo(stop.lng,stop.lat):geo(...coordinates[stop.name]),name:stop.name,day:c.day,index:index++,total}));if(c.transport&&c.transferLast)transfer()}
 memories.forEach((m,i)=>m.id=i);
-const cityConfig={
+let cityConfig={
  'Bangkok':{center:geo(100.525,13.746),w:24,h:20,kind:'bangkok',view:12.7},
  'Chiang Mai':{center:geo(98.91,18.86),w:32,h:29,kind:'mountain',view:21.3},
  'Phuket':{center:geo(98.335,7.826),w:26,h:30,kind:'island',view:15.4}
 };
-if(published){for(const k of Object.keys(cityConfig))delete cityConfig[k];for(const [city,center] of Object.entries(cities)){const ps=chapters.filter(c=>c.city===city).flatMap(c=>c.stops.map(s=>geo(s.lng,s.lat))),extent=Math.max(0,...ps.map(p=>Math.hypot(p.x-center.x,p.y-center.y)));cityConfig[city]={center,w:24,h:24,kind:'generic',view:Math.max(9,Math.min(42,extent*.7+8))}}}
+if(published){cityConfig=Object.create(null);for(const [city,center] of Object.entries(cities)){const ps=chapters.filter(c=>c.city===city).flatMap(c=>c.stops.map(s=>geo(s.lng,s.lat))),extent=Math.max(0,...ps.map(p=>Math.hypot(p.x-center.x,p.y-center.y)));cityConfig[city]={center,w:24,h:24,kind:'generic',view:Math.max(9,Math.min(42,extent*.7+8))}}}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function geoPath(coords,close=true){return coords.map((p,i)=>{let g=geo(...p);return (i?'L':'M')+g.x.toFixed(1)+' '+g.y.toFixed(1)}).join(' ')+(close?' Z':'')}
 // Drawn country silhouette and neighboring geography; local layers share the same coordinates.

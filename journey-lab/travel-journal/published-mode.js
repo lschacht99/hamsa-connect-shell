@@ -4,7 +4,7 @@
  const key='hamsa.publishedJourney.v1',copyKey='hamsa.publishedJourney.copy.v1';
  let data=null;try{data=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
  const back=new URL('../../app/',location.href);back.hash='read/'+encodeURIComponent(requested);
- function fail(){window.JourneyPublished={invalid:true};document.title='Journey unavailable · Hamsa Nomads';const main=document.getElementById('journey');main.replaceChildren();const box=document.createElement('div');box.className='published-unavailable';const h=document.createElement('h1');h.textContent='Open this journey from its itinerary';const p=document.createElement('p');p.textContent='The immersive preview is available from the published itinerary in this tab.';const a=document.createElement('a');a.href=back.href;a.textContent='Return to itinerary';box.append(h,p,a);main.append(box)}
+ function fail(){window.JourneyPublished={invalid:true};document.title='Journey unavailable · Hamsa Nomads';const main=document.getElementById('journey');main.replaceChildren();main.setAttribute('aria-label','Published journey unavailable');const box=document.createElement('div');box.className='published-unavailable';const h=document.createElement('h1');h.textContent='Open this journey from its itinerary';const p=document.createElement('p');p.textContent='The immersive preview is available from the published itinerary in this tab.';const a=document.createElement('a');a.href=back.href;a.textContent='Return to itinerary';box.append(h,p,a);main.append(box)}
  const valid=st=>st&&typeof st.name==='string'&&Number.isFinite(st.lng)&&Number.isFinite(st.lat)&&Math.abs(st.lng)<=180&&Math.abs(st.lat)<=85;
  if(!data||data.version!==1||data.id!==requested||!Array.isArray(data.chapters)||!data.chapters.length||!data.chapters.every(c=>Array.isArray(c.stops)&&c.stops.length&&c.stops.every(valid))){fail();return}
  let returnURL=back;try{const u=new URL(data.returnURL);if(u.origin===location.origin&&u.pathname===back.pathname&&decodeURIComponent(u.hash.slice(1))==='read/'+requested)returnURL=u}catch{}
@@ -28,7 +28,7 @@
  document.getElementById('journey').setAttribute('aria-label','Explore '+data.title+' one stop at a time. Swipe horizontally between stops and vertically between days.');
  document.querySelector('.identity .title').textContent=data.title;
  document.querySelector('.identity .byline').textContent=data.author;
- document.getElementById('coverKicker').textContent=data.author+' · '+data.country;
+ document.getElementById('coverKicker').textContent=data.author+' · '+data.country+(data.demoKind==='fictional'?' · Example journal':'');
  document.getElementById('coverTitle').textContent=data.title;
  document.getElementById('coverCopy').textContent=data.intro||data.chapters.length+' days · Follow the published itinerary.';
  const image=document.querySelector('#journeyCover img');if(safeImage(data.cover)){image.src=safeImage(data.cover);image.alt=data.title}else image.remove();
@@ -36,6 +36,6 @@
  const cover=document.querySelector('#journeyCover article'),footer=document.createElement('div');footer.className='published-cover-actions';
  const list=document.createElement('a');list.href=returnURL.href;list.textContent='List view';const copy=document.createElement('button');copy.type='button';copy.textContent='Use itinerary';copy.onclick=()=>window.JourneyPublished.copy();footer.append(list,copy);cover.append(footer);
  const over=document.querySelector('#overviewDialog .overview-content');if(over){const actions=footer.cloneNode(true);actions.querySelector('button').onclick=()=>window.JourneyPublished.copy();over.prepend(actions)}
- const about=document.querySelector('#overviewDialog details');if(about){about.replaceChildren();const summary=document.createElement('summary');summary.textContent='About this journey';const p=document.createElement('p');p.textContent=data.demo?'The same published demonstration itinerary, including its existing example notes and images.':'This is the same published itinerary. No additional personal notes or photos have been invented.';about.append(summary,p)}
+ const about=document.querySelector('#overviewDialog details');if(about){about.replaceChildren();const summary=document.createElement('summary');summary.textContent='About this journey';const p=document.createElement('p');p.textContent=data.demoKind==='fictional'?'The same published demonstration itinerary, including its existing example notes and images.':data.demo?'This published route includes clearly attributed example notes.':'This is the same published itinerary. No additional personal notes or photos have been invented.';about.append(summary,p)}
  document.documentElement.classList.add('published-journey-mode');
 })();
