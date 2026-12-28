@@ -976,3 +976,10 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .reader-author-group:focus-visible{outline:2px solid #315e74;outline-offset:3px}
 .reader-avatar-stack{display:flex!important;align-items:center;flex:0 0 auto;min-width:0;padding:0 2px 0 0}.reader-avatar-stack .reader-avatar{border:2px solid #fff;box-sizing:border-box;flex:none}.reader-avatar-stack .reader-avatar+.reader-avatar{margin-left:-12px}.reader-avatar-stack .reader-avatar-initial{display:grid!important;place-items:center;font:650 10px system-ui;color:#375b70;background:#e8eff1}
 .reader-author-group>div{flex:1;min-width:0}.reader-author-group strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.reader-author-group .reader-avatar-stack{margin-right:1px}.reader-author-dialog .reader-author-list{display:grid;gap:0;margin:10px 0 4px}.reader-author-entry{display:flex;align-items:center;gap:12px;min-height:55px;padding:9px 0;border-bottom:1px solid #e4e9ec}.reader-author-entry:last-child{border-bottom:0}.reader-author-entry .reader-avatar{width:38px;height:38px;flex:0 0 38px}.reader-author-entry>div{min-width:0}.reader-author-entry strong{display:block;font:650 14px/1.3 system-ui;overflow-wrap:anywhere}.reader-author-entry small{display:block;color:#576d78;margin-top:2px;font-size:11px}
+
+.guide-city-heading{margin:1.05rem 0 .25rem;padding:.25rem 0;color:var(--muted,#577269);font-size:.78rem;font-weight:600;letter-spacing:.035em;}
+.guide-city-heading:first-child{margin-top:0;}
+
+.hamsa-route-rail-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.3rem 0 .65rem}.hamsa-route-rail-heading h2{margin:0;font-size:1.22rem}.hamsa-route-rail-heading a{font-size:.78rem;color:inherit;white-space:nowrap;text-decoration:none}.hamsa-route-rail-heading a:hover{text-decoration:underline}
+
+#guideRoot .hamsa-route-index .g-itinerary-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;overflow:visible;scroll-snap-type:none}#guideRoot .hamsa-route-index .g-editorial-card{max-width:none;min-width:0;width:100%;scroll-snap-align:none}

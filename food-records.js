@@ -164,7 +164,7 @@ export const foodSeed=[
     "Restaurant",
     "507 Hai Bà Trưng, Hội An, Đà Nẵng 560000, Vietnam",
     "Restaurant and Shabbos meals; the community moved to 507 Hai Bà Trưng. Confirm current hours and venue before relying on meals.",
-    "https://www.jewishhanoi.com/templates/articlecco_cdo/aid/2587320/jewish/About-Us.htm"
+    "https://www.jewishvietnam.com/templates/articlecco_cdo/aid/5715178/jewish/Chabad-Hoi-An.htm"
   ],
   [
     "vn-hoian-kurumi",

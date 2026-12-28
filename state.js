@@ -1,4 +1,4 @@
-import {insertTimedMeal} from './food-catalog.js?v=20261224-collab2';
+import {insertTimedMeal} from './food-catalog.js?v=20261228-research';
 // Local review state only. No auth, remote account, mail or network writes.
 import {manualTravelWindows} from './travel-windows.js?v=20261227-travelWindows';
 import {countryFor} from './profile-options.js?v=20261223-profile';

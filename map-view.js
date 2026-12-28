@@ -1,3 +1,4 @@
+import {guidePlaceRef} from './place-index.js?v=20261228-research';
 // Adapted from existing planner day-map/trip-map: known coordinates only, same-day adjacent segments.
 export function mappedStops(stops){
   return stops.map((stop,index)=>({...stop,index})).filter(stop=>
@@ -19,7 +20,7 @@ export function enrichGuideStops(trip,guideId,stops=[]){
   if(!match)continue;
   // Preserve itinerary-specific content and pre-existing coordinates that disagree.
   if(validCoord(row)&&(row.lat!==match.stop.lat||row.lng!==match.stop.lng))continue;
-  Object.assign(row,{lat:match.stop.lat,lng:match.stop.lng,guidePlaceId:'guide:'+guideId+':'+match.index});
+  Object.assign(row,{lat:match.stop.lat,lng:match.stop.lng,guidePlaceId:guidePlaceRef(guideId,match.stop,match.index)});
  }
  return trip;
 }

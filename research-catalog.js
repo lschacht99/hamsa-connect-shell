@@ -1,0 +1,130 @@
+import {guidePlaceRef} from './place-index.js?v=20261228-research';
+/* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
+import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-research';
+const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
+const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
+const valid=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&p.coordinateSource&&p.address;
+const url=u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password}catch{return false}};
+function similar(a,b){
+ if(key(a.name)!==key(b.name))return false;
+ if(a.city&&b.city&&key(a.city)!==key(b.city))return false;
+ if(valid(a)&&valid(b)&&Math.hypot(a.lat-b.lat,a.lng-b.lng)>.02)return false;
+ return true;
+}
+function category(r){
+ if(r.type==='jewish')return 'jewish';if(r.type==='food')return 'food';if(r.type==='hotel')return 'hotel';
+ const s=key(r.subtype);
+ if(/hike|trail|park|garden|wildlife|waterfall|beach|nature|lake|mountain|outdoor|safari/.test(s))return 'nature';
+ if(/museum|heritage|history|historic|religious|synagogue|architecture|castle|palace/.test(s))return 'heritage';
+ if(/kayak|diving|surf|adventure|climb|boat/.test(s))return 'adventure';
+ if(/craft|art|gallery|workshop/.test(s))return 'culture';
+ return 'sights';
+}
+function factSet(r){
+ const p=r.practical||{},price=p.price;
+ return {description:r.description,category:category(r),place:r.address||r.city,duration:typeof p.duration==='string'?p.duration:'',price:typeof price==='string'?price:'',priceType:typeof price==='string'&&price?'Published or source-attributed; confirm current rate':'',hours:typeof p.hours==='string'?p.hours:'',source:r.officialUrl};
+}
+function actualPhoto(r){const p=r.photos?.find(p=>p.localUrl&&p.credit);return p?{photo:p.localUrl,photoAlt:p.photoAlt||r.name,credit:p.credit}:{};}
+function common(r){
+ return {name:r.name,city:r.city,address:r.address||'',note:r.description,source:r.officialUrl,website:r.officialUrl,checked:r.checked,
+ ...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),researchId:r.id,...actualPhoto(r),researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||'',activityFacts:factSet(r),...(r.type==='jewish'?{communityId:r.id}:{})};
+}
+const replaceObsoletePublicSource=(target,r)=>{
+ const stale=u=>!u||/bookasher|hamsanomads\.com\/guides\/|koshertravelinfo\.com|viator\.com\/[^/]+-tours\//i.test(u);
+ if(url(r.officialUrl)&&(stale(target.source)||target.source===target.website)){target.source=r.officialUrl;if('website' in target)target.website=r.officialUrl;}
+ if(stale(target.website)&&'website' in target)target.website=r.officialUrl;
+ if(valid(r)&&(!valid(target)||!target.coordinateSource)){target.lat=r.lat;target.lng=r.lng;target.address=r.address;target.coordinateSource=r.coordinateSource;if(r.mapsUrl)target.mapsUrl=r.mapsUrl;}
+};
+const addIfMissing=(target,patch)=>{for(const [k,v] of Object.entries(patch))if(v!==''&&v!==null&&v!==undefined&&(target[k]==null||target[k]===''||(Array.isArray(target[k])&&!target[k].length)))target[k]=v;return target};
+const canonicalCountry=s=>countryKey(s)==='england'?'England':countryKey(s)==='czechia'?'Czech Republic':s;
+function foodDiet(r){const t=key(r.kosher?.type||'');return t==='vegan'?'vegan':t==='vegetarian'?'vegetarian':'kosher';}
+export function projectResearchGuides(guides,details){
+ const refs={};
+ const england=guides.find(g=>g.id==='england');if(england)england.title='England';
+
+ const newGuides=[
+  ['bahamas','Bahamas','Nassau · New Providence','https://www.bahamas.com/'],
+  ['barbados','Barbados','Bridgetown · west coast','https://www.visitbarbados.org/'],
+  ['jamaica','Jamaica','Kingston · Montego Bay','https://www.visitjamaica.com/'],
+  ['dominican-republic','Dominican Republic','Santo Domingo · Punta Cana · north coast','https://www.godominicanrepublic.com/'],
+  ['puerto-rico','Puerto Rico','San Juan · Isla Verde · rain forest','https://www.discoverpuertorico.com/']
+ ];
+ for(const [id,title,topics,url] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region:'Americas',topics,summary:'Explore the public places and Jewish-travel options in this guide.',url,photo:''});
+ for(const r of researchPlaces.filter(r=>(r.type==='activity'||r.type==='jewish')&&!temporarilyClosed(r))){
+  const g=guides.find(g=>countryKey(g.title)===countryKey(r.country));if(!g)continue;
+  const d=details[g.id]??={photos:[],stops:[],practical:[]};d.stops??=[];
+  const patch={...common(r),catalogKey:r.id,category:category(r)};
+  let index=d.stops.findIndex(p=>p.catalogKey===r.id||p.communityId===r.id||similar(p,r));
+  if(index<0){index=d.stops.length;d.stops.push({...patch,researchAdded:true});}
+  else {
+    let row=d.stops[index];replaceObsoletePublicSource(row,r);addIfMissing(row,patch);
+    row.researchId=r.id;row.researchSources=r.sources;row.travelerTips=r.travelerTips||[];
+  }
+  refs[r.id]=guidePlaceRef(g.id,d.stops[index],index);
+ }
+ for(const [country,info] of Object.entries(researchOrientation||{})){
+  const g=guides.find(g=>countryKey(g.title)===countryKey(country));if(!g||!info||typeof info!=='object')continue;
+  const d=details[g.id]??={photos:[],stops:[],practical:[]};d.practical??=[];
+  if(info.overview&&!d.practical.some(x=>x.title==='Jewish travel orientation'))d.practical.push({title:'Jewish travel orientation',note:info.overview,source:(info.directories||[]).find(url)||''});
+  for(const c of (info.cities||[])){if(c.city&&c.note&&!d.practical.some(x=>x.title===c.city+' · Jewish travel'))d.practical.push({title:c.city+' · Jewish travel',note:c.note,source:(c.sources||[]).find(url)||(info.directories||[]).find(url)||''});}
+ }
+ return refs;
+}
+export function projectResearchFood(foodPlaces){
+ const refs={};
+ for(const r of researchPlaces.filter(r=>r.type==='food'&&!temporarilyClosed(r))){
+  const k=r.kosher||{},diet=foodDiet(r);
+  const patch={id:'food:'+r.id,country:canonicalCountry(r.country),city:r.city,name:r.name,diet,service:k.service||r.subtype||'Food',address:r.address||'',note:[r.description,k.supervision&&'Supervision: '+k.supervision].filter(Boolean).join(' '),source:r.officialUrl,checked:r.checked,certificationSource:r.sources.find(s=>/certif|supervision/.test(s.kind+' '+s.claim.toLowerCase()))?.url||r.officialUrl,...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),...actualPhoto(r),researchId:r.id,researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||''};
+  const found=foodPlaces.find(p=>p.id===patch.id||countryKey(p.country)===countryKey(r.country)&&similar(p,r));
+  if(found){replaceObsoletePublicSource(found,r);addIfMissing(found,patch);found.researchId=r.id;found.travelerTips=r.travelerTips||[];refs[r.id]=found.id;}
+  else{foodPlaces.push({...patch,researchAdded:true});refs[r.id]=patch.id;}
+ }
+ return refs;
+}
+export function projectResearchCommunities(rows){
+ for(const r of researchPlaces.filter(r=>!temporarilyClosed(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher))){
+  const c=r.shabbos||{},k=r.kosher||{};
+  const existing=rows.find(p=>p.id===r.id||countryKey(p.country)===countryKey(r.country)&&[p.name,...(p.aliases||[])].some(n=>key(n)===key(r.name)));
+  const patch={id:r.id,name:r.name,country:canonicalCountry(r.country),aliases:[r.name],address:r.address||'',website:r.officialUrl,food:k.service||'',shabbos:c.details||'',book:c.reservationUrl||k.reservationUrl||'',checked:r.checked,researchId:r.id};
+  if(existing){addIfMissing(existing,patch);if(!existing.aliases?.includes(r.name))existing.aliases=[...(existing.aliases||[]),r.name];}else rows.push(patch);
+ }
+}
+const routeWeekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+export function preferredRouteWeekday(days=[]){
+ const starts=new Set();
+ for(const [i,d] of days.entries()){
+  const explicit=routeWeekdays.findIndex(w=>String(d.weekday||'').toLowerCase()===w.toLowerCase()||String(d.weekday||'').toLowerCase()===w.slice(0,3).toLowerCase());
+  const beginning=String(d.note||d.title||'').match(/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Shabbos|Shabbat)\b/i)?.[1];
+  const noteDay=beginning?(/^shabb/i.test(beginning)?6:routeWeekdays.findIndex(w=>w.toLowerCase()===beginning.toLowerCase())):-1;
+  const actual=explicit>=0?explicit:d.shabbosRest===true?6:noteDay;
+  if(actual>=0)starts.add((actual-i%7+7)%7);
+ }
+ return starts.size===1?routeWeekdays[[...starts][0]]:'';
+}
+function dateAt(i){const d=new Date(Date.UTC(2000,0,3+i));return d.toISOString().slice(0,10)}
+export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodPlaces=[]){
+ const placeById=new Map(researchPlaces.map(r=>[r.id,r])),existing=new Map(),out=[];
+ for(const g of guides)for(const [i,row] of (details[g.id]?.stops||[]).entries()){
+  if(row.researchAdded)continue;const ref='guide:'+g.id+':'+i,p={...row,id:ref,type:row.category==='jewish'?'jewish':'activity',subtype:row.category,description:row.note,officialUrl:row.website||row.source,country:g.title,source:row.source};
+  existing.set(ref,{p,ref});if(row.catalogKey)existing.set(row.catalogKey,{p,ref});
+ }
+ for(const row of foodPlaces.filter(r=>!r.researchAdded)){const p={...row,type:'food',subtype:row.service,description:row.note,officialUrl:row.source,kosher:{type:row.diet}};existing.set(row.id,{p,ref:row.id});}
+ for(const r of researchRoutes){
+  const dates={},dayMeta={};let good=true;
+  for(const [i,d] of (r.days||[]).entries()){
+   const date=dateAt(i);dates[date]=[];
+   for(const [j,id] of (d.placeIds||[]).entries()){
+    const prior=existing.get(id),p=placeById.get(id)||prior?.p,catalogRef=guideRefs[id]||foodRefs[id]||prior?.ref;if(!p||!catalogRef){good=false;continue}
+    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
+    dates[date].push(tripStop);
+   }
+   dayMeta[date]={base:d.city||r.country,title:d.title||d.city||'Day plan',description:[d.note,d.transport&&d.transport!=='None'?'Getting around: '+d.transport:'',d.overnight&&d.overnight!=='Departure'?'Overnight: '+d.overnight:''].filter(Boolean).join(' · '),foodPlanNote:i===0?[r.foodPlan,r.shabbosPlan].filter(Boolean).join(' '):''};
+  }
+  if(!good||!Object.keys(dates).length)continue;
+  const g=guides.find(x=>countryKey(x.title)===countryKey(r.country));if(!g)continue;
+  const cover=Object.values(dates).flat().find(s=>s.photo&&s.credit);
+  out.push({...(cover?{photo:cover.photo}:{}),id:'hamsa-route-'+r.id,title:r.title,country:canonicalCountry(r.country),kind:'suggested-route',suggestedRoute:true,preferredStartWeekday:preferredRouteWeekday(r.days),author:{name:'Hamsa Nomads'},subtitle:r.audience,intro:r.overview||r.description||'',days:dates,dayMeta,source:g.url,tips:[r.foodPlan,r.shabbosPlan].filter(Boolean),routeSourceIds:r.sources||[]});
+ }
+ return out;
+}

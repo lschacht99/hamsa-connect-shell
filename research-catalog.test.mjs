@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {guidePlaceRef} from './place-index.js';
+import {researchPlaces,researchRoutes} from './research-catalog-data.js';
+import {guides,details,researchGuideRefs} from './catalog-data.js';
+import {foodPlaces,researchFoodRefs} from './food-catalog.js';
+import {example} from './public-content.js';
+const ids=new Set(researchPlaces.map(p=>p.id));
+assert.equal(ids.size,researchPlaces.length,'No duplicate source IDs');
+for(const p of researchPlaces){
+ assert(p.name&&p.country&&p.city&&p.description&&p.officialUrl.startsWith('https://')&&p.sources.length);
+ assert(!/bookasher/i.test(p.officialUrl));
+ assert(!Number.isFinite(p.lat)||Number.isFinite(p.lng)&&p.coordinateSource&&p.address);
+ if(!p.address)assert(!p.mapsUrl&&!Number.isFinite(p.lat));
+ if(p.type==='food')assert(researchFoodRefs[p.id]||!guides.some(g=>g.title===p.country));
+ else if(['jewish','activity'].includes(p.type)&&!(p.tags||[]).includes('temporarily-closed')&&guides.some(g=>g.title===p.country))assert(researchGuideRefs[p.id]);
+}
+const suggestions=example.filter(r=>r.suggestedRoute);
+const references=new Set();
+for(const [guide,rows] of Object.entries(details))for(const [i,row] of (rows.stops||[]).entries()) {
+ const ref=guidePlaceRef(guide,row,i); references.add(ref);
+ if(row.researchAdded){assert.equal(ref,guidePlaceRef(guide,row,i+1000),'New canonical IDs cannot change as the catalog grows'); assert.equal(researchGuideRefs[row.researchId],ref);}
+ else assert.equal(ref,'guide:'+guide+':'+i,'Legacy saved IDs preserved');
+}
+for(const r of foodPlaces)references.add(r.id);
+for(const route of suggestions){assert.equal(route.author.name,'Hamsa Nomads');assert.equal(route.kind,'suggested-route');const stops=Object.values(route.days).flat();assert(stops.length,route.id);assert(stops.every(s=>references.has(s.catalogRef)),route.id);assert(Object.keys(route.days).every(d=>d.startsWith('2000-')),route.id);}
+assert(suggestions.some(t=>t.country==='Mexico')&&suggestions.some(t=>t.country==='France'));
+console.log('Unified research projections:',researchPlaces.length,'places,',researchRoutes.length,'route drafts,',suggestions.length,'resolvable suggested routes');
+
+import {preferredRouteWeekday} from './research-catalog.js';
+assert.equal(preferredRouteWeekday([{note:'Sunday arrival'},{note:'Explore'},{note:'Tuesday tour'}]),'Sunday');
+assert.equal(preferredRouteWeekday([{note:'Arrival'},{shabbosRest:true}]),'Friday');
+assert.equal(preferredRouteWeekday([{weekday:'Mon'},{note:'Friday departure'}]),'');
+
+import {researchHotels} from './hotel-catalog.js';
+import {researchPesachCandidates} from './research-pesach.js';
+assert.equal(researchHotels('Philippines').length,3);
+for(const p of researchPesachCandidates)assert(researchGuideRefs[p.placeKey]||researchFoodRefs[p.placeKey]||foodPlaces.find(r=>r.id===p.placeKey),p.city);
+
+import {officialHotelWebsite} from './booking-links.js';
+for(const r of researchHotels())assert(officialHotelWebsite(r.website),r.name);

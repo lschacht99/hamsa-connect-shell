@@ -1,16 +1,16 @@
 // Use the existing public catalog. Journal memories are visits, not new place records.
-import {details,guides} from '../../catalog-data.js?v=20261227-mexicoPhotoLibrary';
-import {foodPlaces,foodAsPlace,foodMapUrl} from '../../food-catalog.js?v=20261226-peru';
-import {communityTravelInfo} from '../../community-records.js?v=20261227-tokyoPicker';
+import {details,guides} from '../../catalog-data.js?v=20261228-research';
+import {foodPlaces,foodAsPlace,foodMapUrl} from '../../food-catalog.js?v=20261228-research';
+import {communityTravelInfo} from '../../community-records.js?v=20261228-research';
 import {hotelPlaces} from '../../hotel-catalog.js?v=20261224-hotelDetails';
-import {example} from '../../public-content.js?v=20261225-thailand2';
-import {buildPlaceIndex,placeIdentity} from '../../place-index.js?v=20261225-canonicalPlaces';
+import {example} from '../../public-content.js?v=20261228-research';
+import {buildPlaceIndex,placeIdentity,guidePlaceRef} from '../../place-index.js?v=20261228-research';
 
 const guidesById=new Map(guides.map(g=>[g.id,g.title]));
 const raw=[
  ...hotelPlaces(example).map(p=>({...p,origin:'hotel'})),
  ...foodPlaces.map(p=>({...foodAsPlace(p),origin:'food'})),
- ...Object.entries(details).flatMap(([id,g])=>g.stops.map((r,i)=>({...r,id:'guide:'+id+':'+i,country:guidesById.get(id),description:r.note,factSource:r.source,origin:'guide'}))),
+ ...Object.entries(details).flatMap(([id,g])=>g.stops.map((r,i)=>({...r,id:guidePlaceRef(id,r,i),country:guidesById.get(id),description:r.note,factSource:r.source,origin:'guide'}))),
  ...example.flatMap(t=>Object.values(t.days).flat().map(r=>({...r,id:t.id+'|'+r.id,country:r.country||t.country,origin:'editorial'})))
 ];
 const index=buildPlaceIndex(raw);

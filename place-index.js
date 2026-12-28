@@ -1,3 +1,5 @@
+// Legacy guide IDs remain unchanged; newly researched records use immutable source IDs.
+export function guidePlaceRef(guideId,row,index){return 'guide:'+guideId+':'+(row?.researchAdded&&row?.researchId?row.researchId:index);}
 export const placeIdentity=(country,name)=>[country,name].map(v=>String(v||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')).join('|');
 const located=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng);
 const near=(a,b)=>!located(a)||!located(b)||Math.hypot(a.lat-b.lat,a.lng-b.lng)<.035;

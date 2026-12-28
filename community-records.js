@@ -1,3 +1,4 @@
+import {projectResearchCommunities} from './research-catalog.js?v=20261228-research';
 // Public community records. Stable IDs are shared by destination guides, Pesach, and future itinerary links.
 // Keep timeless contact details separate from year-specific holiday offerings; prices belong to a given year.
 // No private addresses, private correspondence or inferred 2027 attendance.
@@ -1140,3 +1141,18 @@ Object.assign(communityTravelRecords.find(r=>r.id==='chabad-jp-tokyo-takanawa'),
  checked:'2026-12-27'
 });
 Object.assign(communityTravelRecords.find(r=>r.id==='jp-tokyo-jcj'),{phone:'+81 3 3400 2559',checked:'2026-12-27'});
+
+projectResearchCommunities(communityTravelRecords);
+
+// The parent community explicitly reports the Laos branch closure in June 2026.
+// Retain a status record for older saved links, without a pin, ordering or meal promise.
+const closedLaos=communityTravelRecords.find(r=>r.id==='la-luangprabang-chabad');
+if(closedLaos)Object.assign(closedLaos,{status:'closed',address:'',whatsapp:'',phone:'',food:'Chabad Laos is closed; arrange food independently before travel.',hours:'',order:'',book:'',shabbos:'No current hosted meals or services confirmed.',website:'https://www.jewishthailand.com/templates/articlecco_cdo/aid/913657/jewish/Laos.htm',checked:'2026-12-28'});
+
+// Current public visitor information says there is no regular weekday minyan in Phnom Penh.
+const phnomPenhVisitor=communityTravelRecords.find(r=>r.id==='kh-phnompenh-chabad');
+if(phnomPenhVisitor)Object.assign(phnomPenhVisitor,{prayers:'Weekly Shabbos services; no regular weekday minyan listed. Ask the community before planning weekday prayers.',prayerSource:'https://www.jewishcambodia.com/templates/section_cdo/aid/2836322/jewish/Our-Shul.htm'});
+const limaResearch=communityTravelRecords.find(r=>r.id==='chabad-pe-lima');
+if(limaResearch)Object.assign(limaResearch,{food:'On-site kosher grocery, meat and dairy restaurants and bakery; ask about advance delivery elsewhere in Peru.',shabbos:'Reserve directly and confirm meal venue and visitor access.',website:'https://jabadperu.com/en/kosher-food/'});
+const cuscoResearch=communityTravelRecords.find(r=>r.id==='chabad-pe-cusco');
+if(cuscoResearch)Object.assign(cuscoResearch,{food:'Kosher restaurant and takeaway; arrange travel meals in advance.',shabbos:'Friday dinner and Saturday lunch by arrangement; confirm current registration.',website:'https://chabadcusco.org/traveler/en'});
