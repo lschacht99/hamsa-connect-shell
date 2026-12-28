@@ -1948,3 +1948,35 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .activity-plan-meta,#join .activity-plan-meta{letter-spacing:normal;text-transform:none;font-size:12px}
 #content .activity-plan-copy,#join .activity-plan-copy{min-width:0;flex:1 1 auto}
 #content .activity-plan-cta,#join .activity-plan-cta{flex:0 0 auto}
+
+/* My Trips: private dates, independent from publishing or alert settings. */
+.travel-windows .library-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.travel-windows .library-title h1{margin:0;min-width:0;font-size:clamp(23px,6vw,32px)}
+.travel-windows .library-title .primary{flex:0 0 auto;min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.travel-window-intro{max-width:49ch;font-size:14px;line-height:1.5;color:#546976;margin:10px 0 16px}
+.travel-window-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e1e9ee;padding:12px 0;min-width:0}
+.travel-window-row>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
+.travel-window-row strong{display:block;font-size:16px;font-weight:650;color:#163c55}
+.travel-window-row strong span{font-size:13px;font-weight:500;color:#526875}
+.travel-window-row small,.travel-window-row a{display:block;margin-top:3px;font-size:13px;line-height:1.4;text-transform:none;letter-spacing:normal;color:#546976}
+.travel-window-row a{color:#24638a}
+.travel-window-actions{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.travel-window-actions button{width:40px;height:44px;display:grid;place-items:center;border:0;background:none;box-shadow:none;color:#315873;padding:0}
+.travel-window-actions svg{width:19px;height:19px}
+.travel-window-past>summary{margin-top:16px;font-size:14px;color:#546976}
+.travel-window-editor{display:grid;gap:12px;min-width:0}
+.travel-window-editor .line h2{margin:0;font-size:21px}
+.travel-window-editor label{display:grid;gap:5px;font-size:13px;color:#315873;font-weight:550;min-width:0}
+.travel-window-editor input,.travel-window-editor select{min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;min-height:44px;border:1px solid #c9d6df;border-radius:6px;color:#183b53;background:#fff}
+.travel-window-mode{border:0;padding:0;margin:0;min-width:0}
+.travel-window-mode legend{padding:0;font-size:13px;color:#315873;margin-bottom:7px}
+.travel-window-tabs{display:flex;gap:6px;margin-bottom:10px}
+.travel-window-tabs label{display:flex;align-items:center;gap:5px;border:1px solid #dbe5eb;border-radius:6px;padding:8px 10px;color:#315873;cursor:pointer}
+.travel-window-tabs label:has(input:checked){background:#e9f3f8;border-color:#8cb4cd;color:#173f5c}
+.travel-window-tabs input{width:16px;height:16px;padding:0;min-height:0;accent-color:#226994;margin:0}
+.travel-window-exact,.travel-window-month{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0}
+.travel-window-mode:has(input[value=exact]:checked) .travel-window-month,.travel-window-mode:has(input[value=month]:checked) .travel-window-exact{display:none}
+.travel-window-help{font-size:12px;line-height:1.45;color:#546976;margin:4px 0}
+#travelWindowError:not([hidden]){color:#a83b32;font-size:13px;margin:0}
+.travel-window-editor>.primary{min-height:44px}
+@media(max-width:340px){.travel-window-exact{grid-template-columns:1fr}.travel-windows .library-title .primary{padding:6px 9px}.travel-window-row{gap:6px}.travel-window-actions button{width:34px}}
