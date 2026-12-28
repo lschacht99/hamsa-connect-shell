@@ -24,3 +24,14 @@ near(ptrMove(anchors,ptrCtx(anchors,anchors[2]),anchors[2],2000,300),anchors[3])
 near(ptrMove(anchors,ptrCtx(anchors,anchors.at(-1)),anchors.at(-1),2000,300),anchors.at(-1));
 const pointerHandler=html.slice(html.indexOf('function pointerDone(e)'),html.indexOf("journey.addEventListener('click',"));assert(!pointerHandler.includes('settleHorizontal('),'Pointer release/cancel must not start an automatic settle');
 console.log('Continuous pointer progress: partial pause/resume/reverse, adjacent-stop clamp, long transfer and short segment, no automatic release settle passed');
+
+// Bookmark bridge uses exactly the app's savedPlaces data and preserves all other fields.
+const modeCode=readFileSync(new URL('./journey-lab/travel-journal/published-mode.js',import.meta.url),'utf8');
+const bkBegin=modeCode.indexOf('const validPlace='),bkEnd=modeCode.indexOf('const findSavePlace=');
+const {isSavedPlace,toggleSavedPlace}=new Function(modeCode.slice(bkBegin,bkEnd)+';return {isSavedPlace,toggleSavedPlace}')();
+const record={id:'guide:japan:1',aliases:['japan|local','guide:japan:1']},member={member:true,savedPlaces:['japan|local','other'],trips:[{title:'Private draft'}],profile:{name:'example'}};
+assert.equal(isSavedPlace(member,record),true);const removed=toggleSavedPlace(member,record);assert.deepEqual(removed.savedPlaces,['other']);assert.deepEqual(removed.trips,member.trips);assert.deepEqual(removed.profile,member.profile);assert.deepEqual(member.savedPlaces,['japan|local','other']);
+const added=toggleSavedPlace(removed,record);assert.deepEqual(added.savedPlaces,['other','guide:japan:1']);assert.equal(toggleSavedPlace({...member,member:false},record),null);assert.equal(toggleSavedPlace(member,null),null);
+const savedStop=buildPublishedJourney(mapped,{savePlace:r=>r.id==='a'?record:null}).chapters[0].stops;assert.deepEqual(savedStop[0].savePlace,record);assert.equal(savedStop[1].savePlace,null);assert.equal(savedStop[2].savePlace,null);
+assert(readFileSync(new URL('./state.js',import.meta.url),'utf8').includes("KEY='hn-portable-shell-review-v1'"));
+console.log('Published bookmark bridge: same canonical savedPlaces, alias removal, guest gate, unchanged private drafts, linked stop only passed');

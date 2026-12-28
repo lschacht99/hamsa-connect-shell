@@ -1,6 +1,7 @@
 // Preview-only bridge from the published reader to the shared immersive renderer.
 export const JOURNEY_KEY='hamsa.publishedJourney.v1';
 export const JOURNEY_COPY_KEY='hamsa.publishedJourney.copy.v1';
+export const JOURNEY_PLACE_KEY='hamsa.publishedJourney.place.v1';
 const valid=r=>Number.isFinite(r?.lat)&&Number.isFinite(r?.lng)&&Math.abs(r.lat)<=85&&Math.abs(r.lng)<=180;
 // Only a URL's explicit place/search coordinate pair is considered a pin.
 // A map viewport (@lat,lng), directions URL, textual search or short link is not.
@@ -32,13 +33,13 @@ export function journeyCoverage(t,legs=[]){
 }
 export function journeyEligible(t,legs=[]){return journeyCoverage(t,legs).eligible}
 function imageRecord(im,origin,photoURL,author=''){if(!im?.photo)return null;const url=photoURL(im.photo);return url?{url,alt:clean(im.photoAlt),origin,author:clean(im.author)||author,credit:im.credit||null}:null}
-export function buildPublishedJourney(t,{legs=[],author='Traveler',photoURL=()=>'',placeImage=()=>null,sharedImages=()=>[],dayImages=()=>[],stayPlace=()=>null,cover='',returnURL='' }={}){
+export function buildPublishedJourney(t,{legs=[],author='Traveler',photoURL=()=>'',placeImage=()=>null,sharedImages=()=>[],dayImages=()=>[],stayPlace=()=>null,savePlace=()=>null,cover='',returnURL='' }={}){
  if(!journeyEligible(t,legs))return null;
  const dates=Object.keys(t.days).sort(),chapters=dates.map((date,i)=>{
   const meta=t.dayMeta?.[date]||{},rows=t.days[date],base=clean(meta.base)||t.country,anchor=dayAnchor(t,date,rows,legs);
   const toStop=(r,context=anchor)=>{const primary=placeImage(r),shared=sharedImages(r)||[],photos=[...shared.map(im=>imageRecord(im,im.demo?'Example photo · stock':im.personal?'Traveler photo':'Published traveler photo',photoURL,im.personal?author:'')),imageRecord(primary,'Place photo',photoURL)].filter(Boolean),images=[...new Map(photos.map(p=>[p.url,p])).values()];
    const entries=[...(r.storyText?[{author,text:r.storyText}]:[]),...(r.publishedNote?[{author,text:r.publishedNote}]:[]),...(Array.isArray(r.contributions)?r.contributions.filter(c=>clean(c.text)).map(c=>({author:clean(c.author)||'Contributor',text:c.text,demo:!!c.demo})):[])];
-   return {id:String(r.id),name:clean(r.name),displayName:clean(r.displayName)||clean(r.name),category:clean(r.category),lat:valid(r)?r.lat:context.lat,lng:valid(r)?r.lng:context.lng,unmapped:!valid(r),catalogRef:clean(r.catalogRef),time:clean(r.time)||clean(r.mealType),note:clean(entries[0]?.text),entries,tip:clean(r.tip),about:[...new Set([clean(r.description),clean(r.editorialNote),clean(r.interlude)].filter(Boolean))].join(' '),website:clean(r.website)||clean(r.source),arriveBy:mode(r.arriveBy||r.transport),photos:images};
+   return {id:String(r.id),name:clean(r.name),displayName:clean(r.displayName)||clean(r.name),category:clean(r.category),lat:valid(r)?r.lat:context.lat,lng:valid(r)?r.lng:context.lng,unmapped:!valid(r),catalogRef:clean(r.catalogRef),savePlace:savePlace(r),hours:clean(r.activityFacts?.hours),time:clean(r.time)||clean(r.mealType),note:clean(entries[0]?.text),entries,tip:clean(r.tip),about:[...new Set([clean(r.description),clean(r.editorialNote),clean(r.interlude)].filter(Boolean))].join(' '),website:clean(r.website)||clean(r.source),arriveBy:mode(r.arriveBy||r.transport),photos:images};
   };
   const stays=(t.stays||[]).filter(s=>s.suggested===true&&(s.checkin===date||s.checkout===date)).map(s=>{const place=stayPlace(s)||s,context=s.checkout===date?anchor:(rows.filter(valid).at(-1)||anchor),p=valid(s)?s:valid(place)?place:context;return {...toStop({id:s.id,name:s.name,category:'hotel',time:s.checkout===date?'Suggested check-out':'Suggested check-in',description:s.address||'',website:s.source,lat:p.lat,lng:p.lng}),unmapped:!valid(s)&&!valid(place),stay:true,when:s.checkout===date?'out':'in'}});
   const stops=[...stays.filter(s=>s.when==='out'),...rows.map((r,j)=>toStop(r,rows.slice(0,j).filter(valid).at(-1)||rows.slice(j+1).find(valid)||anchor)),...stays.filter(s=>s.when==='in')];
