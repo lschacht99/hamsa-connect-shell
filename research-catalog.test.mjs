@@ -142,7 +142,7 @@ assert.deepEqual(activityFactSignals({category:'sights',price:'Unknown cost',dur
 console.log('Community/food unique descriptions and photo credits restored; compact reader facts omit unknowns and city durations.');
 
 import {kosherShopping,kosherShoppingFor} from './kosher-shopping.js';
-assert.equal(Object.keys(kosherShopping).length,13);
+assert.equal(Object.keys(kosherShopping).length,14);
 for(const [id,s] of Object.entries(kosherShopping)){assert.ok(guides.some(g=>g.id===id));assert.ok(s.authority&&s.summary&&s.checked==='2026-12-28');assert.ok(s.url.startsWith('https://'));assert.ok(s.links.every(([l,v])=>l&&v.startsWith('https://')));}
-assert.equal(kosherShoppingFor('thailand'),null);assert.equal(kosherShoppingFor('__proto__'),null);
-console.log('13 official kosher shopping references match real destination IDs; no product list copied.');
+assert.equal(kosherShoppingFor('thailand').url,'https://www.thaikashrut.com/category.html/');assert.equal(kosherShoppingFor('__proto__'),null);
+console.log('14 official kosher shopping references match real destination IDs; no product list copied.');
