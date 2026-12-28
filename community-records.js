@@ -601,7 +601,7 @@ export const communityTravelRecords=[
       "Chabad Bangkok",
       "Ohr Menachem Chabad"
     ],
-    "address": "18 Phra Athit Road, Chana Songkhram, Phra Nakhon, Bangkok 10200",
+    "address": "18 Phra Sumen Road, Talat Yot, Phra Nakhon, Bangkok 10200",
     "phone": "+66 2 629 2770",
     "whatsapp": "https://wa.me/6626292770",
     "food": "Meat and dairy dining, grocery and takeaway. Restaurant WhatsApp: +66 2 629 2755.",

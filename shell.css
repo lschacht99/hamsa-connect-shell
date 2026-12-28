@@ -859,3 +859,39 @@ dialog.profile-photo-viewer::backdrop{background:#111c23eb}
 .shabbos-calendar-note p{font-size:12px;line-height:1.5;margin:8px 0 2px 31px;color:#53646b}
 .shabbos-calendar-note a{color:#315872;text-decoration:underline}
 .shabbos-settings-help{color:#65747a;display:block;font-size:12px;line-height:1.4;margin:5px 0 10px}
+
+/* Compact guide navigation stays out of the city tabs and existing map controls. */
+#content .guide-floating-tools{position:fixed;right:max(12px,calc((100vw - 460px)/2 + 12px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:5px;align-items:flex-end;max-width:calc(100vw - 24px);font-size:12px}
+#content .guide-floating-tools button,#content .guide-floating-tools summary{display:flex;align-items:center;gap:5px;min-height:38px;border:1px solid #dce6ee;background:#fffffff5;color:#31576d;padding:7px 10px;border-radius:10px;box-shadow:0 2px 10px #214c6120;font-size:12px;font-weight:650;cursor:pointer;list-style:none}
+#content .guide-floating-tools svg{width:16px;height:16px;flex:none}
+#content .guide-floating-tools summary::-webkit-details-marker{display:none}
+#content .guide-floating-sections{position:relative;margin:0;border:0}
+#content .guide-floating-menu{position:absolute;right:0;bottom:calc(100% + 7px);width:min(230px,calc(100vw - 28px));max-height:min(62vh,380px);overflow:auto;border:1px solid #dce6ee;background:#fff;border-radius:12px;padding:5px;box-shadow:0 6px 22px #17394e24}
+#content .guide-floating-menu button{width:100%;justify-content:flex-start;min-height:40px;text-align:left;box-shadow:none;border:0;border-radius:6px;background:transparent}
+#content .guide-floating-menu button:hover,#content .guide-floating-menu button:focus-visible{background:#edf5fb}
+#content .country-guide-page{padding-bottom:52px}
+#content #guide-top,#content #guide-food,#content #guide-context-map,#content #guided-tours,#content #research-lodging{scroll-margin-top:90px}
+@media(min-width:800px){#content .guide-floating-tools{bottom:24px;right:24px}}
+@media(max-width:340px){#content .guide-floating-tools button,#content .guide-floating-tools summary{padding:6px 8px;gap:4px}}
+/* Exact tour reviews are community content, separate from the outbound provider’s stars. */
+#content .tour-review-disclosure{margin:9px 0 4px;border:0;border-top:1px solid #e6edf1;padding:0;background:transparent}
+#content .tour-review-disclosure>summary{display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 1px 5px;font-size:13px;font-weight:650;color:#315b75;list-style:none}
+#content .tour-review-disclosure>summary::-webkit-details-marker{display:none}
+#content .tour-review-glyph svg{width:17px;height:17px;display:block}
+#content .tour-review-arrow{margin-left:auto;font-size:18px;line-height:1}
+#content .tour-review-disclosure[open]>summary .tour-review-arrow{transform:rotate(90deg)}
+#content .tour-review-body{padding:4px 0 10px;font-size:13px;color:#536c7d}
+#content .tour-review-empty{margin:0 0 7px;font-size:12px;color:#617a89}
+#content .tour-review-compose{margin:0;border:0;background:transparent}
+#content .tour-review-compose>summary{font-weight:650;cursor:pointer;color:#315b75;font-size:13px}
+#content .tour-review-compose label{display:block;font-size:12px;margin:8px 0}
+#content .tour-review-compose input:not([type=checkbox]),#content .tour-review-compose textarea{display:block;width:100%;max-width:100%;padding:8px;margin-top:4px;min-height:36px;font-size:13px;border:1px solid #dce6ee;border-radius:8px;resize:vertical}
+#content .tour-review-compose label.tour-review-confirm{display:flex;gap:7px;align-items:center;line-height:1.35}
+#content .tour-review-confirm input{width:auto;min-height:auto;margin:0}
+#content .tour-review-send,#content .tour-review-access,#content .tour-review-withdraw{color:#315b75;background:#f2f7fa;border:1px solid #dce6ee;border-radius:8px;padding:7px 10px;font-size:12px;text-align:left;font-weight:650;cursor:pointer}
+#content .tour-review-compose>small{display:block;margin-top:6px;line-height:1.4;font-size:11px;color:#617a89}
+#content .tour-review-pending{margin:8px 0;padding:8px;background:#f5f8fa;border-radius:8px}
+#content .tour-review-pending p{margin:4px 0}
+#content .tour-review-error{color:#9b352f;font-size:12px}
+#content .tour-review-row{padding:6px 0;border-bottom:1px solid #e6edf1}
+.food-pin-shared{display:grid;gap:5px;margin-top:7px;padding-top:7px;border-top:1px solid #dbe5ea}.food-pin-shared small{font-size:11px;color:#587282}.food-pin-shared .map-preview-details{justify-self:start;padding:2px 0}
