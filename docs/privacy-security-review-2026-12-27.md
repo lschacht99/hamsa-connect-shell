@@ -11,7 +11,7 @@
 
 ## Fixed in this patch
 - One symmetric contact-block decision now gates flexible traveler matching/connect requests/approval, overlapping-date matching and new social-plan participation, activity host questions/publication of pending questions, and circle request approvals. Both directions are checked. Pending blocked contact requests/questions are not displayed in active inbox queues or activity contact controls. The underlying historical record is retained; blocking does not silently delete prior messages or remove group attendance. Existing group participants may still see group history/each other, so the UI explains this.
-- A blocked host's upcoming plan is unavailable to the blocked pair in the applicable review context; stale submit/approve controls cannot create new contact.
+- A blocked host's upcoming plan is unavailable to new contact in the applicable review context; already accepted participants can still open their coordination/leave flow under its existing audience, but stale submit/approve controls cannot create new contact.
 - New regression tests check both block directions, separate demo/local scopes, blocked flex candidates and acceptance, question request/response, roster/contact UI, pending inbox projections, mutual date matches and private upcoming-plan offers. No production writes.
 
 ## Production launch gates (must not be described as implemented)

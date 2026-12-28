@@ -41,4 +41,8 @@ const local={member:true,profile:{review:'approved-demo'},unifiedChatPrefs:prefs
 assert(!canViewUpcoming(local,local.social.upcoming[0],'viewer'));
 assert.equal(activityOffers(local,[{id:'walk'}],'viewer','2099-01-01').length,0);
 assert.throws(()=>requestJoinLeg(local,'leg','viewer','2099-01-01'));
+const accepted={...local,social:{...local.social,joinRequests:[{id:'accepted',offerId:'offer',requester:'viewer',owner:'owner',status:'accepted'}]}};
+assert(canViewUpcoming(accepted,accepted.social.upcoming[0],'viewer'),'Existing participant can open coordination and leave');
+assert.equal(activityOffers(accepted,[{id:'walk'}],'viewer','2099-01-01').length,0,'No new offer contact while blocked even if attendance exists');
+assert.throws(()=>requestJoinLeg(accepted,'leg','viewer','2099-01-01'));
 console.log('Bidirectional contact boundaries: flex matching, host questions, pending approvals, date overlaps, itinerary offers and scope passed');
