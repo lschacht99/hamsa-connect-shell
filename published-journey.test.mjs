@@ -8,3 +8,4 @@ assert.equal(mapped.days[d][1].lat,undefined);assert.equal(mapped.days[d][2].lat
 const stops=buildPublishedJourney(mapped).chapters[0].stops;assert.deepEqual(stops.map(s=>s.name),['A','Unmapped','C']);assert.deepEqual(stops.map(s=>s.unmapped),[false,true,false]);assert.equal(journeyCoverage({...mapped,days:{...mapped.days,'2027-01-02':[{id:'d',name:'No anchor'}]}}).eligible,false);
 assert.equal(mappedJourneyTrip(t,r=>r.id==='b'?{lat:35.4,lng:139.5}:null).days[d][1].lat,35.4);
 console.log('Mixed mapped/unmapped Journey, safe explicit Maps coordinate parsing, verified canonical resolver and missing-day guard passed');
+assert.equal(buildPublishedJourney({...mapped,kind:'local-story',days:{'2000-01-01':mapped.days[d]}}).chapters[0].date,'','Synthetic privacy dates are not calendar dates');assert.equal(buildPublishedJourney(mapped).chapters[0].date,d,'Real itinerary dates stay visible');
