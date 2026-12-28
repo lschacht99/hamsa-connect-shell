@@ -73,6 +73,7 @@ function leafletLibrary(){if(window.L)return Promise.resolve(window.L);if(!libra
 
 // Symbols supplement color so the same markers are distinguishable without color vision.
 const markerIcons={
+ hotel:{color:'#466c78',path:'<path d="M3 18V7m18 11V9M3 15h18M3 10h6v5m0-3h9a3 3 0 0 1 3 3"/>'},
  food:{color:'#b26b35',path:'<path d="M5 3v7m3-7v7m3-7v7M5 10c0 4 6 4 6 0M8 13v8M18 11v10 M18 3c-5 0-5 8 0 8s5-8 0-8Z"/>'},
  nature:{color:'#47835b',path:'<path d="M12 3 5 12h3l-4 5h16l-4-5h3Zm0 14v4"/>'},
  water:{color:'#397fa6',path:'<path d="M3 9c3-3 5 3 8 0s5 3 10 0M3 15c3-3 5 3 8 0s5 3 10 0"/>'},
@@ -81,7 +82,7 @@ const markerIcons={
  anchor:{color:'#344b61',path:'<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>'},
  activity:{color:'#526e83',path:'<circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4Z"/>'}
 };
-export function mapPinCategory(p,model){if(model.countryClusters)return '';if(p.foodPin)return 'food';if(!model.unsequenced&&!model.activityAtlas)return '';if(p.anchor)return 'anchor';const raw=String(p.category||'').toLowerCase(),name=String(p.name||'').toLowerCase();if(/jewish|chabad|synagogue/.test(raw+' '+name))return 'jewish';if(/beach|snorkel|dive|river|lake|boat|island|waterfall|water sport|marine/.test(name))return 'water';if(/nature|outdoor|wildlife|park|hike|mountain|forest|garden/.test(raw+' '+name))return 'nature';if(/heritage|history|museum|culture|temple|palace|monument|fort|cathedral|ruin/.test(raw+' '+name))return 'heritage';return 'activity';}
+export function mapPinCategory(p,model){if(model.countryClusters)return '';if(p.foodPin)return 'food';if(!model.unsequenced&&!model.activityAtlas)return '';if(p.anchor)return 'anchor';const raw=String(p.category||'').toLowerCase(),name=String(p.name||'').toLowerCase();if(raw==='hotel')return 'hotel';if(/jewish|chabad|synagogue/.test(raw+' '+name))return 'jewish';if(/beach|snorkel|dive|river|lake|boat|island|waterfall|water sport|marine/.test(name))return 'water';if(/nature|outdoor|wildlife|park|hike|mountain|forest|garden/.test(raw+' '+name))return 'nature';if(/heritage|history|museum|culture|temple|palace|monument|fort|cathedral|ruin/.test(raw+' '+name))return 'heritage';return 'activity';}
 function applyMapPinVisual(pin,p,model){const kind=mapPinCategory(p,model),icon=markerIcons[kind];if(icon){pin.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon.path+'</svg>';pin.style.background=model.foodMap&&p.foodPin&&p.color?p.color:icon.color;pin.classList.add('category-map-glyph');}else if(p.color)pin.style.background=p.color;return kind;}
 export function displayMapPoints(model){
  if(!model.routeOverview)return model.points;

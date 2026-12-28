@@ -3,3 +3,32 @@
 .booking-primary-link:hover,.booking-primary-link:focus-visible{background:#193951}
 .booking-affiliate-disclosure,.booking-listing-note{display:block;margin:4px 0;font-size:11px;line-height:1.35;color:#57798e;font-weight:400}
 .booking-hotel-source-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:2px}
+
+/* Compact optional hotel finder; no permanent map markers or navigation tab. */
+.lodging-guide-link{display:flex;align-items:center;gap:.65rem;width:100%;border:0;border-bottom:1px solid #deddd7;padding:.8rem .2rem;text-align:left;background:none;color:inherit;font:inherit}
+.lodging-guide-link span:last-child{margin-left:auto;font-size:1.25rem}
+.lodging-search{padding:.75rem 0;display:grid;gap:.7rem;min-width:0}
+.lodging-search .day-note-header{display:flex;justify-content:space-between;align-items:center}
+.lodging-search .day-note-header h2{margin:0}
+.lodging-search label{font-size:.82rem;display:grid;gap:.2rem;min-width:0}
+.lodging-search input,.lodging-search select{min-width:0;width:100%;box-sizing:border-box;min-height:2.5rem;font-size:1rem}
+.lodging-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.lodging-search-caption{font-size:.8rem;color:#626765;margin:.2rem 0}
+.lodging-result{padding:.85rem 0;border-bottom:1px solid #deddd7;display:grid;gap:.35rem}
+.lodging-result h3,.lodging-result p{margin:0}
+.lodging-result h3{font-size:1.02rem}
+.lodging-result p{font-size:.87rem;line-height:1.45}
+.lodging-result small,.lodging-walk{font-size:.8rem}
+.lodging-nearby{display:grid;gap:.4rem}
+.lodging-nearby>div{display:grid;gap:.1rem}
+.lodging-nearby strong{font-size:.88rem}
+.lodging-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.lodging-actions button{border:0;background:none;font:inherit;text-decoration:underline;color:inherit;padding:.25rem}
+.lodging-browse{display:block;margin:1rem 0;color:inherit;font-weight:600}
+.lodging-custom{background:none;border:0;text-decoration:underline;color:inherit;font:inherit}
+.lodging-guide-link svg{width:1.2rem;height:1.2rem;flex:none}
+
+.lodging-map-toggle{font:inherit;background:none;border:0;text-decoration:underline;color:inherit;padding:.35rem 0}
+.lodging-map-host{height:16rem;background:#eef0ed;border-radius:.4rem;overflow:hidden}
+#lodgingMapPanel{margin:.4rem 0}
+#lodgingMapSelection{padding:.35rem 0;font-size:.88rem}
