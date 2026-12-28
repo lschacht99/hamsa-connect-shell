@@ -15,3 +15,22 @@
 #guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-arrow{font:400 20px/1 system-ui;margin-left:0;color:white}
 #guideRoot .reader-journey-hero .reader-journey-cover-launch:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media(max-width:360px){#guideRoot .reader-journey-hero .reader-journey-cover-launch{padding:10px 11px}#guideRoot .reader-journey-hero .reader-journey-cover-launch .journey-launch-copy strong{font-size:13px}}
+
+/* Trip actions and map scope are different levels of the editorial reader. */
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button[data-action=copy]{
+ flex:1 1 0;min-width:0;max-width:none;width:auto!important;min-height:44px!important;height:44px!important;
+ border:0!important;border-radius:7px!important;background:#244b60!important;color:white!important;
+ box-shadow:none!important;font:600 14px/1.2 system-ui!important;letter-spacing:.005em;
+}
+#guideRoot .g-editorial-reader.story-reader .reader-top .shell-reader-actions button[data-action=copy]:hover{background:#18394c!important}
+#guideRoot .story-reader .reader-top .journey-overview{margin-top:18px!important}
+#guideRoot .story-reader .reader-map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px;min-width:0;border-bottom:1px solid #e5ebee}
+#guideRoot .story-reader .reader-map-toolbar h2{margin:0;font:600 17px/1.25 Georgia,serif;color:#234456;white-space:nowrap}
+#guideRoot .story-reader .reader-map-toolbar .reader-map-switch{display:flex;flex:0 0 auto;gap:11px;width:auto;max-width:100%;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#guideRoot .story-reader .reader-map-toolbar .reader-map-switch .planner-map-mode{
+ position:relative;border:0!important;border-bottom:2px solid transparent!important;background:transparent!important;box-shadow:none!important;
+ margin:0;padding:5px 3px!important;min-height:44px;min-width:48px;border-radius:0!important;color:#587180!important;font:600 13px/1.2 system-ui;white-space:nowrap
+}
+#guideRoot .story-reader .reader-map-toolbar .reader-map-switch .planner-map-mode[aria-pressed=true]{border-bottom-color:#244b60!important;color:#244b60!important;font-weight:750}
+@media(min-width:768px){.hn-web #guideRoot .story-reader .reader-top .journey-overview{margin-top:0!important}}
+@media(max-width:360px){#guideRoot .story-reader .reader-map-toolbar{gap:8px}#guideRoot .story-reader .reader-map-toolbar .reader-map-switch{gap:6px}}
