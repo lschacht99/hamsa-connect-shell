@@ -1,6 +1,6 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-research';
+import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-routeEditorial';
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
 const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
@@ -124,7 +124,7 @@ export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodP
   if(!good||!Object.keys(dates).length)continue;
   const g=guides.find(x=>countryKey(x.title)===countryKey(r.country));if(!g)continue;
   const cover=Object.values(dates).flat().find(s=>s.photo&&s.credit);
-  out.push({...(cover?{photo:cover.photo}:{}),id:'hamsa-route-'+r.id,title:r.title,country:canonicalCountry(r.country),kind:'suggested-route',suggestedRoute:true,preferredStartWeekday:preferredRouteWeekday(r.days),author:{name:'Hamsa Nomads'},subtitle:r.audience,intro:r.overview||r.description||'',days:dates,dayMeta,source:g.url,tips:[r.foodPlan,r.shabbosPlan].filter(Boolean),routeSourceIds:r.sources||[]});
+  out.push({...(cover?{photo:cover.photo}:{}),id:'hamsa-route-'+r.id,title:r.title,country:canonicalCountry(r.country),kind:'suggested-route',suggestedRoute:true,preferredStartWeekday:preferredRouteWeekday(r.days),author:{name:'Hamsa Nomads'},subtitle:r.cardBlurb||r.audience,cardBlurb:r.cardBlurb||r.overview||r.description||'',intro:r.overview||r.description||'',days:dates,dayMeta,source:g.url,tips:[r.foodPlan,r.shabbosPlan].filter(Boolean),routeSourceIds:r.sources||[]});
  }
  return out;
 }

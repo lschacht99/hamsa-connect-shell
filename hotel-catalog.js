@@ -1,4 +1,4 @@
-import {researchPlaces} from './research-catalog-data.js?v=20261228-research';
+import {researchPlaces} from './research-catalog-data.js?v=20261228-routeEditorial';
 // Suggested public lodging details; independent of any traveler's private stay dates.
 // Fact sources are the properties' own sites, except the clearly labeled Trip.com homestay listing.
 export const hotelFacts={

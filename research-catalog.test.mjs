@@ -38,3 +38,16 @@ for(const p of researchPesachCandidates)assert(researchGuideRefs[p.placeKey]||re
 
 import {officialHotelWebsite} from './booking-links.js';
 for(const r of researchHotels())assert(officialHotelWebsite(r.website),r.name);
+
+// Journey viability is a first-class catalog quality gate, beyond simply having Maps links.
+import {journeyCoverage} from './published-journey.js';
+import {routeLegs} from './map-view.js';
+const pinnedStops = t => Object.values(t.days).flat().filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng));
+const immersiveSuggestions=suggestions.filter(t=>journeyCoverage(t,routeLegs(t)).eligible);
+assert(immersiveSuggestions.length>=124, 'Source-backed Journey coverage must not regress');
+assert(suggestions.filter(t=>pinnedStops(t).length<2).length===0, 'All suggested routes need at least two actual map pins');
+assert(suggestions.flatMap(pinnedStops).length>=771,'Source-backed mapped route stops must not regress');
+console.log('Immersive suggested routes:', immersiveSuggestions.length, 'of', suggestions.length, 'mapped stop occurrences:', suggestions.flatMap(pinnedStops).length);
+
+assert(suggestions.every(t=>typeof t.cardBlurb==='string'&&t.cardBlurb.length>=60&&t.cardBlurb.length<=115),'All Hamsa route cards carry concise editorial copy');
+assert.equal(new Set(suggestions.map(t=>t.cardBlurb)).size,suggestions.length,'Route blurbs must be distinct');

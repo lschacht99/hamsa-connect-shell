@@ -983,3 +983,6 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 .hamsa-route-rail-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:.3rem 0 .65rem}.hamsa-route-rail-heading h2{margin:0;font-size:1.22rem}.hamsa-route-rail-heading a{font-size:.78rem;color:inherit;white-space:nowrap;text-decoration:none}.hamsa-route-rail-heading a:hover{text-decoration:underline}
 
 #guideRoot .hamsa-route-index .g-itinerary-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;overflow:visible;scroll-snap-type:none}#guideRoot .hamsa-route-index .g-editorial-card{max-width:none;min-width:0;width:100%;scroll-snap-align:none}
+
+/* The Hamsa editorial byline uses the real brand mark rather than a traveler avatar. */
+.reader-author.hamsa-editorial-author{gap:8px;color:#234658}.reader-author.hamsa-editorial-author .hamsa-editorial-mark{width:36px;height:36px;object-fit:contain;flex:none;border-radius:0;background:transparent}.reader-author.hamsa-editorial-author.reader-author-small .hamsa-editorial-mark{width:30px;height:30px}.reader-author.hamsa-editorial-author strong{color:#234658;font:750 12px/1.2 system-ui;letter-spacing:.03em}.reader-author.hamsa-editorial-author.reader-author-small strong{font-size:12px}
