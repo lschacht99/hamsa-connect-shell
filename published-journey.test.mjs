@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const code=readFileSync(new URL('./published-journey.js',import.meta.url),'utf8');const {explicitMapCoordinates,explicitGoogleMapsLink,journeyMapsLink,mappedJourneyTrip,journeyCoverage,buildPublishedJourney}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const code=readFileSync(new URL('./published-journey.js',import.meta.url),'utf8');const {explicitMapCoordinates,explicitGoogleMapsLink,journeyMapsLink,mappedJourneyTrip,journeyCoverage,buildPublishedJourney}=await import('./published-journey.js');
 const yes=[['https://www.google.com/maps/search/?api=1&query=35.123,139.19',35.123,139.19],['https://maps.google.com/?q=35.5,139.2',35.5,139.2],['https://www.google.com/maps/place/Temple/@35.5,139.2,12z/data=!3d35.6!4d139.3',35.6,139.3]];
 for(const [url,lat,lng] of yes)assert.deepEqual(explicitMapCoordinates(url),{lat,lng},url);
 for(const url of ['https://www.google.com/maps/place/Temple/@35.5,139.2,12z','https://maps.app.goo.gl/foo','https://www.google.com/maps/dir/?destination=35.6,139.3','https://www.google.com/maps/search/?api=1&query=Temple','https://google.com.evil.example/maps?q=35.6,139.3','https://www.google.com/maps/search/%ZZ'])assert.equal(explicitMapCoordinates(url),null,url);

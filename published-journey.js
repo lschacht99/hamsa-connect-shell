@@ -1,3 +1,4 @@
+import {shabbosForDay} from './shabbos-calendar.js?v=20261228-shabbosCalendar';
 // Preview-only bridge from the published reader to the shared immersive renderer.
 export const JOURNEY_KEY='hamsa.publishedJourney.v1';
 export const JOURNEY_COPY_KEY='hamsa.publishedJourney.copy.v1';
@@ -82,7 +83,7 @@ export function journeyPlaceDetails(r,extra={}){
 export function buildPublishedJourney(t,{legs=[],author='Traveler',photoURL=()=>'',placeImage=()=>null,sharedImages=()=>[],dayImages=()=>[],stayPlace=()=>null,savePlace=()=>null,placeDetails=()=>null,cover='',returnURL='' }={}){
  if(!journeyEligible(t,legs))return null;
  const dates=Object.keys(t.days).sort(),chapters=dates.map((date,i)=>{
-  const meta=t.dayMeta?.[date]||{},rows=t.days[date],isShabbos=meta.shabbos===true||(!t.suggestedRoute&&t.kind!=='local-story'&&t.jewish===true&&!date.startsWith('2000-')&&new Date(date+'T12:00:00Z').getUTCDay()===6),base=clean(meta.base)||t.country,anchor=dayAnchor(t,date,rows,legs);
+  const meta=t.dayMeta?.[date]||{},rows=t.days[date],calendarInfo=shabbosForDay(t,date),isShabbos=meta.shabbos===true||(!t.suggestedRoute&&t.kind!=='local-story'&&t.jewish===true&&!date.startsWith('2000-')&&new Date(date+'T12:00:00Z').getUTCDay()===6),base=clean(meta.base)||t.country,anchor=dayAnchor(t,date,rows,legs);
   const toStop=(r,context=anchor)=>{const primary=placeImage(r),shared=sharedImages(r)||[],photos=[...shared.map(im=>imageRecord(im,im.demo?'Example photo · stock':im.personal?'Traveler photo':'Published traveler photo',photoURL,im.personal?author:'')),imageRecord(primary,'Place photo',photoURL)].filter(Boolean),images=[...new Map(photos.map(p=>[p.url,p])).values()];
    const extra=placeDetails(r)||{},visit=journeyPlaceDetails(r,extra);const entries=[...(r.storyText?[{author,text:r.storyText}]:[]),...(r.publishedNote?[{author,text:r.publishedNote}]:[]),...(Array.isArray(r.contributions)?r.contributions.filter(c=>clean(c.text)).map(c=>({author:clean(c.author)||'Contributor',text:c.text,demo:!!c.demo})):[])];
    return {id:String(r.id),name:clean(r.name),displayName:clean(r.displayName)||clean(r.name),category:clean(r.category),coordinateCredit:clean(r.coordinateCredit),lat:valid(r)?r.lat:context.lat,lng:valid(r)?r.lng:context.lng,unmapped:!valid(r),mapLocationUrl:journeyMapsLink(r,{localStory:t.kind==='local-story'}),catalogRef:clean(r.catalogRef),savePlace:savePlace(r),...visit,time:clean(r.time)||[clean(r.suggestedPeriod),clean(r.mealType)].filter(Boolean).join(' · '),note:clean(entries[0]?.text),entries,tip:clean(r.tip),travelerTips:t.suggestedRoute?(r.travelerTips||[]).filter(t=>clean(t.text)&&/^https:\/\//.test(t.url||'')).map(t=>({text:clean(t.text),url:clean(t.url),by:clean(t.by),date:clean(t.date)})):[],about:[...new Set([clean(extra.activityFacts?.description)||clean(r.description),clean(r.editorialNote),clean(r.interlude)].filter(Boolean))].join(' '),arriveBy:mode(r.arriveBy||r.transport),photos:images};
@@ -95,8 +96,9 @@ export function buildPublishedJourney(t,{legs=[],author='Traveler',photoURL=()=>
   const uniqueEntries=[...new Map(dayEntries.map(e=>[e.author+'|'+e.text,e])).values()];
   const dayPhotos=(dayImages(date,rows)||[]).map(im=>imageRecord(im,im.demo?'Day photo · example stock':im.personal?'Day photo · traveler':'Day photo · place',photoURL,im.personal?author:'')).filter(Boolean);
   const context=clean(meta.description),practical=clean(meta.foodPlanNote);
+  if(calendarInfo)stops[0].shabbosCalendar=calendarInfo;
   if(uniqueEntries.length||dayPhotos.length||context||practical)stops[0].dayJournal={day:i+1,city:base,title:clean(meta.title),entries:uniqueEntries,photos:[...new Map(dayPhotos.map(p=>[p.url,p])).values()],context:uniqueEntries.some(e=>e.text===context)?'':context,practical};
-  return {day:i+1,date:(t.kind==='local-story'||t.suggestedRoute)&&date.startsWith('2000-')?'':date,city:base,title:clean(meta.title)||'A day in '+base,subtitle:context,color:palette[i%palette.length],shabbos:isShabbos,night:(t.stays||[]).find(s=>s.checkin<=date&&s.checkout>date)?.name||'',mode:'',kind:'generic',stops};
+  return {day:i+1,date:(t.kind==='local-story'||t.suggestedRoute)&&date.startsWith('2000-')?'':date,city:base,title:clean(meta.title)||'A day in '+base,subtitle:context,color:palette[i%palette.length],shabbos:isShabbos,...(calendarInfo?{shabbosCalendar:calendarInfo}:{}),night:(t.stays||[]).find(s=>s.checkin<=date&&s.checkout>date)?.name||'',mode:'',kind:'generic',stops};
  });
  return {version:1,id:String(t.id),title:clean(t.title),country:clean(t.country),author:clean(author),intro:clean(t.intro)||clean(t.subtitle),cover:photoURL(cover),returnURL,chapters,tripNotes:[...(t.publicTripNotes||[]),...(t.tips||[])].filter(v=>typeof v==='string'),demo:!!(t.demoPeer||t.sharedReviewStory||t.editorialDemoNotes),demoKind:t.demoPeer||t.sharedReviewStory?'fictional':t.editorialDemoNotes?'example-notes':''};
 }

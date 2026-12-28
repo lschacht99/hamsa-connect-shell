@@ -846,3 +846,16 @@ dialog.profile-photo-viewer::backdrop{background:#111c23eb}
 .hn-app nav#nav{transition:transform .22s ease,opacity .18s ease,visibility 0s;will-change:transform}
 .hn-app nav#nav.hn-nav-hidden{transform:translate(-50%,calc(100% + 16px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .22s ease,opacity .18s ease,visibility 0s .22s}
 @media(prefers-reduced-motion:reduce){.hn-app nav#nav,.hn-app nav#nav.hn-nav-hidden{transition:none!important}}
+
+/* Shabbos calendar is a quiet dated planning detail, never a day-long obstruction. */
+.shabbos-calendar-note{margin:8px 0 12px;color:#77552f;max-width:100%}
+.shabbos-calendar-note summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;font-size:13px;line-height:1.45}
+.shabbos-calendar-note summary::-webkit-details-marker{display:none}
+.shabbos-calendar-note summary::after{content:'›';font-size:17px;margin-left:auto;color:#8b775f}
+.shabbos-calendar-note[open] summary::after{transform:rotate(90deg)}
+.shabbos-calendar-note summary b{font-weight:650}
+.shabbos-calendar-note summary small{display:block;color:#687b7c;font-size:11px}
+.shabbos-calendar-icon{display:inline-flex;width:22px;height:22px;flex:0 0 auto}
+.shabbos-calendar-note p{font-size:12px;line-height:1.5;margin:8px 0 2px 31px;color:#53646b}
+.shabbos-calendar-note a{color:#315872;text-decoration:underline}
+.shabbos-settings-help{color:#65747a;display:block;font-size:12px;line-height:1.4;margin:5px 0 10px}
