@@ -42,6 +42,6 @@ for(const [key,p] of Object.entries(pesachRoutePhotoSources)){
 }
 console.log('All Pesach route photographs are local, compressed and separately attributed.');
 
-const mexico=details.mexico.stops.filter(r=>!r.researchAdded);assert.equal(mexico.length,9);assert.equal(new Set(mexico.map(p=>p.catalogKey)).size,9);assert.equal(mexico.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).length,8);
+const mexico=details.mexico.stops.filter(r=>!r.researchAdded);assert.equal(mexico.length,9);assert.equal(new Set(mexico.map(p=>p.catalogKey)).size,9);assert.equal(mexico.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)).length,9);
 for(const p of mexico){assert.match(p.source,/^https:\/\//);assert(p.website&&p.checked==='2026-12-27'&&p.credit.author&&p.credit.license&&p.credit.source&&p.photoAlt);assert(existsSync(p.photo)&&statSync(p.photo).size<200000);if(Number.isFinite(p.lat))assert.match(p.coordinateSource,/^https:\/\//);}
-assert(!mexico.find(p=>p.catalogKey==='mx-cozumel-reef').lat);console.log('Riviera Maya: nine attributed activities, eight mapped locations, five new local photos.');
+const reef=mexico.find(p=>p.catalogKey==='mx-cozumel-reef');assert(reef?.coordinateSource&&reef.address.includes('operator pickup varies')&&Number.isFinite(reef.lat));console.log('Riviera Maya: nine attributed activities, nine mapped locations, five new local photos; reef site distinct from boat pickup.');
