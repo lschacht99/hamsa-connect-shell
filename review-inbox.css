@@ -297,7 +297,7 @@
 .notification-center .notification-category-empty{display:none;color:#6e8492;font-size:12px;padding:10px 2px}
 .notification-center:has(#notification-requests:checked) .notification-requests .notification-category-empty,.notification-center:has(#notification-updates:checked) .notification-updates .notification-category-empty{display:block}
 .v29-inbox .notification-center .v29-section{margin:0 0 14px;padding:0;background:transparent;border:0;box-shadow:none}
-.v29-inbox .notification-center .v29-section h2{font:650 12px/1.25 system-ui!important;letter-spacing:.04em;text-transform:uppercase;color:#6a8190;margin:9px 0 3px!important}
+.v29-inbox .notification-center .v29-section h2{font:650 12px/1.25 system-ui!important;letter-spacing:.015em;text-transform:none;color:#6a8190;margin:9px 0 3px!important}
 .v29-inbox .notification-center .v29-flat-list{border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .v29-inbox .notification-center :is(.cc-inbox-row,.v29-action-row){border:0!important;border-bottom:1px solid #e4ebef!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:9px 2px!important;min-width:0;gap:8px!important}
 .v29-inbox .notification-center .cc-activity-copy,.v29-inbox .notification-center .v29-action-row>div{min-width:0}
