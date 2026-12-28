@@ -18,7 +18,8 @@ const samuiNow=run('#pesach/independent-samui',false);if(!samuiNow.includes('htt
 
 const timedSriLanka=run('#read/sri-lanka-coast-highlands',false);if(!timedSriLanka.includes('8:00 AM')||timedSriLanka.includes('Shavuot / rest at your base')||timedSriLanka.includes('Shabbos in Weligama'))throw Error('Editorial reader must show supplied times and avoid hardcoded holiday titles.');
 
-const foodGuideReview=run('#destination/thailand/food',false);if(!foodGuideReview.includes('Where to eat')||!foodGuideReview.includes('J Café')||!foodGuideReview.includes('Open food map')||foodGuideReview.includes('Govinda Italian Restaurant'))throw Error('Food directory must start in kosher filter with map and no vegan/vegetarian entries.');
+const foodGuideReview=run('#destination/thailand/food',false);if(!foodGuideReview.includes('Where to eat')||!foodGuideReview.includes('J Café')||!foodGuideReview.includes('Close food map')||!foodGuideReview.includes('foodMapHost')||foodGuideReview.includes('Govinda Italian Restaurant')||foodGuideReview.includes('id="foodContext"'))throw Error('Food directory must open its kosher map by default, with a close control and no redundant filter summary.');
+const foodListReview=run('#destination/thailand/food/all/list/kosher',false);if(!foodListReview.includes('Open food map')||foodListReview.includes('foodMapHost')||!foodListReview.includes('J Café'))throw Error('An explicit list view must retain the food list and allow reopening the map.');
 const foodCountry=run('#destination/thailand',false);if(!foodCountry.includes('#destination/thailand/food'))throw Error('Country food guide must be reachable.');
 
 const mealPlanner=run('#edit/demo',true);if(!mealPlanner.includes('data-action="journalAddDay"'))throw Error('Itinerary must offer a single Add to day launcher.');
