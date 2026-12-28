@@ -146,3 +146,13 @@ assert.equal(Object.keys(kosherShopping).length,14);
 for(const [id,s] of Object.entries(kosherShopping)){assert.ok(guides.some(g=>g.id===id));assert.ok(s.authority&&s.summary&&s.checked==='2026-12-28');assert.ok(s.url.startsWith('https://'));assert.ok(s.links.every(([l,v])=>l&&v.startsWith('https://')));}
 assert.equal(kosherShoppingFor('thailand').url,'https://www.thaikashrut.com/category.html/');assert.equal(kosherShoppingFor('__proto__'),null);
 console.log('14 official kosher shopping references match real destination IDs; no product list copied.');
+
+// Dec 28 map audit: all Mexico and Peru suggested trip stops resolve after legacy and reviewed-place merging.
+const reviewedMexPeru=example.filter(t=>t.suggestedRoute&&['Mexico','Peru'].includes(t.country));
+assert.equal(reviewedMexPeru.length,6);
+for(const t of reviewedMexPeru)for(const stop of Object.values(t.days).flat()){
+ assert(Number.isFinite(stop.lat)&&Number.isFinite(stop.lng)&&stop.coordinateSource&&stop.address, t.id+' unmapped stop '+stop.name);
+}
+const dec28MappedIds=['mexico-mexico-city-ajla-tecamachalco','mexico-san-miguel-de-allende-el-charco-del-ingenio','peru-tucume-tucume-archaeological-complex','peru-checacupe-palccoyo-rainbow-mountains','peru-puerto-maldonado-tambopata-national-reserve','mexico-mexico-city-papalote-museo-del-nino','mexico-piste-ik-kil-cenote','mexico-cabo-san-lucas-natural-history-museum','peru-cusco-san-pedro-market','peru-lima-national-museum-archaeology-anthropology-history','fr-paris-il-palazzo','fr-paris-jardin-des-plantes','fr-chamonix-mont-blanc-montenvers-mer-de-glace-railway','spain-madrid-rimmon','spain-madrid-cares','spain-madrid-fuego'];
+for(const id of dec28MappedIds){const p=researchPlaces.find(p=>p.id===id);assert(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.officialUrl&&p.mapsUrl, id);assert(p.sources.some(s=>s.url===p.coordinateSource),id+' coordinate evidence');assert(researchGuideRefs[id]||researchFoodRefs[id],id+' canonical projection');}
+const limaMuseum=researchPlaces.find(p=>p.id==='peru-lima-museo-judio-peru');assert(!limaMuseum.address&&!limaMuseum.mapsUrl&&!Number.isFinite(limaMuseum.lat));assert(/Monday–Thursday/.test(limaMuseum.practical.hours));
