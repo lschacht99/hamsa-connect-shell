@@ -1,4 +1,4 @@
-import {tripAllowsCountry} from './state.js?v=20261228-routeEditorial';
+import {tripAllowsCountry} from './state.js?v=20261228-visitorDepth';
 // Source-derived local adapter of exact Vercel planner.js journalView (raw SHA-1 3c81cb8e00c3ea05ea39814a9647947212685c2f).
 // Storage remains the portable shell's private device-local trip schema; no calls to original auth/RPC.
 const journalPaths={

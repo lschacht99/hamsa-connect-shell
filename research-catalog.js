@@ -1,6 +1,6 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-journeyPins2';
+import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
 const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
@@ -21,9 +21,22 @@ function category(r){
  if(/craft|art|gallery|workshop/.test(s))return 'culture';
  return 'sights';
 }
+// Only project fields that the reviewed catalog actually supplies; never invent missing visitor facts.
+export function researchPracticalFacts(r){
+ const p=r.practical||{},k=r.kosher||{},out={};
+ for(const key of ['booking','reservation','reservationUrl','ticket','accessibility','logistics','transport','season','walkToChabadMinutes','walkToChabadMeters']){
+  const value=p[key];if(typeof value==='string'&&value.trim()||typeof value==='number'&&Number.isFinite(value)&&value>=0)out[key]=value;
+ }
+ for(const [key,v] of Object.entries({foodType:k.type,foodService:k.service,supervision:k.supervision,foodReservationUrl:k.reservationUrl}))if(typeof v==='string'&&v.trim())out[key]=v;
+ return out;
+}
 function factSet(r){
  const p=r.practical||{},price=p.price;
- return {description:r.description,category:category(r),place:r.address||r.city,duration:typeof p.duration==='string'?p.duration:'',price:typeof price==='string'?price:'',priceType:typeof price==='string'&&price?'Published or source-attributed; confirm current rate':'',hours:typeof p.hours==='string'?p.hours:'',source:r.officialUrl};
+ return {description:r.description,category:category(r),place:r.address||r.city,duration:typeof p.duration==='string'?p.duration:'',price:typeof price==='string'?price:'',priceType:typeof price==='string'&&price?'Published or source-attributed; confirm current rate':'',hours:typeof p.hours==='string'?p.hours:'',source:r.officialUrl,checked:r.checked||'',...((Object.keys(researchPracticalFacts(r)).length)?{practical:researchPracticalFacts(r)}:{})};
+}
+function mergeReviewedFacts(existing,r){
+ const incoming=factSet(r),prior=existing||{};
+ return {...incoming,...Object.fromEntries(Object.entries(prior).filter(([k,v])=>k!=='practical'&&v!==null&&v!==undefined&&v!=='')),practical:{...(incoming.practical||{}),...(prior.practical||{})}};
 }
 function actualPhoto(r){const p=r.photos?.find(p=>p.localUrl&&p.credit);return p?{photo:p.localUrl,photoAlt:p.photoAlt||r.name,credit:p.credit}:{};}
 function common(r){
@@ -59,7 +72,7 @@ export function projectResearchGuides(guides,details){
   if(index<0){index=d.stops.length;d.stops.push({...patch,researchAdded:true});}
   else {
     let row=d.stops[index];replaceObsoletePublicSource(row,r);addIfMissing(row,patch);
-    row.researchId=r.id;row.researchSources=r.sources;row.travelerTips=r.travelerTips||[];
+    row.researchId=r.id;row.researchSources=r.sources;row.travelerTips=r.travelerTips||[];row.activityFacts=mergeReviewedFacts(row.activityFacts,r);
   }
   refs[r.id]=guidePlaceRef(g.id,d.stops[index],index);
  }
@@ -75,9 +88,9 @@ export function projectResearchFood(foodPlaces){
  const refs={};
  for(const r of researchPlaces.filter(r=>r.type==='food'&&!temporarilyClosed(r))){
   const k=r.kosher||{},diet=foodDiet(r);
-  const patch={id:'food:'+r.id,country:canonicalCountry(r.country),city:r.city,name:r.name,diet,service:k.service||r.subtype||'Food',address:r.address||'',note:[r.description,k.supervision&&'Supervision: '+k.supervision].filter(Boolean).join(' '),source:r.officialUrl,checked:r.checked,certificationSource:r.sources.find(s=>/certif|supervision/.test(s.kind+' '+s.claim.toLowerCase()))?.url||r.officialUrl,...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),...actualPhoto(r),researchId:r.id,researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||''};
+  const patch={id:'food:'+r.id,country:canonicalCountry(r.country),city:r.city,name:r.name,diet,service:k.service||r.subtype||'Food',address:r.address||'',note:[r.description,k.supervision&&'Supervision: '+k.supervision].filter(Boolean).join(' '),source:r.officialUrl,checked:r.checked,certificationSource:r.sources.find(s=>/certif|supervision/.test(s.kind+' '+s.claim.toLowerCase()))?.url||r.officialUrl,...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),...actualPhoto(r),researchId:r.id,researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||'',activityFacts:factSet(r)};
   const found=foodPlaces.find(p=>p.id===patch.id||countryKey(p.country)===countryKey(r.country)&&similar(p,r));
-  if(found){replaceObsoletePublicSource(found,r);addIfMissing(found,patch);found.researchId=r.id;found.travelerTips=r.travelerTips||[];refs[r.id]=found.id;}
+  if(found){replaceObsoletePublicSource(found,r);addIfMissing(found,patch);found.researchId=r.id;found.travelerTips=r.travelerTips||[];found.activityFacts=mergeReviewedFacts(found.activityFacts,r);refs[r.id]=found.id;}
   else{foodPlaces.push({...patch,researchAdded:true});refs[r.id]=patch.id;}
  }
  return refs;
@@ -86,7 +99,7 @@ export function projectResearchCommunities(rows){
  for(const r of researchPlaces.filter(r=>!temporarilyClosed(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher))){
   const c=r.shabbos||{},k=r.kosher||{};
   const existing=rows.find(p=>p.id===r.id||countryKey(p.country)===countryKey(r.country)&&[p.name,...(p.aliases||[])].some(n=>key(n)===key(r.name)));
-  const patch={id:r.id,name:r.name,country:canonicalCountry(r.country),aliases:[r.name],address:r.address||'',website:r.officialUrl,food:k.service||'',shabbos:c.details||'',book:c.reservationUrl||k.reservationUrl||'',checked:r.checked,researchId:r.id};
+  const patch={id:r.id,name:r.name,country:canonicalCountry(r.country),aliases:[r.name],address:r.address||'',website:r.officialUrl,food:k.service||'',shabbos:c.details||'',book:c.reservationUrl||'',foodReservation:k.reservationUrl||'',checked:r.checked,researchId:r.id};
   if(existing){addIfMissing(existing,patch);if(!existing.aliases?.includes(r.name))existing.aliases=[...(existing.aliases||[]),r.name];}else rows.push(patch);
  }
 }
@@ -143,7 +156,7 @@ export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodP
    const date=dateAt(i);dates[date]=[];
    for(const [j,id] of (d.placeIds||[]).entries()){
     const prior=existing.get(id),p=placeById.get(id)||prior?.p,catalogRef=guideRefs[id]||foodRefs[id]||prior?.ref;if(!p||!catalogRef){good=false;continue}
-    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),researchSubtype:p.subtype||p.service||"",description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource,...(p.coordinateCredit?{coordinateCredit:p.coordinateCredit}:{})}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
+    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),researchSubtype:p.subtype||p.service||"",description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:mergeReviewedFacts(p.activityFacts,p),checked:p.checked||'',researchSources:p.sources||p.researchSources||[],travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource,...(p.coordinateCredit?{coordinateCredit:p.coordinateCredit}:{})}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
     dates[date].push(tripStop);
    }
    dates[date]=routeDayRhythm(d,dates[date]);

@@ -1992,3 +1992,17 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 @media(prefers-reduced-motion:reduce){.e7 .xcard,.e7 .xcard.sd-return,.e7 .xcard.sd-exit{animation:none;transition:none!important}}
 
 .travel-window-actions button.travel-window-restore{width:auto;min-width:58px;padding:0 7px;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.travel-window-removed-list{margin-top:12px}.travel-window-removed{opacity:.8}
+
+/* Source-backed visitor information, compact and below the summary in every activity detail. */
+.activity-visit-practical{margin:14px 0;color:#253b4a}
+.activity-visit-practical h3{font-size:15px;margin:0 0 7px;color:#172e3d}
+.activity-visit-practical dl{margin:0}
+.activity-visit-practical dl>div{display:grid;grid-template-columns:minmax(82px,31%) minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(39,67,83,.10);font-size:13px;line-height:1.45}
+.activity-visit-practical dt{font-weight:600;color:#254b62}
+.activity-visit-practical dd{margin:0;overflow-wrap:anywhere}
+.activity-visit-practical details>summary{cursor:pointer;color:#24516c;font-size:13px;font-weight:600;padding:8px 0}
+.activity-practical-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0}
+.activity-practical-links a{font-size:13px;font-weight:600;color:#24516c;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.activity-checked{display:block;color:#4d6574;margin-top:5px;font-size:11px}
+.activity-sources .activity-source{display:block;margin:6px 0;overflow-wrap:anywhere}
+.story-stop-facts{display:block;color:#526976;font-size:12px;line-height:1.35;margin:3px 0 0}

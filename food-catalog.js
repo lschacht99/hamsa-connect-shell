@@ -1,8 +1,8 @@
 import {verifiedCommunityLocations} from './verified-map-locations.js?v=20261228-research';
-import {projectResearchFood} from './research-catalog.js?v=20261228-journeyPins2';
+import {projectResearchFood} from './research-catalog.js?v=20261228-visitorDepth';
 // Curated food catalog. Only exclusively vegan/vegetarian establishments or published kosher food services.
  // Provenance accompanies every listing; plant-based never implies kosher. Community records are reused.
-import {communityRecords} from './community-records.js?v=20261228-journeyPins2';
+import {communityRecords} from './community-records.js?v=20261228-visitorDepth';
 import {foodSeed,foodCommunity} from './food-records.js?v=20261226-peru';
 import {foodCoordinates} from './food-coordinates.js?v=20261224-catalog2';
 import {foodGoogleIds} from './food-google-ids.js?v=20261224-foodmap2';
@@ -13,7 +13,7 @@ export function foodRows(country,city='',diet='all'){return foodPlaces.filter(r=
 export function foodMapUrl(r){return r.mapsUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.name+', '+r.address)+(r.googlePlaceId?'&query_place_id='+encodeURIComponent(r.googlePlaceId):'');}
 export function foodMapCsv(rows){const quote=x=>{let v=String(x??'');if(/^[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"';};return [['Name','Address','City','Country','Category','Service','Kashrut','Notes','Source','Checked'],...rows.filter(r=>r.address&&foodKinds.includes(r.diet)).map(r=>[r.name,r.address,r.city,r.country,foodLabels[r.diet],r.service,r.diet==='kosher'?'Kosher service reported by community; confirm current supervision':'No kosher certification verified',r.note,r.source,r.checked])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';}
 export function foodAsPlace(r){return {...r,category:'food',description:r.service+' · '+r.note,area:r.city};}
-export function foodAsActivity(r){return {id:r.id,routeId:'food',stopId:r.id,title:r.name,country:r.country,city:r.city,place:r.city+', '+r.country,address:r.address,description:foodAsPlace(r).description,category:'food',diet:r.diet,source:r.source,website:r.source,factSource:r.certificationSource||r.source,canonicalRef:r.id,lat:r.lat,lng:r.lng,photo:r.photo,photoAlt:r.photoAlt,credit:r.credit,travelerTips:r.travelerTips||[],researchSources:r.researchSources||[]};}
+export function foodAsActivity(r){return {id:r.id,routeId:'food',stopId:r.id,title:r.name,country:r.country,city:r.city,place:r.city+', '+r.country,address:r.address,description:r.activityFacts?.description||foodAsPlace(r).description,category:'food',diet:r.diet,source:r.source,website:r.source,factSource:r.certificationSource||r.source,canonicalRef:r.id,lat:r.lat,lng:r.lng,photo:r.photo,photoAlt:r.photoAlt,credit:r.credit,travelerTips:r.travelerTips||[],researchSources:r.researchSources||[],practical:r.activityFacts?.practical||{},checked:r.checked||r.activityFacts?.checked||'',mapsUrl:r.mapsUrl||''};}
 
 export function foodPreferenceKinds(value){return value==='all'?foodKinds:value==='kosher-vegan'?['kosher','vegan']:value==='vegan'?['vegan']:value==='vegetarian'?['vegan','vegetarian']:['kosher'];}
 export function filterDayFood(rows,base,pref){const allowed=foodPreferenceKinds(pref),key=String(base||'').toLowerCase().trim();return rows.filter(r=>allowed.includes(r.diet)).sort((a,b)=>Number(!!key&&key.includes(b.city.toLowerCase()))-Number(!!key&&key.includes(a.city.toLowerCase()))||a.city.localeCompare(b.city)||foodKinds.indexOf(a.diet)-foodKinds.indexOf(b.diet));}
