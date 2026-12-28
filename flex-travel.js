@@ -1,3 +1,4 @@
+import {contactBlocked} from './contact-safety.js?v=20261227-contactSafety';
 import {demoPeople} from './demo-people.js?v=20261227-candidProfiles';
 // Flexible travel intentions: deliberately separate from published itineraries and country circles.
 export const flexRegions=['Anywhere','Africa','Asia','Europe','North America','South America','Oceania'];
@@ -28,11 +29,11 @@ export function flexCompatible(filter,person,actor,today=''){
  const a=flexWindow(filter),b=flexWindow(person);if(today&&b.end&&b.end<today)return false;
  return (!a.end||!b.start||a.end>=b.start)&&(!b.end||!a.start||b.end>=a.start);
 }
-export function flexCandidates(s,actor,filter=flexDefaults(),today=''){const custom=s.flexIntentions||{},seed=exampleFlexIntentions.filter(p=>!Object.hasOwn(custom,p.peer)),published=Object.entries(custom).flatMap(([peer,v])=>v?[{...v,peer,regions:[v.region]}]:[]);return [...seed,...published].filter(p=>flexCompatible(filter,p,actor,today));}
+export function flexCandidates(s,actor,filter=flexDefaults(),today=''){const custom=s.flexIntentions||{},seed=exampleFlexIntentions.filter(p=>!Object.hasOwn(custom,p.peer)),published=Object.entries(custom).flatMap(([peer,v])=>v?[{...v,peer,regions:[v.region]}]:[]);return [...seed,...published].filter(p=>flexCompatible(filter,p,actor,today)&&!contactBlocked(s.unifiedChatPrefs,'demo',actor,p.peer));}
 const fmt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 export function flexDateLabel(v){if(v.when==='month'&&monthOK(v.month))return new Date(v.month+'-01T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});const w=flexWindow(v);return w.start?fmt(w.start)+' – '+fmt(w.end):'Dates flexible';}
 export function flexConnectionsFor(s,actor,peer){return (s.flexConnections||[]).find(x=>[x.from,x.to].includes(actor)&&[x.from,x.to].includes(peer))||null;}
 export function flexRequest(s,actor,peer,filter,today=''){if(!flexCandidates(s,actor,filter,today).some(p=>p.peer===peer))throw Error('That traveler is unavailable for this plan.');if(flexConnectionsFor(s,actor,peer))return s;return {...s,flexConnections:[...(s.flexConnections||[]),{id:[actor,peer].sort().join('-'),from:actor,to:peer,status:'pending'}]};}
 export function flexWithdraw(s,actor,id){const r=(s.flexConnections||[]).find(x=>x.id===id&&x.from===actor&&x.status==='pending');if(!r)return s;return {...s,flexConnections:(s.flexConnections||[]).filter(x=>x.id!==id)};}
-export function flexRespond(s,actor,id,status){if(!['accepted','declined'].includes(status))return s;return {...s,flexConnections:(s.flexConnections||[]).map(r=>r.id===id&&r.to===actor&&r.status==='pending'?{...r,status}:r)};}
+export function flexRespond(s,actor,id,status){if(!['accepted','declined'].includes(status))return s;return {...s,flexConnections:(s.flexConnections||[]).map(r=>r.id===id&&r.to===actor&&r.status==='pending'&&(status==='declined'||!contactBlocked(s.unifiedChatPrefs,'demo',actor,r.from))?{...r,status}:r)};}
 export const flexThreadId=(a,b)=>'flex-chat-'+[a,b].sort().join('-');

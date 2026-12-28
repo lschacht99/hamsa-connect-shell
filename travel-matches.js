@@ -1,11 +1,11 @@
 // Local review of mutually opted-in travel overlap. The same social projection and request logic is used for real planner data.
 import {demoPersonNames,demoPortraitIds} from './demo-people.js?v=20261227-candidProfiles';
-import {socialState,mutualOverlap,travelMatchLink} from './social-discovery.js?v=20261224-connectionWithdraw';
+import {socialState,mutualOverlap,travelMatchLink} from './social-discovery.js?v=20261227-contactSafety';
 export const matchDemoPeople=Object.freeze(Object.fromEntries(['local','rachel','noa','maya','eli','dan','devorah','shimon'].map(id=>[id,demoPersonNames[id]])));
 const dayRange=(start,end)=>{const fmt=v=>new Date(v+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});return fmt(start)+(end===start?'':' – '+fmt(end));};
 export function demoMatchSession(state,actor='local'){
  const make=(owner,start,end,identity,audience='all',opt=true)=>({id:'example-window-'+owner,owner,country:'Japan',start,end,visible:false,matchOnly:true,matchDates:opt,matchAudience:audience,matchIdentity:identity,matchName:matchDemoPeople[owner],intentions:[],offers:[],legs:[]});
- return {member:true,profile:{review:'approved-demo'},social:{actor,upcoming:[make('local','2027-04-01','2027-04-13','woman','women'),make('rachel','2027-04-05','2027-04-09','woman','women'),make('noa','2027-04-10','2027-04-18','woman','all'),make('maya','2027-04-02','2027-04-06','woman','women',!!state.circleDemo?.busy),make('eli','2027-04-04','2027-04-10','man','men'),make('dan','2027-04-08','2027-04-14','man','men'),make('devorah','2027-08-04','2027-08-18','woman','all'),make('shimon','2027-08-10','2027-08-24','man','all')],joinRequests:state.matchDemoRequests||[]}};
+ return {member:true,profile:{review:'approved-demo'},contactMode:'demo',unifiedChatPrefs:state.unifiedChatPrefs,social:{actor,upcoming:[make('local','2027-04-01','2027-04-13','woman','women'),make('rachel','2027-04-05','2027-04-09','woman','women'),make('noa','2027-04-10','2027-04-18','woman','all'),make('maya','2027-04-02','2027-04-06','woman','women',!!state.circleDemo?.busy),make('eli','2027-04-04','2027-04-10','man','men'),make('dan','2027-04-08','2027-04-14','man','men'),make('devorah','2027-08-04','2027-08-18','woman','all'),make('shimon','2027-08-10','2027-08-24','man','all')],joinRequests:state.matchDemoRequests||[]}};
 }
 export function matchCards(s,actor,{esc,btn,directThreads=[]},demo=false,now='',peer=''){
  const matches=mutualOverlap(s,actor,now).filter(m=>!peer||m.otherOwner===peer);

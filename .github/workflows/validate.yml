@@ -48,6 +48,7 @@ jobs:
           node review-inbox.test.mjs
           node chat-share-questions.test.mjs
           node attendance-privacy.test.mjs
+          node contact-safety.test.mjs
       - name: Test actual Chrome browser load
         run: |
           set -euo pipefail
