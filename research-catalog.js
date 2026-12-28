@@ -3,7 +3,7 @@ import {guidePlaceRef} from './place-index.js?v=20261228-research';
 import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
-const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
+const inactiveRecord=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed|merged-service/.test(t));
 const valid=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&p.coordinateSource&&p.address;
 const url=u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password}catch{return false}};
 function similar(a,b){
@@ -64,7 +64,7 @@ export function projectResearchGuides(guides,details){
   ['puerto-rico','Puerto Rico','San Juan · Isla Verde · rain forest','https://www.discoverpuertorico.com/']
  ];
  for(const [id,title,topics,url] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region:'Americas',topics,summary:'Explore the public places and Jewish-travel options in this guide.',url,photo:''});
- for(const r of researchPlaces.filter(r=>(r.type==='activity'||r.type==='jewish')&&!temporarilyClosed(r))){
+ for(const r of researchPlaces.filter(r=>(r.type==='activity'||r.type==='jewish')&&!inactiveRecord(r))){
   const g=guides.find(g=>countryKey(g.title)===countryKey(r.country));if(!g)continue;
   const d=details[g.id]??={photos:[],stops:[],practical:[]};d.stops??=[];
   const patch={...common(r),catalogKey:r.id,category:category(r)};
@@ -86,17 +86,18 @@ export function projectResearchGuides(guides,details){
 }
 export function projectResearchFood(foodPlaces){
  const refs={};
- for(const r of researchPlaces.filter(r=>r.type==='food'&&!temporarilyClosed(r))){
+ for(const r of researchPlaces.filter(r=>r.type==='food'&&!inactiveRecord(r))){
   const k=r.kosher||{},diet=foodDiet(r);
   const patch={id:'food:'+r.id,country:canonicalCountry(r.country),city:r.city,name:r.name,diet,service:k.service||r.subtype||'Food',address:r.address||'',note:[r.description,k.supervision&&'Supervision: '+k.supervision].filter(Boolean).join(' '),source:r.officialUrl,checked:r.checked,certificationSource:r.sources.find(s=>/certif|supervision/.test(s.kind+' '+s.claim.toLowerCase()))?.url||r.officialUrl,...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),...actualPhoto(r),researchId:r.id,researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||'',activityFacts:factSet(r)};
   const found=foodPlaces.find(p=>p.id===patch.id||countryKey(p.country)===countryKey(r.country)&&similar(p,r));
   if(found){replaceObsoletePublicSource(found,r);addIfMissing(found,patch);found.researchId=r.id;found.travelerTips=r.travelerTips||[];found.activityFacts=mergeReviewedFacts(found.activityFacts,r);refs[r.id]=found.id;}
   else{foodPlaces.push({...patch,researchAdded:true});refs[r.id]=patch.id;}
  }
+ for(const r of researchPlaces.filter(r=>r.type==='food'&&r.canonicalId&&(r.tags||[]).includes('merged-service')))if(refs[r.canonicalId])refs[r.id]=refs[r.canonicalId];
  return refs;
 }
 export function projectResearchCommunities(rows){
- for(const r of researchPlaces.filter(r=>!temporarilyClosed(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher))){
+ for(const r of researchPlaces.filter(r=>!inactiveRecord(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher))){
   const c=r.shabbos||{},k=r.kosher||{};
   const existing=rows.find(p=>p.id===r.id||countryKey(p.country)===countryKey(r.country)&&[p.name,...(p.aliases||[])].some(n=>key(n)===key(r.name)));
   const patch={id:r.id,name:r.name,country:canonicalCountry(r.country),aliases:[r.name],address:r.address||'',website:r.officialUrl,food:k.service||'',shabbos:c.details||'',book:c.reservationUrl||'',foodReservation:k.reservationUrl||'',checked:r.checked,researchId:r.id};
