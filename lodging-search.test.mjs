@@ -6,3 +6,19 @@ test('only verified nearby public venue pins, kosher food and exact country',()=
 test('budget only includes evidence and distance ranks independently; merge aliases',()=>{const rows=[{name:'unknown'},{name:'budget',budgetEvidence:'official economy brand'},{name:'nearest',walkVerified:3}];assert.deepEqual(lodgingRank(rows,'budget').map(x=>x.name),['budget']);assert.equal(lodgingRank(rows,'closest')[0].name,'nearest');assert.equal(lodgingCatalog({name:'Samui',country:'Thailand',hotels:[{name:'Samui Green Hotel',walk:2}]},{shortlist:[{name:'Samui Green Hotel',page:'https://samuigreenhotel.com'}]}).length,1);});
 
 test('optional map only includes verified visible hotel candidates and public related anchors; no route numbering',()=>{const p={name:'Hotel',lat:1,lng:2,coordinateSource:'public'},rows=[{...p,nearby:{community:{...p,name:'Chabad',address:'Public address',category:'jewish'}}},{name:'Unverified',lat:0,lng:0}];const pins=lodgingMapPoints(rows);assert.deepEqual(pins.map(p=>p.category),['hotel','jewish']);assert(pins.every(p=>p.number===0));assert.equal(lodgingMapPoints(rows,0).length,0)});
+
+test('source checked Samui and Paris pins share canonical records and exact booking targets',async()=>{
+ const {hotelPlaces,researchHotels}=await import('./hotel-catalog.js');
+ const {cityResearch}=await import('./travel-research-data.js');
+ const {hotelBookingLink,cityHotelBookingLink,officialHotelWebsite}=await import('./booking-links.js');
+ const hotels=hotelPlaces([]),samui=lodgingCatalog({id:'samui',name:'Koh Samui',country:'Thailand'},cityResearch.samui,hotels),paris=researchHotels('France');
+ assert.equal(samui.length,6);assert.equal(lodgingMapPoints(samui).length,5);
+ for(const h of [...samui.filter(h=>h.id),...paris]){
+  assert(h.coordinateSource&&Number.isFinite(h.lat)&&Number.isFinite(h.lng));
+  assert(h.id?.startsWith('hotel:')&&officialHotelWebsite(h.website));
+  const booking=hotelBookingLink(h.id);assert(booking?.scope==='exact'&&!booking.tracked);
+  if(h.country==='Thailand')assert.equal(booking.url,cityHotelBookingLink('samui',h.name).url);
+ }
+ assert.equal(paris.length,3);assert.equal(lodgingRank(paris,'budget').length,3);
+ assert(samui.find(h=>h.name==='Samui Green Hotel').budgetSource);
+});

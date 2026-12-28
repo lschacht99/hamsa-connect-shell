@@ -13,7 +13,10 @@ const editorialHotelListings=Object.freeze({
   'hotel:thai-chiangmai':'https://www.booking.com/hotel/th/royal-princess-chiang-mai.html',
   'hotel:thai-samui':'https://www.booking.com/hotel/th/ibis-bophut-samui.html',
   'hotel:sl-colombo':'https://www.booking.com/hotel/lk/cinnamon-red-colombo.html',
-  'hotel:sl-ella':'https://www.booking.com/hotel/lk/ella-flower-garden-resort.html'
+  'hotel:sl-ella':'https://www.booking.com/hotel/lk/ella-flower-garden-resort.html',
+  'hotel:fr-paris-ibis-styles-republique':'https://www.booking.com/hotel/fr/all-seasons-paris-republique.html',
+  'hotel:fr-paris-ibis-avenue-republique':'https://www.booking.com/hotel/fr/grand-de-l-avenue-paris.html',
+  'hotel:fr-paris-ibis-bastille-opera':'https://www.booking.com/hotel/fr/paris-bastille-opera.html'
 });
 
 // Exact property listings, checked against the displayed property name/location on
@@ -126,7 +129,15 @@ export function cityTourBookingLink(cityId,ideas,referrals){
   const direct=ideas.map(t=>t.source).find(url=>providerUrl('viator',url)?.pathname.endsWith('-ttd'));
   return resolveBookingLink({key:'city:viator:'+cityId,provider:'viator',scope:'browse',directUrl:direct,checkedOn:'2026-12-24'},referrals);
 }
+const cityHotelCanonicalIds=Object.freeze({
+ 'hotel:th-samui-green':['samui','Samui Green Hotel'],
+ 'hotel:th-samui-buri-rasa':['samui','Buri Rasa Village Samui'],
+ 'hotel:th-samui-banana-fan':['samui','Banana Fan Sea Resort'],
+ 'hotel:th-samui-library':['samui','The Library Koh Samui'],
+ 'hotel:th-samui-resotel':['samui','Samui Resotel Beach Resort']
+});
 export function hotelBookingLink(id,referrals){
+  const city=cityHotelCanonicalIds[id];if(city)return cityHotelBookingLink(...city,referrals);
   return resolveBookingLink({key:id+':booking',provider:'booking',scope:'exact',directUrl:editorialHotelListings[id],checkedOn},referrals);
 }
 export function cityHotelBookingLink(cityId,name,referrals){
@@ -137,7 +148,7 @@ export function cityHotelBookingLink(cityId,name,referrals){
 
 // Only verified property/brand website hosts are exposed as hotel information.
 // Unknown hosts remain research-only until validated; never send traffic to other booking affiliates.
-const hotelWebsiteHosts=new Set(['sarrosahotel.com','castlepeakhotel.net','mezzohotel.com','villadelsolpr.com','hyatt.com','samuigreenhotel.com','reservation.burirasa.com','bananafansea.com','all.accor.com','movenpick.accor.com','lunarpatong.com','hilton.com','anterahotel.com','hoteloblitasplazadearmascusco.com','costadelsolperu.com','tierravivahoteles.com','pestana.com','vilabicuda.com','sarovarhotels.com','eighty2onm.com','newmarkhotels.com','thehydehotel.com','empresshotels.com','shangri-la.com','hotelmets.jp','ent-terrace.com','khaosan-hotels.com','dusit.com','cinnamonhotels.com','ellaflowergardenresort.com']);
+const hotelWebsiteHosts=new Set(['sarrosahotel.com','castlepeakhotel.net','mezzohotel.com','villadelsolpr.com','hyatt.com','samuigreenhotel.com','reservation.burirasa.com','minorhotels.com','bananafansea.com','thelibrarysamui.com','samuiresotel.com','all.accor.com','movenpick.accor.com','lunarpatong.com','hilton.com','anterahotel.com','hoteloblitasplazadearmascusco.com','costadelsolperu.com','tierravivahoteles.com','pestana.com','vilabicuda.com','sarovarhotels.com','eighty2onm.com','newmarkhotels.com','thehydehotel.com','empresshotels.com','shangri-la.com','hotelmets.jp','ent-terrace.com','khaosan-hotels.com','dusit.com','cinnamonhotels.com','ellaflowergardenresort.com']);
 export function officialHotelWebsite(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.port||u.username||u.password||!hotelWebsiteHosts.has(u.hostname.toLowerCase().replace(/^www\./,'')))return '';u.search='';u.hash='';return u.href;}catch{return '';}}
 export function namedBookingSearch(name,city,country){
  if(!name||!city||!country)return null;
