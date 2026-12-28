@@ -1,4 +1,4 @@
-import {shareItemMarkup,sharePickerMarkup} from './shared-travel-card.js?v=20261227-simpleSharePicker';
+import {shareItemMarkup,sharePickerMarkup} from './shared-travel-card.js?v=20261227-shareComposer';
 // Adapted from original Vercel planner inbox-view.js; local review only.
 const msg=x=>typeof x==='string'?{body:x,at:'',attachment:null}:x||{body:'',at:''};
 const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';

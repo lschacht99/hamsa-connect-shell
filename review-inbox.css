@@ -259,3 +259,20 @@
 .hn-share-selected[hidden]{display:none}
 .hn-share-has-item{position:relative!important}
 .hn-share-has-item:after{content:"✓";position:absolute;top:-4px;right:-5px;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;background:#3c8075;color:white;font-size:10px}
+
+/* Selection lives in the composer, never behind the picker. */
+.hn-share-group h4{margin:9px 2px 3px;font:650 11px/1.25 system-ui;color:#607a80;letter-spacing:.02em}
+.hn-share-group:first-child h4{margin-top:2px}
+#join .cc-chat-input.cc-request-composer,.v29-inbox .v29-chat-compose{display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;gap:6px;align-items:center;position:relative;min-width:0}
+#join .cc-chat-input.cc-request-composer>.cc-request-attach,.v29-inbox .v29-chat-compose>.v29-attach-details{grid-column:1;grid-row:1}
+#join .cc-chat-input.cc-request-composer>textarea,.v29-inbox .v29-chat-compose>.v29-field{grid-column:2;grid-row:1;min-width:0}
+#join .cc-chat-input.cc-request-composer>.cc-send-arrow,.v29-inbox .v29-chat-compose>.v29-send{grid-column:3;grid-row:1}
+#join .cc-chat-input.cc-request-composer:has(.hn-share-pending:not([hidden]))>:is(.cc-request-attach,textarea,.cc-send-arrow),.v29-inbox .v29-chat-compose:has(.hn-share-pending:not([hidden]))>:is(.v29-attach-details,.v29-field,.v29-send){grid-row:2}
+.hn-share-pending{display:flex;grid-column:1/-1;grid-row:1;gap:8px;align-items:center;min-width:0;padding:6px 8px;background:#edf4f3;border:1px solid #d7e5e4;border-radius:9px;box-sizing:border-box}
+.hn-share-pending[hidden]{display:none!important}
+.hn-share-pending-photo{display:grid;place-items:center;flex:none;width:38px;height:38px;overflow:hidden;border-radius:5px;background:#dce9e8;color:#476e76}
+.hn-share-pending-photo img{width:100%;height:100%;object-fit:cover}.hn-share-pending-photo svg{width:19px;height:19px}
+.hn-share-pending-copy{min-width:0;flex:1;display:grid;gap:2px}
+.hn-share-pending-copy small{font:500 10px/1.3 system-ui;color:#607a80;letter-spacing:0;text-transform:none}
+.hn-share-pending-copy strong{font:650 12px/1.3 system-ui;color:#244e6c;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hn-share-pending button{display:grid!important;place-items:center;border:0!important;box-shadow:none!important;background:transparent!important;color:#456879!important;font-size:22px!important;min-width:36px!important;width:36px!important;min-height:36px!important;height:36px!important;padding:0!important;margin:0!important;flex:none}
