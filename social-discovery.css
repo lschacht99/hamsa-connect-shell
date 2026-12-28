@@ -1980,3 +1980,13 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #travelWindowError:not([hidden]){color:#a83b32;font-size:13px;margin:0}
 .travel-window-editor>.primary{min-height:44px}
 @media(max-width:340px){.travel-window-exact{grid-template-columns:1fr}.travel-windows .library-title .primary{padding:6px 9px}.travel-window-row{gap:6px}.travel-window-actions button{width:34px}}
+
+/* Finger-linked horizontal swipes, vertically scrollable deck and clean card transitions. */
+.e7 .xstage:has(.sd-drag,.sd-return,.sd-exit){overflow:hidden}
+.e7 .xcard{touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:hn-card-reveal 140ms ease-out;transform-origin:50% 75%}
+.e7 .xcard img{-webkit-user-drag:none;user-select:none}
+.e7 .xcard.sd-drag{transition:none!important;animation:none;cursor:grabbing;will-change:transform}
+.e7 .xcard.sd-return{transition:transform 180ms cubic-bezier(.22,.8,.25,1);animation:none}
+.e7 .xcard.sd-exit{transition:transform 180ms cubic-bezier(.22,.8,.25,1),opacity 160ms ease-out;animation:none;pointer-events:none}
+@keyframes hn-card-reveal{from{opacity:.9;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.e7 .xcard,.e7 .xcard.sd-return,.e7 .xcard.sd-exit{animation:none;transition:none!important}}
