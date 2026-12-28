@@ -1859,3 +1859,21 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #join .planner-activity-sheet .day-note-section[open]>summary:after{content:"−"}
 #join .planner-activity-sheet .planner-activity-unavailable{font:400 12px/1.4 system-ui;color:#657d8a;margin:8px 0}
 #join .planner-activity-sheet .day-note-content textarea[data-field=note]{min-height:56px!important}
+
+/* Attendee roster: reserve a real cell for each name; names never spill into adjacent avatars. */
+#content .date-led-detail .cc-roster-list,#join .date-led-detail .living-offer-roster .living-offer-participants{
+ display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,82px),1fr))!important;gap:9px 6px!important;align-items:start!important;min-width:0;width:100%;box-sizing:border-box
+}
+#content .date-led-detail .cc-roster-list .cc-participant-person,#join .date-led-detail .living-offer-roster .living-offer-person{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;text-align:center!important;min-width:0!important;width:100%!important;max-width:none!important;box-sizing:border-box;white-space:normal!important;padding:3px 2px!important;min-height:56px!important
+}
+#content .date-led-detail .cc-roster-list .cc-participant-person>span:nth-child(2),#join .date-led-detail .living-offer-roster .living-offer-person>span:nth-child(2){
+ display:block!important;flex:none!important;width:100%!important;max-width:100%;min-width:0!important;box-sizing:border-box;text-align:center!important;white-space:normal!important;line-height:1.2
+}
+#content .date-led-detail .cc-roster-list .cc-participant-person strong,#join .date-led-detail .living-offer-roster .living-offer-person strong{
+ display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;text-overflow:ellipsis;max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.2!important;font:650 11.5px/1.2 system-ui!important;letter-spacing:0!important
+}
+#content .date-led-detail .cc-roster-list .cc-participant-person small,#join .date-led-detail .living-offer-roster .living-offer-person small{
+ display:block!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.2!important;font-size:10px!important;margin-top:2px!important
+}
+#content .date-led-detail .cc-roster-list .cc-avatar,#join .date-led-detail .living-offer-roster .cc-avatar{flex:0 0 33px!important;align-self:center!important}
