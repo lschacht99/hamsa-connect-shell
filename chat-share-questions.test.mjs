@@ -17,7 +17,7 @@ assert.throws(()=>circleAskHost([past],past.id,'noa','New question','q'));
 assert.match(focused(future),/No questions yet/);assert.match(focused(future),/data-host-question/);
 assert(!focused(future,'eli',false).includes('data-host-question'));assert.match(focused(future,'eli',false),/Approved members/);
 assert.match(focused(future),/cc-member-settings/);assert.match(focused(future),/Leave activity/);
-assert.match(focused(future,'eli'),/Withdraw request/);assert(!focused(future,'eli',false).includes('cc-member-settings'));assert(!focused(past).includes('cc-member-settings'));
+assert.match(focused(future,'eli'),/Withdraw request/);assert(!focused(future,'eli',false).includes('cc-member-settings'));assert.match(focused(past),/Who can see I joined/);assert(!focused(past).includes('Leave activity'));
 assert.match(focused(future,'maya'),/cc-host-settings/);assert(!focused(future,'maya').includes('cc-member-settings'));
 console.log('Grouped saves, attachment-only permission, question empty/history states and participation roles passed');
 
