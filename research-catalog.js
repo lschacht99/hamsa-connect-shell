@@ -61,9 +61,11 @@ export function projectResearchGuides(guides,details){
   ['barbados','Barbados','Bridgetown · west coast','https://www.visitbarbados.org/'],
   ['jamaica','Jamaica','Kingston · Montego Bay','https://www.visitjamaica.com/'],
   ['dominican-republic','Dominican Republic','Santo Domingo · Punta Cana · north coast','https://www.godominicanrepublic.com/'],
-  ['puerto-rico','Puerto Rico','San Juan · Isla Verde · rain forest','https://www.discoverpuertorico.com/']
+  ['puerto-rico','Puerto Rico','San Juan · Isla Verde · rain forest','https://www.discoverpuertorico.com/'],
+  ['new-zealand','New Zealand','Auckland · Rotorua · Queenstown','https://www.newzealand.com/int/','Oceania','Explore Auckland’s Jewish community, geothermal landscapes and South Island adventures. Arrange food and Shabbos in advance.'],
+  ['scotland','Scotland','Edinburgh · Glasgow · Highlands','https://www.visitscotland.com/','Europe','Jewish communities in Edinburgh and Glasgow offer city anchors before touring historic castles and the Highlands.']
  ];
- for(const [id,title,topics,url] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region:'Americas',topics,summary:'Explore the public places and Jewish-travel options in this guide.',url,photo:''});
+ for(const [id,title,topics,url,region='Americas',summary='Explore the public places and Jewish-travel options in this guide.'] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region,topics,summary,url,photo:['new-zealand','scotland'].includes(id)?researchPlaces.find(r=>r.country===title&&r.photos?.some(p=>p.localUrl&&p.credit))?.photos.find(p=>p.localUrl&&p.credit)?.localUrl||'':''});
  for(const r of researchPlaces.filter(r=>(r.type==='activity'||r.type==='jewish')&&!inactiveRecord(r))){
   const g=guides.find(g=>countryKey(g.title)===countryKey(r.country));if(!g)continue;
   const d=details[g.id]??={photos:[],stops:[],practical:[]};d.stops??=[];
@@ -86,7 +88,8 @@ export function projectResearchGuides(guides,details){
 }
 export function projectResearchFood(foodPlaces){
  const refs={};
- for(const r of researchPlaces.filter(r=>r.type==='food'&&!inactiveRecord(r))){
+ for(const sourceRecord of researchPlaces.filter(r=>(r.type==='food'||r.type==='jewish'&&r.includeFoodService===true&&r.kosher)&&!inactiveRecord(r))){
+  const r=sourceRecord.type==='jewish'?{...sourceRecord,type:'food',description:sourceRecord.foodDescription||sourceRecord.description,officialUrl:sourceRecord.foodOfficialUrl||sourceRecord.officialUrl}:sourceRecord;
   const k=r.kosher||{},diet=foodDiet(r);
   const patch={id:'food:'+r.id,country:canonicalCountry(r.country),city:r.city,name:r.name,diet,service:k.service||r.subtype||'Food',address:r.address||'',note:[r.description,k.supervision&&'Supervision: '+k.supervision].filter(Boolean).join(' '),source:r.officialUrl,checked:r.checked,certificationSource:r.sources.find(s=>/certif|supervision/.test(s.kind+' '+s.claim.toLowerCase()))?.url||r.officialUrl,...(valid(r)?{lat:r.lat,lng:r.lng,coordinateSource:r.coordinateSource}:{}),...actualPhoto(r),researchId:r.id,researchSources:r.sources,travelerTips:r.travelerTips||[],tags:r.tags||[],mapsUrl:r.mapsUrl||'',activityFacts:factSet(r)};
   const found=foodPlaces.find(p=>p.id===patch.id||countryKey(p.country)===countryKey(r.country)&&similar(p,r));
@@ -97,7 +100,7 @@ export function projectResearchFood(foodPlaces){
  return refs;
 }
 export function projectResearchCommunities(rows){
- for(const r of researchPlaces.filter(r=>!inactiveRecord(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher))){
+ for(const r of researchPlaces.filter(r=>!inactiveRecord(r)&&(r.type==='jewish'&&r.shabbos||r.type==='food'&&r.kosher&&foodDiet(r)==='kosher'))){
   const c=r.shabbos||{},k=r.kosher||{};
   const existing=rows.find(p=>p.id===r.id||countryKey(p.country)===countryKey(r.country)&&[p.name,...(p.aliases||[])].some(n=>key(n)===key(r.name)));
   const patch={id:r.id,name:r.name,country:canonicalCountry(r.country),aliases:[r.name],address:r.address||'',website:r.officialUrl,food:k.service||'',shabbos:c.details||'',book:c.reservationUrl||'',foodReservation:k.reservationUrl||'',checked:r.checked,researchId:r.id};
