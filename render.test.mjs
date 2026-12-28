@@ -42,7 +42,7 @@ if(second.duplicate||second.state.trips[0].days["2027-05-10"].length!==3)throw E
 checkFoodInternals(structuredClone);
 
 const collaborative=run('#read/shared-story-sri-lanka',false);if(!collaborative.includes('Sri Lanka with friends')||!collaborative.includes('The museum was my highlight')||!collaborative.includes('Rochel Stein')||collaborative.includes('My personal travel budget.'))throw Error('Collaborative reader must attribute individual public notes and exclude private ones.');
-const foodExpanded=run('#destination/greece/food',false);if(!foodExpanded.includes('Gostijo')||!foodExpanded.includes('Parakalo')||!foodExpanded.includes('Suggest a place')||!foodExpanded.includes('Open food map'))throw Error('Expanded directory must offer mapped food, suggestion and map actions.');
+const foodExpanded=run('#destination/greece/food',false);if(!foodExpanded.includes('Gostijo')||!foodExpanded.includes('Parakalo')||!foodExpanded.includes('Suggest a place')||!foodExpanded.includes('Close food map')||!foodExpanded.includes('foodMapHost'))throw Error('Expanded directory must offer mapped food, suggestion and map actions.');
 
 const mappedChecks=new Function('structuredClone',js.slice(0,js.lastIndexOf('\nconst icons = {'))+`
 {
