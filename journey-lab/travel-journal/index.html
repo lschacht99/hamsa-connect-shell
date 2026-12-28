@@ -370,7 +370,8 @@ return s+'<rect width="1000" height="640" filter="url(#texture)" opacity=".065" 
 $('#cityDetails').innerHTML=published?'':Object.entries(cityConfig).map(([name,c])=>'<g class="city-detail" data-city="'+name+'" transform="translate('+(c.center.x-c.w/2)+' '+(c.center.y-c.h/2)+') scale('+(c.w/1000)+' '+(c.h/640)+')"><g mask="url(#cityMask)">'+localContent(c.kind)+'</g></g>').join('');
 function pathBetween(points,bend=.09){let d='M'+points[0].x+' '+points[0].y;for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i],dx=b.x-a.x,dy=b.y-a.y;d+=' Q '+((a.x+b.x)/2-dy*bend)+' '+((a.y+b.y)/2+dx*bend)+' '+b.x+' '+b.y}return d}
 function transferPath(m){let a=m.from,b=m.to,dx=b.x-a.x,dy=b.y-a.y,bend=m.c.transport==='plane'?.28:.07;return 'M '+a.x+' '+a.y+' C '+(a.x+dx*.33-dy*bend)+' '+(a.y+dy*.33+dx*bend)+' '+(a.x+dx*.67-dy*bend)+' '+(a.y+dy*.67+dx*bend)+' '+b.x+' '+b.y}
-$('#dayRoutes').innerHTML=chapters.filter(c=>c.stops&&c.stops.filter(s=>!s.unmapped).length>1).map(c=>{let pts=c.stops.filter(s=>!s.unmapped).map(s=>published?geo(s.lng,s.lat):geo(...coordinates[s.name])),d=pathBetween(pts);return '<g data-route="'+c.day+'" opacity=".8"><path class="day-route" d="'+d+'" stroke="#fbfcf5" stroke-width="6.5"/><path class="day-route" d="'+d+'" stroke="'+c.color+'" stroke-width="3.2" stroke-dasharray="3 7"/></g>'}).join('');
+function mappedRouteRuns(stops){const runs=[];let group=[];for(const stop of stops||[]){if(stop.unmapped){if(group.length>1)runs.push(group);group=[]}else group.push(stop)}if(group.length>1)runs.push(group);return runs;}
+$('#dayRoutes').innerHTML=chapters.filter(c=>c.stops).map(c=>mappedRouteRuns(c.stops).map(group=>{let pts=group.map(s=>published?geo(s.lng,s.lat):geo(...coordinates[s.name])),d=pathBetween(pts);return '<g data-route="'+c.day+'" opacity=".8"><path class="day-route" d="'+d+'" stroke="#fbfcf5" stroke-width="6.5"/><path class="day-route" d="'+d+'" stroke="'+c.color+'" stroke-width="3.2" stroke-dasharray="3 7"/></g>'}).join('')).join('');
 $('#countryTransfers').innerHTML=memories.filter(m=>m.kind==='transfer').map(m=>{let d=transferPath(m);return '<g data-transfer="'+m.day+'"><path class="transfer-route" d="'+d+'" stroke="#f8fcf2" stroke-width="7"/><path id="transferPath'+m.day+'" class="transfer-route" d="'+d+'" stroke="'+m.c.color+'" stroke-width="3.4" stroke-dasharray="6 9"/></g>'}).join('');
 const markerContainer=$('#markers');
 markerContainer.innerHTML=memories.filter(m=>m.kind==='stop'&&!m.s.unmapped).map(m=>'<button class="marker '+(m.s.category?'marker-'+escape(m.s.category):'')+'" data-memory="'+m.id+'" style="--marker-color:'+m.c.color+'" aria-label="'+escape(m.name)+'"><span class="marker-dot">'+(m.s.category==='hotel'?'H':m.s.category==='food'?'F':m.index+1)+'</span><span class="marker-name">'+escape(m.name)+'</span></button>').join('')+Object.keys(cities).map(n=>'<div class="marker-city" data-map-city="'+escape(n)+'"><i></i><b>'+escape(n)+'</b></div>').join('');
@@ -405,7 +406,7 @@ function animateTransport(m){
 function formatJourneyDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return date||'';try{return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}catch{return date}}
 function updateStory(m){journey.style.setProperty('--accent',m.c.color);document.documentElement.style.setProperty('--accent',m.c.color);$('#dayLabel').textContent=dayLabelText(m.day);$('#chapterTitle').textContent=m.c.title;$('#dayTotal').textContent=m.c.date?'· '+formatJourneyDate(m.c.date):'';$('#cityLabel').textContent=m.kind==='transfer'?m.c.from+' → '+m.c.to:m.c.city;$('#routeLabel').textContent=m.kind==='transfer'?m.c.mode:(m.index+1)+' of '+m.total+' moments';$('#progressLine').style.width=((current+1)/memories.length*100)+'%';
 memory.classList.toggle('transit-memory',m.kind==='transfer');memory.setAttribute('role',m.kind==='stop'?'button':'group');memory.tabIndex=m.kind==='stop'?0:-1;memory.setAttribute('aria-label',m.kind==='stop'?'Open '+m.name+' journal entry':m.c.mode);
-$('#memoryMeta').textContent=m.kind==='stop'?(m.s.category==='hotel'?'Hotel · ':m.s.category==='food'?'Food · ':'')+m.s.time+(published&&m.s.unmapped?' · Location not mapped':''):m.c.mode;$('#memoryTitle').textContent=m.kind==='stop'?(m.s.displayName||m.name):m.c.title;$('#memoryNote').textContent=m.kind==='stop'?(m.s.note?'“'+m.s.note+'”':published?(m.s.about||m.s.dayNote||''):''):m.c.quote;
+$('#memoryMeta').textContent=m.kind==='stop'?(m.s.category==='hotel'?'Hotel · ':m.s.category==='food'?'Food · ':m.s.category==='destination'?'Arrival · ':'')+m.s.time+(published&&m.s.unmapped?' · Location not mapped':''):m.c.mode;$('#memoryTitle').textContent=m.kind==='stop'?(m.s.displayName||m.name):m.c.title;$('#memoryNote').textContent=m.kind==='stop'?(m.s.note?'“'+m.s.note+'”':published?(m.s.about||m.s.dayNote||''):''):m.c.quote;
 const author=$('#memoryAuthor'),entry=m.kind==='stop'&&m.s.note?(published?m.s.entries?.[0]:null):null,previewName=m.kind==='stop'&&m.s.note?(entry?entry.author+(entry.demo?' · example':''):!published?window.JourneyMemoryJournal?.previewAuthor?.(m.s):''):'';author.textContent=previewName||'';author.hidden=!previewName;$('#memoryPosition').textContent=m.kind==='stop'?(m.index+1)+' / '+m.total:'';$('#memoryPosition').setAttribute('aria-label',m.kind==='stop'?'Moment '+(m.index+1)+' of '+m.total:'');
 if(m.kind==='stop'){
  const count=window.JourneyMemoryJournal?window.JourneyMemoryJournal.count(m.s,memoryPhoto(m.s),credits[m.s.photo]):(m.s.photo?1:0);
@@ -466,14 +467,14 @@ function buildTimeline(){scrollSpans.length=0;anchor.length=0;trailLength=0;
   if(i===memories.length-1)break;
   const n=memories[i+1],a=pointOf(m),b=n.kind==='transfer'?n.from:n.p;
   const mode=n.kind==='transfer'?'car':n.s?.arriveBy||'unknown';
-  if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,Math.max(.52,Math.min(1.6,.48+Math.hypot(a.x-b.x,a.y-b.y)*.045)),makeFlow(a,b,mode,n.c.color,mode==='walk'?.16:.24),n.kind==='transfer'?'approach':'local');
+  if(published&&(m.s?.unmapped||n.s?.unmapped)){if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,.65,null,'context');}else if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,Math.max(.52,Math.min(1.6,.48+Math.hypot(a.x-b.x,a.y-b.y)*.045)),makeFlow(a,b,mode,n.c.color,mode==='walk'?.16:.24),n.kind==='transfer'?'approach':'local');
   if(n.kind==='transfer')appendSpan('travel',m,n,Math.max(2.45,Math.min(4.4,Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/380)),makeFlow(n.from,n.to,n.c.transport,n.c.color,.25),'transfer');
  }
 }
 function spanAt(p){return scrollSpans.find(v=>p<v.end)||scrollSpans.at(-1)}
 function spanCamera(span,t){
  const a=cityCamera(span.from),b=cityCamera(span.to),seg=span.seg;
- if(!seg)return b;
+ if(!seg)return span.phase==='context'?cameraAlong(a,b,t):b;
  let start=a,end=b;
  if(span.phase==='approach'){end={x:seg.b.x,y:seg.b.y+b.h*.14,h:Math.max(a.h,b.h,24)}}
  if(span.phase==='transfer'){const prev=scrollSpans[scrollSpans.indexOf(span)-1];start=prev?.phase==='approach'?spanCamera(prev,1):{x:seg.a.x,y:seg.a.y+a.h*.14,h:a.h};}
@@ -533,7 +534,7 @@ function setTrail(value){
   memoryPresentation(Math.min(1,.18+Math.min(t,1-t)*6),0);memoryZone.style.pointerEvents='';memory.setAttribute('aria-hidden','false');memory.tabIndex=span.from.kind==='stop'?0:-1;
  }else{
   current=span.from.id;journey.classList.add('in-transit');memoryPresentation(0,3);memoryZone.style.pointerEvents='none';memory.setAttribute('aria-hidden','true');memory.tabIndex=-1;
-  paintFlow(span.seg,t);setCamera(spanCamera(span,t));$('#routeLabel').textContent=travelWords[span.seg.mode]||'On the way';
+  if(span.seg){paintFlow(span.seg,t);$('#routeLabel').textContent=travelWords[span.seg.mode]||'On the way';}else{clearLocal();$('#routeLabel').textContent='Map context';}setCamera(spanCamera(span,t));
  }
  const chapterDay=span.kind==='travel'&&span.to.day!==span.from.day&&t>=.5?span.to.day:span.from.day;
  revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
@@ -584,7 +585,7 @@ function navigate(axis,delta){if(coverState||chapterLocked)return false;cancelWh
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
-window.JourneyRealMap?.mount({host:$('#realMap'),chapters,memories,coordinates,onReady:(ok)=>{journey.classList.toggle('real-map-ready',!!ok);$('#realMapAttribution').hidden=!ok;if(published){let n=$('#publishedMapFallback');if(!n){n=document.createElement('div');n.id='publishedMapFallback';n.textContent='Map unavailable · route positions only';n.style.cssText='position:absolute;bottom:8px;right:10px;z-index:15;font-size:10px;color:#476760';journey.append(n)}n.hidden=ok}$('#vectorMapCredits').hidden=window.JourneyRealMap.provider!=='vector';setCamera({...camera})}});
+window.JourneyRealMap?.mount({host:$('#realMap'),chapters:published?chapters.map(c=>({...c,stops:c.stops.map(s=>s.unmapped?{...s,name:'__unmapped__'+s.id}:s)})):chapters,memories:published?memories.filter(m=>!m.s?.unmapped):memories,coordinates,onReady:(ok)=>{journey.classList.toggle('real-map-ready',!!ok);$('#realMapAttribution').hidden=!ok;if(published){let n=$('#publishedMapFallback');if(!n){n=document.createElement('div');n.id='publishedMapFallback';n.textContent='Map unavailable · route positions only';n.style.cssText='position:absolute;bottom:8px;right:10px;z-index:15;font-size:10px;color:#476760';journey.append(n)}n.hidden=ok}$('#vectorMapCredits').hidden=window.JourneyRealMap.provider!=='vector';setCamera({...camera})}});
 // Horizontal dragging previews one adjacent route; release settles at its stop.
 let pointers=new Map(),gesture=null,blockClickUntil=0;
 // Only a fresh pointer-down on the chapter can dismiss it. The swipe's own

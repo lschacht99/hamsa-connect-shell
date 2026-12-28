@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const code=readFileSync(new URL('./published-journey.js',import.meta.url),'utf8');const {explicitMapCoordinates,mappedJourneyTrip,journeyCoverage,buildPublishedJourney}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const yes=[['https://www.google.com/maps/search/?api=1&query=35.123,139.19',35.123,139.19],['https://maps.google.com/?q=35.5,139.2',35.5,139.2],['https://www.google.com/maps/place/Temple/@35.5,139.2,12z/data=!3d35.6!4d139.3',35.6,139.3]];
+for(const [url,lat,lng] of yes)assert.deepEqual(explicitMapCoordinates(url),{lat,lng},url);
+for(const url of ['https://www.google.com/maps/place/Temple/@35.5,139.2,12z','https://maps.app.goo.gl/foo','https://www.google.com/maps/dir/?destination=35.6,139.3','https://www.google.com/maps/search/?api=1&query=Temple','https://google.com.evil.example/maps?q=35.6,139.3','https://www.google.com/maps/search/%ZZ'])assert.equal(explicitMapCoordinates(url),null,url);
+const d='2027-01-01',t={id:'mixed',title:'Mixed',country:'Japan',days:{[d]:[{id:'a',name:'A',lat:35,lng:139},{id:'b',name:'Unmapped',source:'https://www.google.com/maps/search/?api=1&query=Temple'},{id:'c',name:'C',source:yes[0][0]}]}},mapped=mappedJourneyTrip(t);
+assert.equal(mapped.days[d][1].lat,undefined);assert.equal(mapped.days[d][2].lat,35.123);assert.equal(t.days[d][2].lat,undefined);assert.equal(journeyCoverage(mapped).eligible,true);
+const stops=buildPublishedJourney(mapped).chapters[0].stops;assert.deepEqual(stops.map(s=>s.name),['A','Unmapped','C']);assert.deepEqual(stops.map(s=>s.unmapped),[false,true,false]);assert.equal(journeyCoverage({...mapped,days:{...mapped.days,'2027-01-02':[{id:'d',name:'No anchor'}]}}).eligible,false);
+assert.equal(mappedJourneyTrip(t,r=>r.id==='b'?{lat:35.4,lng:139.5}:null).days[d][1].lat,35.4);
+console.log('Mixed mapped/unmapped Journey, safe explicit Maps coordinate parsing, verified canonical resolver and missing-day guard passed');

@@ -2,6 +2,23 @@
 export const JOURNEY_KEY='hamsa.publishedJourney.v1';
 export const JOURNEY_COPY_KEY='hamsa.publishedJourney.copy.v1';
 const valid=r=>Number.isFinite(r?.lat)&&Number.isFinite(r?.lng)&&Math.abs(r.lat)<=85&&Math.abs(r.lng)<=180;
+// Only a URL's explicit place/search coordinate pair is considered a pin.
+// A map viewport (@lat,lng), directions URL, textual search or short link is not.
+export function explicitMapCoordinates(raw){
+ if(typeof raw!=='string')return null;let u;try{u=new URL(raw)}catch{return null}
+ if(!['https:','http:'].includes(u.protocol)||!(/^(?:www\.|maps\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(u.hostname)))return null;
+ if(!u.hostname.startsWith('maps.')&&!/^\/maps(?:\/|$)/i.test(u.pathname))return null;
+ if(/\/dir(?:\/|$)/i.test(u.pathname)||u.searchParams.get('api')==='1'&&u.searchParams.has('destination'))return null;
+ const pair=v=>{const m=String(v||'').trim().match(/^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);if(!m)return null;const p={lat:Number(m[1]),lng:Number(m[2])};return valid(p)?p:null};
+ for(const key of ['query','q']){const p=pair(u.searchParams.get(key));if(p)return p}
+ let path;try{path=decodeURIComponent(u.pathname)}catch{return null}const named=path.match(/\/maps\/search\/([^/]+)(?:\/|$)/i);if(named){const p=pair(named[1].replace(/\+/g,' '));if(p)return p}
+ if(/\/maps\/place\//i.test(path)){let href;try{href=decodeURIComponent(u.href)}catch{return null}const matches=[...href.matchAll(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/g)];if(matches.length===1)return pair(matches[0][1]+','+matches[0][2]);}
+ return null;
+}
+export function mappedJourneyTrip(t,resolve=()=>null){
+ if(!t?.days)return t;
+ return {...t,days:Object.fromEntries(Object.entries(t.days).map(([d,rows])=>[d,rows.map(r=>{if(valid(r))return r;const known=resolve(r,t,d);if(valid(known))return {...r,lat:known.lat,lng:known.lng};for(const raw of [r.mapUrl,r.mapsUrl,r.googleMapsUrl,r.website,r.source,r.address]){let p;try{p=explicitMapCoordinates(raw)}catch{}if(valid(p))return {...r,...p};}return r})]))};
+}
 const clean=v=>typeof v==='string'?v.trim():'';
 const mode=v=>({walk:'walk',walking:'walk',car:'car',drive:'car',taxi:'car',boat:'boat',ferry:'boat',train:'train',rail:'train',plane:'plane',flight:'plane'}[clean(v).toLowerCase()]||'unknown');
 const palette=['#b76f51','#7a9270','#6d8e86','#829052','#4c8e9a','#b48b62','#567d89'];
@@ -10,9 +27,8 @@ export function journeyCoverage(t,legs=[]){
  if(!t?.id||!t.days||t.kind==='living-plan')return {eligible:false,reason:''};
  const days=Object.entries(t.days),rows=days.flatMap(([,r])=>r),unmapped=rows.filter(r=>!valid(r)&&!['food','hotel'].includes(r.category)),missingDays=days.filter(([d,r])=>!dayAnchor(t,d,r,legs)).length;
  if(rows.filter(valid).length<2)return {eligible:false,reason:'Journey view needs at least two mapped activities.'};
- if(unmapped.length)return {eligible:false,reason:'Journey view needs '+unmapped.length+' more mapped '+(unmapped.length===1?'activity':'activities')+'.'};
  if(missingDays)return {eligible:false,reason:'Journey view needs map locations for '+missingDays+' '+(missingDays===1?'day':'days')+'.'};
- return {eligible:!!days.length,reason:''};
+ return {eligible:!!days.length,reason:'',unmapped:unmapped.length};
 }
 export function journeyEligible(t,legs=[]){return journeyCoverage(t,legs).eligible}
 function imageRecord(im,origin,photoURL,author=''){if(!im?.photo)return null;const url=photoURL(im.photo);return url?{url,alt:clean(im.photoAlt),origin,author:clean(im.author)||author,credit:im.credit||null}:null}
