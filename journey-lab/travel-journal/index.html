@@ -242,9 +242,9 @@
 @media(prefers-reduced-motion:reduce){#journeyCover.cover-entering,#journeyCover.journey-opening img{transition:none}}
 #journey.cover-active:has(#journeyCover.journey-opening img[data-cover-ready="true"]) #realMapAttribution{visibility:hidden}
 
-/* Personal traveler reflections use a local SIL OFL handwriting face. Practical details stay plain. */
-@font-face{font-family:JourneyCaveat;src:url("../travel-journal/fonts/Caveat-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-#storyDialog .published-note blockquote,#storyDialog .published-day-entry p,#storyDialog .published-day-note,#storyDialog .jm-note p{font-family:JourneyCaveat,"Segoe Print","Bradley Hand",cursive;font-size:clamp(23px,5.8vw,26px);font-weight:400;font-style:normal;line-height:1.25;letter-spacing:0;color:#254c48;overflow-wrap:anywhere;white-space:pre-wrap}
+/* Personal reflections use a local licensed editorial italic; practical details stay plain. */
+@font-face{font-family:JourneyJournal;src:url("../travel-journal/fonts/CormorantGaramond-Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+#storyDialog .published-note blockquote,#storyDialog .published-day-entry p,#storyDialog .published-day-note,#storyDialog .jm-note p{font-family:JourneyJournal,Georgia,serif;font-size:clamp(23px,6.1vw,26px);font-weight:400;font-style:italic;line-height:1.36;letter-spacing:0;color:#254c48;overflow-wrap:anywhere;white-space:pre-wrap}
 /* Moving transport is communicated through the icon alone; its description stays accessible. */
 #travelModeLabel{display:none!important}
 </style>
