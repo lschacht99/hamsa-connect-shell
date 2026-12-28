@@ -219,6 +219,27 @@
 .published-place-detail{margin:25px 0 0;border-top:1px solid #cddbd0;padding-top:15px;color:#385951}.published-place-detail h3{font:650 13px/1.3 system-ui;color:#365e56;margin:0 0 9px}.published-place-detail p{font:400 14px/1.5 system-ui;margin:8px 0}.published-place-detail .published-hours{font-size:13px;color:#49675c}.published-hours strong{display:block;font-size:12px}.published-place-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin:12px 0 0}.published-place-actions a,.published-place-bookmark{display:inline-flex;align-items:center;gap:6px;min-height:38px;font:650 13px/1.25 system-ui;color:#315e57;text-decoration:none;background:transparent;border:0;padding:3px 0;cursor:pointer}.published-place-bookmark svg{width:20px;height:20px;flex:none}.published-place-bookmark:focus-visible{outline:2px solid #315e57;outline-offset:2px}.published-place-status:empty{display:none}.published-place-detail .published-place-status{font-size:11px;color:#557164}
 /* The day's own journal is an optional, separate chapter above the first activity. */
 .published-day-journal{margin:9px 0 15px;border-bottom:1px solid #d0ddd1;padding:0 0 8px;color:#315c54}.published-day-journal summary{font:650 13px/1.45 system-ui;cursor:pointer;padding:4px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}.published-day-journal summary::-webkit-details-marker{display:none}.published-day-journal summary::after{content:'+';font:400 20px/1 system-ui;color:#65887a;flex:none}.published-day-journal[open] summary::after{content:'−'}.published-day-journal-body{padding:8px 0 4px}.published-day-journal-body h3{margin:3px 0 8px;font:400 21px/1.2 Georgia,serif;color:#315e56}.published-day-journal-body p{font:400 15px/1.55 system-ui;margin:7px 0;color:#385951}.published-day-entry{margin:12px 0}.published-day-entry small{font:650 11px/1.3 system-ui;color:#547368}.published-day-entry p{font:400 16px/1.5 Georgia,serif;margin:5px 0}.published-day-journal-body .published-day-practical{font-size:13px;color:#557267}.published-day-journal-body .published-gallery{margin:12px 0 16px}
+/* A photographic opening, separate from the compact completion card. */
+#journeyCover.journey-opening{padding:0;display:flex;align-items:stretch;justify-content:center;background:#173b3c;isolation:isolate;overflow:hidden}
+#journeyCover.journey-opening[hidden]{display:none}
+#journeyCover.journey-opening article{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;height:100%;max-height:none;padding:calc(max(24px,env(safe-area-inset-top)) + 28px) max(8vw,calc(env(safe-area-inset-right) + 24px)) calc(max(30px,env(safe-area-inset-bottom)) + 28px) max(8vw,calc(env(safe-area-inset-left) + 24px));box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:white;overflow-y:auto;overflow-x:hidden}
+#journeyCover.journey-opening article::before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,30,32,.40) 0%,rgba(14,30,32,.07) 23%,transparent 37%,rgba(14,30,32,.26) 53%,rgba(12,26,29,.85) 100%)}
+#journeyCover.journey-opening img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;border:0;border-radius:0;margin:0;transform:scale(1);transition:transform .8s ease-out;pointer-events:none}
+#journeyCover.journey-opening img[hidden]{display:none}#journeyCover.journey-opening img[data-cover-ready="false"]{visibility:hidden}
+#journeyCover.journey-opening.cover-photo-missing{background:linear-gradient(150deg,rgba(26,62,58,.82),rgba(13,39,41,.95))}
+#journeyCover.journey-opening small{margin-top:auto;max-width: min(100%, 720px);font:500 13px/1.4 system-ui;letter-spacing:.035em;text-transform:none;color:#f5efe8;text-shadow:0 1px 6px #162c2e;overflow-wrap:anywhere}
+#journeyCover.journey-opening h1{max-width:min(900px,100%);font:400 clamp(38px,7.1vw,94px)/.99 Georgia,serif;letter-spacing:-.045em;color:#fffaf3;margin:12px 0 26px;text-shadow:0 2px 12px #142e3470;overflow-wrap:anywhere}
+#journeyCover.journey-opening #coverCopy,#journeyCover.journey-opening footer,#journeyCover.journey-opening .published-cover-actions{display:none}
+#journeyCover.journey-opening #coverButton{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:46px;border:1px solid #f5eee6ab;border-radius:4px;background:#142f33b3;color:#fff;padding:13px 20px;font:650 15px/1.2 system-ui;letter-spacing:.01em;box-shadow:none;cursor:pointer}
+#journeyCover.journey-opening #coverButton span{font-size:20px;line-height:1;font-weight:400}
+#journeyCover .cover-close{display:none}
+#journeyCover.journey-opening .cover-close{position:absolute;top:max(15px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:4;width:44px;height:44px;display:grid;place-items:center;color:#fff;text-decoration:none;filter:drop-shadow(0 1px 4px #0a1b20);background:transparent;border:0;border-radius:0}
+#journeyCover .cover-close svg{width:25px;height:25px;display:block}#journeyCover .cover-close:focus-visible,#journeyCover #coverButton:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#journeyCover.cover-entering{opacity:0;transition:opacity .78s ease-out;pointer-events:none}
+#journeyCover.cover-entering.journey-opening img{transform:scale(1.045)}
+@media(max-width:430px){#journeyCover.journey-opening article{padding:calc(max(24px,env(safe-area-inset-top)) + 34px) max(23px,env(safe-area-inset-right)) calc(max(28px,env(safe-area-inset-bottom)) + 24px) max(23px,env(safe-area-inset-left))}#journeyCover.journey-opening h1{font-size:clamp(37px,10vw,47px);line-height:1.02;margin:10px 0 24px}#journeyCover.journey-opening small{font-size:13px}}
+@media(max-height:550px){#journeyCover.journey-opening article{padding-top:48px;padding-bottom:max(17px,env(safe-area-inset-bottom))}#journeyCover.journey-opening h1{font-size:clamp(27px,7vh,53px);margin:7px 0 14px}#journeyCover.journey-opening #coverButton{min-height:42px;padding:9px 16px}}
+@media(prefers-reduced-motion:reduce){#journeyCover.cover-entering,#journeyCover.journey-opening img{transition:none}}
 </style>
 </head>
 <body>
@@ -239,7 +260,7 @@
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
 <div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="memory-author" id="memoryAuthor" hidden></div><div class="memory-bottom"><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><span class="memory-position" id="memoryPosition" aria-label=""></span></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div></div>
 <div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="verticalChapter" hidden role="status" aria-live="polite" aria-atomic="true"><div class="chapter-interlude"><div class="vertical-day-date" id="verticalDayDate" hidden></div><div class="vertical-day-name" id="verticalDayName"></div><div class="vertical-day-city" id="verticalDayCity"></div><div class="vertical-day-title" id="verticalDayTitle"></div></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote" role="status" aria-live="polite"><span>Swipe along the journey · up to jump days</span></div>
-<section id="journeyCover"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Start journey →</button><footer>Swipe to travel</footer></article></section></main>
+<section id="journeyCover" class="journey-opening"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside" data-cover-ready="false"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Begin journey <span aria-hidden="true">→</span></button></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
  <div class="gi-sheet">
   <div class="gi-kicker">A new way to travel</div><h2 id="gestureIntroTitle">Follow the journey.</h2>
@@ -251,7 +272,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="./real-map.js?v=20261227-oneMomentFinal"></script><script src="../travel-journal/memory-journal.js?v=20261227-compactJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261227-dayJournal"></script>
+<script src="../travel-journal/published-mode.js?v=20261227-photoEntrance"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
@@ -431,14 +452,26 @@ function travelArt(mode,color){
  if(!art)art='<circle cx="36" cy="32" r="9" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>';
  return '<svg viewBox="0 0 72 64" aria-hidden="true"><g stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
 }
-const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'On the night train',plane:'Above the clouds',unknown:'On the way'};
-function makeFlow(a,b,mode,color,bend=.23){
+const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'On the night train',plane:'Above the clouds',bus:'By bus',bike:'Cycling',transit:'By transit',other:'On the way',unknown:'On the way'};
+function journeyDistanceKm(a,b){
+ if(!a||!b||![a.lat,a.lng,b.lat,b.lng].every(Number.isFinite)||Math.abs(a.lat)>85||Math.abs(b.lat)>85||Math.abs(a.lng)>180||Math.abs(b.lng)>180)return null;
+ const rad=Math.PI/180,dLat=(b.lat-a.lat)*rad,dLon=(b.lng-a.lng)*rad,q=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)**2;
+ return 6371.0088*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,q))));
+}
+function defaultJourneyMode(explicit,a,b){
+ if(['walk','car','boat','train','plane','bus','bike','transit','other'].includes(explicit))return {mode:explicit,inferred:false};
+ if(!a||!b||a.unmapped||b.unmapped)return {mode:'unknown',inferred:false};
+ const d=journeyDistanceKm(a,b);return d===null?{mode:'unknown',inferred:false}:{mode:d<=1.6?'walk':d>=500?'plane':'car',inferred:true};
+}
+function memoryGeography(m){if(m?.kind!=='stop'||m.s?.unmapped)return null;if(Number.isFinite(m.s?.lat)&&Number.isFinite(m.s?.lng))return {lat:m.s.lat,lng:m.s.lng};const point=coordinates[m.name];return Array.isArray(point)?{lat:point[1],lng:point[0]}:null;}
+function flowLabel(seg){return seg.inferred?({walk:'Estimated walk',car:'Estimated drive',plane:'Estimated flight'}[seg.mode]||'Estimated travel'):(travelWords[seg.mode]||'On the way');}
+function makeFlow(a,b,mode,color,bend=.23,inferred=false){
  if(!a||!b)return null;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.005)return null;
  const side=(dx<0?-1:1),arc=Math.min(.33,bend)*side;
- return{a,b,mode,color,p:{x:a.x+dx*.28-dy*arc,y:a.y+dy*.28+dx*arc},q:{x:a.x+dx*.72+dy*arc*.38,y:a.y+dy*.72-dx*arc*.38},t:0};
+ return{a,b,mode,color,inferred,p:{x:a.x+dx*.28-dy*arc,y:a.y+dy*.28+dx*arc},q:{x:a.x+dx*.72+dy*arc*.38,y:a.y+dy*.72-dx*arc*.38},t:0};
 }
 function flowPoint(s,t){let u=1-t;return{x:u*u*u*s.a.x+3*u*u*t*s.p.x+3*u*t*t*s.q.x+t*t*t*s.b.x,y:u*u*u*s.a.y+3*u*u*t*s.p.y+3*u*t*t*s.q.y+t*t*t*s.b.y}}
-function paintFlow(seg,t){t=Math.max(0,Math.min(1,t));let swapped=!localSegment||localSegment.mode!==seg.mode||localSegment.a!==seg.a||localSegment.b!==seg.b;seg.t=t;localSegment=seg;transportPosition=flowPoint(seg,t);let a=flowPoint(seg,Math.max(0,t-.012)),b=flowPoint(seg,Math.min(1,t+.012));transportBearing=seg.mode==='plane'?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90:b.x<a.x?-1:1;if(swapped)vehicle.innerHTML=travelArt(seg.mode,seg.color);$('#motionTrace').setAttribute('stroke',seg.color);$('#travelModeLabel').textContent=travelWords[seg.mode]||'On the way'}
+function paintFlow(seg,t){t=Math.max(0,Math.min(1,t));let swapped=!localSegment||localSegment.mode!==seg.mode||localSegment.a!==seg.a||localSegment.b!==seg.b;seg.t=t;localSegment=seg;transportPosition=flowPoint(seg,t);let a=flowPoint(seg,Math.max(0,t-.012)),b=flowPoint(seg,Math.min(1,t+.012));transportBearing=seg.mode==='plane'?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90:b.x<a.x?-1:1;if(swapped)vehicle.innerHTML=travelArt(seg.mode,seg.color);$('#motionTrace').setAttribute('stroke',seg.color);$('#travelModeLabel').textContent=flowLabel(seg)}
 function localPreview(from,to,t){
  const a=from?.p||from?.to,b=to?.p||to?.from;
  const mode=to.kind==='transfer'?'car':from.id>to.id?(from.s?.arriveBy||'unknown'):(to.s?.arriveBy||'unknown');
@@ -448,12 +481,14 @@ function localPreview(from,to,t){
 function clearLocal(){localSegment=null;transportPosition=null;$('#motionTrail').setAttribute('hidden','');$('#travelModeLabel').hidden=true;vehicle.hidden=true;}
 function followFlow(start,target,t){let cam=cameraAlong(start,target,t);if(!localSegment)return cam;let s=localSegment,p=flowPoint(s,t),x=s.a.x+(s.b.x-s.a.x)*t,y=s.a.y+(s.b.y-s.a.y)*t,d=Math.hypot(s.b.x-s.a.x,s.b.y-s.a.y);return{x:cam.x+(p.x-x)*.9,y:cam.y+(p.y-y)*.9,h:cam.h+Math.sin(Math.PI*t)*Math.min(Math.max(start.h,target.h)*.62,d*.18)}}
 function coverCamera(){if(published){const points=memories.map(m=>m.p),xs=points.map(p=>p.x),ys=points.map(p=>p.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);return{x:(loX+hiX)/2,y:(loY+hiY)/2,h:Math.max(30,(hiY-loY)*1.5,(hiX-loX)*1.5/ratio)}}return{x:420,y:815,h:Math.max(1550,650/ratio)}}
-function showEnd(){resetDayArrival(null);stopTrail();clearTimeout(endTimer);cancelAnimationFrame(transportFrame);coverState='end';journey.classList.add('cover-active');$('#journeyCover').hidden=false;$('#coverKicker').textContent='Until next time';$('#coverTitle').textContent='Homeward bound.';$('#coverCopy').textContent=published?'You have reached the end of '+published.title+'.':'From Bangkok’s riverside to Phuket’s shores, the adventure lives on in the memories.';$('#coverButton').textContent='Relive the journey ↻';clearLocal();transportPosition=null;vehicle.hidden=true;animateCamera(coverCamera(),1600)}
+function showEnd(){resetDayArrival(null);stopTrail();clearTimeout(endTimer);cancelAnimationFrame(transportFrame);coverState='end';journey.classList.add('cover-active');$('#journeyCover').classList.remove('journey-opening','cover-entering');$('#journeyCover').hidden=false;$('#coverKicker').textContent='Until next time';$('#coverTitle').textContent='Homeward bound.';$('#coverCopy').textContent=published?'You have reached the end of '+published.title+'.':'From Bangkok’s riverside to Phuket’s shores, the adventure lives on in the memories.';$('#coverButton').textContent='Relive the journey ↻';clearLocal();transportPosition=null;vehicle.hidden=true;animateCamera(coverCamera(),1600)}
 const guideKey='hamsa.travelJournal.gestureIntro.v2';let guideSeen=false;try{guideSeen=localStorage.getItem(guideKey)==='1'}catch{}
 function showGestureIntro(force=false){if(guideSeen&&!force)return;const dialog=$('#gestureIntro');if(!dialog.open)dialog.showModal()}
 function closeGestureIntro(){const dialog=$('#gestureIntro');if(dialog.open)dialog.close();guideSeen=true;try{localStorage.setItem(guideKey,'1')}catch{};journey.focus({preventScroll:true})}
 $('#gestureIntro').addEventListener('click',closeGestureIntro);$('#gestureIntro').addEventListener('cancel',e=>{e.preventDefault();closeGestureIntro()});
-function beginJourney(){resetDayArrival(memories[0].day);coverState=null;renderDayCue(null);journey.classList.remove('cover-active');$('#journeyCover').hidden=true;current=0;presented=0;updateStory(memories[0]);stopTrail();trailProgress=anchor[0];animateCamera(cityCamera(memories[0]),1200,()=>{setTrail(anchor[0]);showGestureIntro()})}
+let coverTransitionTimer=0;
+function finishOpening(){if(coverState!=='transition')return;clearTimeout(coverTransitionTimer);cancelAnimationFrame(frame);frame=0;const cover=$('#journeyCover');cover.hidden=true;cover.classList.remove('cover-entering');coverState=null;setTrail(anchor[0]);journey.focus({preventScroll:true})}
+function beginJourney(){if(coverState!=='intro'&&coverState!=='end')return;resetDayArrival(memories[0].day);coverState='transition';renderDayCue(null);const cover=$('#journeyCover');journey.classList.remove('cover-active');cover.classList.add('cover-entering');current=0;presented=0;updateStory(memories[0]);stopTrail();trailProgress=anchor[0];if(reduced){finishOpening();return}coverTransitionTimer=setTimeout(finishOpening,1300);animateCamera(cityCamera(memories[0]),1050,finishOpening)}
 $('#coverButton').addEventListener('click',beginJourney);
 
 function memoryPresentation(alpha=1,offset=0){memoryZone.style.transition='none';memoryZone.style.opacity=String(alpha);memoryZone.style.transform='translate3d(0,'+offset+'px,0)'}
@@ -470,8 +505,8 @@ function buildTimeline(){scrollSpans.length=0;anchor.length=0;trailLength=0;
   const m=memories[i];anchor[i]=trailLength+rest*.5;appendSpan('rest',m,m,rest);
   if(i===memories.length-1)break;
   const n=memories[i+1],a=pointOf(m),b=n.kind==='transfer'?n.from:n.p;
-  const mode=n.kind==='transfer'?'car':n.s?.arriveBy||'unknown';
-  if(published&&(m.s?.unmapped||n.s?.unmapped)){if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,.65,null,'context');}else if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,Math.max(.52,Math.min(1.6,.48+Math.hypot(a.x-b.x,a.y-b.y)*.045)),makeFlow(a,b,mode,n.c.color,mode==='walk'?.16:.24),n.kind==='transfer'?'approach':'local');
+  const route=n.kind==='transfer'?{mode:'car',inferred:false}:defaultJourneyMode(n.s?.arriveBy||'unknown',memoryGeography(m),memoryGeography(n)),mode=route.mode;
+  if(published&&(m.s?.unmapped||n.s?.unmapped)){if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,.65,null,'context');}else if(Math.hypot(a.x-b.x,a.y-b.y)>.005)appendSpan('travel',m,n,Math.max(.52,Math.min(1.6,.48+Math.hypot(a.x-b.x,a.y-b.y)*.045)),makeFlow(a,b,mode,n.c.color,mode==='walk'?.16:.24,route.inferred),n.kind==='transfer'?'approach':'local');
   if(n.kind==='transfer')appendSpan('travel',m,n,Math.max(2.45,Math.min(4.4,Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/380)),makeFlow(n.from,n.to,n.c.transport,n.c.color,.25),'transfer');
  }
 }
@@ -538,7 +573,7 @@ function setTrail(value){
   memoryPresentation(Math.min(1,.18+Math.min(t,1-t)*6),0);memoryZone.style.pointerEvents='';memory.setAttribute('aria-hidden','false');memory.tabIndex=span.from.kind==='stop'?0:-1;
  }else{
   current=span.from.id;journey.classList.add('in-transit');memoryPresentation(0,3);memoryZone.style.pointerEvents='none';memory.setAttribute('aria-hidden','true');memory.tabIndex=-1;
-  if(span.seg){paintFlow(span.seg,t);$('#routeLabel').textContent=travelWords[span.seg.mode]||'On the way';}else{clearLocal();$('#routeLabel').textContent='Map context';}setCamera(spanCamera(span,t));
+  if(span.seg){paintFlow(span.seg,t);$('#routeLabel').textContent=flowLabel(span.seg);}else{clearLocal();$('#routeLabel').textContent='Map context';}setCamera(spanCamera(span,t));
  }
  const chapterDay=span.kind==='travel'&&span.to.day!==span.from.day&&t>=.5?span.to.day:span.from.day;
  revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
@@ -620,7 +655,8 @@ function navigate(axis,delta){if(coverState||chapterLocked)return false;cancelWh
 }
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
-buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
+if(!published){const cover=$('#journeyCover'),photo=cover.querySelector('img'),completePhoto=()=>{if(photo.naturalWidth>0)photo.dataset.coverReady='true';else {photo.hidden=true;cover.classList.add('cover-photo-missing')}};photo.addEventListener('load',completePhoto,{once:true});photo.addEventListener('error',completePhoto,{once:true});if(photo.complete)completePhoto()}
+buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState==='transition')finishOpening();else if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
 window.JourneyRealMap?.mount({host:$('#realMap'),chapters:published?chapters.map(c=>({...c,stops:c.stops.map(s=>s.unmapped?{...s,name:'__unmapped__'+s.id}:s)})):chapters,memories:published?memories.filter(m=>!m.s?.unmapped):memories,coordinates,onReady:(ok)=>{journey.classList.toggle('real-map-ready',!!ok);$('#realMapAttribution').hidden=!ok;if(published){let n=$('#publishedMapFallback');if(!n){n=document.createElement('div');n.id='publishedMapFallback';n.textContent='Map unavailable · route positions only';n.style.cssText='position:absolute;bottom:8px;right:10px;z-index:15;font-size:10px;color:#476760';journey.append(n)}n.hidden=ok}$('#vectorMapCredits').hidden=window.JourneyRealMap.provider!=='vector';setCamera({...camera})}});
 // Horizontal pointer dragging follows a single route and pauses exactly on release.
 let pointers=new Map(),gesture=null,blockClickUntil=0;

@@ -21,7 +21,7 @@ export function mappedJourneyTrip(t,resolve=()=>null){
  return {...t,days:Object.fromEntries(Object.entries(t.days).map(([d,rows])=>[d,rows.map(r=>{if(valid(r))return r;const known=resolve(r,t,d);if(valid(known))return {...r,lat:known.lat,lng:known.lng};for(const raw of [r.mapUrl,r.mapsUrl,r.googleMapsUrl,r.website,r.source,r.address]){let p;try{p=explicitMapCoordinates(raw)}catch{}if(valid(p))return {...r,...p};}return r})]))};
 }
 const clean=v=>typeof v==='string'?v.trim():'';
-const mode=v=>({walk:'walk',walking:'walk',car:'car',drive:'car',taxi:'car',boat:'boat',ferry:'boat',train:'train',rail:'train',plane:'plane',flight:'plane'}[clean(v).toLowerCase()]||'unknown');
+const mode=v=>{const raw=clean(v).toLowerCase();if(!raw||raw==='unknown')return 'unknown';return ({walk:'walk',walking:'walk',car:'car',drive:'car',driving:'car',taxi:'car',boat:'boat',ferry:'boat',train:'train',rail:'train',metro:'train',subway:'train',plane:'plane',flight:'plane',bus:'bus',coach:'bus',shuttle:'bus',bike:'bike',cycling:'bike',bicycle:'bike',transit:'transit', 'public transport':'transit'}[raw]||'other');};
 const palette=['#b76f51','#7a9270','#6d8e86','#829052','#4c8e9a','#b48b62','#567d89'];
 function dayAnchor(t,date,rows,legs){const row=rows.find(valid),leg=legs.find(l=>l.dates?.includes(date)&&valid(l));return row||leg||null}
 export function journeyCoverage(t,legs=[]){
