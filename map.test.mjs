@@ -38,7 +38,7 @@ assert.equal(activeSri.days['2027-06-11'].length+activeSri.days['2027-06-12'].le
 assert.equal(activeSri.dayMeta['2027-06-12'].base,'Weligama');
 const sriAll=mapModel({...activeSri,mapMode:'planner'},'all'),sriDay=mapModel({...activeSri,mapMode:'planner'},'2027-06-10');
 assert.equal(sriAll.points.length,7);assert.equal(sriDay.points.length,6);assert.equal(new Set(Object.values(activeSri.days).flat().map(r=>r.id)).size,47);
-assert(Object.values(activeSri.days).flat().every(r=>r.source&&r.minutes&&r.time));
-console.log('Sri Lanka active sample: 47 activities across 12 days, 45 map points, holiday downtime and six-stop daily map');
+const sriArrivals=Object.values(activeSri.days).flat().filter(r=>r.category==='destination');assert.equal(sriArrivals.length,1);assert.equal(sriArrivals[0].name,'Colombo');assert.equal(sriArrivals[0].displayName,'Arriving in Colombo');assert.equal(sriArrivals[0].minutes,null);assert.equal(sriArrivals[0].time,'');assert(sriArrivals[0].source);assert(Object.values(activeSri.days).flat().filter(r=>r.category!=='destination').every(r=>r.source&&r.minutes&&r.time));
+console.log('Sri Lanka active sample: 46 activities and one untimed arrival across 12 days, 45 map points, holiday downtime and six-stop daily map');
 
 const activityAtlasTest=mapModel({mapMode:'discovery',activityAtlas:true,countryClusters:true,days:{'2000-01-01':[{name:'Japan',lat:36,lng:138,countryGroup:'Japan',count:19},{name:'Thailand',lat:13,lng:100,countryGroup:'Thailand',count:12}]}});assert.equal(activityAtlasTest.activityAtlas,true);assert.equal(activityAtlasTest.countryClusters,true);assert.equal(activityAtlasTest.segments.length,0);assert.equal(activityAtlasTest.points[0].count,19);console.log('Discovery map country counts remain independent of itinerary numbering');
