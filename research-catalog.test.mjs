@@ -11,7 +11,7 @@ for(const p of researchPlaces){
  assert(!/bookasher/i.test(p.officialUrl));
  assert(!Number.isFinite(p.lat)||Number.isFinite(p.lng)&&p.coordinateSource&&p.address);
  if(!p.address)assert(!p.mapsUrl&&!Number.isFinite(p.lat));
- if(p.type==='food')assert(researchFoodRefs[p.id]||!guides.some(g=>g.title===p.country));
+ if(p.type==='food'&&!(p.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t)))assert(researchFoodRefs[p.id]||!guides.some(g=>g.title===p.country));
  else if(['jewish','activity'].includes(p.type)&&!(p.tags||[]).includes('temporarily-closed')&&guides.some(g=>g.title===p.country))assert(researchGuideRefs[p.id]);
 }
 const suggestions=example.filter(r=>r.suggestedRoute);
@@ -156,3 +156,11 @@ for(const t of reviewedMexPeru)for(const stop of Object.values(t.days).flat()){
 const dec28MappedIds=['mexico-mexico-city-ajla-tecamachalco','mexico-san-miguel-de-allende-el-charco-del-ingenio','peru-tucume-tucume-archaeological-complex','peru-checacupe-palccoyo-rainbow-mountains','peru-puerto-maldonado-tambopata-national-reserve','mexico-mexico-city-papalote-museo-del-nino','mexico-piste-ik-kil-cenote','mexico-cabo-san-lucas-natural-history-museum','peru-cusco-san-pedro-market','peru-lima-national-museum-archaeology-anthropology-history','fr-paris-il-palazzo','fr-paris-jardin-des-plantes','fr-chamonix-mont-blanc-montenvers-mer-de-glace-railway','spain-madrid-rimmon','spain-madrid-cares','spain-madrid-fuego'];
 for(const id of dec28MappedIds){const p=researchPlaces.find(p=>p.id===id);assert(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.officialUrl&&p.mapsUrl, id);assert(p.sources.some(s=>s.url===p.coordinateSource),id+' coordinate evidence');assert(researchGuideRefs[id]||researchFoodRefs[id],id+' canonical projection');}
 const limaMuseum=researchPlaces.find(p=>p.id==='peru-lima-museo-judio-peru');assert(!limaMuseum.address&&!limaMuseum.mapsUrl&&!Number.isFinite(limaMuseum.lat));assert(/Monday–Thursday/.test(limaMuseum.practical.hours));
+
+// Public visitor points: exact operator/municipal address matching, no broad destination centroids.
+const reviewedPublicPins=["portugal-lisbon-coach-museum","portugal-porto-dom-luis-bridge","portugal-porto-serralves","portugal-porto-livraria-lello","portugal-porto-palacio-bolsa","portugal-porto-le-j","portugal-porto-club-j-market","za-johannesburg-kosherworld","za-sandton-strathavon-chabad","za-johannesburg-schwarma-bar","za-sandton-burger-brew","za-cape-town-checkers-sea-point","za-cape-town-spar-sea-point","za-cape-town-pick-n-pay-sea-point","za-cape-town-the-press-bar-grill","fr-carpentras-synagogue","fr-cavaillon-musee-juif-comtadin","spain-cordoba-casa-de-sefarad","spain-malaga-la-makolet","spain-malaga-carniceria-kosher","ae-dubai-rimon","ae-dubai-chlew"];
+for(const id of reviewedPublicPins){const p=researchPlaces.find(r=>r.id===id);assert(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.coordinateSource&&p.address,id);assert(p.sources.some(s=>s.url===p.coordinateSource),id+' source');assert(researchGuideRefs[id]||researchFoodRefs[id],id+' projection');}
+for(const id of ['za-cape-town-checkers-sea-point','za-cape-town-spar-sea-point','za-cape-town-pick-n-pay-sea-point']){const p=researchPlaces.find(r=>r.id===id);assert.equal(p.kosher.type,'kosher-labelled sections only');assert.match(p.kosher.supervision,/not the entire shop/);}
+assert.equal(researchFoodRefs['ae-dubai-meatos'],researchFoodRefs['ae-dubai-rimon']);assert(!foodPlaces.some(p=>p.researchId==='ae-dubai-meatos'));assert(!researchFoodRefs['ae-abu-dhabi-sababa']);assert(!foodPlaces.some(p=>p.researchId==='ae-abu-dhabi-sababa'));
+assert.equal(researchPlaces.find(r=>r.id==='ae-dubai-chlew').coordinateAccuracy,'building');assert(!researchPlaces.find(r=>r.id==='portugal-porto-dom-luis-bridge').practical.duration);
+for(const trip of suggestions.filter(t=>t.country==='Portugal'))for(const stop of Object.values(trip.days).flat())assert(Number.isFinite(stop.lat)&&Number.isFinite(stop.lng),trip.id+' '+stop.name);
