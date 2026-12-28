@@ -1,0 +1,44 @@
+/* Shared bottom-sheet refinement. Scope to the existing join dialog; preserve all actions. */
+#join{border:1px solid #e0e7ec;background:#fff;box-shadow:0 -8px 42px #183b5126;overscroll-behavior:contain;max-height:min(88dvh,850px);scrollbar-width:thin}
+#join::backdrop{background:rgba(25,49,65,.34)}
+.hn-app #join{width:min(100%,460px);padding:17px 17px calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;max-height:88dvh}
+#joinBody{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#joinBody>h2,#joinBody>.line:first-child>h2,#joinBody>:is(section,div)>.line:first-child>h2{font-size:clamp(21px,5.8vw,25px);line-height:1.18;margin:0;letter-spacing:-.02em;min-width:0;flex:1 1 0}
+#joinBody>.line:first-child,#joinBody>:is(section,div)>.line:first-child{gap:8px;flex-wrap:nowrap;align-items:center;margin-bottom:7px}
+#joinBody>p,#joinBody>:is(section,div):not(.reader-detail-dialog)>p:first-of-type{font-size:14px;line-height:1.48;margin-bottom:12px}
+#join :is(.day-note-header,.cc-dialog-head,.cc-date-head,.living-offer-head){gap:8px}
+#join :is(.day-note-header,.cc-dialog-head,.cc-date-head,.living-offer-head) h2{line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+#join :is(.line,.day-note-header,.cc-dialog-head,.cc-date-head,.living-offer-head,.reader-detail-close)>.reader-icon:where([aria-label^="Close"],[aria-label^="Back"]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:11px!important;background:transparent!important;border:0!important;border-radius:50%!important;box-shadow:none!important;color:#36556a}
+#join :is(.line,.day-note-header,.cc-dialog-head,.cc-date-head,.living-offer-head,.reader-detail-close)>.reader-icon:where([aria-label^="Close"],[aria-label^="Back"]) svg{width:20px;height:20px}
+#join button:focus-visible,#join a:focus-visible{outline:2px solid #527e95;outline-offset:2px}
+#join :is(input[type=date],input[type=time],select){min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#join input[type=date]{display:block;inline-size:100%;min-height:44px;-webkit-appearance:none;appearance:none}
+#join input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+#join input[type=date]::-webkit-datetime-edit{padding:0;min-width:0}
+#joinBody>label,#joinBody>:where(section,div)>label{font-size:13px;font-weight:600;line-height:1.35;margin:10px 0;min-width:0}
+#joinBody>label>input:not([type=checkbox]):not([type=radio]),#joinBody>:where(section,div)>label>input:not([type=checkbox]):not([type=radio]),#joinBody>label>select,#joinBody>:where(section,div)>label>select{margin-top:5px;border-radius:9px}
+#joinBody>.controls,#joinBody>:where(section,div)>.controls{gap:7px;margin-top:12px}
+#joinBody>.controls>button,#joinBody>:where(section,div)>.controls>button{font-size:14px;min-height:44px;padding:8px 13px;border-radius:9px}
+#join :is(.line,.cc-dialog-head)>button:not(.reader-icon):where([data-action="cancel"],[data-action="journalClose"]){padding:7px 9px;min-height:44px;font-size:13px;border:0;background:transparent;box-shadow:none;color:#496c81}
+/* Import: date first, one clear compact primary action, then optional customization. */
+#join .itinerary-import-sheet{min-width:0}
+#join .itinerary-import-sheet>.line{margin-bottom:3px}
+#join .itinerary-import-sheet h2{font:500 clamp(21px,5.8vw,25px)/1.18 Georgia,serif;letter-spacing:-.025em}
+#join .itinerary-import-sheet h2:focus{outline:none}
+#join .itinerary-import-sheet>p:first-of-type{font-size:13px;line-height:1.45;margin:0 0 14px;color:#5f7585;max-width:40ch}
+#join .itinerary-import-sheet .import-date-label{display:block;font-size:13px;font-weight:650;margin:0 0 5px;color:#345369}
+#join .itinerary-import-sheet #importStart{margin-top:6px;padding:9px 10px;border:1px solid #dbe5eb;border-radius:9px;height:44px;line-height:1.2;font-size:16px;background:#fafcfd}
+#join .itinerary-import-sheet .import-date-hint{font-size:12px;line-height:1.45;color:#607887;margin:6px 0 0}
+#join .itinerary-import-sheet .reader-import-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;margin:16px 0 0}
+#join .itinerary-import-sheet .reader-import-main button{width:100%;font-size:13px;font-weight:650;line-height:1.25;min-height:44px;padding:8px 9px;border-radius:9px;white-space:normal}
+#join .itinerary-import-sheet .reader-import-main [data-action="importCustomize"]{color:#31576e;border:1px solid #dbe5eb;background:#fff}
+#join .itinerary-import-sheet .reader-import-main [data-action="importCustomize"][aria-expanded=true]{background:#edf4f6;border-color:#a3bcc7}
+#join .itinerary-import-sheet #importCustom:not([hidden]){display:grid;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #e8eef2}
+#join .itinerary-import-sheet #importCustom[hidden]{display:none}
+#join .itinerary-import-sheet .trip-import-list{max-height:min(40dvh,340px);gap:7px;padding:0 1px 3px}
+#join .itinerary-import-sheet .trip-import-list fieldset{border-radius:8px;padding:5px 9px;border-color:#e1e8ed}
+#join .itinerary-import-sheet .trip-import-list legend{font-size:13px;font-weight:650}
+#join .itinerary-import-sheet .import-choice{margin:4px 0;min-height:32px;align-items:center;font-size:13px;gap:9px}
+#join .itinerary-import-sheet .import-choice input{accent-color:#254b62;margin:0;flex:0 0 17px}
+#join .itinerary-import-sheet #importCustom>button{justify-self:end;font-size:14px;min-height:44px;border-radius:9px;padding:8px 13px}
+@media(max-width:340px){.hn-app #join{padding-inline:13px}#join .itinerary-import-sheet .reader-import-main button{font-size:12px;padding-inline:6px}}
