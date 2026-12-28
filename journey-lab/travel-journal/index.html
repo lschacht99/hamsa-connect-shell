@@ -431,19 +431,18 @@ function spanCamera(span,t){
 }
 let lastArrivalDay=null,dayArrivalTimer=0,dayLightTimer=0,pendingChapterDay=null,chapterDirection='forward';
 function dayLabelText(day){return 'Day '+day}
-function resetDayArrival(day){clearChapterArrival();lastArrivalDay=day;pendingChapterDay=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
+function resetDayArrival(day){clearChapterArrival();cancelWheelGesture();horizontalTravel=null;lastArrivalDay=day;pendingChapterDay=null;chapterDirection='forward';$('#dayChapterMoment').hidden=true;clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);$('#dayBadge').classList.remove('day-pulse');$('#dayLight').classList.remove('day-light-forward','day-light-back')}
 function revealArrivalDay(day){
  if(coverState||!Number.isInteger(day))return;
  if(lastArrivalDay===null){lastArrivalDay=day;return}
  if(lastArrivalDay===day)return;
  const forward=day>lastArrivalDay;lastArrivalDay=day;pendingChapterDay=day;chapterDirection=forward?'forward':'back';clearTimeout(dayArrivalTimer);clearTimeout(dayLightTimer);
  const light=$('#dayLight');light.classList.remove('day-light-forward','day-light-back');
- void light.firstElementChild.offsetWidth;light.classList.add(forward?'day-light-forward':'day-light-back');dayLightTimer=setTimeout(()=>light.classList.remove('day-light-forward','day-light-back'),2030);
+ if(!horizontalTravel){void light.firstElementChild.offsetWidth;light.classList.add(forward?'day-light-forward':'day-light-back');dayLightTimer=setTimeout(()=>light.classList.remove('day-light-forward','day-light-back'),2030);}
  const cue=$('#dayBadge');cue.classList.remove('day-pulse');$('#dayLabel').textContent=dayLabelText(day);
  const c=chapters.find(x=>x.day===day);if(c){$('#chapterTitle').textContent=c.title;$('#dayTotal').textContent=c.date?c.date+' · of '+chapters.length:'of '+chapters.length;$('#cityLabel').textContent=c.transport?c.from+' → '+c.to:c.city;journey.style.setProperty('--accent',c.color)}
  // Restart on the one frame that changes day, never during the subsequent scrub.
- void cue.offsetWidth;cue.classList.add('day-pulse');
- dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);
+ if(!horizontalTravel){void cue.offsetWidth;cue.classList.add('day-pulse');dayArrivalTimer=setTimeout(()=>cue.classList.remove('day-pulse'),2000);}
 }
 let chapterLocked=false,chapterTimers=[],chapterTarget=null,chapterApplied=false,chapterTap=null,chapterTouch=null;
 function clearChapterArrival(){chapterTimers.forEach(clearTimeout);chapterTimers=[];chapterLocked=false;chapterTarget=null;chapterApplied=false;chapterTap=null;chapterTouch=null;const panel=$('#verticalChapter');panel.classList.remove('is-visible');panel.hidden=true}
@@ -455,9 +454,9 @@ function applyChapterArrival(){
 }
 function dismissChapterArrival(){if(!chapterLocked)return;applyChapterArrival();clearChapterArrival();blockClickUntil=performance.now()+400}
 function syncDayChapter(span,day){$('#dayChapterMoment').hidden=true;pendingChapterDay=null}
-function jumpDayChapter(index){
+function jumpDayChapter(index,{alreadyArrived=false}={}){
  if(chapterLocked||coverState||index<0||!memories[index])return false;
- const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=false;chapterTap=null;chapterTouch=null;
+ const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=alreadyArrived;chapterTap=null;chapterTouch=null;
  stopMotion();interaction=false;$('#verticalDayName').textContent='Day '+m.day;$('#verticalDayCity').textContent=m.c.city;$('#verticalDayTitle').textContent=m.c.title;$('#verticalDayDate').textContent=m.c.date||'';$('#verticalDayDate').hidden=!m.c.date;
  panel.hidden=false;void panel.offsetWidth;panel.classList.add('is-visible');
  const later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay));
@@ -486,17 +485,53 @@ function setTrail(value){
  revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
 }
 function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=trailProgress}
-function animateTrail(target,duration=1100){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if(reduced){setTrail(trailTarget);return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*(1-Math.pow(1-t,3)));if(t<1)trailFrame=requestAnimationFrame(tick);else trailFrame=0}trailFrame=requestAnimationFrame(tick)}
-function show(index,{initial=false,force=false}={}){if(coverState)return;index=Math.max(0,Math.min(memories.length-1,index));clearTimeout(endTimer);cancelAnimationFrame(frame);cancelAnimationFrame(transportFrame);frame=transportFrame=0;interaction=false;if(force||initial){stopTrail();setTrail(anchor[index]);return}animateTrail(anchor[index],Math.max(700,Math.min(6500,Math.abs(anchor[index]-trailProgress)*850)))}
+function animateTrail(target,duration=1100,onArrival){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if(reduced||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*(1-Math.pow(1-t,3)));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
+// An event may preview a single route but can only commit its neighboring memory.
+let horizontalTravel=null;
+function horizontalContext(start,existing=horizontalTravel){
+ if(existing)return {origin:existing.origin,previousTarget:existing.routeTarget??existing.target};
+ const span=spanAt(start);
+ return {origin:span.from.id,previousTarget:span.kind==='travel'?span.to.id:null};
+}
+function adjacentTarget(ctx,direction){
+ if(ctx.previousTarget!==null&&ctx.previousTarget!==ctx.origin){
+  return direction===Math.sign(ctx.previousTarget-ctx.origin)?ctx.previousTarget:ctx.origin;
+ }
+ return Math.max(0,Math.min(memories.length-1,ctx.origin+direction));
+}
+function previewHorizontal(ctx,start,displacement){
+ const direction=displacement>0?1:-1,target=adjacentTarget(ctx,direction);
+ const progress=Math.min(.96,Math.abs(displacement)/scrollScale());
+ horizontalTravel={origin:ctx.origin,target,routeTarget:target===ctx.origin&&ctx.previousTarget!==null?ctx.previousTarget:target};
+ setTrail(start+(anchor[target]-start)*progress);
+ return target;
+}
+function settleHorizontal(origin,target){
+ if(!memories[target]||!memories[origin])return false;
+ const oldRoute=horizontalTravel?.routeTarget??horizontalTravel?.target;const plan={origin,target,routeTarget:target===origin&&oldRoute!==undefined?oldRoute:target};horizontalTravel=plan;
+ const distance=Math.abs(anchor[target]-trailProgress),total=Math.abs(anchor[target]-anchor[origin]);
+ const duration=Math.max(220,Math.min(1200,230+distance*240+(total>2?170:0)));
+ animateTrail(anchor[target],duration,()=>{
+  if(horizontalTravel!==plan)return;
+  horizontalTravel=null;
+  if(memories[origin].day!==memories[target].day)jumpDayChapter(target,{alreadyArrived:true});
+ });
+ return true;
+}
+function show(index,{initial=false,force=false}={}){if(coverState)return;cancelWheelGesture();horizontalTravel=null;index=Math.max(0,Math.min(memories.length-1,index));clearTimeout(endTimer);cancelAnimationFrame(frame);cancelAnimationFrame(transportFrame);frame=transportFrame=0;interaction=false;if(force||initial){stopTrail();setTrail(anchor[index]);return}animateTrail(anchor[index],Math.max(700,Math.min(6500,Math.abs(anchor[index]-trailProgress)*850)))}
 const axisHint='Slide along the journey · up for the next day';
 function targetIndex(axis,delta){const here=spanAt(trailProgress),m=here.from;if(axis==='x'){if(delta>0)return here.kind==='travel'?here.to.id:Math.min(memories.length-1,m.id+1);return here.kind==='travel'?m.id:Math.max(0,m.id-1)}return memories.findIndex(n=>n.day===m.day+delta)}
-function navigate(axis,delta){if(coverState||chapterLocked)return false;if(delta>0&&trailProgress>=anchor.at(-1)+rest*.28){showEnd();return true}const n=targetIndex(axis,delta);if(n<0)return false;if(axis==='y')return jumpDayChapter(n);show(n);return true}
+function navigate(axis,delta){if(coverState||chapterLocked)return false;cancelWheelGesture();
+ if(axis==='y'){const n=targetIndex(axis,delta);if(n<0)return false;horizontalTravel=null;return jumpDayChapter(n)}
+ const ctx=horizontalContext(trailProgress),n=adjacentTarget(ctx,delta);
+ if(n===ctx.origin&&n===memories.length-1&&delta>0&&ctx.previousTarget===null){showEnd();return true}
+ return settleHorizontal(ctx.origin,n);
+}
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
 window.JourneyRealMap?.mount({host:$('#realMap'),chapters,memories,coordinates,onReady:(ok)=>{journey.classList.toggle('real-map-ready',!!ok);$('#realMapAttribution').hidden=!ok;$('#vectorMapCredits').hidden=window.JourneyRealMap.provider!=='vector';setCamera({...camera})}});
-// Horizontal dragging is a true scrub, in either direction across city boundaries.
-// Release adds a tiny speed-dependent glide; it never selects the next stop.
+// Horizontal dragging previews one adjacent route; release settles at its stop.
 let pointers=new Map(),gesture=null,blockClickUntil=0;
 // Only a fresh pointer-down on the chapter can dismiss it. The swipe's own
 // pointer-up and generated click have no matching fresh press here.
@@ -514,23 +549,31 @@ chapterPanel.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
-journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,lastX:e.clientX,lastT:performance.now(),velocity:0}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
+journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){cancelWheelGesture();const interrupted=horizontalTravel;stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,horizontalCtx:horizontalContext(trailProgress,interrupted),interrupted}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
 journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';try{journey.setPointerCapture(e.pointerId)}catch{}}
  if(gesture.multi&&pointers.size===2){let q=midPointers(),a=gesture.mid;let h=Math.max(2,Math.min(2600,gesture.startCam.h*(a.dist/Math.max(5,q.dist)))),scale=gesture.startCam.h/H;setCamera({x:gesture.startCam.x-(q.x-a.x)*scale,y:gesture.startCam.y-(q.y-a.y)*scale,h});return}
  if(gesture.multi)return;
- if(gesture.axis==='x'){const now=performance.now(),elapsed=now-gesture.lastT;if(elapsed>0){gesture.velocity=(gesture.velocity*.5+(gesture.lastX-e.clientX)/elapsed*.5);gesture.lastX=e.clientX;gesture.lastT=now}setTrail(gesture.startProgress-dx/scrollScale());}
+ if(gesture.axis==='x'){gesture.stopTarget=previewHorizontal(gesture.horizontalCtx,gesture.startProgress,-dx);}
  else {const d=dy<0?1:-1,base=spanAt(gesture.startProgress).from;gesture.dayTarget=memories.findIndex(n=>n.day===base.day+d);gesture.dayDirection=d}
 },{passive:true});
-function pointerDone(e){if(!pointers.has(e.pointerId))return;let g=gesture;let dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;if(!g?.moved)return;blockClickUntil=performance.now()+400;if(g.multi)return;
- if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget>=0)jumpDayChapter(g.dayTarget);return}
- const speed=performance.now()-g.lastT<100?g.velocity:0;const glide=Math.max(-.12,Math.min(.12,speed*.11));if(Math.abs(glide)>.008)animateTrail(trailProgress+glide,410);
- if(dx<0&&trailProgress>=trailLength-.005)showEnd()
+function pointerDone(e){if(!pointers.has(e.pointerId))return;let g=gesture;let dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;if(!g?.moved){if(g?.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}blockClickUntil=performance.now()+400;if(g.multi){if(g.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}
+ if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget>=0){horizontalTravel=null;jumpDayChapter(g.dayTarget)}else if(g.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}
+ const ctx=g.horizontalCtx,deliberate=Math.abs(dx)>=45;
+ const target=deliberate?adjacentTarget(ctx,dx<0?1:-1):ctx.origin;
+ if(deliberate&&target===ctx.origin&&target===memories.length-1&&dx<0&&ctx.previousTarget===null){horizontalTravel=null;showEnd();return}
+ settleHorizontal(ctx.origin,target);
 }
-journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{pointers.clear();gesture=null;interaction=false});
+journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{const g=gesture;pointers.clear();gesture=null;interaction=false;if(g?.axis==='x')settleHorizontal(g.horizontalCtx.origin,g.horizontalCtx.origin);else if(g?.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target)});
 journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
-let lastWheelNav=-1000;journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(chapterLocked)return;if(e.ctrlKey){stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
+let wheelGesture=null,wheelTimer=0,lastWheelNav=-1000;function cancelWheelGesture(){clearTimeout(wheelTimer);wheelGesture=null}journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(chapterLocked)return;if(e.ctrlKey){cancelWheelGesture();stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;
- if(horizontal){stopTrail();setTrail(trailProgress+d/(e.deltaMode===1?18:scrollScale()));if(d>0&&trailProgress>=trailLength-.005)showEnd();return}
+ if(horizontal){
+ if(!wheelGesture){const ctx=horizontalContext(trailProgress);stopTrail();wheelGesture={ctx,start:trailProgress,displacement:0}}
+ const w=wheelGesture;w.displacement+=e.deltaMode===1?d*18:d;previewHorizontal(w.ctx,w.start,w.displacement);clearTimeout(wheelTimer);
+ wheelTimer=setTimeout(()=>{if(wheelGesture!==w)return;wheelGesture=null;const target=Math.abs(w.displacement)>=25?adjacentTarget(w.ctx,Math.sign(w.displacement)):w.ctx.origin;
+ if(target===w.ctx.origin&&target===memories.length-1&&w.displacement>25&&w.ctx.previousTarget===null){horizontalTravel=null;showEnd();return}
+ settleHorizontal(w.ctx.origin,target)},140);return
+ }
  const now=performance.now();if(Math.abs(e.deltaY)>10&&now-lastWheelNav>950){moveDay(Math.sign(e.deltaY));lastWheelNav=now}
 },{passive:false});
 document.addEventListener('keydown',e=>{if(chapterLocked){if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key))e.preventDefault();return}if(document.querySelector('dialog[open]'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp',' '].includes(e.key)&&!(e.key===' '&&document.activeElement?.matches('button,[role=button]'))){e.preventDefault();if(e.shiftKey){stopMotion();let amount=camera.h*.13;setCamera({...camera,x:camera.x+(e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0),y:camera.y+(e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0)});interaction=false}else if(e.key==='ArrowRight'||e.key==='ArrowLeft')moveStop(e.key==='ArrowRight'?1:-1);else moveDay(['ArrowUp','PageUp'].includes(e.key)?-1:1)}});
