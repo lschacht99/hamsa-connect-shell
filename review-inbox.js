@@ -18,8 +18,13 @@ export function inboxMessage(body,attachment,choices,now=new Date().toISOString(
  if(!clean&&!a)return null;
  return {body:clean,at:now,attachment:a?{id:a.id,title:a.title,href:a.href,kind:a.kind}:null};
 }
+export function notificationCenterMarkup({requests='',updates='',plans='',history='',empty=''}={}){
+ const filters=['All','Requests','Updates'].map((label,i)=>'<input type="radio" class="notification-filter-input" name="notification-view" id="notification-'+label.toLowerCase()+'" value="'+label.toLowerCase()+'" '+(!i?'checked':'')+'><label for="notification-'+label.toLowerCase()+'">'+label+'</label>').join('');
+ const caught=empty||'<div class="v29-caught-up"><strong>You’re all caught up</strong><p>Requests and relevant travel updates appear here.</p></div>';
+ return '<div class="notification-center"><div class="notification-filters" role="group" aria-label="Filter notifications">'+filters+'</div>'+(!requests&&!updates?caught:'<div class="notification-stream"><div class="notification-category notification-requests">'+(requests||'<p class="notification-category-empty">No requests.</p>')+'</div><div class="notification-category notification-updates">'+(updates||'<p class="notification-category-empty">No updates.</p>')+'</div></div>')+(plans?'<div class="notification-plans">'+plans+'</div>':'')+(history?'<div class="notification-history">'+history+'</div>':'')+'</div>';
+}
 export function inboxView(state,id,ctx){
- const {esc,btn,info,groups,choices,socialPanel,requestCount=0,activityChats=[],personalChats=[],unifiedMarkup=null}=ctx;
+ const {esc,btn,info,groups,choices,socialPanel,requestCount=0,activityChats=[],personalChats=[],unifiedMarkup=null,notificationGuest=false}=ctx;
  const mode=['updates','requests','shared','activity'].includes(id)?'notifications':'messages',thread=id==='local'||!!info;
  const rows=groups.map(g=>({...g,items:state.circleMessages?.[g.key]||[]})),personal={id:'local',title:'Miri Kaplan',items:state.messages||[],kind:'Try a conversation'};
  const stamp=v=>v?new Date(v).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
@@ -46,7 +51,7 @@ export function inboxView(state,id,ctx){
   content='<label class="v29-search">'+icons.search+'<span class="v29-sr">Search messages</span><input id="inboxSearch" type="search" placeholder="Search conversations"></label>'  + (unifiedMarkup??(privateRows+requestRows+groupRows))+(!personal.items.length?example:'')+'<a class="v29-example-link" href="#inbox/busy-messages">Preview a busy traveler’s inbox '+icons.chevron+'</a>';
  }else{
   const req=socialPanel('requests'),priority=socialPanel('priority'),replies=socialPanel('replies'),waiting=socialPanel('waiting'),updates=socialPanel('updates'),shares=socialPanel('shared');
-  content=(req+priority+replies+waiting+(updates?'<details class="inbox-deferred inbox-other-updates"><summary><strong>Other updates</strong><span>⌄</span></summary>'+updates+'</details>':'')+shares||'<div class="v29-caught-up"><strong>You’re all caught up</strong><p>Join requests, replies, matches and itinerary updates appear here.</p></div>')+'<details class="v29-example-tools"><summary>Preview examples</summary><a href="#inbox/community-demo-notifications">Circle notifications and requests</a><a href="#inbox/busy-notifications">Busy traveler notification center</a><a href="#inbox/travel-matches-demo">Overlapping travel dates</a></details>';
+  content=notificationCenterMarkup({requests:req+waiting+shares,updates:priority+replies+updates,empty:notificationGuest?'<div class="v29-caught-up"><strong>Your notifications</strong><p>Join the community to receive requests and travel updates once your profile is approved. Community approval protects member privacy.</p>'+btn('Review access','nav','profile')+'</div>':''})+'<details class="v29-example-tools"><summary>Preview examples</summary><a href="#inbox/community-demo-notifications">Circle notifications and requests</a><a href="#inbox/busy-notifications">Busy traveler notification center</a><a href="#inbox/travel-matches-demo">Overlapping travel dates</a></details>';
  }
- return '<section class="v29-inbox'+(thread?' v29-thread-page':'')+'">'+(thread?'':'<div class="v29-heading"><div><h1>'+(mode==='notifications'?'Notifications':'Messages')+'</h1></div>'+(mode==='notifications'?settings:'')+'</div>')+'<div class="v29-body">'+content+'</div></section>';
+ return '<section class="v29-inbox'+(thread?' v29-thread-page':'')+'">'+(thread?'':'<div class="v29-heading"><div><h1>'+(mode==='notifications'?'Notifications':'Messages')+'</h1></div>'+(mode==='notifications'&&!notificationGuest?settings:'')+'</div>')+'<div class="v29-body">'+content+'</div></section>';
 }
