@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-const code=readFileSync(new URL('./published-journey.js',import.meta.url),'utf8');const {explicitMapCoordinates,mappedJourneyTrip,journeyCoverage,buildPublishedJourney}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const code=readFileSync(new URL('./published-journey.js',import.meta.url),'utf8');const {explicitMapCoordinates,explicitGoogleMapsLink,journeyMapsLink,mappedJourneyTrip,journeyCoverage,buildPublishedJourney}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const yes=[['https://www.google.com/maps/search/?api=1&query=35.123,139.19',35.123,139.19],['https://maps.google.com/?q=35.5,139.2',35.5,139.2],['https://www.google.com/maps/place/Temple/@35.5,139.2,12z/data=!3d35.6!4d139.3',35.6,139.3]];
 for(const [url,lat,lng] of yes)assert.deepEqual(explicitMapCoordinates(url),{lat,lng},url);
 for(const url of ['https://www.google.com/maps/place/Temple/@35.5,139.2,12z','https://maps.app.goo.gl/foo','https://www.google.com/maps/dir/?destination=35.6,139.3','https://www.google.com/maps/search/?api=1&query=Temple','https://google.com.evil.example/maps?q=35.6,139.3','https://www.google.com/maps/search/%ZZ'])assert.equal(explicitMapCoordinates(url),null,url);
@@ -23,7 +23,11 @@ const transfer=ptrCtx(anchors,anchors[1]);near(ptrMove(anchors,transfer,anchors[
 near(ptrMove(anchors,ptrCtx(anchors,anchors[2]),anchors[2],2000,300),anchors[3]);near(ptrMove(anchors,ptrCtx(anchors,anchors[3]),anchors[3],-2000,300),anchors[2]);
 near(ptrMove(anchors,ptrCtx(anchors,anchors.at(-1)),anchors.at(-1),2000,300),anchors.at(-1));
 const pointerHandler=html.slice(html.indexOf('function pointerDone(e)'),html.indexOf("journey.addEventListener('click',"));assert(!pointerHandler.includes('settleHorizontal('),'Pointer release/cancel must not start an automatic settle');
-console.log('Continuous pointer progress: partial pause/resume/reverse, adjacent-stop clamp, long transfer and short segment, no automatic release settle passed');
+const horizontalCompletion=html.slice(html.indexOf('function finishPointerHorizontal('),html.indexOf('function show(index,'));
+assert(!horizontalCompletion.includes('jumpDayChapter('),'Horizontal pointer/wheel/key arrival must never display a blocking day card');
+const verticalNavigate=html.slice(html.indexOf('function navigate(axis,delta)'),html.indexOf('function moveStop(delta)'));
+assert(verticalNavigate.includes('return jumpDayChapter(n)'),'Vertical navigation still uses the chapter transition');
+console.log('Continuous pointer progress: partial pause/resume/reverse, adjacent-stop clamp, long transfer and short segment, no automatic release settle or horizontal chapter overlay passed');
 
 // Bookmark bridge uses exactly the app's savedPlaces data and preserves all other fields.
 const modeCode=readFileSync(new URL('./journey-lab/travel-journal/published-mode.js',import.meta.url),'utf8');
@@ -47,3 +51,31 @@ assert(journeyDistanceKm(ny,walkable)<1.6);assert.deepEqual(defaultJourneyMode('
 assert(html.includes('class="journey-opening"')&&html.includes('Begin journey')&&!html.includes('<footer>Swipe to travel</footer>'));assert(html.includes("coverState='transition'")&&html.includes('finishOpening'));
 console.log('Photo entrance and explicit/inferred transport thresholds: walk/car/plane, real mode wins, unresolved stays unknown passed');
 assert.deepEqual(defaultJourneyMode('bus',ny,distant),{mode:'bus',inferred:false});assert.equal(buildPublishedJourney({...mapped,days:{[d]:mapped.days[d].map((r,i)=>i===1?{...r,arriveBy:'bus'}:r)}}).chapters[0].stops[1].arriveBy,'bus');
+
+const explicitMap='https://www.google.com/maps/place/Shibuya+Crossing/data=!3d35.6595!4d139.7005';
+assert.equal(explicitGoogleMapsLink(explicitMap),explicitMap);
+assert.equal(explicitGoogleMapsLink('https://maps.app.goo.gl/AbCdEf123456'), 'https://maps.app.goo.gl/AbCdEf123456');
+for(const invalid of ['https://www.google.com/maps','https://www.google.com/maps/@35,139,15z','https://www.google.com/maps/dir/?destination=35,139','https://maps.google.com/?ll=35,139','https://www.google.com.evil.example/maps?q=foo','https://example.com/maps/place/Foo','javascript:alert(1)','https://evil@maps.google.com/?q=foo'])assert.equal(explicitGoogleMapsLink(invalid),'',invalid);
+assert.equal(journeyMapsLink({name:'Place',mapUrl:explicitMap,lat:35,lng:139}),explicitMap);
+assert.equal(new URL(journeyMapsLink({name:'Named place',lat:35.123,lng:139.19})).searchParams.get('query'),'35.123,139.19');
+assert.equal(new URL(journeyMapsLink({name:'Named place',address:'1 Example street, Tokyo'})).searchParams.get('query'),'Named place, 1 Example street, Tokyo');
+assert.equal(journeyMapsLink({name:'No exact location',lat:35,lng:139,unmapped:true}),'');
+assert.equal(journeyMapsLink({name:'Private address',address:'1 Example street',private:true}),'');
+assert.equal(journeyMapsLink({name:'Private accommodation',address:'1 Example street'},{localStory:true}),'');
+assert.equal(journeyMapsLink({name:'Free day',category:'day',lat:35,lng:139}),'');
+assert.equal(stops[1].mapLocationUrl,'','fallback map position never becomes an activity link');
+assert.equal(new URL(stops[0].mapLocationUrl).searchParams.get('query'),'35,139');
+assert.equal(stops[2].mapLocationUrl,yes[0][0]);
+const stayStops=buildPublishedJourney({...mapped,stays:[{id:'h',name:'Public hotel',suggested:true,checkin:d,address:'2 Hotel road, Tokyo'}]}).chapters[0].stops;
+assert.equal(stayStops.at(-1).unmapped,true);assert.equal(new URL(stayStops.at(-1).mapLocationUrl).searchParams.get('query'),'Public hotel, 2 Hotel road, Tokyo');
+const unknownStay=buildPublishedJourney({...mapped,stays:[{id:'h',name:'Unknown stay',suggested:true,checkin:d}]}).chapters[0].stops.at(-1);
+assert.equal(unknownStay.unmapped,true);assert.equal(unknownStay.mapLocationUrl,'','hotel day context is never passed off as an exact pin');
+const linkBegin=modeCode.indexOf('const safeMapLink='),linkEnd=modeCode.indexOf('const bookmarkMarkup=');
+const {safeMapLink,mapPinMarkup}=new Function('const esc=s=>String(s);'+modeCode.slice(linkBegin,linkEnd)+';return {safeMapLink,mapPinMarkup}')();
+assert.equal(safeMapLink(explicitMap),explicitMap);
+assert.equal(safeMapLink('https://www.google.com/maps/@35,139,15z'),'');
+assert.equal(safeMapLink('https://www.google.com.evil.example/maps?q=foo'),'');
+assert.equal(mapPinMarkup({name:'No pin',mapLocationUrl:''}),'');
+const pin=mapPinMarkup({name:'Shibuya',mapLocationUrl:explicitMap});assert(pin.includes('aria-label="Open Shibuya in Google Maps"')&&pin.includes('target="_blank"')&&pin.includes('rel="noopener noreferrer"')&&pin.includes('<svg')&&!pin.includes('<span'));
+assert(modeCode.includes('bookmarkMarkup(s.savePlace)+pin'),'map action follows saved-place action');
+console.log('Journey map pin uses exact public Maps link, coordinates or known address, rejects invented/private locations, and renders an accessible icon beside bookmark');

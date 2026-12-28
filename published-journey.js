@@ -16,9 +16,41 @@ export function explicitMapCoordinates(raw){
  if(/\/maps\/place\//i.test(path)){let href;try{href=decodeURIComponent(u.href)}catch{return null}const matches=[...href.matchAll(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/g)];if(matches.length===1)return pair(matches[0][1]+','+matches[0][2]);}
  return null;
 }
+// A link must identify a place, not a map viewport, directions route, or unrelated URL.
+export function explicitGoogleMapsLink(raw){
+ if(typeof raw!=='string'||!raw.trim())return '';let u;try{u=new URL(raw)}catch{return ''}
+ if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.port)return '';
+ const host=u.hostname,path=u.pathname;
+ if(host==='maps.app.goo.gl'&&/^\/[A-Za-z0-9_-]+\/?$/.test(path)||host==='goo.gl'&&/^\/maps\/[A-Za-z0-9_-]+\/?$/.test(path)){u.protocol='https:';return u.href}
+ if(!/^(?:www\.|maps\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(host))return '';
+ if(!host.startsWith('maps.')&&!/^\/maps(?:\/|$)/i.test(path)||/\/dir(?:\/|$)/i.test(path)||u.searchParams.has('destination')||u.searchParams.has('origin'))return '';
+ if(!/\/maps\/place\/[^/]+/i.test(path)&&!((/\/maps\/search(?:\/|$)/i.test(path)||host.startsWith('maps.')||/^\/maps\/?$/i.test(path))&&[u.searchParams.get('q'),u.searchParams.get('query'),u.searchParams.get('query_place_id'),path.match(/\/maps\/search\/([^/]+)/i)?.[1]].some(v=>v?.trim())))return '';
+ u.protocol='https:';return u.href;
+}
+function matchesMapLocation(link,r){
+ const u=new URL(link),path=u.pathname;
+ if(u.hostname==='maps.app.goo.gl'||u.hostname==='goo.gl'||/\/maps\/place\/[^/]+/i.test(path)||u.searchParams.has('query_place_id')||explicitMapCoordinates(link))return true;
+ const normalize=v=>String(v||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ let query=u.searchParams.get('query')||u.searchParams.get('q')||path.match(/\/maps\/search\/([^/]+)/i)?.[1]||'';
+ try{query=decodeURIComponent(query.replace(/\+/g,' '))}catch{return false}
+ const text=normalize(query);return [r.name,r.address].map(normalize).some(v=>v.length>=3&&text.includes(v));
+}
+export function journeyMapsLink(r,{localStory=false}={}){
+ if(!r||r.private===true||r.visibility==='private'||['day','destination','private','home','personal'].includes(r.category)||localStory&&!r.catalogRef&&!r.journeyPublicLocation)return '';
+ for(const raw of [r.mapUrl,r.mapsUrl,r.googleMapsUrl,r.website,r.source,r.address]){
+  const href=explicitGoogleMapsLink(raw);if(href&&matchesMapLocation(href,r))return href;
+ }
+ const name=clean(r.name),address=/^https?:/i.test(clean(r.address))?'':clean(r.address);if(!name)return '';
+ const mapped=valid(r)&&!r.unmapped;
+ if(!mapped&&!address)return '';
+ const query=mapped?r.lat+','+r.lng:[name,address].join(', ');
+ const u=new URL('https://www.google.com/maps/search/');u.searchParams.set('api','1');u.searchParams.set('query',query);
+ if(typeof r.googlePlaceId==='string'&&r.googlePlaceId.trim())u.searchParams.set('query_place_id',r.googlePlaceId.trim());
+ return u.href;
+}
 export function mappedJourneyTrip(t,resolve=()=>null){
  if(!t?.days)return t;
- return {...t,days:Object.fromEntries(Object.entries(t.days).map(([d,rows])=>[d,rows.map(r=>{if(valid(r))return r;const known=resolve(r,t,d);if(valid(known))return {...r,lat:known.lat,lng:known.lng};for(const raw of [r.mapUrl,r.mapsUrl,r.googleMapsUrl,r.website,r.source,r.address]){let p;try{p=explicitMapCoordinates(raw)}catch{}if(valid(p))return {...r,...p};}return r})]))};
+ return {...t,days:Object.fromEntries(Object.entries(t.days).map(([d,rows])=>[d,rows.map(r=>{if(valid(r))return r;const known=resolve(r,t,d);if(valid(known)){const publicKnown=['editorial','guide','food','hotel'].includes(known.origin);return {...r,lat:known.lat,lng:known.lng,...(publicKnown?{journeyPublicLocation:true,address:clean(r.address)||clean(known.address),googleMapsUrl:explicitGoogleMapsLink(r.googleMapsUrl)||explicitGoogleMapsLink(known.googleMapsUrl)||explicitGoogleMapsLink(known.mapUrl)||explicitGoogleMapsLink(known.mapsUrl),googlePlaceId:clean(known.googlePlaceId)}:{})};}for(const raw of [r.mapUrl,r.mapsUrl,r.googleMapsUrl,r.website,r.source,r.address]){let p;try{p=explicitMapCoordinates(raw)}catch{}if(valid(p))return {...r,...p};}return r})]))};
 }
 const clean=v=>typeof v==='string'?v.trim():'';
 const mode=v=>{const raw=clean(v).toLowerCase();if(!raw||raw==='unknown')return 'unknown';return ({walk:'walk',walking:'walk',car:'car',drive:'car',driving:'car',taxi:'car',boat:'boat',ferry:'boat',train:'train',rail:'train',metro:'train',subway:'train',plane:'plane',flight:'plane',bus:'bus',coach:'bus',shuttle:'bus',bike:'bike',cycling:'bike',bicycle:'bike',transit:'transit', 'public transport':'transit'}[raw]||'other');};
@@ -39,9 +71,9 @@ export function buildPublishedJourney(t,{legs=[],author='Traveler',photoURL=()=>
   const meta=t.dayMeta?.[date]||{},rows=t.days[date],base=clean(meta.base)||t.country,anchor=dayAnchor(t,date,rows,legs);
   const toStop=(r,context=anchor)=>{const primary=placeImage(r),shared=sharedImages(r)||[],photos=[...shared.map(im=>imageRecord(im,im.demo?'Example photo · stock':im.personal?'Traveler photo':'Published traveler photo',photoURL,im.personal?author:'')),imageRecord(primary,'Place photo',photoURL)].filter(Boolean),images=[...new Map(photos.map(p=>[p.url,p])).values()];
    const entries=[...(r.storyText?[{author,text:r.storyText}]:[]),...(r.publishedNote?[{author,text:r.publishedNote}]:[]),...(Array.isArray(r.contributions)?r.contributions.filter(c=>clean(c.text)).map(c=>({author:clean(c.author)||'Contributor',text:c.text,demo:!!c.demo})):[])];
-   return {id:String(r.id),name:clean(r.name),displayName:clean(r.displayName)||clean(r.name),category:clean(r.category),lat:valid(r)?r.lat:context.lat,lng:valid(r)?r.lng:context.lng,unmapped:!valid(r),catalogRef:clean(r.catalogRef),savePlace:savePlace(r),hours:clean(r.activityFacts?.hours),time:clean(r.time)||clean(r.mealType),note:clean(entries[0]?.text),entries,tip:clean(r.tip),about:[...new Set([clean(r.description),clean(r.editorialNote),clean(r.interlude)].filter(Boolean))].join(' '),website:clean(r.website)||clean(r.source),arriveBy:mode(r.arriveBy||r.transport),photos:images};
+   return {id:String(r.id),name:clean(r.name),displayName:clean(r.displayName)||clean(r.name),category:clean(r.category),lat:valid(r)?r.lat:context.lat,lng:valid(r)?r.lng:context.lng,unmapped:!valid(r),mapLocationUrl:journeyMapsLink(r,{localStory:t.kind==='local-story'}),catalogRef:clean(r.catalogRef),savePlace:savePlace(r),hours:clean(r.activityFacts?.hours),time:clean(r.time)||clean(r.mealType),note:clean(entries[0]?.text),entries,tip:clean(r.tip),about:[...new Set([clean(r.description),clean(r.editorialNote),clean(r.interlude)].filter(Boolean))].join(' '),website:clean(r.website)||clean(r.source),arriveBy:mode(r.arriveBy||r.transport),photos:images};
   };
-  const stays=(t.stays||[]).filter(s=>s.suggested===true&&(s.checkin===date||s.checkout===date)).map(s=>{const place=stayPlace(s)||s,context=s.checkout===date?anchor:(rows.filter(valid).at(-1)||anchor),p=valid(s)?s:valid(place)?place:context;return {...toStop({id:s.id,name:s.name,category:'hotel',time:s.checkout===date?'Suggested check-out':'Suggested check-in',description:s.address||'',website:s.source,lat:p.lat,lng:p.lng}),unmapped:!valid(s)&&!valid(place),stay:true,when:s.checkout===date?'out':'in'}});
+  const stays=(t.stays||[]).filter(s=>s.suggested===true&&(s.checkin===date||s.checkout===date)).map(s=>{const place=stayPlace(s)||s,context=s.checkout===date?anchor:(rows.filter(valid).at(-1)||anchor),p=valid(s)?s:valid(place)?place:null;return {...toStop({id:s.id,name:s.name,category:'hotel',time:s.checkout===date?'Suggested check-out':'Suggested check-in',description:s.address||'',website:s.source,address:s.address||place.address,googleMapsUrl:s.googleMapsUrl||place.googleMapsUrl||place.mapUrl,googlePlaceId:place.googlePlaceId,...(p?{lat:p.lat,lng:p.lng}:{})},context),stay:true,when:s.checkout===date?'out':'in'}});
   const stops=[...stays.filter(s=>s.when==='out'),...rows.map((r,j)=>toStop(r,rows.slice(0,j).filter(valid).at(-1)||rows.slice(j+1).find(valid)||anchor)),...stays.filter(s=>s.when==='in')];
   if(!stops.length)stops.push({id:'day-'+i,name:clean(meta.title)||'Free day',category:'day',time:'Day plan',lat:anchor.lat,lng:anchor.lng,unmapped:true,entries:[],photos:[],note:'',about:clean(meta.description)||'No specific activity is scheduled for this day.',arriveBy:'unknown'});
   // Day reflections and day uploads belong to the day, not the first activity.
