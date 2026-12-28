@@ -561,6 +561,38 @@ function previewHorizontal(ctx,start,displacement){
  setTrail(start+(anchor[target]-start)*progress);
  return target;
 }
+// A pointer drag owns exactly one adjacent anchor interval. Unlike keyboard and
+// wheel commands, releasing it leaves the map at the actual finger position.
+function pointerRouteContext(anchors,start,existing=null){
+ const last=anchors.length-1,hit=anchors.findIndex(a=>Math.abs(start-a)<1e-7);
+ if(hit>=0)return {origin:hit,lo:hit,hi:hit,pair:false};
+ if(start<=anchors[0])return {origin:0,lo:0,hi:0,pair:false};
+ if(start>=anchors[last])return {origin:last,lo:last,hi:last,pair:false};
+ const hi=anchors.findIndex(a=>a>start),lo=hi-1,origin=existing&&[lo,hi].includes(existing.origin)?existing.origin:lo;
+ return {origin,lo,hi,pair:true};
+}
+function pointerDragPosition(anchors,ctx,start,displacement,pixels){
+ const last=anchors.length-1;
+ if(!ctx.pair&&displacement!==0){
+  const adjacent=Math.max(0,Math.min(last,ctx.origin+Math.sign(displacement)));
+  ctx.lo=Math.min(ctx.origin,adjacent);ctx.hi=Math.max(ctx.origin,adjacent);ctx.pair=true;
+ }
+ const a=anchors[ctx.lo],b=anchors[ctx.hi],offset=displacement/Math.max(1,pixels)*(b-a);
+ return Math.max(a,Math.min(b,start+offset));
+}
+function pointerAnchorAt(anchors,position){return anchors.findIndex(a=>Math.abs(position-a)<1e-7)}
+function previewPointerHorizontal(ctx,start,displacement){
+ const pos=pointerDragPosition(anchor,ctx,start,displacement,scrollScale()),other=ctx.origin===ctx.lo?ctx.hi:ctx.lo;
+ horizontalTravel={origin:ctx.origin,target:displacement>=0?ctx.hi:ctx.lo,routeTarget:other};
+ setTrail(pos);return pos;
+}
+function finishPointerHorizontal(ctx,start,displacement){
+ const pos=previewPointerHorizontal(ctx,start,displacement),at=pointerAnchorAt(anchor,pos);
+ if(at<0)return; // pause precisely; no animation or automatic return
+ horizontalTravel=null;
+ if(at===ctx.origin&&at===memories.length-1&&ctx.lo===ctx.hi&&displacement>=45){showEnd();return}
+ if(at!==ctx.origin&&memories[at].day!==memories[ctx.origin].day)jumpDayChapter(at,{alreadyArrived:true});
+}
 function settleHorizontal(origin,target){
  if(!memories[target]||!memories[origin])return false;
  const oldRoute=horizontalTravel?.routeTarget??horizontalTravel?.target;const plan={origin,target,routeTarget:target===origin&&oldRoute!==undefined?oldRoute:target};horizontalTravel=plan;
@@ -586,7 +618,7 @@ function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 buildTimeline();readSize();journey.classList.add('cover-active');updateStory(memories[0]);setCamera(coverCamera());window.addEventListener('resize',()=>{readSize();cancelAnimationFrame(frame);frame=0;if(coverState)setCamera(coverCamera());else setTrail(trailProgress)});
 window.JourneyRealMap?.mount({host:$('#realMap'),chapters:published?chapters.map(c=>({...c,stops:c.stops.map(s=>s.unmapped?{...s,name:'__unmapped__'+s.id}:s)})):chapters,memories:published?memories.filter(m=>!m.s?.unmapped):memories,coordinates,onReady:(ok)=>{journey.classList.toggle('real-map-ready',!!ok);$('#realMapAttribution').hidden=!ok;if(published){let n=$('#publishedMapFallback');if(!n){n=document.createElement('div');n.id='publishedMapFallback';n.textContent='Map unavailable · route positions only';n.style.cssText='position:absolute;bottom:8px;right:10px;z-index:15;font-size:10px;color:#476760';journey.append(n)}n.hidden=ok}$('#vectorMapCredits').hidden=window.JourneyRealMap.provider!=='vector';setCamera({...camera})}});
-// Horizontal dragging previews one adjacent route; release settles at its stop.
+// Horizontal pointer dragging follows a single route and pauses exactly on release.
 let pointers=new Map(),gesture=null,blockClickUntil=0;
 // Only a fresh pointer-down on the chapter can dismiss it. The swipe's own
 // pointer-up and generated click have no matching fresh press here.
@@ -604,21 +636,24 @@ chapterPanel.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
-journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){cancelWheelGesture();const interrupted=horizontalTravel;stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,horizontalCtx:horizontalContext(trailProgress,interrupted),interrupted}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
+journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){cancelWheelGesture();const interrupted=horizontalTravel;stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,horizontalCtx:pointerRouteContext(anchor,trailProgress,interrupted),interrupted}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
 journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';try{journey.setPointerCapture(e.pointerId)}catch{}}
  if(gesture.multi&&pointers.size===2){let q=midPointers(),a=gesture.mid;let h=Math.max(2,Math.min(2600,gesture.startCam.h*(a.dist/Math.max(5,q.dist)))),scale=gesture.startCam.h/H;setCamera({x:gesture.startCam.x-(q.x-a.x)*scale,y:gesture.startCam.y-(q.y-a.y)*scale,h});return}
  if(gesture.multi)return;
- if(gesture.axis==='x'){gesture.stopTarget=previewHorizontal(gesture.horizontalCtx,gesture.startProgress,-dx);}
+ if(gesture.axis==='x'){previewPointerHorizontal(gesture.horizontalCtx,gesture.startProgress,-dx);}
  else {const d=dy<0?1:-1,base=spanAt(gesture.startProgress).from;gesture.dayTarget=memories.findIndex(n=>n.day===base.day+d);gesture.dayDirection=d}
 },{passive:true});
-function pointerDone(e){if(!pointers.has(e.pointerId))return;let g=gesture;let dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;if(!g?.moved){if(g?.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}blockClickUntil=performance.now()+400;if(g.multi){if(g.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}
- if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget>=0){horizontalTravel=null;jumpDayChapter(g.dayTarget)}else if(g.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target);return}
- const ctx=g.horizontalCtx,deliberate=Math.abs(dx)>=45;
- const target=deliberate?adjacentTarget(ctx,dx<0?1:-1):ctx.origin;
- if(deliberate&&target===ctx.origin&&target===memories.length-1&&dx<0&&ctx.previousTarget===null){horizontalTravel=null;showEnd();return}
- settleHorizontal(ctx.origin,target);
+function pointerDone(e){
+ if(!pointers.has(e.pointerId))return;
+ const g=gesture,dx=e.clientX-(g?.startX??e.clientX),dy=e.clientY-(g?.startY??e.clientY);
+ pointers.delete(e.pointerId);if(pointers.size)return;gesture=null;interaction=false;
+ if(!g?.moved)return; // a tap cannot fast-forward an interrupted route
+ blockClickUntil=performance.now()+400;if(g.multi)return;
+ if(g.axis==='y'){if(Math.abs(dy)>65&&g.dayTarget>=0){horizontalTravel=null;jumpDayChapter(g.dayTarget)}return}
+ finishPointerHorizontal(g.horizontalCtx,g.startProgress,-dx);
 }
-journey.addEventListener('pointerup',pointerDone);journey.addEventListener('pointercancel',()=>{const g=gesture;pointers.clear();gesture=null;interaction=false;if(g?.axis==='x')settleHorizontal(g.horizontalCtx.origin,g.horizontalCtx.origin);else if(g?.interrupted)settleHorizontal(g.interrupted.origin,g.interrupted.target)});
+journey.addEventListener('pointerup',pointerDone);
+journey.addEventListener('pointercancel',()=>{pointers.clear();gesture=null;interaction=false;stopTrail();if(pointerAnchorAt(anchor,trailProgress)>=0)horizontalTravel=null});
 journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
 let wheelGesture=null,wheelTimer=0,lastWheelNav=-1000;function cancelWheelGesture(){clearTimeout(wheelTimer);wheelGesture=null}journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(chapterLocked)return;if(e.ctrlKey){cancelWheelGesture();stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;

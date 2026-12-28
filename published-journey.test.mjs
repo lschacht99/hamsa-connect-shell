@@ -9,3 +9,18 @@ const stops=buildPublishedJourney(mapped).chapters[0].stops;assert.deepEqual(sto
 assert.equal(mappedJourneyTrip(t,r=>r.id==='b'?{lat:35.4,lng:139.5}:null).days[d][1].lat,35.4);
 console.log('Mixed mapped/unmapped Journey, safe explicit Maps coordinate parsing, verified canonical resolver and missing-day guard passed');
 assert.equal(buildPublishedJourney({...mapped,kind:'local-story',days:{'2000-01-01':mapped.days[d]}}).chapters[0].date,'','Synthetic privacy dates are not calendar dates');assert.equal(buildPublishedJourney(mapped).chapters[0].date,d,'Real itinerary dates stay visible');
+
+// The actual standalone pointer route functions are extracted (no DOM needed).
+const html=readFileSync(new URL('./journey-lab/travel-journal/index.html',import.meta.url),'utf8');
+const startFn=html.indexOf('function pointerRouteContext('),endFn=html.indexOf('function previewPointerHorizontal(');assert(startFn>=0&&endFn>startFn);
+const {pointerRouteContext:ptrCtx,pointerDragPosition:ptrMove,pointerAnchorAt:ptrAnchor}=new Function(html.slice(startFn,endFn)+';return {pointerRouteContext,pointerDragPosition,pointerAnchorAt}')();
+const anchors=[.18,1.22,5.65,6.01,8.4],near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b),initial=anchors[0],ctx=ptrCtx(anchors,initial);
+const paused=ptrMove(anchors,ctx,initial,120,300);near(paused,.596);assert.equal(ptrAnchor(anchors,paused),-1);
+const resumed=ptrCtx(anchors,paused,{origin:ctx.origin}),second=ptrMove(anchors,resumed,paused,90,300);near(second,.908);
+const reversing=ptrCtx(anchors,second,{origin:ctx.origin});near(ptrMove(anchors,reversing,second,-90,300),paused);
+near(ptrMove(anchors,resumed,paused,2000,300),anchors[1]);near(ptrMove(anchors,resumed,paused,-2000,300),anchors[0]);
+const transfer=ptrCtx(anchors,anchors[1]);near(ptrMove(anchors,transfer,anchors[1],180,300),anchors[1]+.6*(anchors[2]-anchors[1]));near(ptrMove(anchors,transfer,anchors[1],2000,300),anchors[2]);
+near(ptrMove(anchors,ptrCtx(anchors,anchors[2]),anchors[2],2000,300),anchors[3]);near(ptrMove(anchors,ptrCtx(anchors,anchors[3]),anchors[3],-2000,300),anchors[2]);
+near(ptrMove(anchors,ptrCtx(anchors,anchors.at(-1)),anchors.at(-1),2000,300),anchors.at(-1));
+const pointerHandler=html.slice(html.indexOf('function pointerDone(e)'),html.indexOf("journey.addEventListener('click',"));assert(!pointerHandler.includes('settleHorizontal('),'Pointer release/cancel must not start an automatic settle');
+console.log('Continuous pointer progress: partial pause/resume/reverse, adjacent-stop clamp, long transfer and short segment, no automatic release settle passed');
