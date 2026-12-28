@@ -1,6 +1,6 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-journeyRhythm';
+import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-journeyPins2';
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
 const temporarilyClosed=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed/.test(t));
@@ -143,7 +143,7 @@ export function projectResearchRoutes(guideRefs,foodRefs,guides,details={},foodP
    const date=dateAt(i);dates[date]=[];
    for(const [j,id] of (d.placeIds||[]).entries()){
     const prior=existing.get(id),p=placeById.get(id)||prior?.p,catalogRef=guideRefs[id]||foodRefs[id]||prior?.ref;if(!p||!catalogRef){good=false;continue}
-    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),researchSubtype:p.subtype||p.service||"",description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
+    const tripStop={id:r.id+'-'+i+'-'+j,catalogRef,name:p.name,country:canonicalCountry(p.country),city:p.city,category:category(p),researchSubtype:p.subtype||p.service||"",description:p.description,address:p.address||'',source:p.officialUrl,website:p.officialUrl,mapsUrl:p.mapsUrl||'',activityFacts:factSet(p),travelerTips:p.travelerTips||[],...(p.photo?{photo:p.photo,photoAlt:p.photoAlt||p.name,credit:p.credit}:actualPhoto(p)),...(valid(p)?{lat:p.lat,lng:p.lng,coordinateSource:p.coordinateSource,...(p.coordinateCredit?{coordinateCredit:p.coordinateCredit}:{})}:{}),...((p.type==='food')?{diet:foodDiet(p)}:{})};
     dates[date].push(tripStop);
    }
    dates[date]=routeDayRhythm(d,dates[date]);

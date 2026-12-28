@@ -46,6 +46,7 @@
    return '<div class="published-memory"><div class="published-meta">'+esc(s.time||s.category||'Itinerary stop')+'</div><h2>'+esc(s.displayName||s.name)+'</h2>'+dayJournalMarkup(s.dayJournal)+top+(!s.dayJournal&&s.dayNote&&s.dayNote!==s.about?'<p class="published-day-note">'+esc(s.dayNote)+'</p>':'')+notes+(s.tip?'<section class="published-note published-practical-tip"><h3>Practical tip</h3><p>'+esc(s.tip)+'</p></section>':'')+bottom+technical+insights+(credits?'<details class="published-credits"><summary>Photo credits</summary><ul>'+credits+'</ul></details>':'')+'</div>';
  }
  window.JourneyMemoryJournal={count:s=>images(s).length,cover:s=>safeImage(ordered(s)[0]?.url),coverAlt:s=>ordered(s)[0]?.alt||s.name,render};
+ if(data.chapters.some(c=>c.stops.some(s=>String(s.coordinateCredit||'').includes('CartoCiudad')))){const attribution=document.querySelector('#realMapAttribution');if(attribution){const link=document.createElement('a');link.href='https://www.scne.es/productos.html#CartoCiudad';link.target='_blank';link.rel='noopener noreferrer';link.textContent='CartoCiudad · CC BY 4.0';attribution.append(document.createTextNode(' · '),link)}}
  window.JourneyPublished={data,returnURL:returnURL.href,copy(){try{sessionStorage.setItem(copyKey,data.id)}catch{}location.href=returnURL.href}};
  document.title=data.title+' · Hamsa Nomads';
  document.getElementById('journey').setAttribute('aria-label','Explore '+data.title+' one stop at a time. Swipe horizontally between stops and vertically between days.');

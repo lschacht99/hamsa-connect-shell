@@ -1,8 +1,8 @@
 import {verifiedCommunityLocations} from './verified-map-locations.js?v=20261228-research';
-import {projectResearchFood} from './research-catalog.js?v=20261228-journeyRhythm';
+import {projectResearchFood} from './research-catalog.js?v=20261228-journeyPins2';
 // Curated food catalog. Only exclusively vegan/vegetarian establishments or published kosher food services.
  // Provenance accompanies every listing; plant-based never implies kosher. Community records are reused.
-import {communityRecords} from './community-records.js?v=20261228-journeyRhythm';
+import {communityRecords} from './community-records.js?v=20261228-journeyPins2';
 import {foodSeed,foodCommunity} from './food-records.js?v=20261226-peru';
 import {foodCoordinates} from './food-coordinates.js?v=20261224-catalog2';
 import {foodGoogleIds} from './food-google-ids.js?v=20261224-foodmap2';
