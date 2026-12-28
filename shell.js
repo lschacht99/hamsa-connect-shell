@@ -1,4 +1,4 @@
-import {JOURNEY_KEY,JOURNEY_COPY_KEY,journeyEligible,buildPublishedJourney} from './published-journey.js?v=20261227-journeyShared';
+import {JOURNEY_KEY,JOURNEY_COPY_KEY,journeyEligible,buildPublishedJourney} from './published-journey.js?v=20261227-journeyShared2';
 import {shareResults} from './shared-travel-card.js?v=20261227-simpleSharePicker';
 import {pesachRoutePhotoSources} from './pesach-activity-photos.js?v=20261227-pesachPhotos';
 import {demoProfileSnapshot} from './demo-people.js?v=20261227-candidProfiles';
