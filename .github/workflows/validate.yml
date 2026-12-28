@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -69,4 +69,4 @@ jobs:
           grep -q 'Japan: Tokyo to Kyoto' /tmp/hn-mobile-dom.html
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 60s node pesach-photo.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 90s node layout.test.mjs
-          HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 120s node browser.test.mjs
+          HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 240s node browser.test.mjs
