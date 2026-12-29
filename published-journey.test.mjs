@@ -133,4 +133,22 @@ assert(sceneDuration([pathSpan],0,.88)>=4000);
 assert.equal(sceneDuration([],0,.36),650,'same coordinate gets no fake moving path');
 assert.equal(sceneDuration([{...pathSpan,seg:null}],0,.88),2000,'context-only transfer has no invented line');
 assert(html.includes('ease:t=>t,explicitPlayback:true')&&html.includes('if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}'),'explicit playback follows route and pause stops movement');
-console.log('Cinematic playback: full geographic segment, same-pin dissolve, pause and resume, no automatic cross-day transitions passed.');
+console.log('Cinematic playback: full geographic segment, same-pin dissolve, pause and resume, manual swipe independent of playback passed.');
+
+// Film captions never invent traveler notes, and the clock never adds exact times to broad labels.
+const capStart=html.indexOf('function scenePhase('),capEnd=html.indexOf('function hideSceneFilm(',capStart);
+const film=new Function('published',html.slice(capStart,capEnd)+';return {sceneTime,sceneTimeLabel,sceneCaptionFor,sceneExcerpt}')({author:'Leah',demoKind:'fictional'});
+assert.equal(film.sceneTimeLabel(film.sceneTime('Morning · 9 am')),'Morning · 9:00 AM');
+assert.equal(film.sceneTimeLabel(film.sceneTime('14:35')),'Afternoon · 2:35 PM');
+assert.equal(film.sceneTimeLabel(film.sceneTime('Afternoon')),'Afternoon');
+assert.equal(film.sceneTime('Whenever'),null);
+assert.equal(film.sceneTimeLabel(film.sceneTime('Night · 10:30 pm')),'Night · 10:30 PM');
+assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{}}),null);
+assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{entries:[{author:'Moshé',text:'We took a wonderful walk here.'}],about:'A real site with gardens.'}}).credit,'Moshé · example');
+assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{travelerTips:[{text:'Reserve ahead for the morning slot.',url:'https://example.com',by:'Traveler journal'}]}}).credit,'Traveler journal');
+assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{travelerTips:[{text:'This should not be published.',url:'javascript:bad()'}]}}),null);
+assert(film.sceneExcerpt('A'.repeat(200))==='');
+assert(html.includes('sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id))'));
+assert(html.includes('if(chapterLocked){if(!sceneAdvancing)')&&html.includes('if(!next){pauseScenePlayback();showEnd();return}'));
+assert(html.includes('syncSceneFilm(span,t)')&&html.includes('#sceneNarration{position:absolute;z-index:10'));
+console.log('Film narration: published source provenance, safe tip URLs, scheduled/qualitative time, chapter continuation and finish passed.');

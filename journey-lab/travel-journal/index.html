@@ -377,6 +377,21 @@
  @keyframes cinematicArrival{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
 }
 
+/* Playback narration lives in the margin, not over the moving map marker. */
+#sceneNarration{position:absolute;z-index:10;left:max(20px,env(safe-area-inset-left));bottom:calc(max(19px,env(safe-area-inset-bottom)) + 26px);width:min(330px,calc(100vw - 52px));padding:10px 14px 9px 7px;pointer-events:none;opacity:0;color:#24443e;isolation:isolate}
+#sceneNarration::before{content:"";position:absolute;inset:-9px -24px -8px -10px;z-index:-1;background:radial-gradient(ellipse at 23% 70%,#fffdf3ed 0%,#fffdf3d9 45%,#fffdf37d 70%,transparent 100%);filter:blur(5px)}
+#sceneNarration[hidden],#sceneClock[hidden]{display:none}
+#sceneNarrationKicker{font:650 10px/1.3 system-ui;letter-spacing:.08em;color:#4a6b5e;display:block;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sceneNarrationText{font:400 clamp(17px,4.3vw,23px)/1.22 Georgia,serif;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
+#sceneNarrationCredit{font:500 10px/1.3 system-ui;color:#526e64;display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sceneNarrationCredit[hidden]{display:none}
+#sceneClock{margin-top:7px;display:flex;align-items:center;gap:6px;font:600 10px/1.2 system-ui;color:#395e53;width:max-content;max-width:100%;letter-spacing:.025em;pointer-events:none}
+#sceneClock svg{width:25px;height:25px;flex:none;overflow:visible}
+#sceneClockHand{transform-origin:14px 14px;transition:transform .28s linear}
+#sceneClock[data-phase="Evening"] svg{color:#bb784b}#sceneClock[data-phase="Night"] svg{color:#667c87}
+@media(max-width:650px){#sceneNarration{left:13px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 32px);width:min(275px,calc(100vw - 46px));padding:8px 12px 7px 7px}#sceneClock{margin-top:5px}#sceneClock svg{width:23px;height:23px}}
+@media(orientation:landscape) and (max-height:500px){#sceneNarration{width:min(255px,43vw);bottom:23px}#sceneNarrationText{font-size:17px}#sceneClock{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){#sceneClockHand{transition:none}}
 .published-journey-mode #scenePlay{border:0;background:transparent;color:#315f58;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
 .published-journey-mode #scenePlay[hidden]{display:none}
 .published-journey-mode #scenePlay svg{width:22px;height:22px}
@@ -400,9 +415,9 @@
 </svg>
 <div class="vignette"></div><div id="shabbosGlow" aria-hidden="true"></div><div id="shabbosMoment" hidden aria-hidden="true"><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg><span>Shabbos</span></div><div id="dayLight" aria-hidden="true"><div class="day-light-layer" id="dayLightDusk"></div><div class="day-light-layer" id="dayLightMorning"></div><div class="day-sun day-sun-set" id="daySunSet"></div><div class="day-sun day-sun-rise" id="daySunRise"></div></div><div id="markers"></div><svg id="motionTrail" hidden aria-hidden="true"><path id="motionHalo" fill="none" stroke="#fffdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path id="motionTrace" fill="none" stroke="#326f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="vehicle" id="vehicle" role="img" hidden></div><span id="travelModeLabel" hidden></span>
 <div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="scene-play" id="scenePlay" aria-label="Play this day" title="Play this day" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="scene-play-triangle" d="m9 5 11 7-11 7z"/><path class="scene-play-pause" d="M9 5v14m6-14v14"/></svg></button><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
-<div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1 of 7</span><span id="dayTotal"></span></div><div id="shabbosMarker" hidden><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg><span>Shabbos</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><span id="shabbosCalendarLine" hidden></span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div></div>
+<div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1 of 7</span><span id="dayTotal"></span></div><div id="shabbosMarker" hidden><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg><span>Shabbos</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><span id="shabbosCalendarLine" hidden></span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div><div id="sceneClock" hidden aria-label="Time of day"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-opacity=".65"/><path d="M14 3v3m11 8h-3M14 25v-3M3 14h3" stroke="currentColor" stroke-linecap="round"/><g id="sceneClockHand"><path d="M14 14V6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="14" r="1.4" fill="currentColor"/></g></svg><span id="sceneClockText"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
-<div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="memory-author" id="memoryAuthor" hidden></div><div class="memory-bottom"><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><span class="memory-position" id="memoryPosition" aria-label=""></span></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div><button type="button" class="story-photo-next" id="storyPhotoNext" aria-label="Next journal photo" hidden><span id="storyPhotoCounter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<aside id="sceneNarration" hidden aria-live="polite" aria-atomic="true"><span id="sceneNarrationKicker"></span><p id="sceneNarrationText"></p><span id="sceneNarrationCredit" hidden></span></aside><div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="memory-author" id="memoryAuthor" hidden></div><div class="memory-bottom"><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><span class="memory-position" id="memoryPosition" aria-label=""></span></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div><button type="button" class="story-photo-next" id="storyPhotoNext" aria-label="Next journal photo" hidden><span id="storyPhotoCounter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="verticalChapter" hidden role="status" aria-live="polite" aria-atomic="true"><div class="chapter-interlude"><div class="vertical-day-date" id="verticalDayDate" hidden></div><div id="verticalShabbosCandles" hidden aria-hidden="true"><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg></div><div class="vertical-day-name" id="verticalDayName"></div><div class="vertical-day-city" id="verticalDayCity"></div><div class="vertical-day-title" id="verticalDayTitle"></div></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote"><span class="gesture-caption" role="status" aria-live="polite">Swipe along the journey · up to jump days</span><button type="button" class="day-cue-button" id="dayCueButton" hidden><svg class="day-cue-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span id="dayCueText"></span></button></div>
 <section id="journeyCover" class="journey-opening"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside" data-cover-ready="false"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Begin journey <span aria-hidden="true">→</span></button></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
@@ -789,7 +804,7 @@ function setTrail(value){
   if(span.seg){paintFlow(span.seg,t);$('#routeLabel').textContent=flowLabel(span.seg);}else{clearLocal();$('#routeLabel').textContent='Map context';}setCamera(spanCamera(span,t));
  }
  const chapterDay=span.kind==='travel'&&span.to.day!==span.from.day&&t>=.5?span.to.day:span.from.day;
- revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
+ revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';syncSceneFilm(span,t);
 }
 function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=trailProgress}
 function animateTrail(target,duration=1100,onArrival,{ease=t=>1-Math.pow(1-t,3),explicitPlayback=false}={}){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if((reduced&&!explicitPlayback)||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*ease(t));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
@@ -869,9 +884,63 @@ function navigate(axis,delta){if(coverState||chapterLocked)return false;cancelWh
 }
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
-// Optional film-like playback advances only within one's selected day, never through a
-// Shabbos/day transition automatically. Manual interaction always pauses playback.
-const scenePlay=$('#scenePlay');let scenePlaying=false,sceneGliding=false,scenePlayTimer=0,sceneRestId=null,sceneRestSince=0;
+// Optional full-journey film playback uses the same day-chapter transition.
+// Manual interaction always pauses playback.
+const scenePlay=$('#scenePlay');let scenePlaying=false,sceneGliding=false,sceneAdvancing=false,scenePlayTimer=0,sceneRestId=null,sceneRestSince=0;
+let sceneNarrationKey='',sceneCaptionCache=new Map();
+function scenePhase(minutes){return minutes<360?'Night':minutes<720?'Morning':minutes<1020?'Afternoon':minutes<1260?'Evening':'Night'}
+function sceneTime(value){
+ const str=String(value||'').trim();
+ let m=str.match(/\b(1[0-2]|[1-9])(?::([0-5]\d))?\s*([ap])\.?m\.?(?![a-z])/i),minutes;
+ if(m)minutes=(Number(m[1])%12+(m[3].toLowerCase()==='p'?12:0))*60+Number(m[2]||0);
+ else{m=str.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);if(m)minutes=Number(m[1])*60+Number(m[2])}
+ if(Number.isFinite(minutes))return {minutes,phase:scenePhase(minutes),exact:true};
+ const broad=[[/\b(early morning|sunrise|dawn)\b/i,420],[/\b(morning|breakfast)\b/i,540],[/\b(midday|noon|lunch)\b/i,720],[/\b(afternoon)\b/i,900],[/\b(sunset|dusk|evening|dinner)\b/i,1140],[/\b(night|overnight)\b/i,1320]].find(([re])=>re.test(str));
+ return broad?{minutes:broad[1],phase:scenePhase(broad[1]),exact:false}:null;
+}
+function sceneTimeLabel(t){const hour=Math.floor(t.minutes/60),min=t.minutes%60;return t.phase+(t.exact?' · '+(hour%12||12)+':'+String(min).padStart(2,'0')+' '+(hour<12?'AM':'PM'):'')}
+function sceneExcerpt(value,max=125){
+ const str=String(value||'').replace(/\s+/g,' ').trim();if(!str)return '';
+ const sentences=str.match(/[^.!?]+[.!?]+(?:["”']|(?=\s|$))?|[^.!?]+$/g)||[str];
+ const first=sentences[0].trim();if(first.length<=max)return first.length>=12?first:'';
+ const index=first.lastIndexOf(' ',max-1);return index>55?first.slice(0,index).replace(/[,;:]$/,'')+'…':'';
+}
+function sceneCaptionFor(from,to){
+ if(!to||to.kind!=='stop')return null;
+ const s=to.s||{},name=s.displayName||to.name,entry=(s.entries||[]).find(e=>e&&sceneExcerpt(e.text));
+ const dayEntry=(s.dayJournal?.entries||[]).find(e=>e&&sceneExcerpt(e.text));
+ const tip=(s.travelerTips||[]).find(t=>t&&sceneExcerpt(t.text)&&/^https:\/\//.test(t.url||''));
+ const visit=(s.visitNotes||[]).find(v=>v&&/access|reserve|book|timing|transport|shabbos|kosher|bring|hours|season/i.test(v.label||'')&&sceneExcerpt(v.value));
+ // User-authored memories win, followed by practical verified information.
+ const list=[
+  entry&&{label:'Journal · '+name,text:sceneExcerpt(entry.text),credit:(entry.author||published?.author||'Traveler')+(entry.demo||published?.demoKind==='fictional'?' · example':'')},
+  s.tip&&{label:'Before you arrive · '+name,text:sceneExcerpt(s.tip),credit:''},
+  tip&&{label:'Traveler tip · '+name,text:sceneExcerpt(tip.text),credit:tip.by||'Travel blog'},
+  visit&&{label:visit.label+' · '+name,text:sceneExcerpt(visit.value),credit:''},
+  dayEntry&&{label:'Day journal',text:sceneExcerpt(dayEntry.text),credit:(dayEntry.author||published?.author||'Traveler')+(dayEntry.demo||published?.demoKind==='fictional'?' · example':'')},
+  s.about&&{label:'Coming up · '+name,text:sceneExcerpt(s.about),credit:''},
+  s.dayNote&&{label:'Today',text:sceneExcerpt(s.dayNote),credit:''}
+ ].filter(x=>x&&x.text);
+ return list[0]||null;
+}
+function hideSceneFilm(){
+ const el=$('#sceneNarration');el.hidden=true;el.style.opacity='0';$('#sceneClock').hidden=true;sceneNarrationKey='';
+}
+function syncSceneFilm(span,t){
+ if(!scenePlaying||coverState||chapterLocked){hideSceneFilm();return}
+ const moving=span.kind==='travel',clock=$('#sceneClock'),a=sceneTime(span.from.s?.time),b=sceneTime(span.to.s?.time);
+ // Exact scheduled time is displayed only when at the scheduled stop; the
+ // analog hand suggests day progression but never claims a real travel duration.
+ let moment=moving?(a&&b&&b.minutes>=a.minutes?{minutes:a.minutes+(b.minutes-a.minutes)*t,phase:scenePhase(a.minutes+(b.minutes-a.minutes)*t),exact:false}:a||b):a;
+ if(moment){clock.hidden=false;clock.dataset.phase=moment.phase;const label=sceneTimeLabel(moving?{...moment,exact:false}:moment);if($('#sceneClockText').textContent!==label)$('#sceneClockText').textContent=label;$('#sceneClockHand').style.transform='rotate('+(moment.minutes%720)/2+'deg)'}else clock.hidden=true;
+ const el=$('#sceneNarration');
+ if(!moving||!span.seg||t<.07||t>.92){el.hidden=true;el.style.opacity='0';sceneNarrationKey='';return}
+ const key=span.from.id+':'+span.to.id;
+ if(!sceneCaptionCache.has(key))sceneCaptionCache.set(key,sceneCaptionFor(span.from,span.to));
+ const cap=sceneCaptionCache.get(key);if(!cap){el.hidden=true;return}
+ if(sceneNarrationKey!==key){sceneNarrationKey=key;$('#sceneNarrationKicker').textContent=cap.label;$('#sceneNarrationText').textContent=cap.text;$('#sceneNarrationCredit').textContent=cap.credit;$('#sceneNarrationCredit').hidden=!cap.credit}
+ el.hidden=false;el.style.opacity=String(Math.max(0,Math.min(1,(t-.07)/.13,(.92-t)/.14)));
+}
 // A real geographic segment gets a sustained, nearly linear travel shot.
 // Same-location activities dissolve; missing map anchors never create fake routes.
 function scenePlaybackDuration(spans,start,end){
@@ -880,7 +949,7 @@ function scenePlaybackDuration(spans,start,end){
  if(!mapped.length)return active.length?2000:650;
  const travel=mapped.reduce((total,s)=>total+Math.max(0,Math.min(s.end,end)-Math.max(s.start,start)),0);
  const fraction=travel/Math.max(.01,end-start);
- return Math.round(Math.min(7500,Math.max(3300,2450/Math.max(.33,fraction),3600+travel*900)));
+ return Math.round(Math.min(9000,Math.max(4700,3650/Math.max(.33,fraction),4600+travel*1100)));
 }
 function glideSceneTo(target){
  const from=spanAt(trailProgress).from;if(!memories[target]||memories[target].day!==from.day){pauseScenePlayback();return}
@@ -890,19 +959,25 @@ function glideSceneTo(target){
  // shows the actual moving marker and drawn path long enough to follow.
  animateTrail(end,duration,()=>{sceneGliding=false;horizontalTravel=null;sceneRestId=null},{ease:t=>t,explicitPlayback:true});
 }
-function pauseScenePlayback(){scenePlaying=false;clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
+function pauseScenePlayback(){scenePlaying=false;sceneAdvancing=false;hideSceneFilm();clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
 function scenePlaybackTick(){
  if(!scenePlaying)return;
- if(coverState||chapterLocked||document.hidden||document.querySelector('dialog[open]')){pauseScenePlayback();return;}
+ if(coverState||document.hidden||document.querySelector('dialog[open]')){pauseScenePlayback();return;}
+ if(chapterLocked){if(!sceneAdvancing){pauseScenePlayback();return}scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
+ if(sceneAdvancing){sceneAdvancing=false;sceneRestId=null;}
  const here=spanAt(trailProgress);
  if(sceneGliding){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  if(here.kind==='travel'){glideSceneTo(here.to.id);scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  if(horizontalTravel){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  const m=memories[current],next=memories[current+1];
- if(!next||next.day!==m.day){pauseScenePlayback();return}
  if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestSince=performance.now()}
+ syncSceneFilm(here,.5);
  const dwell=memory.classList.contains('story-moment')?4200:memory.classList.contains('text-only-memory')?2000:3200;
- if(performance.now()-sceneRestSince>=dwell)glideSceneTo(next.id);
+ if(performance.now()-sceneRestSince>=dwell){
+  if(!next){pauseScenePlayback();showEnd();return}
+  if(next.day!==m.day){sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id)){pauseScenePlayback();return}}
+  else glideSceneTo(next.id);
+ }
  scenePlayTimer=setTimeout(scenePlaybackTick,150)
 }
 scenePlay.hidden=!published;
