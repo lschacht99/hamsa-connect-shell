@@ -29,10 +29,10 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
   await open('#destination/new-zealand');await exists('.destination-map-place-row');
   await click('.destination-map-locations summary');await exists('.destination-map-place-row .destination-place-thumb');
-  let rows=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>({id:e.dataset.id,action:e.dataset.action,name:e.innerText,photo:!!e.querySelector("img"),icon:!!e.querySelector("svg")}))');
+  let rows=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>({id:e.dataset.id,action:e.dataset.action,name:e.querySelector(".destination-place-name").textContent,photo:!!e.querySelector("img"),icon:!!e.querySelector("svg")}))');
   assert.ok(rows.length>=10&&rows.some(r=>r.photo)&&rows.every(r=>r.icon),JSON.stringify(rows));
-  const hook=rows.find(r=>r.name.includes('Hooker Valley Track'));assert.ok(hook);
-  await click('.destination-map-place-row[data-action="'+hook.action+'"][data-id="'+hook.id+'"]');await exists('#join[open]');assert.ok(await evalJS('document.querySelector("#join").innerText.includes("Hooker Valley")'));await click('#join [data-action=cancel]');
+  const hook=rows.find(r=>r.name.includes('Hooker Valley Track'));assert.ok(hook,JSON.stringify(rows));
+  await click('.destination-map-place-row[data-action="'+hook.action+'"][data-id="'+hook.id+'"]');await exists('#join[open]');assert.ok(await evalJS('document.querySelector("#join").textContent.includes("Hooker Valley")'));await click('#join [data-action=cancel]');
   // Dispatch the same mapStop action as a pin, independent of external map tile availability.
   await evalJS(`(()=>{const b=document.createElement('button');b.dataset.action='mapStop';b.dataset.id=${JSON.stringify(hook.id)};document.querySelector('#mapPanel').append(b);b.click();b.remove()})()`);
   await exists('#foodPinDetail:not([hidden]) .food-pin-footer');
@@ -43,7 +43,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await exists('.destination-map-place-row');
   const filtered=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>e.querySelector(".destination-place-thumb").dataset.kind)');
   assert.ok(filtered.length>0&&filtered.length<rows.length&&filtered.every(k=>["nature","water"].includes(k)),JSON.stringify(filtered));
-  assert.equal(await evalJS('document.querySelector(".destination-map-filter summary").innerText'),'Nature & outdoors');
+  assert.equal(await evalJS('document.querySelector(".destination-map-filter summary span").textContent'),'Nature & outdoors');assert.ok(await evalJS('Array.from(document.querySelectorAll(".destination-place-name")).some(e=>e.textContent.includes("Hooker Valley Track"))'));
   await click('.destination-map-filter summary');await click('[data-action=destinationMapFilter][data-id=all]');
   assert.equal(await evalJS('document.querySelectorAll(".destination-map-place-row").length'),rows.length);
   await click('[data-action=closeMap]');await exists('#mapPanel[hidden]');await click('[data-action=mapDiscovery]');await exists('#mapPanel:not([hidden]) .destination-map-place-row');
