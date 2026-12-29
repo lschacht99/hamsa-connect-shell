@@ -49,7 +49,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await click('[data-action=closeMap]');await exists('#mapPanel[hidden]');await click('[data-action=mapDiscovery]');await exists('#mapPanel:not([hidden]) .destination-map-place-row');
   await open('#destination/new-zealand/guide');await exists('.guide-food-resources');
   assert.equal(await evalJS('document.querySelectorAll(".country-guide-page .food-guide-entry").length'),0);
-  assert.equal(await evalJS('document.querySelectorAll(".guide-food-resources a[href=\"#destination/new-zealand/food\"]").length'),1);
+  assert.equal(await evalJS('document.querySelector(".guide-food-resources .guide-small-action").getAttribute("href")'),'#destination/new-zealand/food');
   await click('.guide-food-resources a[href="#destination/new-zealand/food"]');await exists('.food-guide');
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
