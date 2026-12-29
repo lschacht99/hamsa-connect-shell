@@ -1,11 +1,13 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces as baseResearchPlaces,researchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
+import {researchPlaces as baseResearchPlaces,researchRoutes as baseResearchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
 import {vietnamDepthPlaces,vietnamWomenPatch,vietnamOrientation} from './vietnam-visitor-depth.js?v=20261228-vietnamDepth';
+import {usaIsraelPlaces,usaIsraelRoutes,usaIsraelOrientation} from './usa-israel-depth.js?v=20261228-usaIsrael';
 // Assemble the reviewed city batch into the same canonical source projection; keep legacy IDs and licensed photographs.
 const vietnamPatches=new Map([...vietnamDepthPlaces,vietnamWomenPatch].map(p=>[p.id,p]));
-export const researchPlaces=[...baseResearchPlaces.map(p=>vietnamPatches.has(p.id)?{...p,...vietnamPatches.get(p.id),photos:p.photos||vietnamPatches.get(p.id).photos}:p),...vietnamDepthPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id))];
-const researchOrientation={...baseResearchOrientation,Vietnam:vietnamOrientation};
+export const researchPlaces=[...baseResearchPlaces.map(p=>vietnamPatches.has(p.id)?{...p,...vietnamPatches.get(p.id),photos:p.photos||vietnamPatches.get(p.id).photos}:p),...vietnamDepthPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id)),...usaIsraelPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id))];
+export const researchRoutes=[...baseResearchRoutes,...usaIsraelRoutes.filter(r=>!baseResearchRoutes.some(q=>q.id===r.id))];
+const researchOrientation={...baseResearchOrientation,Vietnam:vietnamOrientation,...usaIsraelOrientation};
 
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
@@ -69,9 +71,15 @@ export function projectResearchGuides(guides,details){
   ['dominican-republic','Dominican Republic','Santo Domingo · Punta Cana · north coast','https://www.godominicanrepublic.com/'],
   ['puerto-rico','Puerto Rico','San Juan · Isla Verde · rain forest','https://www.discoverpuertorico.com/'],
   ['new-zealand','New Zealand','Auckland · Rotorua · Queenstown','https://www.newzealand.com/int/','Oceania','Explore Auckland’s Jewish community, geothermal landscapes and South Island adventures. Arrange food and Shabbos in advance.'],
-  ['scotland','Scotland','Edinburgh · Glasgow · Highlands','https://www.visitscotland.com/','Europe','Jewish communities in Edinburgh and Glasgow offer city anchors before touring historic castles and the Highlands.']
+  ['scotland','Scotland','Edinburgh · Glasgow · Highlands','https://www.visitscotland.com/','Europe','Jewish communities in Edinburgh and Glasgow offer city anchors before touring historic castles and the Highlands.'],
+  ['united-states','United States','New York City · Philadelphia · Boston · New Jersey','https://www.visittheusa.com/','Americas','Explore Jewish heritage, living communities, culture and verified kosher travel resources across the United States.'],
+  ['israel','Israel','Jerusalem · Tel Aviv · Jaffa','https://israel.travel/','Asia','Explore Jewish history, living Jewish heritage and cultural experiences, with practical kosher and Shabbos travel planning.']
  ];
- for(const [id,title,topics,url,region='Americas',summary='Explore the public places and Jewish-travel options in this guide.'] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region,topics,summary,url,photo:['new-zealand','scotland'].includes(id)?researchPlaces.find(r=>r.country===title&&r.photos?.some(p=>p.localUrl&&p.credit))?.photos.find(p=>p.localUrl&&p.credit)?.localUrl||'':''});
+ for(const [id,title,topics,url,region='Americas',summary='Explore the public places and Jewish-travel options in this guide.'] of newGuides)if(researchPlaces.some(r=>r.country===title)&&!guides.some(g=>countryKey(g.title)===countryKey(title)))guides.push({id,title,region,topics,summary,url,photo:['new-zealand','scotland','united-states','israel'].includes(id)?researchPlaces.find(r=>r.country===title&&r.photos?.some(p=>p.localUrl&&p.credit))?.photos.find(p=>p.localUrl&&p.credit)?.localUrl||'':''});
+ for(const g of guides.filter(g=>['united-states','israel'].includes(g.id))){
+  const cover=researchPlaces.find(p=>p.country===g.title&&p.photos?.some(ph=>ph.localUrl===g.photo&&ph.credit))?.photos.find(ph=>ph.localUrl===g.photo);
+  if(cover)g.photoCredit=cover.credit;
+ }
  for(const r of researchPlaces.filter(r=>(r.type==='activity'||r.type==='jewish')&&!inactiveRecord(r))){
   const g=guides.find(g=>countryKey(g.title)===countryKey(r.country));if(!g)continue;
   const d=details[g.id]??={photos:[],stops:[],practical:[]};d.stops??=[];

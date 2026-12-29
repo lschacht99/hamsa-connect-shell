@@ -195,3 +195,11 @@ const women=mergedReviewed.find(p=>p.id==='vn-hanoi-womens-museum');assert.ok(wo
 const north=example.find(x=>x.id==='vietnam-north-central'),northFour=Object.values(north.days).slice(0,4).flat();assert.equal(northFour.length,13);assert.ok(northFour.every(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)||publicActivityCoordinates[p.name]));
 assert.ok(details.vietnam.practical.some(x=>x.title==='Ninh Binh · Jewish travel'));
 console.log('Northern Vietnam: eight new linked research places, Women’s Museum pin and 13/13 first four route occurrences mapped.');
+
+const {usaIsraelPlaces,usaIsraelRoutes}=await import('./usa-israel-depth.js');
+assert.equal(usaIsraelPlaces.length,32);
+for(const p of usaIsraelPlaces){assert.ok(Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.officialUrl.startsWith('https://'),p.id);assert.ok(p.type==='food'?researchFoodRefs[p.id]:researchGuideRefs[p.id],p.id);}
+for(const country of ['United States','Israel']){const g=guides.find(x=>x.title===country);assert.ok(g&&details[g.id].stops.length>=12);const routes=example.filter(x=>x.country===country&&x.suggestedRoute);assert.equal(routes.length,3);assert.ok(routes.flatMap(t=>Object.values(t.days).flat()).every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.catalogRef));}
+assert.equal(usaIsraelRoutes.length,6);
+assert.equal(usaIsraelPlaces.filter(p=>p.photos?.[0]?.credit?.license).length,7);
+console.log('USA and Israel country guides, 32 exact mapped places, six immersive routes and seven licensed photos passed.');

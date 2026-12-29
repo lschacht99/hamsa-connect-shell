@@ -116,6 +116,12 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await click('.discovery-filter>summary');await input('#discoveryDestinationQuery','Bangkok');assert.ok(await evalJS('document.querySelector("#discoveryDestinationResults").innerText.includes("Bangkok")'));
   await click(`[data-action=socialDestination][data-id='["Thailand","Bangkok"]']`);assert.ok(await evalJS('document.querySelector(".discovery-active-destination").textContent==="Bangkok, Thailand"'));
   await click('.discovery-filter>summary');await click(`[data-action=socialDestination][data-id='["",""]']`);assert.ok(await evalJS('!document.querySelector(".discovery-active-destination")'));
+  await open('#destination/united-states');await ready('United States');await exists('.destination-map');
+  assert.ok(await evalJS('document.querySelector("main").innerText.includes("New York City: Jewish stories across generations")'));
+  await open('#destination/united-states/guide');await ready('United States travel guide');assert.ok(await evalJS('document.querySelector("main").innerText.includes("Museum at Eldridge Street")&&document.querySelector("main").innerText.includes("Weitzman")'));
+  await open('#destination/israel');await ready('Israel');await exists('.destination-map');
+  assert.ok(await evalJS('document.querySelector("main").innerText.includes("Jerusalem: layers of Jewish history")'));
+  await open('#destination/israel/guide');await ready('Israel travel guide');assert.ok(await evalJS('document.querySelector("main").innerText.includes("Western Wall Plaza")&&document.querySelector("main").innerText.includes("Yad Vashem")'));
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
 }
