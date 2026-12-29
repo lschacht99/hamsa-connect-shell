@@ -34,3 +34,35 @@ test('city or country search resolves real destination choices across countries'
 
 test('exact public focus anchors include Jewish heritage and kosher food but no private or vegan places; ranking compares selected point',()=>{const p={id:'x',name:'Shul',country:'France',city:'Paris',category:'jewish',lat:48.8,lng:2.4,address:'Public',coordinateSource:'source'};const a={...p,id:'a',name:'Kosher café',category:'food',diet:'kosher',lng:2.41};const places=[p,a,{...p,id:'v',category:'food',diet:'vegan'},{...p,id:'private',address:''},{...p,id:'other',city:'Lyon'}];assert.equal(lodgingPublicAnchors({name:'Paris',country:'France'},places).length,2);const rows=[{...p,id:'hotel-1',name:'Hotel one',lng:2.4},{...p,id:'hotel-2',name:'Hotel two',lng:2.41}];assert.equal(lodgingRank(rows,'closest',a)[0].id,'hotel-2');assert.equal(lodgingAnchorDistance({...p,coordinateSource:''},a),null);});
 test('Shabbos stay notes require approved member, exact property, firsthand experience and month; pending notes are not public',async()=>{const {stayReviewMarkup,stayReviewRows,submitStayReview,withdrawStayReview}=await import('./stay-shabbos-reviews.js');const h={id:'hotel:exact-property',category:'hotel'},s={member:true,profile:{review:'approved-demo'}},draft={claims:{key:'yes',stairs:'yes'},month:'2026-12',note:'Asked for a mechanical key.',firsthand:true};assert.throws(()=>submitStayReview({},h,draft,{id:'test'}));assert.throws(()=>submitStayReview(s,h,{...draft,firsthand:false},{id:'test'}));const updated=submitStayReview(s,h,draft,{id:'test'});assert.equal(stayReviewRows(updated,h).pending.length,1);assert.equal(stayReviewRows(updated,h).approved.length,0);assert.equal(stayReviewRows({...updated,member:false},h).pending.length,0);assert.equal(stayReviewRows(updated,{...h,id:'hotel:other'}).pending.length,0);assert.match(stayReviewMarkup(updated,h,String),/Pending review/);assert.equal(withdrawStayReview(updated,h,'test').stayReviews.length,0);});
+
+test('Tokyo shortlist has both exact property map pins, distinct from Takanawa Chabad',async()=>{
+ const {hotelPlaces,findStayHotel}=await import('./hotel-catalog.js');
+ const {cityResearch}=await import('./travel-research-data.js');
+ const rows=lodgingCatalog({id:'tokyo',name:'Tokyo',country:'Japan'},cityResearch.tokyo,hotelPlaces([]));
+ const pins=lodgingMapPoints(rows).filter(p=>p.category==='hotel');
+ assert(pins.some(p=>p.name==='ENT TERRACE OMORI SANNO'&&p.lat===35.5926805));
+ assert(pins.some(p=>p.name==='JR-EAST HOTEL METS OMORI'&&p.lat===35.588535));
+ assert.equal(findStayHotel([],{name:'JR-EAST HOTEL METS OMORI'},'Japan').id,'hotel:jp-tokyo-mets-omori');
+});
+test('location form saves exact coordinates, city hotel identity and manually supplied addresses without inventing pins',async()=>{
+ const {stayLocationInput,selectedStayLocation}=await import('./stay-location.js');
+ const {hotelPlaces}=await import('./hotel-catalog.js');
+ const {addLocalStay}=await import('./state.js');
+ const {mapModel}=await import('./map-view.js');
+ const hotel=selectedStayLocation(hotelPlaces([]),'JR-EAST HOTEL METS OMORI');
+ const exact=stayLocationInput({hotel});
+ assert.equal(exact.hotelId,hotel.id);assert.equal(exact.lat,35.588535);
+ const typed=stayLocationInput({address:'Example address',pin:'https://www.google.com/maps/search/?api=1&query=35.5,139.5'});
+ assert.equal(typed.lat,35.5);assert.equal(typed.lng,139.5);assert.equal(typed.locationStatus,'mapped');
+ assert.equal(stayLocationInput({address:'Example address'}).locationStatus,'address-only');
+ assert.equal(stayLocationInput({pin:'https://maps.app.goo.gl/Example'}).locationStatus,'address-only');
+ assert.throws(()=>stayLocationInput({pin:'https://example.com'}));
+ const trip={mapMode:'planner',days:{'2027-01-01':[],'2027-01-02':[],'2027-01-03':[],'2027-01-04':[]}};
+ const t=addLocalStay(trip,{name:hotel.name,checkin:'2027-01-02',checkout:'2027-01-03',status:'considering',location:exact},'stay-id');
+ assert.equal(t.stays[0].lat,exact.lat);
+ assert.equal(mapModel(t,'2027-01-01').points.filter(p=>p.stayPin).length,0);
+ assert.equal(mapModel(t,'2027-01-02').points.filter(p=>p.stayPin).length,1);
+ assert.equal(mapModel(t,'2027-01-03').points.filter(p=>p.stayPin).length,1);
+ assert.equal(mapModel(t,'2027-01-04').points.filter(p=>p.stayPin).length,0);
+ assert.equal(mapModel(t,'all').points.filter(p=>p.stayPin).length,1);
+});

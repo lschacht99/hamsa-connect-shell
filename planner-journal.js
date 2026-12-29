@@ -57,7 +57,7 @@ export function dayRouteStops(t,date){
  const stays=t.stays||[],choose=rows=>{const actual=rows.filter(s=>s.status==='staying');return actual.length===1?actual[0]:actual.length===0&&rows.length===1?rows[0]:null;};
  const morning=stays.filter(s=>s.checkin<date&&s.checkout>=date),evening=stays.filter(s=>s.checkin<=date&&s.checkout>date);
  const start=choose(morning),end=choose(evening),base=journalBase(t,date);
- const place=(s,kind,loc)=>({name:s.name,kind,query:namedRouteQuery(s.name,s.address||s.base||loc,t.country),located:jp(s)||!!s.address||!!s.name&&!!loc,lat:s.lat,lng:s.lng});
+ const place=(s,kind,loc)=>({name:s.name,kind,query:jp(s)&&s.locationStatus?s.lat+','+s.lng:namedRouteQuery(s.name,s.address||s.base||loc,t.country),located:jp(s)||!!s.address||!s.locationStatus&&!!s.name&&!!loc,lat:s.lat,lng:s.lng});
  const items=(t.days[date]||[]).filter(r=>String(r.name||'').trim()).map(r=>({name:r.name,kind:r.category==='food'?(r.mealType||'Meal'):'Activity',query:namedRouteQuery(r.name,r.address||r.activityFacts?.place||r.place||r.city||base,r.country||t.country),located:(!r.country||tripAllowsCountry(t,r.country,date))&&(jp(r)||!!String(r.address||'').trim()||!!r.catalogRef&&!!r.activityFacts?.place),lat:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lat,lng:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lng,time:formatTime12(r.time),minutes:r.minutes}));
  if(start)items.unshift(place(start,'Start at accommodation',journalBase(t,start.checkin)));
  if(end)items.push(place(end,'Return to accommodation',journalBase(t,end.checkin)));

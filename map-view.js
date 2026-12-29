@@ -51,19 +51,20 @@ export function readerMapTrip(t,stops=[],overview=null){
 }
 const dayPalette=['#315f85','#9a4b3c','#3b785c','#82569b','#9b721d','#257d83','#a04970','#566c36','#5a61a2','#a36035','#31739a','#7f4f64','#44604f','#885a26'];
 export const mapDayColor=day=>dayPalette[(Math.max(1,Number(day)||1)-1)%dayPalette.length];
+const plannerStayPins=(t,selected,offset)=>t.mapMode==='planner'?(t.stays||[]).filter(s=>validCoord(s)&&(s.suggested!==true||s.locationStatus==='mapped')&&(selected==='all'||s.checkin<=selected&&s.checkout>=selected)).map((s,i)=>({...s,stayPin:true,category:'hotel',index:offset+i,number:0,date:selected==='all'?s.checkin:selected})):[]; 
 export function mapModel(t,selected='all'){
  if((t.mapMode==='reader'||t.mapMode==='planner')&&selected==='all'){
   const destinationOverview=t.mapMode==='planner',legs=t.routeLegs||routeLegs(t),points=mappedStops(legs.map(l=>({...l,name:l.base,number:l.index+1,dayNumber:l.firstDay,date:l.dates[0],legKey:'leg-'+l.index})));
   const segments=[];let last=null;for(const leg of legs){const p=points.find(x=>x.index===leg.index);if(last&&p)segments.push([last,p]);last=p||null;}
   const rows=Object.values(t.days||{}).flat();
-  return {points,segments,missing:rows.filter(r=>!validCoord(r)).length,missingLegs:legs.length-points.length,overview:t.overview||null,routeOverview:true,destinationOverview,legs};
+  const missingLegs=legs.length-points.length;points.push(...plannerStayPins(t,selected,legs.length));return {points,segments,missing:rows.filter(r=>!validCoord(r)).length,missingLegs,overview:t.overview||null,routeOverview:true,destinationOverview,legs};
  }
  const dates=Object.keys(t.days||{}).sort(),all=dates.flatMap((date,i)=>(t.days[date]||[]).map((stop,stopIndex)=>({...stop,date,dayNumber:i+1,stopIndex})));
  const leg=t.mapMode==='reader'&&selected.startsWith('leg-')?t.routeLegs[Number(selected.slice(4))]:null,dayLeg=t.mapMode==='reader'&&selected!=='all'?t.routeLegs.find(l=>l.dates.includes(selected)):null;
  const rows=selected==='all'?all:leg?all.filter(x=>leg.dates.includes(x.date)):all.filter(x=>x.date===selected),offset=selected==='all'?0:all.filter(x=>x.date<(leg?.dates[0]||selected)).length;
  const planner=t.mapMode==='planner',mappedAll=planner?mappedStops(all):[];const points=mappedStops(rows).map(p=>({...p,number:planner?mappedAll.findIndex(x=>x.date===p.date&&x.stopIndex===p.stopIndex)+1:offset+p.index+1,...(planner?{color:mapDayColor(p.dayNumber)}:{})})),segments=[],byIndex=new Map(points.map(p=>[p.index,p]));let previous=null;
  rows.forEach((r,i)=>{const point=byIndex.get(i);if(t.mapMode!=='discovery'&&point&&previous&&previous.date===r.date)segments.push([previous,point]);previous=point||null});
- return {points,segments,activityAtlas:!!t.activityAtlas,unsequenced:t.mapMode==='discovery',countryClusters:!!t.countryClusters,missing:rows.length-points.length,unmapped:rows.filter(r=>!validCoord(r)),overview:(leg||dayLeg)&&validCoord(leg||dayLeg)?{center:[(leg||dayLeg).lat,(leg||dayLeg).lng],zoom:10}:t.overview||null};
+ const missing=rows.length-points.length;points.push(...plannerStayPins(t,selected,rows.length));return {points,segments,activityAtlas:!!t.activityAtlas,unsequenced:t.mapMode==='discovery',countryClusters:!!t.countryClusters,missing,unmapped:rows.filter(r=>!validCoord(r)),overview:(leg||dayLeg)&&validCoord(leg||dayLeg)?{center:[(leg||dayLeg).lat,(leg||dayLeg).lng],zoom:10}:t.overview||null};
 }
 let libraryPromise;
 function leafletLibrary(){if(window.L)return Promise.resolve(window.L);if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{
@@ -82,11 +83,11 @@ const markerIcons={
  anchor:{color:'#344b61',path:'<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>'},
  activity:{color:'#526e83',path:'<circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4Z"/>'}
 };
-export function mapPinCategory(p,model){if(model.countryClusters)return '';if(p.foodPin)return 'food';if(!model.unsequenced&&!model.activityAtlas)return '';if(p.anchor)return 'anchor';const raw=String(p.category||'').toLowerCase(),name=String(p.name||'').toLowerCase();if(raw==='hotel')return 'hotel';if(/jewish|chabad|synagogue/.test(raw+' '+name))return 'jewish';if(/beach|snorkel|dive|river|lake|boat|island|waterfall|water sport|marine/.test(name))return 'water';if(/nature|outdoor|wildlife|park|hik(?:e|ing)|mountain|forest|garden|trail|\btrack\b|cave|geothermal|sanctuary/.test(raw+' '+name))return 'nature';if(/heritage|history|museum|culture|temple|palace|monument|fort|cathedral|ruin/.test(raw+' '+name))return 'heritage';return 'activity';}
+export function mapPinCategory(p,model){if(p.stayPin)return 'hotel';if(model.countryClusters)return '';if(p.foodPin)return 'food';if(!model.unsequenced&&!model.activityAtlas)return '';if(p.anchor)return 'anchor';const raw=String(p.category||'').toLowerCase(),name=String(p.name||'').toLowerCase();if(raw==='hotel')return 'hotel';if(/jewish|chabad|synagogue/.test(raw+' '+name))return 'jewish';if(/beach|snorkel|dive|river|lake|boat|island|waterfall|water sport|marine/.test(name))return 'water';if(/nature|outdoor|wildlife|park|hik(?:e|ing)|mountain|forest|garden|trail|\btrack\b|cave|geothermal|sanctuary/.test(raw+' '+name))return 'nature';if(/heritage|history|museum|culture|temple|palace|monument|fort|cathedral|ruin/.test(raw+' '+name))return 'heritage';return 'activity';}
 function applyMapPinVisual(pin,p,model){const kind=mapPinCategory(p,model),icon=markerIcons[kind];if(icon){pin.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon.path+'</svg>';pin.style.background=model.foodMap&&p.foodPin&&p.color?p.color:icon.color;pin.classList.add('category-map-glyph');}else if(p.color)pin.style.background=p.color;return kind;}
 export function displayMapPoints(model){
  if(!model.routeOverview)return model.points;
- const groups=new Map();for(const p of model.points){const key=p.lat+'|'+p.lng;const group=groups.get(key)||[];group.push(p);groups.set(key,group);}
+ const groups=new Map();for(const p of model.points){const key=p.lat+'|'+p.lng+(p.stayPin?'|stay|'+p.id:'');const group=groups.get(key)||[];group.push(p);groups.set(key,group);}
  return [...groups.values()].map(group=>group.length===1?group[0]:{...group[0],number:group.map(p=>p.number).join('/'),name:group.map(p=>p.name+' (leg '+p.number+')').join(' · '),groupedLegs:group});
 }
 async function mountRasterMap(host,model,onStop,current,onTileError,viewport=null,onTileLoad=()=>{}){
