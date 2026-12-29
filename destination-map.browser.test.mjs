@@ -1,0 +1,57 @@
+// Browser interaction QA using the Chrome already installed on the standard runner.
+// No packages, paid runner, remote login, account creation, network calls or artifacts.
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+import {blank,KEY} from './state.js';
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const base=process.env.HN_QA_URL||'http://127.0.0.1:8765/';
+const chrome=process.env.CHROME_BIN||execFileSync('sh',['-c','command -v google-chrome || command -v chromium'],{encoding:'utf8'}).trim();
+async function until(fn,label,ms=12000){const deadline=Date.now()+ms;let err;while(Date.now()<deadline){try{const x=await fn();if(x)return x;}catch(e){err=e;}await pause(100);}throw Error('Timeout: '+label+(err?' ('+err.message+')':''));}
+async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false){
+ const profile=await mkdtemp(join(tmpdir(),'hn-shell-chrome-'));
+ const p=spawn(chrome,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+ let ws;try{
+  const port=await until(async()=> (await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0],'Chrome port');
+  const target=await until(async()=> (await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page'),'Chrome page');
+  ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((res,rej)=>{ws.addEventListener('open',res,{once:true});ws.addEventListener('error',rej,{once:true});});
+  let next=0;const pending=new Map();const uncaught=[];
+  ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.id&&pending.has(d.id)){const f=pending.get(d.id);pending.delete(d.id);d.error?f.reject(Error(d.error.message)):f.resolve(d.result);}if(d.method==='Runtime.exceptionThrown')uncaught.push(d.params?.exceptionDetails?.text||'Runtime exception');});
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++next;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+  const evalJS=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+  const ready=txt=>until(()=>evalJS('document.querySelector("main")?.innerText.includes('+JSON.stringify(txt)+')'),txt);
+  const exists=sel=>until(()=>evalJS('Boolean(document.querySelector('+JSON.stringify(sel)+'))'),sel);
+  const click=async sel=>{await exists(sel);await evalJS('document.querySelector('+JSON.stringify(sel)+').click()');};
+  const input=async(sel,val)=>{await exists(sel);await evalJS('(()=>{let e=document.querySelector('+JSON.stringify(sel)+');e.value='+JSON.stringify(val)+';e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));})()');};
+  const open=async hash=>{await send('Page.navigate',{url:((desktopOnly||rootMobile)?base.replace(/\/app\/$/,'/'):base)+hash});};
+  await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
+  await open('#destination/new-zealand');await exists('.destination-map-place-row');
+  await click('.destination-map-locations summary');await exists('.destination-map-place-row .destination-place-thumb');
+  let rows=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>({id:e.dataset.id,action:e.dataset.action,name:e.innerText,photo:!!e.querySelector("img"),icon:!!e.querySelector("svg")}))');
+  assert.ok(rows.length>=10&&rows.some(r=>r.photo)&&rows.every(r=>r.icon),JSON.stringify(rows));
+  const hook=rows.find(r=>r.name.includes('Hooker Valley Track'));assert.ok(hook);
+  await click('.destination-map-place-row[data-action="'+hook.action+'"][data-id="'+hook.id+'"]');await exists('#join[open]');assert.ok(await evalJS('document.querySelector("#join").innerText.includes("Hooker Valley")'));await click('#join [data-action=cancel]');
+  // Dispatch the same mapStop action as a pin, independent of external map tile availability.
+  await evalJS(`(()=>{const b=document.createElement('button');b.dataset.action='mapStop';b.dataset.id=${JSON.stringify(hook.id)};document.querySelector('#mapPanel').append(b);b.click();b.remove()})()`);
+  await exists('#foodPinDetail:not([hidden]) .food-pin-footer');
+  const geometry=await evalJS(`(()=>{const map=document.querySelector('#realMap').getBoundingClientRect(),card=document.querySelector('#foodPinDetail .food-pin-card').getBoundingClientRect(),footer=document.querySelector('#foodPinDetail .food-pin-footer').getBoundingClientRect(),icons=[...document.querySelectorAll('#foodPinDetail .food-pin-actions > *')].map(x=>x.getBoundingClientRect());return {mapBottom:map.bottom,cardBottom:card.bottom,footerBottom:footer.bottom,iconBottom:Math.max(...icons.map(x=>x.bottom)),iconCount:icons.length,footerTop:footer.top,cardTop:card.top,mapTop:map.top,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}})()`);
+  assert.ok(geometry.iconCount===3&&geometry.cardBottom<=geometry.mapBottom-7&&geometry.iconBottom<=geometry.cardBottom-5&&geometry.cardTop>=geometry.mapTop&&geometry.overflow<=2,JSON.stringify(geometry));
+  await click('#foodPinDetail [data-action=closeFoodPin]');
+  await click('.destination-map-filter summary');await click('[data-action=destinationMapFilter][data-id=nature]');
+  await exists('.destination-map-place-row');
+  const filtered=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>e.querySelector(".destination-place-thumb").dataset.kind)');
+  assert.ok(filtered.length>0&&filtered.length<rows.length&&filtered.every(k=>["nature","water"].includes(k)),JSON.stringify(filtered));
+  assert.equal(await evalJS('document.querySelector(".destination-map-filter summary").innerText'),'Nature & outdoors');
+  await click('.destination-map-filter summary');await click('[data-action=destinationMapFilter][data-id=all]');
+  assert.equal(await evalJS('document.querySelectorAll(".destination-map-place-row").length'),rows.length);
+  await click('[data-action=closeMap]');await exists('#mapPanel[hidden]');await click('[data-action=mapDiscovery]');await exists('#mapPanel:not([hidden]) .destination-map-place-row');
+  await open('#destination/new-zealand/guide');await exists('.guide-food-resources');
+  assert.equal(await evalJS('document.querySelectorAll(".country-guide-page .food-guide-entry").length'),0);
+  assert.equal(await evalJS('document.querySelectorAll(".guide-food-resources a[href=\"#destination/new-zealand/food\"]").length'),1);
+  await click('.guide-food-resources a[href="#destination/new-zealand/food"]');await exists('.food-guide');
+  console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
+ }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
+}
+for(const w of [320,390,430])await withBrowser(w,844,w+'px');
