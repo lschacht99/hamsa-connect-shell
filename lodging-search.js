@@ -5,6 +5,18 @@ import {pesachHotelKey} from './pesach-coordination.js';
 const norm=s=>String(s||'').trim().toLowerCase();
 const hasPin=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&p.lat>=-90&&p.lat<=90&&p.lng>=-180&&p.lng<=180&&!!p.coordinateSource;
 export const validStayDates=(a,b)=>/^\d{4}-\d{2}-\d{2}$/.test(a||'')&&/^\d{4}-\d{2}-\d{2}$/.test(b||'')&&Date.parse(a)<Date.parse(b)&&new Date(a).toISOString().slice(0,10)===a&&new Date(b).toISOString().slice(0,10)===b;
+// Resolve exact city/country text against Hamsa's public destination catalog.
+export function lodgingDestinationChoice(value,choices=[],fallbackCountry=''){
+ const text=String(value||'').trim(),key=norm(text);
+ const matches=choices.filter(c=>norm([c.name,c.country].filter(Boolean).join(', '))===key||norm(c.name)===key&&norm(c.country)===key);
+ if(matches.length)return matches[0];
+ const cities=choices.filter(c=>norm(c.name)===key);
+ if(cities.length===1)return cities[0];
+ if(cities.length>1){const local=cities.find(c=>norm(c.country)===norm(fallbackCountry));if(local)return local;}
+ const [city,...countryParts]=text.split(',').map(x=>x.trim()),country=countryParts.join(', ');
+ if(country&&choices.some(c=>norm(c.country)===norm(country)))return {id:'',name:city,country:choices.find(c=>norm(c.country)===norm(country)).country};
+ return {id:'',name:text,country:fallbackCountry};
+}
 export function lodgingBookingSearch({destination,checkin='',checkout='',adults=2,rooms=1}={}){
  const ss=String(destination||'').trim().slice(0,160);
  if(!ss)return '';
@@ -27,6 +39,11 @@ const nearest=(hotel,places,predicate,maxKm=20)=>{
  if(!hasPin(hotel))return null;
  return places.filter(p=>hasPin(p)&&p.address&&norm(p.country)===norm(hotel.country)&&predicate(p)).map(p=>({...p,distanceKm:foodDistanceKm(hotel,p)})).filter(p=>p.distanceKm<=maxKm).sort((a,b)=>a.distanceKm-b.distanceKm)[0]||null;
 };
+export function lodgingPublicAnchors(city,places=[]){
+ const country=norm(city?.country),local=norm(city?.name),whole=country===local;
+ return places.filter(p=>p.id&&hasPin(p)&&p.address&&norm(p.country)===country&&(whole||norm(p.city||p.base)===local)&&(p.category==='jewish'||p.category==='food'&&p.diet==='kosher')).sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
+}
+export function lodgingAnchorDistance(hotel,anchor){return anchor&&hasPin(hotel)&&hasPin(anchor)&&norm(hotel.country)===norm(anchor.country)?foodDistanceKm(hotel,anchor):null}
 export function lodgingNearby(hotel,places=[]){
  // Public visitor locations only; no private itinerary or accommodation is consulted.
  const community=nearest(hotel,places,p=>p.category==='jewish'&&/chabad|synagogue|beit habad|shul/i.test(p.name)&&!/museum|cemetery|memorial/i.test(p.name));
@@ -56,7 +73,8 @@ export function lodgingCatalog(city,research={},known=[]){
 }
 // Rankings have distinct evidence. Never compare estimated walking duration
 // to straight-line distance, or a qualitative budget label to live price.
-export function lodgingRank(rows,sort='recommended'){
+export function lodgingRank(rows,sort='recommended',anchor=null){
+ if(anchor){const chosen=sort==='budget'?rows.filter(h=>h.budgetEvidence):rows;return [...chosen].sort((a,b)=>(lodgingAnchorDistance(a,anchor)??Infinity)-(lodgingAnchorDistance(b,anchor)??Infinity));}
  if(sort==='closest')return [...rows].sort((a,b)=>(a.walkVerified??Infinity)-(b.walkVerified??Infinity)||(a.nearby?.community?.distanceKm??Infinity)-(b.nearby?.community?.distanceKm??Infinity));
  if(sort==='budget')return rows.filter(h=>h.budgetEvidence);
  return rows;
