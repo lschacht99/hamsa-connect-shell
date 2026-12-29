@@ -1,6 +1,6 @@
 // No live inventory or availability in the review. Keep the user's search local
 // until they explicitly choose an external Booking.com link.
-import {foodDistanceKm} from './food-catalog.js?v=20261229-queensDepth';
+import {foodDistanceKm} from './food-catalog.js?v=20261229-longIslandDepth';
 import {pesachHotelKey} from './pesach-coordination.js';
 const norm=s=>String(s||'').trim().toLowerCase();
 const hasPin=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&p.lat>=-90&&p.lat<=90&&p.lng>=-180&&p.lng<=180&&!!p.coordinateSource;
