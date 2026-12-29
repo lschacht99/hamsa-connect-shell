@@ -21,3 +21,20 @@
 #hnGuidedTour button:focus-visible{outline:2px solid #986a33;outline-offset:2px}
 @media(max-width:340px){#hnGuidedTour{padding:10px 12px}#hnGuidedTour h2{font-size:21px}#hnGuidedTour p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#hnGuidedTour,#hnTourSpot{transition:none!important}}
+
+/* A live in-memory example uses the real app controls, with the tour still
+   accessible underneath. The demo is not a user's actual itinerary. */
+#hnTourDemo{position:fixed;z-index:950;top:0;left:50%;transform:translateX(-50%);width:min(100vw,460px);background:white;box-shadow:0 0 0 160vmax #172e3b70;overflow:hidden;display:flex;flex-direction:column;bottom:174px}
+#hnTourDemo .tour-demo-badge{flex:none;text-align:center;padding:7px 9px;color:#376c64;background:#eaf2ed;border-bottom:1px solid #c8ded4;font:600 11px/1.2 system-ui}
+#hnTourDemo iframe{flex:1;min-height:0;width:100%;border:0;pointer-events:none;background:#fff}
+#hnGuidedTour #hnTourReplay{margin-right:auto;color:#376c64;padding:6px 7px}
+.hn-tour-demo-frame .tour-demo-point{position:relative!important;outline:3px solid #d8af45!important;outline-offset:4px;z-index:5;animation:tourDemoPulse .8s ease-out infinite}
+.hn-tour-demo-frame .tour-demo-point::after{content:"";position:absolute;width:23px;height:23px;right:5px;bottom:-7px;border-radius:50%;background:#fff7d9;border:2px solid #a47c32;box-shadow:0 0 0 5px #e4c66060;pointer-events:none;animation:tourDemoTap .75s ease-out infinite;z-index:6}
+@keyframes tourDemoPulse{0%,100%{outline-color:#d8af45}50%{outline-color:#f7d782}}
+@keyframes tourDemoTap{0%{transform:translate(16px,16px) scale(1.05);opacity:.2}55%{transform:translate(0,0) scale(.74);opacity:1}90%,100%{transform:translate(0,0) scale(1);opacity:.85}}
+@media(prefers-reduced-motion:reduce){.hn-tour-demo-frame .tour-demo-point,.hn-tour-demo-frame .tour-demo-point::after{animation:none!important}}
+.tour-demo-finger{position:fixed;width:22px;height:22px;border:2px solid #a47c32;border-radius:50%;background:#fff7d9;box-shadow:0 0 0 6px #e4c66070;transform:translate(-50%,-50%);pointer-events:none;z-index:980}
+#hnGuidedTour .tour-panel-actions{flex-wrap:wrap;gap:5px}
+#hnGuidedTour #hnTourReplay,#hnGuidedTour #hnTourTry{padding:7px 6px;font-weight:600;min-height:36px}
+#hnGuidedTour #hnTourReplay{margin-right:0}
+#hnGuidedTour #hnTourTry{margin-right:auto}

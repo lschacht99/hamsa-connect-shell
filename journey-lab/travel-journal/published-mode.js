@@ -1,8 +1,9 @@
 /* Same public itinerary, private same-tab preview handoff. No fallback to sample data. */
 (function(){
- const requested=new URLSearchParams(location.search).get('published');if(!requested)return;
+ const params=new URLSearchParams(location.search),requested=params.get('published');if(!requested)return;
+ const tourDemo=window.parent!==window&&params.get('tourDemo')==='journey',demoKey=params.get('demoKey')||'';
  const key='hamsa.publishedJourney.v1',copyKey='hamsa.publishedJourney.copy.v1',placeKey='hamsa.publishedJourney.place.v1',stateKey='hn-portable-shell-review-v1';
- let data=null;try{data=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
+ let data=null;try{if(tourDemo){if(/^hamsa\.tour\.journey\.[a-f0-9-]{36}$/.test(demoKey)){data=JSON.parse(sessionStorage.getItem(demoKey)||'null');sessionStorage.removeItem(demoKey)}}else data=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
  const back=new URL('../../app/',location.href);back.hash='read/'+encodeURIComponent(requested);
  function fail(){window.JourneyPublished={invalid:true};document.title='Journey unavailable · Hamsa Nomads';const main=document.getElementById('journey');main.replaceChildren();main.setAttribute('aria-label','Published journey unavailable');const box=document.createElement('div');box.className='published-unavailable';const h=document.createElement('h1');h.textContent='Open this journey from its itinerary';const p=document.createElement('p');p.textContent='The immersive preview is available from the published itinerary in this tab.';const a=document.createElement('a');a.href=back.href;a.textContent='Return to itinerary';box.append(h,p,a);main.append(box)}
  const valid=st=>st&&typeof st.name==='string'&&Number.isFinite(st.lng)&&Number.isFinite(st.lat)&&Math.abs(st.lng)<=180&&Math.abs(st.lat)<=85;
@@ -14,7 +15,7 @@
  const safeVisitorLink=raw=>{try{const u=new URL(raw),host=u.hostname.toLowerCase();return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!['bookasher.com','viator.com','getyourguide.com','booking.com','klook.com','tripadvisor.com','expedia.com','trip.com'].some(h=>host===h||host.endsWith('.'+h))?u.href:''}catch{return ''}};
  // The saved-place list is the app's existing canonical source, not a journal-local store.
  const validPlace=p=>p&&typeof p.id==='string'&&p.id.length>0&&p.id.length<300&&Array.isArray(p.aliases);
- function bookmarkState(){try{return JSON.parse(localStorage.getItem(stateKey)||'null')}catch{return null}}
+ function bookmarkState(){if(tourDemo)return {member:true,savedPlaces:[]};try{return JSON.parse(localStorage.getItem(stateKey)||'null')}catch{return null}}
  function isSavedPlace(state,place){return !!(state?.member&&Array.isArray(state.savedPlaces)&&validPlace(place)&&state.savedPlaces.some(id=>id===place.id||place.aliases.includes(id)))}
  function toggleSavedPlace(state,place){if(!state?.member||!Array.isArray(state.savedPlaces)||!validPlace(place))return null;const saved=isSavedPlace(state,place),next=state.savedPlaces.filter(id=>id!==place.id&&!place.aliases.includes(id));if(!saved)next.push(place.id);return {...state,savedPlaces:[...new Set(next)]}}
  const findSavePlace=id=>data.chapters.flatMap(c=>c.stops).map(s=>s.savePlace).find(p=>validPlace(p)&&p.id===id);
@@ -25,7 +26,7 @@
  const bookmarkMarkup=p=>validPlace(p)?'<button type="button" class="published-place-bookmark" data-published-place-id="'+esc(p.id)+'" aria-pressed="'+isSavedPlace(bookmarkState(),p)+'" aria-label="'+(isSavedPlace(bookmarkState(),p)?'Remove saved place':'Save place')+'"><svg viewBox="0 0 24 24" fill="'+(isSavedPlace(bookmarkState(),p)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>'+(isSavedPlace(bookmarkState(),p)?'Saved place':'Save place')+'</span></button>':'';
  function refreshBookmark(button,place){const saved=isSavedPlace(bookmarkState(),place);button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',saved?'Remove saved place':'Save place');button.querySelector('svg')?.setAttribute('fill',saved?'currentColor':'none');const label=button.querySelector('span');if(label)label.textContent=saved?'Saved place':'Save place';}
  function reportBookmark(button,text){const status=button.closest('.published-place-detail')?.querySelector('[role=status]');if(status)status.textContent=text}
- document.addEventListener('click',e=>{const button=e.target?.closest?.('[data-published-place-id]');if(!button)return;const place=findSavePlace(button.dataset.publishedPlaceId);if(!place)return;const state=bookmarkState();if(!state?.member){try{sessionStorage.setItem(placeKey,JSON.stringify({tripId:data.id,placeId:place.id}));location.href=returnURL.href}catch{reportBookmark(button,'Could not open the save option.')}return}const next=toggleSavedPlace(state,place);if(!next){reportBookmark(button,'Unable to read your saved places.');return}try{localStorage.setItem(stateKey,JSON.stringify(next));refreshBookmark(button,place);reportBookmark(button,isSavedPlace(next,place)?'Saved to My Trips.':'Removed from saved places.')}catch{reportBookmark(button,'Unable to save this place.')}})
+ document.addEventListener('click',e=>{if(tourDemo)return;const button=e.target?.closest?.('[data-published-place-id]');if(!button)return;const place=findSavePlace(button.dataset.publishedPlaceId);if(!place)return;const state=bookmarkState();if(!state?.member){try{sessionStorage.setItem(placeKey,JSON.stringify({tripId:data.id,placeId:place.id}));location.href=returnURL.href}catch{reportBookmark(button,'Could not open the save option.')}return}const next=toggleSavedPlace(state,place);if(!next){reportBookmark(button,'Unable to read your saved places.');return}try{localStorage.setItem(stateKey,JSON.stringify(next));refreshBookmark(button,place);reportBookmark(button,isSavedPlace(next,place)?'Saved to My Trips.':'Removed from saved places.')}catch{reportBookmark(button,'Unable to save this place.')}})
  window.addEventListener('storage',e=>{if(e.key===stateKey)document.querySelectorAll('[data-published-place-id]').forEach(b=>{const p=findSavePlace(b.dataset.publishedPlaceId);if(p)refreshBookmark(b,p)})});
  const images=s=>(s.photos||[]).filter(p=>safeImage(p.url));
  const traveler=p=>/traveler/i.test(p.origin)&&!/example/i.test(p.origin);
@@ -51,7 +52,7 @@
  }
  window.JourneyMemoryJournal={count:s=>images(s).length,cover:s=>safeImage(ordered(s)[0]?.url),coverAlt:s=>ordered(s)[0]?.alt||s.name,render};
  if(data.chapters.some(c=>c.stops.some(s=>String(s.coordinateCredit||'').includes('CartoCiudad')))){const attribution=document.querySelector('#realMapAttribution');if(attribution){const link=document.createElement('a');link.href='https://www.scne.es/productos.html#CartoCiudad';link.target='_blank';link.rel='noopener noreferrer';link.textContent='CartoCiudad · CC BY 4.0';attribution.append(document.createTextNode(' · '),link)}}
- window.JourneyPublished={data,returnURL:returnURL.href,copy(){try{sessionStorage.setItem(copyKey,data.id)}catch{}location.href=returnURL.href}};
+ window.JourneyPublished={data,returnURL:returnURL.href,copy(){if(tourDemo)return;try{sessionStorage.setItem(copyKey,data.id)}catch{}location.href=returnURL.href}};
  document.title=data.title+' · Hamsa Nomads';
  document.getElementById('journey').setAttribute('aria-label','Explore '+data.title+' one stop at a time. Swipe horizontally between stops and vertically between days.');
  document.querySelector('.identity .title').textContent=data.title;

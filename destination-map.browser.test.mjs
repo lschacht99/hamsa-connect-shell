@@ -34,6 +34,22 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   const tourFit=await evalJS('(()=>{const r=document.querySelector("#hnGuidedTour").getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()');assert.ok(tourFit,'tour tooltip inside phone viewport');
   for(const [step,path,selector] of [[2,'#read/japan-tokyo-kansai','[data-action=readerJourney]'],[3,'#destination/thailand/guide','#guide-context-map'],[4,'#stays/Thailand%7CKoh%20Samui','#lodgingMapPanel'],[5,'#discover','[data-social-card]'],[6,'#trips','main h1'],[7,'#community','.connect-entry-pair'],[8,'#retreats','main h1']]){
     await click('#hnTourNext');await until(()=>evalJS('location.hash==='+JSON.stringify(path)+'&&document.querySelector("#hnTourProgress")?.textContent.includes("'+step+' of 8")'),'tour visits '+path);await exists(selector);
+    if([2,5].includes(step)){await exists('#hnTourDemo iframe');if(width===390){
+      const before=await evalJS('localStorage.getItem('+JSON.stringify(KEY)+')');
+      const end=step===2?'There you go':'Your own saved places were not changed';
+      await until(()=>evalJS('document.querySelector("#hnTourText")?.textContent.includes('+JSON.stringify(end)+')'),'animated feature '+step+' completes',30000);
+      const observed=await evalJS('(()=>{const f=document.querySelector("#hnTourDemo iframe"),d=f.contentDocument;return {day:d.querySelector("#dayLabel")?.textContent,journal:!!d.querySelector("#storyDialog[open]"),saved:!!d.querySelector(".saved-activity-row")}})()');
+      if(step===2){assert.match(observed.day,/Day 2/);assert.ok(observed.journal)}else assert.ok(observed.saved);
+      assert.equal(await evalJS('localStorage.getItem('+JSON.stringify(KEY)+')'),before,'animated feature never changes real saved state');
+    }}
+    if(step===6){await exists('#hnTourDemo iframe');if(width===390){
+      const before=await evalJS('localStorage.getItem('+JSON.stringify(KEY)+')');
+      await until(()=>evalJS('document.querySelector("#hnTourText")?.textContent.includes("Nothing was added")'),'animated import example completes',25000);
+      const observed=await evalJS('(()=>{const f=document.querySelector("#hnTourDemo iframe"),d=f.contentDocument,c=d.querySelector(".trip-card");return {path:f.contentWindow.location.hash,name:c?.innerText,count:d.querySelectorAll(".trip-card").length,mode:d.documentElement.classList.contains("hn-tour-demo-frame")}})()');
+      assert.equal(observed.path,'#trips');assert.equal(observed.count,1);assert.ok(observed.mode&&/Japan/.test(observed.name)&&/1 day/.test(observed.name),JSON.stringify(observed));
+      assert.equal(await evalJS('localStorage.getItem('+JSON.stringify(KEY)+')'),before,'animated example never changes real saved trips');
+      await click('#hnTourReplay');await exists('#hnTourDemo iframe');
+    }}
   }
   await click('#hnTourBack');await until(()=>evalJS('location.hash==="#community"&&document.querySelector("#hnTourProgress")?.textContent.includes("7 of 8")'),'tour back works');
   await click('#hnTourNext');await until(()=>evalJS('location.hash==="#retreats"'),'tour final screen');
