@@ -104,6 +104,12 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await click('[data-action=lodgingLayer][data-id=hotel]');assert.equal(await evalJS('document.querySelector("[data-action=lodgingLayer][data-id=hotel]").getAttribute("aria-pressed")'),'true');
   await click('#lodgingMapToggle');await exists('#lodgingMapPanel[hidden]');assert.equal(await evalJS('document.querySelector("#lodgingMapToggle").getAttribute("aria-label")'),'Show map');
   await click('#lodgingMapToggle');await exists('#lodgingMapPanel:not([hidden])');
+  await open('#community/upcoming-demo-demo-vietnam-spring');await exists('[aria-label="Shared activity details · Hanoi Old Quarter"]');
+  await click('[aria-label="Shared activity details · Hanoi Old Quarter"]');await exists('#join[open] .planned-visit-information');
+  const publicInfo=await evalJS('(()=>{const d=document.querySelector("#join .living-offer-sheet"),v=d.querySelector(".planned-visit-information"),r=d.querySelector(".living-offer-roster");return {text:v.innerText,website:v.querySelector(".activity-visitor-link")?.href,map:v.querySelector(".activity-visit-map-link")?.href,roster:r.innerText,order:!!(v.compareDocumentPosition(r)&4),width:d.scrollWidth,client:d.clientWidth}})()');
+  assert.ok(publicInfo.text.includes("Free to walk")&&publicInfo.text.includes("1–2 hours")&&publicInfo.website.includes("visithanoi.hanoi.gov.vn")&&publicInfo.map.includes("21.034")&&publicInfo.order&&publicInfo.width<=publicInfo.client+2,JSON.stringify(publicInfo));
+  assert.ok(!publicInfo.roster.includes("Dovid Levin"),"guest roster must remain anonymous");
+  await click('#join [data-action=journalClose]');
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
 }

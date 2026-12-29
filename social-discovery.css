@@ -2040,3 +2040,23 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .destination-map .food-pin-overlay .food-pin-footer .reader-icon{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;margin:0!important}
 #content .destination-map .food-pin-overlay .map-preview-details{min-height:36px;margin:0;display:inline-flex;align-items:center}
 @media(max-width:360px){#content .destination-map .food-pin-overlay .food-pin-card p{-webkit-line-clamp:1}.destination-map-filter summary span{max-width:90px;overflow:hidden;text-overflow:ellipsis}}
+
+/* Public visitor facts inside a hosted activity: same data, less chrome. */
+#join .planned-visit-information,#content .planned-visit-information{padding:2px 0 8px;margin:0;min-width:0;color:#36586a}
+#join .planned-visit-information .activity-facts,#content .planned-visit-information .activity-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:8px 0 7px;padding:8px 0;border-bottom:1px solid #e1e8eb;border-top:1px solid #e1e8eb}
+#join .planned-visit-information .activity-facts>div,#content .planned-visit-information .activity-facts>div{background:none;border:0;padding:0;border-radius:0}
+#join .planned-visit-information .activity-facts small,#content .planned-visit-information .activity-facts small{font-size:11px;text-transform:none;letter-spacing:0;font-weight:500}
+#join .planned-visit-information .activity-facts strong,#content .planned-visit-information .activity-facts strong{font-size:14px;margin:2px 0;font-weight:650}
+#join .planned-visit-information .activity-facts span,#content .planned-visit-information .activity-facts span{font-size:11px;line-height:1.3}
+.planned-visit-information .activity-visit-link-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:4px 0 2px}
+.planned-visit-information .activity-visit-link-row a{display:inline-flex;align-items:center;gap:5px;padding:6px 0;min-height:32px;font-size:13px;font-weight:600;color:#285d77;text-decoration:none}
+.planned-visit-information .activity-visit-link-row a svg{width:17px;height:17px;flex:none}
+.planned-visit-information .activity-visit-link-row a:focus-visible,.planned-visit-information .activity-visit-link-row a:hover{text-decoration:underline}
+#join .planned-visit-information .activity-hours,#content .planned-visit-information .activity-hours{font-size:13px;line-height:1.45;margin:6px 0}
+.planned-visit-information .activity-visit-practical{margin:7px 0}
+.planned-visit-information .activity-sources{margin:3px 0}
+.planned-visit-information .planned-activity-insights{margin:3px 0}
+.planned-activity-insights summary{font-size:12px;color:#355d70;cursor:pointer}
+.planned-activity-insights article{font-size:13px;line-height:1.45;margin:7px 0}
+.planned-activity-insights article small{font-size:11px}
+#join .living-offer-head .reader-icon:focus-visible{border-radius:50%;outline-offset:2px}
