@@ -8,9 +8,31 @@
 <meta name="description" content="A magical Hamsa Nomads Shabbos in the woods. Join the interest list for updates.">
 <link rel="stylesheet" href="style.css?v=3">
 <script src="invitation.js?v=2" defer></script>
+<style>
+.interest-drawer{padding:0;border:0;border-radius:15px 15px 0 0;margin:0;position:fixed;inset:auto 0 0;width:100%;max-width:none;height:min(91dvh,800px);max-height:91dvh;background:#fffdf6;color:#20394a;box-shadow:0 -15px 65px #15283d30;overflow:hidden;z-index:100}
+.interest-drawer[open]{display:flex;flex-direction:column;animation:interest-slide-up .3s cubic-bezier(.18,.8,.28,1) both}
+.interest-drawer::backdrop{background:#182c42a1}
+.interest-drawer-header{display:grid;gap:7px;padding:12px 19px 7px;flex:none;position:relative}
+.interest-drawer-header .grip{width:38px;height:4px;background:#dcd7c9;border-radius:5px;margin:0 auto 1px}
+.interest-drawer-brand{display:flex;align-items:center;gap:8px;padding-right:39px;font-size:11px;font-weight:750;letter-spacing:.095em;text-transform:uppercase}
+.interest-drawer-brand img{width:32px;height:32px;object-fit:contain}
+.interest-drawer h2{font:400 32px/1.06 var(--serif);letter-spacing:-.035em;margin:0}
+.interest-drawer-close{width:44px;height:44px;border:0;background:transparent;color:#20394a;font:400 30px/1 system-ui;position:absolute;right:10px;top:14px;cursor:pointer}
+.interest-drawer iframe{border:0;display:block;width:100%;min-height:0;flex:1;background:#fffdf6}
+.interest-drawer-direct{font:400 12px/1.4 var(--sans);color:#657771;flex:none;margin:0;text-align:center;padding:9px 10px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e5dfce}
+.interest-drawer-direct a{color:#355c63;text-underline-offset:3px}
+.interest-drawer-received{padding:24px 20px;margin:auto;text-align:center}
+.interest-drawer-received h3{font:400 30px/1.15 var(--serif);margin-bottom:12px}
+.interest-drawer-received p{font-size:14px;color:#5e7269}
+body.interest-drawer-open{overflow:hidden}
+@keyframes interest-slide-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes interest-slide-right{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(min-width:651px){.interest-drawer{width:min(510px,100%);max-width:510px;height:100dvh;max-height:100dvh;border-radius:0;inset:0 0 0 auto}.interest-drawer[open]{animation:interest-slide-right .3s cubic-bezier(.18,.8,.28,1) both}.interest-drawer-header{padding-top:22px}.interest-drawer-header .grip{display:none}.interest-drawer h2{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.interest-drawer[open]{animation:none!important}}
+</style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="https://www.hamsanomads.com/" aria-label="Hamsa Nomads home"><img src="../logo.webp" alt="" width="40" height="40"><span>HAMSA<span>NOMADS</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="https://www.hamsanomads.com/">Home</a><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Community</a></nav><details class="mobile-nav"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></summary><nav aria-label="Main navigation"><a href="https://www.hamsanomads.com/">Home</a><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Community</a></nav></details><a class="header-interest" href="#interest">Join the interest list</a></header>
+<header class="site-header"><a class="brand" href="https://www.hamsanomads.com/" aria-label="Hamsa Nomads home"><img src="../logo.webp" alt="" width="40" height="40"><span>HAMSA<span>NOMADS</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="https://www.hamsanomads.com/">Home</a><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Community</a></nav><details class="mobile-nav"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></summary><nav aria-label="Main navigation"><a href="https://www.hamsanomads.com/">Home</a><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Community</a></nav></details><a class="header-interest" href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" data-interest-drawer>Join the interest list</a></header>
 <main>
 <section class="arrival" id="arrival" aria-labelledby="arrive-title">
 <div class="forest-shade"></div>
@@ -44,10 +66,10 @@
 <p class="letter-ps">Come solo or with friends.<br>No wizarding experience required.</p>
 <p class="letter-date">DATES &amp; LOCATION TO BE ANNOUNCED</p>
 </div></div>
-<a class="interest-button" href="#interest">Count me in <span aria-hidden="true">↗</span></a>
+<a class="interest-button" href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" data-interest-drawer>Count me in <span aria-hidden="true">↗</span></a>
 <a class="replay-link" href="#arrival" id="replayLetter">Replay the delivery</a>
 </section>
-<noscript><div class="non-js"><h2>Harry Potter Shabbos</h2><p>A themed Shabbos retreat with Hamsa Nomads. Dates and location to be announced.</p><a href="#interest">Join the interest list</a></div></noscript>
+<noscript><div class="non-js"><h2>Harry Potter Shabbos</h2><p>A themed Shabbos retreat with Hamsa Nomads. Dates and location to be announced.</p><a href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" data-interest-drawer>Join the interest list</a></div></noscript>
 <section class="event-overview" aria-labelledby="overview-title"><div><span class="eyebrow dark">A HAMSA NOMADS SHABBOS RETREAT</span><h2 id="overview-title">Harry Potter Shabbos</h2><p>Come solo or with friends for a magical Shabbos weekend with a Jewish twist.</p></div><dl class="event-facts"><div><dt>When</dt><dd>Coming soon</dd></div><div><dt>Where</dt><dd>To be announced</dd></div><div><dt>How to join</dt><dd>Interest list</dd></div></dl></section><section class="houses" aria-labelledby="house-title">
 <div class="section-heading"><span class="eyebrow dark">THE FOUR HOUSES</span><h2 id="house-title">Which house will you join?</h2><p>The familiar houses, reimagined with symbols inspired by the tribes of Israel.</p></div>
 <div class="house-list">
@@ -70,9 +92,21 @@
 <section class="interest" id="interest" aria-labelledby="interest-title">
 <span class="eyebrow">THE NEXT CHAPTER</span><h2 id="interest-title">Your invitation awaits.</h2>
 <p>Want to be the first to hear when we announce the date and location? Let us know you're interested.</p>
-<a class="interest-button" href="https://wa.me/19297902640?text=Hi%20Hamsa%20Nomads%21%20I%27m%20interested%20in%20Harry%20Potter%20Shabbos.%20Please%20keep%20me%20posted.">Join the interest list <span aria-hidden="true">↗</span></a>
-<small>Send us a WhatsApp message. No booking or payment yet.</small>
+<a class="interest-button" href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" data-interest-drawer>Join the interest list <span aria-hidden="true">↗</span></a>
+<small>No booking or payment yet. We’ll contact you when details are announced.</small>
 </section>
 </main>
-<footer class="classic-footer"><div class="footer-brand"><img src="../logo.webp" width="45" height="45" alt=""><div><strong>HAMSA NOMADS</strong><p>Meaningful Jewish connection, beautiful places, and warm community.</p></div></div><div class="footer-links"><div><strong>Explore</strong><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Join our community</a></div><div><strong>More</strong><a href="https://www.hamsanomads.com/about-us/about-us.html">About us</a><a href="https://www.hamsanomads.com/faq.html">FAQ</a><a href="mailto:hamsanomads@gmail.com">Contact us</a></div></div><p class="copyright">Hamsa Nomads · An independent fan-inspired event concept.</p></footer><div class="mobile-action" id="mobileAction"><button type="button" id="mobileOpen">Open your invitation <span aria-hidden="true">↓</span></button><a href="#interest" id="mobileInterest" hidden>Join the interest list <span aria-hidden="true">↗</span></a></div>
-</body></html>
+<footer class="classic-footer"><div class="footer-brand"><img src="../logo.webp" width="45" height="45" alt=""><div><strong>HAMSA NOMADS</strong><p>Meaningful Jewish connection, beautiful places, and warm community.</p></div></div><div class="footer-links"><div><strong>Explore</strong><a href="https://www.hamsanomads.com/#featured">Upcoming events</a><a href="https://www.hamsanomads.com/guides/">Guides</a><a href="https://www.hamsanomads.com/trips-page/Community.html">Join our community</a></div><div><strong>More</strong><a href="https://www.hamsanomads.com/about-us/about-us.html">About us</a><a href="https://www.hamsanomads.com/faq.html">FAQ</a><a href="mailto:hamsanomads@gmail.com">Contact us</a></div></div><p class="copyright">Hamsa Nomads · An independent fan-inspired event concept.</p></footer><div class="mobile-action" id="mobileAction"><button type="button" id="mobileOpen">Open your invitation <span aria-hidden="true">↓</span></button><a href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" data-interest-drawer id="mobileInterest" hidden>Join the interest list <span aria-hidden="true">↗</span></a></div>
+<dialog class="interest-drawer" id="interestDrawer" aria-labelledby="interestDrawerTitle">
+<header class="interest-drawer-header"><span class="grip" aria-hidden="true"></span><div class="interest-drawer-brand"><img src="../logo.webp" alt="">Hamsa Nomads</div><button class="interest-drawer-close" type="button" aria-label="Close interest form">×</button><h2 id="interestDrawerTitle">Count me in.</h2></header>
+<iframe id="interestFormFrame" title="Harry Potter Shabbos interest form" data-src="https://www.hamsanomads.com/Forms/harry-potter-interest.html"></iframe>
+<section class="interest-drawer-received" hidden><h3>You're on the list!</h3><p>Your interest was received. We’ll contact you when the date and location are announced.</p></section>
+<p class="interest-drawer-direct">Trouble loading? <a href="https://www.hamsanomads.com/Forms/harry-potter-interest.html" target="_blank" rel="noopener">Open the form directly</a>.</p></dialog>
+<script>
+(()=>{const drawer=document.getElementById('interestDrawer'),frame=document.getElementById('interestFormFrame'),close=drawer.querySelector('.interest-drawer-close');let trigger=null;
+document.querySelectorAll('[data-interest-drawer]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',e=>{if(!drawer.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;drawer.showModal();document.body.classList.add('interest-drawer-open');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;close.focus();});});
+close.addEventListener('click',()=>drawer.close());drawer.addEventListener('click',e=>{if(e.target===drawer){const rect=drawer.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)drawer.close();}});
+drawer.addEventListener('close',()=>{document.body.classList.remove('interest-drawer-open');trigger?.focus({preventScroll:true});});
+window.addEventListener('message',e=>{if(e.origin!=='https://www.hamsanomads.com'||e.source!==frame.contentWindow||e.data?.type!=='hamsa-harry-potter-interest-received')return;frame.hidden=true;frame.style.display='none';drawer.querySelector('.interest-drawer-received').hidden=false;drawer.querySelector('.interest-drawer-direct').hidden=true;});
+})();
+</script></body></html>
