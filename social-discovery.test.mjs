@@ -103,3 +103,13 @@ account=setDateMatch(account,trip.id,true,{audience:'men'},'local','2027-01-01')
 console.log('Private profile gender propagates consistently and can be declined');
 
 const undatedPlace={id:'chiang-mai-old-city-qa',title:'Chiang Mai Old City',country:'Thailand',place:'Chiang Mai',category:'city'};const ownUndated={id:'qa-own',activityId:undatedPlace.id,title:undatedPlace.title,date:'',isOwn:true,going:1,offerKey:'qa|own'};const acceptedUndated={id:'qa-joined',activityId:undatedPlace.id,title:undatedPlace.title,date:'',hostName:'Example host',going:3,status:'accepted',offerKey:'qa|joined'};const dated={id:'qa-date',activityId:undatedPlace.id,title:'A city walk',date:'2099-05-21',hostName:'Example host',going:2,status:'accepted',offerKey:'qa|date'};const plannedMarkup=activityDetailsMarkup(undatedPlace,{approved:true,offers:[ownUndated,acceptedUndated,dated]});assert.match(plannedMarkup,/Plans for this activity/);assert.match(plannedMarkup,/Date not set/);assert.match(plannedMarkup,/Your plan/);assert.match(plannedMarkup,/3 planning/);assert.match(plannedMarkup,/2 going/);assert.doesNotMatch(plannedMarkup,/1 going|Your shared plan/);assert.match(plannedMarkup,/data-action="livingOfferDetails"/);console.log('Dated and undated plans use truthful distinct attendance labels and preserve detail links');
+const {activityDestinationOptions,activityDestinationResults,filteredActivities}=await import('./social-discovery.js');
+const locations=[{id:'a',country:'Thailand',city:'Bangkok',category:'culture'},{id:'b',country:'Thailand',city:'Chiang Mai',category:'nature'},{id:'c',country:'Vietnam',city:'Hanoi',category:'culture'},{id:'d',country:'France',city:'Paris',category:'culture'},{id:'e',country:'France',city:'Lyon',category:'culture'}];
+assert.deepEqual(activityDestinationOptions(locations,'thai').map(x=>x.city||x.country),['Thailand','Bangkok','Chiang Mai']);
+assert.deepEqual(activityDestinationOptions(locations,'bang').map(x=>x.city),['Bangkok']);
+assert.match(activityDestinationResults(locations,'bang'),/Bangkok.*Thailand/);
+let cityScope=dispatchSocial({member:true},'socialDestination',JSON.stringify(['Thailand','Bangkok']),locations);
+assert.deepEqual(filteredActivities(cityScope,locations).map(x=>x.id),['a']);
+cityScope=dispatchSocial(cityScope,'socialCountry','Thailand',locations);assert.deepEqual(filteredActivities(cityScope,locations).map(x=>x.id),['a','b']);
+cityScope=dispatchSocial(cityScope,'socialDestination',JSON.stringify(['','']),locations);assert.equal(filteredActivities(cityScope,locations).length,5);
+console.log('Discover destination country and city searches, exact filtering and clear passed');

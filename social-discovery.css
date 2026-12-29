@@ -2078,3 +2078,15 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 :is(#content,#join) .compact-activity-detail .compact-activity-actions>button svg{width:19px!important;height:19px!important;flex:none;color:inherit!important}
 #join .compact-activity-detail .compact-activity-actions>.living-offer-groupchat>span[aria-hidden=true]{display:none}
 #join .compact-activity-detail .living-offer-photo{height:112px;border-radius:7px}
+
+/* Destination selection is searchable without an oversized native country list. */
+.discovery-destination-picker{display:grid;gap:5px;min-width:0}
+.discovery-destination-picker>label{font-weight:650;font-size:12px;color:#31566d}
+#content .discovery-destination-picker input[type=search]{width:100%;box-sizing:border-box;min-width:0;min-height:40px;background:#fff;border:1px solid #d1dce3;border-radius:7px;padding:7px 9px;font:400 16px/1.35 system-ui;color:#254b65}
+.discovery-destination-results{max-height:190px;overflow:auto;overscroll-behavior:contain;min-width:0;border-bottom:1px solid #e3ebef}
+#content .discovery-destination-option{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:39px;background:transparent;border:0;border-bottom:1px solid #eef2f4;box-shadow:none;border-radius:0;text-align:left;padding:6px 2px;color:#24506a;font:550 13px/1.35 system-ui}
+.discovery-destination-option span{min-width:0;overflow-wrap:anywhere}
+.discovery-destination-option small{display:block;color:#668090;font-size:11px;font-weight:400}
+#content .discovery-destination-option[aria-pressed=true]{font-weight:700;color:#245c53}
+.discovery-destination-empty{font:400 12px/1.35 system-ui;color:#627b88}
+.discovery-active-destination{display:block;text-align:center;font:600 11px/1.35 system-ui;color:#54758a;margin-top:2px}
