@@ -111,3 +111,12 @@ assert.deepEqual(preview({name:'A',dayJournal:day,entries:[{author:'Moshé',text
 assert.equal(preview({name:'A',dayJournal:day,entries:[{author:'Moshé',text:'Stop note'}]}).entry.author,'Moshé');
 assert(html.includes('id="storyPhotoNext"')&&html.includes('story-moment')&&html.includes('prefers-reduced-motion'));
 console.log('Personal photo story: attributed multi-author, fictional example labels, day vs. stop distinction, ordinary place fallback passed.');
+
+// Position the photo away from the geographic pin and the lower journal caption.
+const floatBegin=html.indexOf('function floatingStoryPosition('),floatEnd=html.indexOf('function positionStoryPhoto(',floatBegin);
+const floatingStoryPosition=new Function(html.slice(floatBegin,floatEnd)+';return floatingStoryPosition')();
+const mobile={width:390,height:670,photoWidth:140,photoHeight:87,cardTop:525,safeTop:160};
+for(const point of [{x:195,y:300},{x:350,y:360},{x:14,y:200},null]){const p=floatingStoryPosition(mobile,point);assert(p.x>=12&&p.x+mobile.photoWidth<=mobile.width-12);assert(p.y>=mobile.safeTop&&p.y+mobile.photoHeight<=mobile.cardTop-12);}
+const atPin=floatingStoryPosition(mobile,{x:194,y:275});assert(atPin.x>=218||atPin.x+140<=170,'Do not cover the active map pin');
+assert(html.includes('--story-float-width:clamp(132px,36vw,188px)')&&html.includes('box-shadow:none;backdrop-filter:none'),'Photo never grows to a full-width card');
+console.log('Map-first floating story photo: safe viewport position near the active pin, restrained dimensions, and compact journal caption passed.');

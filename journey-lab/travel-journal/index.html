@@ -311,22 +311,25 @@
 @media(prefers-reduced-motion:no-preference){.published-journey-mode .memory-photo img.photo-reveal{animation:journeyPhotoReveal .32s ease both}@keyframes journeyPhotoReveal{from{opacity:0}to{opacity:1}}}
 </style>
 <style id="story-moment-design">
-/* Arrive at a memory, not just a pin. Ordinary place photographs remain compact. */
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:11px;padding:8px 8px 13px;background:#fbf8ee;box-shadow:0 13px 36px #254d4738}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{grid-column:1;grid-row:1;aspect-ratio:unset;height:clamp(115px,24svh,205px);max-height:none;align-self:stretch;border-radius:4px 4px 1px 1px;margin:0}
+/* The map remains the canvas; a small photograph floats beside the arrival pin.
+   The journal is a light, short caption, never a card that occupies half the map. */
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){display:block;position:relative;padding:8px 10px 10px;background:linear-gradient(90deg,#faf9f2f0,#faf9f2d9 72%,#faf9f299);border:0;border-radius:2px;box-shadow:none;backdrop-filter:none;--story-float-width:clamp(132px,36vw,188px);--story-float-height:clamp(84px,13svh,116px)}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{position:absolute;left:var(--story-photo-left,calc(100% - var(--story-float-width)));top:var(--story-photo-top,calc(-1 * var(--story-float-height) - 16px));width:var(--story-float-width);height:var(--story-float-height);max-height:none;aspect-ratio:auto;margin:0;border:3px solid #fffdf3;border-radius:3px;box-shadow:0 5px 15px #294b4140;overflow:hidden;background:#f9f5e8}
 .published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo img{object-fit:cover;object-position:center 48%}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){grid-column:1;grid-row:2;padding:0 8px;min-width:0}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo .photo-index{display:block;left:8px;bottom:8px;right:auto;background:#182f2caa;padding:4px 7px;letter-spacing:.015em;font-size:10px;color:white;max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) h1{font-size:clamp(24px,6.1vw,34px);margin-bottom:4px}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote,.published-journey-mode .memory.story-note blockquote{font-family:JourneyJournal,Georgia,serif;font-size:clamp(19px,5vw,23px);font-weight:400;line-height:1.16;color:#365954;-webkit-line-clamp:3}
-.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-author,.published-journey-mode .memory.story-note .memory-author{font-size:11px;text-transform:none;letter-spacing:.015em;margin-top:5px}
-.story-photo-next{position:absolute;z-index:2;right:16px;top:16px;pointer-events:auto;touch-action:manipulation;display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;min-width:44px;padding:8px 11px;border:0;border-radius:4px;background:#213531b8;color:white;font:600 12px system-ui;cursor:pointer}
-.story-photo-next[hidden]{display:none}.story-photo-next svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){padding:0;min-width:0}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo .photo-index{display:block;left:3px;right:3px;bottom:3px;background:#182f2c9e;padding:2px 4px;letter-spacing:0;font-size:9px;color:white;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) h1{font-size:clamp(21px,5.1vw,27px);margin-bottom:3px}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-meta{font-size:9px;letter-spacing:.06em;margin-bottom:2px}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote,.published-journey-mode .memory.story-note blockquote{font-family:JourneyJournal,Georgia,serif;font-size:clamp(17px,4.4vw,21px);font-weight:400;line-height:1.16;color:#365954;-webkit-line-clamp:2}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-author,.published-journey-mode .memory.story-note .memory-author{font-size:10px;text-transform:none;letter-spacing:.015em;margin-top:3px}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-bottom{margin-top:4px}
+.story-photo-next{position:absolute;z-index:2;left:calc(var(--story-photo-left,100% - 148px) + var(--story-photo-actual-width,148px) - 50px);top:var(--story-photo-top,-110px);pointer-events:auto;touch-action:manipulation;display:flex;justify-content:center;align-items:center;gap:3px;min-height:44px;min-width:45px;padding:4px 7px;border:0;border-radius:3px;background:#213531a8;color:white;font:600 10px system-ui;cursor:pointer}
+.story-photo-next[hidden]{display:none}.story-photo-next svg{width:13px;height:13px;stroke:white;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .story-photo-next:focus-visible{outline:2px solid white;outline-offset:2px}
 .in-transit .story-photo-next,.cover-active .story-photo-next{visibility:hidden}
-@media(max-height:650px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{height:clamp(90px,19svh,160px)}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{-webkit-line-clamp:2}}
-@media(orientation:landscape) and (max-height:500px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){grid-template-columns:minmax(95px,36%) minmax(0,1fr);padding:8px;gap:9px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{grid-column:1;grid-row:1;height:clamp(85px,34vh,125px)}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){grid-column:2;grid-row:1;padding:0}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) h1{font-size:22px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{font-size:18px;-webkit-line-clamp:2}.story-photo-next{right:auto;left:13px;top:13px;min-width:40px;min-height:40px;padding:6px}}
-@media(prefers-reduced-motion:no-preference){.published-journey-mode .memory.story-moment.story-arrival>div:nth-child(2),.published-journey-mode .memory.story-note.story-arrival blockquote{animation:storyInk .55s ease-out both}@keyframes storyInk{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-height:650px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){--story-float-height:82px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{-webkit-line-clamp:2}}
+@media(orientation:landscape) and (max-height:500px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){--story-float-width:112px;--story-float-height:75px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.published-journey-mode .memory.story-moment.story-arrival>div:nth-child(2),.published-journey-mode .memory.story-note.story-arrival blockquote{animation:storyInk .4s ease-out both}@keyframes storyInk{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 </head>
 <body>
@@ -495,9 +498,30 @@ function setCamera(c){camera=c;window.JourneyRealMap?.sync(c,current);let w=c.h*
 document.querySelectorAll('.city-detail').forEach(g=>g.style.opacity=localOpacity);
 $('#countryLabels').style.opacity=countryOpacity;document.querySelectorAll('[data-route]').forEach(g=>{let day=+g.dataset.route;g.style.opacity=c.h>125?0:day===memories[current].day?1:.26});document.querySelectorAll('[data-transfer]').forEach(g=>g.style.opacity=c.h<105?0:memories[current].day===+g.dataset.transfer?.trim()?1:.3)}
 function project(p,left,top,w,h){const projected=window.JourneyRealMap?.ready&&window.JourneyRealMap.project(p);if(projected&&Number.isFinite(projected.x)&&Number.isFinite(projected.y))return projected;return {x:(p.x-left)/w*W,y:(p.y-top)/h*H}}
+// Place the photograph beside (not over) the current pin; no photo is a map marker.
+function floatingStoryPosition(bounds,point){
+ const {width,height,photoWidth,photoHeight,cardTop,safeTop=140}=bounds,pad=12;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const maxX=Math.max(pad,width-photoWidth-pad),maxY=Math.max(pad,Math.min(height-photoHeight-pad,cardTop-photoHeight-12));
+ const minY=Math.min(maxY,Math.max(pad,safeTop));
+ if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return{x:maxX,y:maxY};
+ const x=point.x+24+photoWidth<=width-pad?point.x+24:point.x-photoWidth-24;
+ const above=point.y-photoHeight-16,below=point.y+22;
+ const y=above>=minY?above:below<=maxY?below:maxY;
+ return{x:clamp(x,pad,maxX),y:clamp(y,minY,maxY)};
+}
+function positionStoryPhoto(active,point){
+ if(!published||coverState||localSegment||transportPosition||!memory.classList.contains('story-moment'))return;
+ const photo=memory.querySelector('.memory-photo');if(!photo||photo.hidden)return;
+ const root=journey.getBoundingClientRect(),zone=memoryZone.getBoundingClientRect(),card=memory.getBoundingClientRect(),size=photo.getBoundingClientRect();
+ const title=$('.location')?.getBoundingClientRect(),safeTop=title?title.bottom-root.top+10:130;
+ const pos=floatingStoryPosition({width:root.width,height:root.height,photoWidth:size.width,photoHeight:size.height,cardTop:card.top-root.top,safeTop},active?.s?.unmapped?null:point);
+ memoryZone.style.setProperty('--story-photo-left',(root.left+pos.x-zone.left)+'px');memoryZone.style.setProperty('--story-photo-top',(root.top+pos.y-zone.top)+'px');memoryZone.style.setProperty('--story-photo-actual-width',size.width+'px');
+}
 function paintMarkers(left,top,w,h){let active=memories[current];let used=[];markerEls.forEach(el=>{let m=memories[+el.dataset.memory],p=project(m.p,left,top,w,h),isCur=current===m.id,show=!coverState&&!localSegment&&!transportPosition&&isCur&&camera.h<95&&p.x>-5&&p.x<W+5&&p.y>-12&&p.y<H-40;
 el.hidden=!show;if(show){el.style.left=p.x+'px';el.style.top=p.y+'px';el.classList.toggle('current',isCur);let label=el.querySelector('.marker-name');let activePoint=active.p?project(active.p,left,top,w,h):null;label.style.display=(!isCur&&((activePoint&&Math.abs(activePoint.x-p.x)<105&&Math.abs(activePoint.y-p.y)<27)||used.some(k=>Math.hypot(k.x-p.x,k.y-p.y)<34)))?'none':'';used.push(p);if(p.x>W-150){label.style.order=-1;el.style.transform='translate(calc(-100% + 12px),-12px)'}else{label.style.order='';el.style.transform='translate(-12px,-12px)'}}});
 cityMarkerEls.forEach(el=>el.hidden=true);
+positionStoryPhoto(active,active?.p?project(active.p,left,top,w,h):null);
 if(transportPosition&&localSegment){let p=project(transportPosition,left,top,w,h),seg=localSegment,count=Math.max(2,Math.ceil(seg.t*72));let pts=Array.from({length:count+1},(_,i)=>project(flowPoint(seg,seg.t*i/count),left,top,w,h));let d=pts.map((q,i)=>(i?'L':'M')+' '+q.x.toFixed(2)+' '+q.y.toFixed(2)).join(' ');$('#motionTrail').removeAttribute('hidden');$('#motionTrace').setAttribute('d',d);$('#motionHalo').setAttribute('d',d);$('#travelModeLabel').hidden=true;vehicle.hidden=false;vehicle.style.left=p.x+'px';vehicle.style.top=p.y+'px';vehicle.style.transform='translate(-50%,-50%) '+(seg.mode==='plane'?'rotate('+transportBearing+'deg)':transportBearing<0?'scaleX(-1)':'');}else{vehicle.hidden=true;$('#motionTrail').setAttribute('hidden','');$('#travelModeLabel').hidden=true}
 }
 // Keep local journeys local: a long day trip must not determine the map scale for every day in the same city.
@@ -533,7 +557,7 @@ function showStoryPhoto(){
  image.classList.remove('photo-reveal');image.onload=()=>{if(image.getAttribute('src')===next.url)image.classList.add('photo-reveal')};
  image.onerror=()=>{if(image.getAttribute('src')!==next.url)return;photo.hidden=true;button.hidden=true;memory.classList.remove('story-moment');memory.classList.add('text-only-memory')};
  image.src=next.url;image.alt=next.alt;photo.hidden=false;
- $('#memoryIndex').textContent=(next.day?'Day '+next.day+' · ':'')+(next.example?'Example photo':'Traveler photo')+(next.author?' · '+next.author:'');
+ const credit=(next.day?'Day '+next.day+' · ':'')+(next.example?'Example photo':'Traveler photo')+(next.author?' · '+next.author:'');$('#memoryIndex').textContent=credit;$('#memoryIndex').title=credit;
  $('#storyPhotoCounter').textContent=(storyMomentIndex+1)+' / '+storyMomentPhotos.length;
  button.hidden=storyMomentPhotos.length<2;
  button.setAttribute('aria-label','Next journal photo, '+(storyMomentIndex+1)+' of '+storyMomentPhotos.length);

@@ -938,7 +938,7 @@ function launchImmersiveReader(t){if(!t||!immersiveReaderAvailable(t))return;t=j
  const data=buildPublishedJourney(t,{legs:readerTrip(t).routeLegs,author:readerAuthor(t).name,photoURL,placeImage:r=>readerPlaceImage(t,r,deck),sharedImages:r=>readerSharedImages(t,r,r.name),dayImages:(d,rows)=>readerSharedImages(t,t.dayMeta?.[d]||{},t.dayMeta?.[d]?.title||t.dayMeta?.[d]?.base||'Day photo'),stayPlace:s=>findStayHotel(example,s,t.country),savePlace:r=>journeySavePlace(t,r),placeDetails:r=>journeyActivityPlaceDetails(t,r),cover,returnURL:location.href});
  if(!data)return;const demoKey=tourDemoMode==='journey'?'hamsa.tour.journey.'+crypto.randomUUID():JOURNEY_KEY;
  try{sessionStorage.setItem(demoKey,JSON.stringify(data))}catch{notice('The journey is too large for this browser preview. You can still view or copy the full itinerary.');return}
- const url=new URL('../journey-lab/travel-journal/',location.href);url.searchParams.set('published',data.id);url.searchParams.set('v','20261229-storyMoments2');if(tourDemoMode==='journey'){url.searchParams.set('tourDemo','journey');url.searchParams.set('demoKey',demoKey)}
+ const url=new URL('../journey-lab/travel-journal/',location.href);url.searchParams.set('published',data.id);url.searchParams.set('v','20261229-mapStory');if(tourDemoMode==='journey'){url.searchParams.set('tourDemo','journey');url.searchParams.set('demoKey',demoKey)}
  location.assign(url.href);
 }
 function resumeJourneyCopy(){if(itineraryTourDemo)return;try{const id=sessionStorage.getItem(JOURNEY_COPY_KEY);if(!id)return;sessionStorage.removeItem(JOURNEY_COPY_KEY);const r=current();if(r.page==='read'&&r.id===id){const t=feed().find(t=>t.id===id);if(t)openImport(t)}}catch{}}
