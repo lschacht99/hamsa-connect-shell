@@ -272,3 +272,15 @@ for(const r of longIslandDepthRoutes){const route=example.find(t=>t.id==='hamsa-
 assert.match(longIslandDepthPlaces.find(p=>p.id==='usa-li-allegria').practical.logistics,/20 minutes/);
 assert(details['united-states'].practical.some(x=>x.title==='Long Island – Five Towns · Jewish travel'));
 console.log('Long Island: 27 fully mapped places, three mapped routes, exact hotel walking estimates attributed to local Chabad, verified food sources.');
+const {capitalDepthPlaces,capitalDepthRoutes}=await import('./capital-region-visitor-depth.js');
+assert.equal(capitalDepthPlaces.length,17);
+for(const p of capitalDepthPlaces){
+ assert(p.address&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sources.some(s=>s.url===p.coordinateSource),p.id);
+ if(p.type==='hotel')assert(researchHotels('United States').some(h=>h.id==='hotel:'+p.id&&h.website===p.officialUrl&&h.lat===p.lat),p.id);
+ else assert(researchGuideRefs[p.id],p.id);
+ for(const im of p.photos||[])assert(im.credit?.author&&im.credit?.license&&existsSync(im.localUrl.slice(2)),p.id);
+}
+assert.equal(capitalDepthRoutes.length,3);
+for(const r of capitalDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
+assert(details['united-states'].practical.some(x=>x.title==='Albany – Orthodox visitor guide · Jewish travel'));
+console.log('Capital Region: 17 mapped places, three lodging pins, four photos, three locally grounded tours.');
