@@ -895,3 +895,8 @@ dialog.profile-photo-viewer::backdrop{background:#111c23eb}
 #content .tour-review-error{color:#9b352f;font-size:12px}
 #content .tour-review-row{padding:6px 0;border-bottom:1px solid #e6edf1}
 .food-pin-shared{display:grid;gap:5px;margin-top:7px;padding-top:7px;border-top:1px solid #dbe5ea}.food-pin-shared small{font-size:11px;color:#587282}.food-pin-shared .map-preview-details{justify-self:start;padding:2px 0}
+
+/* Compact restaurant trust and cost hints: never fill missing ratings with a placeholder. */
+.restaurant-signals{display:flex;align-items:center;margin:5px 0 3px;color:#425967;font:500 12px/1.25 system-ui,sans-serif;min-width:0}
+.restaurant-signals>a{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:5px;color:inherit!important;text-decoration:none!important;min-height:21px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+.restaurant-score{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.restaurant-score svg{width:13px;height:13px;fill:#ae7b36;flex:none}.restaurant-score strong{color:#324851;font-weight:650}.restaurant-review-count{color:#687b83;font-weight:400}.restaurant-signal-sep{color:#92a0a4}.restaurant-price{font-weight:600;letter-spacing:.02em;white-space:nowrap}.restaurant-source{font-size:10px;color:#63747b;white-space:nowrap}.restaurant-signals-detail{flex-direction:column;align-items:flex-start;margin:6px 0 12px}.restaurant-signals-detail small{font-size:11px;color:#62747c}.restaurant-signals>a:focus-visible{outline:2px solid #406d82;outline-offset:3px}.restaurant-signals>a:hover .restaurant-source{text-decoration:underline}

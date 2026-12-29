@@ -214,3 +214,15 @@ const nyNewRoutes=suggestions.filter(t=>['hamsa-route-us-nyc-midtown-shabbos-4',
 assert.equal(nyNewRoutes.length,3);
 for(const route of nyNewRoutes){assert(journeyCoverage(route,routeLegs(route)).eligible);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef));}
 console.log('New York: 14 more reviewed locations, three mapped routes, current branch kosher sources, regional logistics.');
+
+// Restaurant signals are exact venue IDs, not star defaults or a claim of Hamsa reviews.
+const {restaurantSignals,restaurantSignalFor,restaurantSignalMarkup}=await import('./restaurant-signals.js');
+assert.equal(Object.keys(restaurantSignals).length,7);
+for(const [id,x] of Object.entries(restaurantSignals)){assert.ok(foodPlaces.some(p=>p.id===id));assert.ok(x.rating>0&&x.rating<=5&&x.count>0&&x.provider==='Tripadvisor'&&x.checked==='2026-12-28');assert.match(restaurantSignalMarkup({id}),/restaurant-price/);assert.match(restaurantSignalMarkup({id},{detail:true}),/External reviews and price range/);}
+assert.equal(restaurantSignalMarkup({id:'food:usa-nyc-lox-jewishmuseum'}),'','Never transfer a branch rating');
+assert.equal(restaurantSignalMarkup({id:'food:usa-albany-market32-kosher'}),'','No placeholder or grocery rating');
+assert.equal(restaurantSignalFor({id:'__proto__'}),null);
+const ratedFood=foodAsActivity(foodPlaces.find(p=>p.id==='food:usa-nyc-lox-bergson'));
+assert.match(activityDetailsMarkup(ratedFood,{inline:true}),/4.1 out of 5 from 34 Tripadvisor reviews/);
+assert.match(activityDetailsMarkup(ratedFood,{inline:true}),/restaurant-price/);
+console.log('Restaurant rating and price provenance, branch specificity, and compact detail signals passed.');
