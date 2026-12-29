@@ -1,37 +1,23 @@
-/* An editorial field guide, not an onboarding checklist or a blocking modal. */
-#content .start-guide{max-width:670px;margin:0 auto;padding:9px 1px 28px;color:#20445a}
-#content .start-guide-header{margin:16px 0 18px;padding:6px 2px 19px;border-bottom:1px solid #dae4e5}
-#content .start-guide-header .eyebrow{color:#52736e;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
-#content .start-guide-header h1{font:400 clamp(33px,7.3vw,47px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0 0 10px;max-width:18ch}
-#content .start-guide-header>p:last-child{margin:0;max-width:40ch;color:#536b78;font:400 15px/1.5 system-ui}
-#content .start-guide-entries{display:grid;gap:0}
-#content .start-guide-entry{display:grid;grid-template-columns:43px minmax(0,1fr);gap:13px;padding:19px 0;border-bottom:1px solid #dde6e7;align-items:start}
-#content .start-guide-symbol{display:grid;place-items:center;width:43px;height:43px;color:#577c73;background:#edf3ef;border-radius:50%}
-#content .start-guide-symbol svg{width:25px;height:25px;stroke-width:1.5}
-#content .start-guide-number{font-size:10px;letter-spacing:.12em;color:#628176}
-#content .start-guide-copy h2{font:400 24px/1.13 Georgia,serif;margin:3px 0 8px;color:#214457}
-#content .start-guide-copy p{font-size:14px;line-height:1.53;margin:0 0 10px;color:#546d7b}
-#content .start-guide-copy .start-guide-note{font-size:12px;line-height:1.5;color:#61796f}
-#content .start-guide-action,#content .start-guide-secondary,#content .start-guide-gesture a{display:inline-flex;align-items:center;gap:5px;color:#2a665e;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin:4px 0}
-#content .start-guide-secondary{display:block;font-weight:500;margin-bottom:4px}
-#content .start-guide-gesture{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;padding:11px 0 7px;margin-bottom:4px;color:#305c59}
-#content .start-guide-gesture>span{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.3}
-#content .start-guide-gesture b{font-size:17px;letter-spacing:-.09em;white-space:nowrap}
-#content .start-guide-gesture small,#content .start-guide-gesture a{grid-column:1/-1}
-#content .start-guide-gesture small{font-size:12px;line-height:1.4;color:#60736c}
-#content .start-guide-footer{padding:22px 0 4px;max-width:420px}
-#content .start-guide-footer strong{font:400 26px Georgia,serif}
-#content .start-guide-footer p{margin:6px 0 14px;color:#536b78;font-size:14px;line-height:1.4}
-#content .start-guide-primary{display:inline-flex;align-items:center;gap:18px;color:#fff;background:#265c56;border:1px solid #265c56;border-radius:9px;font-size:14px;font-weight:650;padding:11px 15px;text-decoration:none}
+/* A small invitation to the interactive tour; no required onboarding article. */
 #content .start-guide-link{display:inline-flex;align-items:center;gap:5px;min-height:29px;color:#376c64;font-size:12px;font-weight:600;text-decoration:none;white-space:normal}
 #content .start-guide-link>span:first-child{display:grid;place-items:center;border:1px solid #8ca69b;border-radius:50%;width:17px;height:17px;font-size:11px}
 #content .start-guide-link:hover,#content .start-guide-link:focus-visible{text-decoration:underline}
 #content .start-guide-home-entry{padding:0 14px;margin:0 auto;max-width:460px}
-#content .start-guide-home-entry .start-guide-link{min-height:31px}
-@media(min-width:800px){#content .start-guide{padding:24px 10px 50px}#content .start-guide-entry{grid-template-columns:52px minmax(0,1fr);gap:18px;padding:23px 0}#content .start-guide-symbol{width:52px;height:52px}}
-@media(max-width:340px){#content .start-guide-entry{grid-template-columns:36px minmax(0,1fr);gap:9px}#content .start-guide-symbol{width:36px;height:36px}#content .start-guide-symbol svg{width:22px;height:22px}#content .start-guide-gesture{grid-template-columns:1fr}}
-/* The shell's generic sticky flex header is only for navigation. */
-#content .start-guide-header{position:static;display:block;background:transparent;z-index:auto;min-width:0;}
-#content .start-guide-header>p{display:block;width:auto}
-.hn-app #content .start-guide-header h1{font-size:clamp(31px,8.5vw,38px);max-width:19ch}
-#content .start-guide-gesture small{font-weight:400;text-transform:none;letter-spacing:0}
+#content .start-tour-launch{padding:18px 5px}
+#content .start-tour-launch h1{font:400 36px Georgia,serif;color:#244d5e}
+#content .start-tour-launch p{color:#55717c}
+#content #startTourButton{background:#28564e;color:white;border:0;border-radius:8px;padding:10px 15px}
+#hnTourSpot{position:fixed;z-index:950;pointer-events:none;box-sizing:border-box;border:2px solid #f2e7ad;border-radius:12px;box-shadow:0 0 0 160vmax #142e3c65,0 0 15px #f5e9ac55;}
+#hnGuidedTour{position:fixed;z-index:951;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:12px 15px 13px;border:1px solid #c4d2c8;border-radius:14px;color:#234956;background:#fffef7;box-shadow:0 5px 26px #17343d40;pointer-events:auto;max-height:calc(100dvh - 145px);overflow:auto}
+#hnGuidedTour[hidden],#hnTourSpot[hidden],#hnGuidedTour [hidden]{display:none!important}
+#hnGuidedTour .tour-panel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+#hnTourProgress{font:600 11px/1.2 system-ui;color:#658279;letter-spacing:.03em}
+#hnGuidedTour #hnTourSkip{display:grid;place-items:center;color:#466c66;background:none;min-height:30px;width:30px;min-width:30px;padding:0;box-shadow:none;border:0;flex:none}
+#hnGuidedTour h2{font:400 23px/1.15 Georgia,serif;color:#20495a;margin:0 0 6px;letter-spacing:-.015em}
+#hnGuidedTour p{font:400 14px/1.38 system-ui;color:#4c626b;margin:0 0 11px}
+#hnGuidedTour .tour-panel-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#hnGuidedTour .tour-panel-actions button{min-height:39px;border:0;background:none;box-shadow:none;color:#355b57;font:600 13px system-ui;padding:8px 13px;border-radius:8px}
+#hnGuidedTour #hnTourNext{background:#28564e;color:white;min-width:83px}
+#hnGuidedTour button:focus-visible{outline:2px solid #986a33;outline-offset:2px}
+@media(max-width:340px){#hnGuidedTour{padding:10px 12px}#hnGuidedTour h2{font-size:21px}#hnGuidedTour p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#hnGuidedTour,#hnTourSpot{transition:none!important}}

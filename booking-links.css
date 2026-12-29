@@ -119,3 +119,6 @@
 #lodgingMapHost .map-category-jewish{z-index:5}
 #content .stay-result-heading{margin:13px 0 4px}
 @media(max-width:340px){#content .stay-map-legend{gap:6px}#content .stay-map-legend button{font-size:11px}#content .stay-date-fields summary,#content .stay-sort select{font-size:12px;padding-inline:7px}}
+.hn-app #content .stay-search-strip{grid-template-columns:minmax(0,1fr) auto}
+.hn-app #content .stay-destination,.hn-app #content .stay-date-fields[open]{grid-column:1/-1}
+#content #lodgingMapPanel:has(.maplibregl-ctrl-attrib,.leaflet-control-attribution) .stay-map-attribution{display:none}

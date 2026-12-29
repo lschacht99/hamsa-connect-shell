@@ -27,11 +27,18 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   const input=async(sel,val)=>{await exists(sel);await evalJS('(()=>{let e=document.querySelector('+JSON.stringify(sel)+');e.value='+JSON.stringify(val)+';e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));})()');};
   const open=async hash=>{await send('Page.navigate',{url:((desktopOnly||rootMobile)?base.replace(/\/app\/$/,'/'):base)+hash});};
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
-  await open('#explore');await exists('.start-guide-link');await click('.start-guide-link');await exists('.start-guide-entry');
-  assert.equal(await evalJS('document.querySelectorAll(".start-guide-entry").length'),6);
-  assert.ok(await evalJS('(()=>{const h=document.querySelector(".start-guide-header"),title=h.querySelector("h1"),desc=h.querySelector("p:last-child");return getComputedStyle(h).display==="block"&&getComputedStyle(h).position==="static"&&desc.getBoundingClientRect().top>=title.getBoundingClientRect().bottom})()'),'guide intro stacks vertically');
-  assert.ok(await evalJS('document.documentElement.scrollWidth<=innerWidth+2&&!!document.querySelector(".start-guide a[href=\"#read/japan-tokyo-kansai\"]")'),'first-time guide is readable and linked at mobile width');
-  await click('.start-guide a[href="#read/japan-tokyo-kansai"]');await exists('[data-action=readerJourney]');
+  await open('#explore');await exists('.start-guide-link');await click('.start-guide-link');await exists('#hnGuidedTour:not([hidden])');
+  await until(()=>evalJS('document.querySelector("#hnTourProgress")?.textContent.includes("1 of 8")'),'tour starts in actual Explore');
+  assert.equal(await evalJS('location.hash'),'#explore');
+  await exists('#hnTourSpot:not([hidden])');
+  const tourFit=await evalJS('(()=>{const r=document.querySelector("#hnGuidedTour").getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()');assert.ok(tourFit,'tour tooltip inside phone viewport');
+  for(const [step,path,selector] of [[2,'#read/japan-tokyo-kansai','[data-action=readerJourney]'],[3,'#destination/thailand/guide','#guide-context-map'],[4,'#stays/Thailand%7CKoh%20Samui','#lodgingMapPanel'],[5,'#discover','[data-social-card]'],[6,'#trips','main h1'],[7,'#community','.connect-entry-pair'],[8,'#retreats','main h1']]){
+    await click('#hnTourNext');await until(()=>evalJS('location.hash==='+JSON.stringify(path)+'&&document.querySelector("#hnTourProgress")?.textContent.includes("'+step+' of 8")'),'tour visits '+path);await exists(selector);
+  }
+  await click('#hnTourBack');await until(()=>evalJS('location.hash==="#community"&&document.querySelector("#hnTourProgress")?.textContent.includes("7 of 8")'),'tour back works');
+  await click('#hnTourNext');await until(()=>evalJS('location.hash==="#retreats"'),'tour final screen');
+  await click('#hnTourNext');await until(()=>evalJS('!document.querySelector("#hnGuidedTour")'),'tour Done removes overlay');
+  await open('#start');await exists('#hnGuidedTour:not([hidden])');await click('#hnTourSkip');await until(()=>evalJS('!document.querySelector("#hnGuidedTour")'),'tour can exit');
   await open('#destination/new-zealand');await exists('.destination-map-place-row');
   await click('.destination-map-locations summary');await exists('.destination-map-place-row .destination-place-thumb');
   let rows=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>({id:e.dataset.id,action:e.dataset.action,name:e.querySelector(".destination-place-name").textContent,photo:!!e.querySelector("img"),icon:!!e.querySelector("svg")}))');
