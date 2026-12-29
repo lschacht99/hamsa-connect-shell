@@ -312,20 +312,20 @@
 </style>
 <style id="story-moment-design">
 /* Arrive at a memory, not just a pin. Ordinary place photographs remain compact. */
-.published-journey-mode .memory.story-moment:not(.transit-memory){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:11px;padding:8px 8px 13px;background:#fbf8ee;box-shadow:0 13px 36px #254d4738}
-.published-journey-mode .memory.story-moment .memory-photo{grid-column:1;grid-row:1;aspect-ratio:unset;height:clamp(115px,24svh,205px);max-height:none;align-self:stretch;border-radius:4px 4px 1px 1px;margin:0}
-.published-journey-mode .memory.story-moment .memory-photo img{object-fit:cover;object-position:center 48%}
-.published-journey-mode .memory.story-moment>div:nth-child(2){grid-column:1;grid-row:2;padding:0 8px;min-width:0}
-.published-journey-mode .memory.story-moment .memory-photo .photo-index{display:block;left:8px;bottom:8px;right:auto;background:#182f2caa;padding:4px 7px;letter-spacing:.015em;font-size:10px;color:white;max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.published-journey-mode .memory.story-moment h1{font-size:clamp(24px,6.1vw,34px);margin-bottom:4px}
-.published-journey-mode .memory.story-moment blockquote,.published-journey-mode .memory.story-note blockquote{font-family:JourneyJournal,Georgia,serif;font-size:clamp(19px,5vw,23px);font-weight:400;line-height:1.16;color:#365954;-webkit-line-clamp:3}
-.published-journey-mode .memory.story-moment .memory-author,.published-journey-mode .memory.story-note .memory-author{font-size:11px;text-transform:none;letter-spacing:.015em;margin-top:5px}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:11px;padding:8px 8px 13px;background:#fbf8ee;box-shadow:0 13px 36px #254d4738}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{grid-column:1;grid-row:1;aspect-ratio:unset;height:clamp(115px,24svh,205px);max-height:none;align-self:stretch;border-radius:4px 4px 1px 1px;margin:0}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo img{object-fit:cover;object-position:center 48%}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){grid-column:1;grid-row:2;padding:0 8px;min-width:0}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo .photo-index{display:block;left:8px;bottom:8px;right:auto;background:#182f2caa;padding:4px 7px;letter-spacing:.015em;font-size:10px;color:white;max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) h1{font-size:clamp(24px,6.1vw,34px);margin-bottom:4px}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote,.published-journey-mode .memory.story-note blockquote{font-family:JourneyJournal,Georgia,serif;font-size:clamp(19px,5vw,23px);font-weight:400;line-height:1.16;color:#365954;-webkit-line-clamp:3}
+.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-author,.published-journey-mode .memory.story-note .memory-author{font-size:11px;text-transform:none;letter-spacing:.015em;margin-top:5px}
 .story-photo-next{position:absolute;z-index:2;right:16px;top:16px;pointer-events:auto;touch-action:manipulation;display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;min-width:44px;padding:8px 11px;border:0;border-radius:4px;background:#213531b8;color:white;font:600 12px system-ui;cursor:pointer}
 .story-photo-next[hidden]{display:none}.story-photo-next svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .story-photo-next:focus-visible{outline:2px solid white;outline-offset:2px}
 .in-transit .story-photo-next,.cover-active .story-photo-next{visibility:hidden}
-@media(max-height:650px){.published-journey-mode .memory.story-moment .memory-photo{height:clamp(90px,19svh,160px)}.published-journey-mode .memory.story-moment blockquote{-webkit-line-clamp:2}}
-@media(orientation:landscape) and (max-height:500px){.published-journey-mode .memory.story-moment:not(.transit-memory){grid-template-columns:minmax(95px,36%) minmax(0,1fr);padding:8px;gap:9px}.published-journey-mode .memory.story-moment .memory-photo{grid-column:1;grid-row:1;height:clamp(85px,34vh,125px)}.published-journey-mode .memory.story-moment>div:nth-child(2){grid-column:2;grid-row:1;padding:0}.published-journey-mode .memory.story-moment h1{font-size:22px}.published-journey-mode .memory.story-moment blockquote{font-size:18px;-webkit-line-clamp:2}.story-photo-next{right:auto;left:13px;top:13px;min-width:40px;min-height:40px;padding:6px}}
+@media(max-height:650px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{height:clamp(90px,19svh,160px)}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{-webkit-line-clamp:2}}
+@media(orientation:landscape) and (max-height:500px){.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory){grid-template-columns:minmax(95px,36%) minmax(0,1fr);padding:8px;gap:9px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) .memory-photo{grid-column:1;grid-row:1;height:clamp(85px,34vh,125px)}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){grid-column:2;grid-row:1;padding:0}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) h1{font-size:22px}.published-journey-mode .memory.story-moment:not(.text-only-memory):not(.transit-memory) blockquote{font-size:18px;-webkit-line-clamp:2}.story-photo-next{right:auto;left:13px;top:13px;min-width:40px;min-height:40px;padding:6px}}
 @media(prefers-reduced-motion:no-preference){.published-journey-mode .memory.story-moment.story-arrival>div:nth-child(2),.published-journey-mode .memory.story-note.story-arrival blockquote{animation:storyInk .55s ease-out both}@keyframes storyInk{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 </head>
@@ -551,7 +551,7 @@ if(!sameMoment){storyMomentId=m.id;storyMomentIndex=0;memory.classList.remove('s
 storyMomentPhotos=storyPhotos;memory.classList.toggle('story-moment',storyPhotos.length>0);memory.classList.toggle('story-note',!!moment?.entry);
 if(moment?.entry){const e=moment.entry;$('#memoryNote').textContent='“'+e.text+'”';author.textContent=(moment.dayEntry?'Day journal · ':'')+(e.author||published.author)+(e.demo||published.demoKind==='fictional'?' · example':'');author.hidden=false}
 if(m.kind==='stop'){
- if(storyPhotos.length){memory.classList.remove('text-only-memory');if(storyPhotos[0].day)$('#memoryMeta').textContent='Day '+storyPhotos[0].day+' journal · '+$('#memoryMeta').textContent;if(!sameMoment||$('#memoryImage').getAttribute('src')!==storyPhotos[storyMomentIndex]?.url)showStoryPhoto();else storyNext.hidden=storyPhotos.length<2;return}
+ if(storyPhotos.length){memory.classList.remove('text-only-memory');if(storyPhotos[0].day)$('#memoryMeta').textContent=['Day '+storyPhotos[0].day+' journal',$('#memoryMeta').textContent].filter(Boolean).join(' · ');if(!sameMoment||$('#memoryImage').getAttribute('src')!==storyPhotos[storyMomentIndex]?.url)showStoryPhoto();else storyNext.hidden=storyPhotos.length<2;return}
  storyNext.hidden=true;
  const count=window.JourneyMemoryJournal?window.JourneyMemoryJournal.count(m.s,memoryPhoto(m.s),credits[m.s.photo]):(m.s.photo?1:0);
  memory.classList.toggle('text-only-memory',!count);const photo=memory.querySelector('.memory-photo');photo.hidden=!count;
