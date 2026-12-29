@@ -109,6 +109,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   const publicInfo=await evalJS('(()=>{const d=document.querySelector("#join .living-offer-sheet"),v=d.querySelector(".planned-visit-information"),r=d.querySelector(".living-offer-roster");return {text:v.innerText,website:v.querySelector(".activity-visitor-link")?.href,map:v.querySelector(".activity-visit-map-link")?.href,roster:r.innerText,order:!!(v.compareDocumentPosition(r)&4),width:d.scrollWidth,client:d.clientWidth}})()');
   assert.ok(publicInfo.text.includes("Free to walk")&&publicInfo.text.includes("1–2 hours")&&publicInfo.website.includes("visithanoi.hanoi.gov.vn")&&publicInfo.map.includes("21.034")&&publicInfo.order&&publicInfo.width<=publicInfo.client+2,JSON.stringify(publicInfo));
   assert.ok(!publicInfo.roster.includes("Dovid Levin"),"guest roster must remain anonymous");
+  assert.ok(await evalJS('!!document.querySelector("#join .planned-activity-detail .cc-detail-heading")&&!!document.querySelector("#join .planned-activity-detail .planned-status-line .cc-status")&&!!document.querySelector("#join .planned-activity-detail .cc-roster-heading")&&!!document.querySelector("#join .planned-activity-detail .compact-activity-actions .planned-locked-chat")'));
   await click('#join [data-action=journalClose]');
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}

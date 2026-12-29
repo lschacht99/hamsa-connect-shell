@@ -23,3 +23,9 @@ assert.match(going,/compact-date-lead/);assert.doesNotMatch(going,/planned-calen
 assert.doesNotMatch(host,/cc-question-expand/);assert.match(host,/<summary><svg[^>]*>.*?<span>Questions<\/span><\/summary>/);assert.match(host,/data-action="circleChatOpen"/);assert.doesNotMatch(open,/cc-question-expand/);
 
 const linked=({...post,catalogRef:'guide:public-place'});const enriched=()=>'<section class="planned-visit-information">Visitor info</section>';const circleVisit=(p)=>circleFeedMarkup(info,[p],'local',true,'all',true,{esc,btn,focused:p.id,visitInformation:enriched});assert.match(circleVisit(linked),/planned-visit-information/);assert.doesNotMatch(circleVisit(post),/planned-visit-information/);console.log('Only catalog-linked circle activities receive visitor facts');
+
+const {plannedActivityDetailBody,plannedActivityLockedChat}=await import('./circle-model.js');
+const common=plannedActivityDetailBody({lead:'LEAD',status:'STATUS',about:'ABOUT',visit:'VISIT',roster:'ROSTER',actions:'REQUEST',secondary:plannedActivityLockedChat({esc})+'CONTACT'});
+for(const [a,b] of [['LEAD','STATUS'],['STATUS','ABOUT'],['ABOUT','VISIT'],['VISIT','ROSTER'],['ROSTER','REQUEST'],['REQUEST','CONTACT']])assert.ok(common.indexOf(a)<common.indexOf(b));
+assert.match(common,/cc-detail-actions planned-primary-actions/);assert.match(common,/cc-detail-secondary date-led-secondary compact-activity-actions/);assert.match(common,/cc-group-locked planned-locked-chat/);
+assert.match(open,/cc-detail-secondary date-led-secondary compact-activity-actions/);
