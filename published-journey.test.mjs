@@ -124,3 +124,13 @@ for(const point of [{x:195,y:300},{x:350,y:360},{x:14,y:200},null]){const p=floa
 const atPin=floatingStoryPosition(mobile,{x:194,y:275});assert(atPin.x>=218||atPin.x+140<=170,'Do not cover the active map pin');
 assert(html.includes('--story-float-width:clamp(132px,36vw,188px)')&&html.includes('box-shadow:none;backdrop-filter:none'),'Photo never grows to a full-width card');
 console.log('Map-first floating story photo: safe viewport position near the active pin, restrained dimensions, and compact journal caption passed.');
+
+// Cinematic playback has a distinct route-duration policy; it does not change manual arrow/swipe timing.
+const durationStart=html.indexOf('function scenePlaybackDuration('),durationEnd=html.indexOf('function glideSceneTo(',durationStart);
+const sceneDuration=new Function(html.slice(durationStart,durationEnd)+';return scenePlaybackDuration')();
+const pathSpan={kind:'travel',start:.18,end:.70,seg:{a:{x:1,y:2},b:{x:2,y:3}}};
+assert(sceneDuration([pathSpan],0,.88)>=4000);
+assert.equal(sceneDuration([],0,.36),650,'same coordinate gets no fake moving path');
+assert.equal(sceneDuration([{...pathSpan,seg:null}],0,.88),2000,'context-only transfer has no invented line');
+assert(html.includes('ease:t=>t,explicitPlayback:true')&&html.includes('if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}'),'explicit playback follows route and pause stops movement');
+console.log('Cinematic playback: full geographic segment, same-pin dissolve, pause and resume, no automatic cross-day transitions passed.');

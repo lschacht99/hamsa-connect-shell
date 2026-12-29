@@ -792,7 +792,7 @@ function setTrail(value){
  revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';
 }
 function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=trailProgress}
-function animateTrail(target,duration=1100,onArrival){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if(reduced||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*(1-Math.pow(1-t,3)));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
+function animateTrail(target,duration=1100,onArrival,{ease=t=>1-Math.pow(1-t,3),explicitPlayback=false}={}){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if((reduced&&!explicitPlayback)||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*ease(t));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
 // An event may preview a single route but can only commit its neighboring memory.
 let horizontalTravel=null;
 function horizontalContext(start,existing=horizontalTravel){
@@ -871,19 +871,39 @@ function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 // Optional film-like playback advances only within one's selected day, never through a
 // Shabbos/day transition automatically. Manual interaction always pauses playback.
-const scenePlay=$('#scenePlay');let scenePlaying=false,scenePlayTimer=0,sceneRestId=null,sceneRestSince=0;
-function pauseScenePlayback(){scenePlaying=false;clearTimeout(scenePlayTimer);sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
+const scenePlay=$('#scenePlay');let scenePlaying=false,sceneGliding=false,scenePlayTimer=0,sceneRestId=null,sceneRestSince=0;
+// A real geographic segment gets a sustained, nearly linear travel shot.
+// Same-location activities dissolve; missing map anchors never create fake routes.
+function scenePlaybackDuration(spans,start,end){
+ const active=spans.filter(s=>s.kind==='travel'&&s.end>start&&s.start<end);
+ const mapped=active.filter(s=>s.seg);
+ if(!mapped.length)return active.length?2000:650;
+ const travel=mapped.reduce((total,s)=>total+Math.max(0,Math.min(s.end,end)-Math.max(s.start,start)),0);
+ const fraction=travel/Math.max(.01,end-start);
+ return Math.round(Math.min(7500,Math.max(3300,2450/Math.max(.33,fraction),3600+travel*900)));
+}
+function glideSceneTo(target){
+ const from=spanAt(trailProgress).from;if(!memories[target]||memories[target].day!==from.day){pauseScenePlayback();return}
+ const end=anchor[target],duration=scenePlaybackDuration(scrollSpans,trailProgress,end);
+ sceneGliding=true;sceneRestId=null;horizontalTravel={origin:from.id,target,routeTarget:target};
+ // This is an explicitly requested animation. Unlike manual swipe settling, it
+ // shows the actual moving marker and drawn path long enough to follow.
+ animateTrail(end,duration,()=>{sceneGliding=false;horizontalTravel=null;sceneRestId=null},{ease:t=>t,explicitPlayback:true});
+}
+function pauseScenePlayback(){scenePlaying=false;clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
 function scenePlaybackTick(){
  if(!scenePlaying)return;
  if(coverState||chapterLocked||document.hidden||document.querySelector('dialog[open]')){pauseScenePlayback();return;}
  const here=spanAt(trailProgress);
- if(here.kind!=='rest'||horizontalTravel){sceneRestId=null;scenePlayTimer=setTimeout(scenePlaybackTick,250);return;}
+ if(sceneGliding){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
+ if(here.kind==='travel'){glideSceneTo(here.to.id);scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
+ if(horizontalTravel){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  const m=memories[current],next=memories[current+1];
  if(!next||next.day!==m.day){pauseScenePlayback();return}
  if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestSince=performance.now()}
  const dwell=memory.classList.contains('story-moment')?4200:memory.classList.contains('text-only-memory')?2000:3200;
- if(performance.now()-sceneRestSince>=dwell){sceneRestId=null;moveStop(1)}
- scenePlayTimer=setTimeout(scenePlaybackTick,250)
+ if(performance.now()-sceneRestSince>=dwell)glideSceneTo(next.id);
+ scenePlayTimer=setTimeout(scenePlaybackTick,150)
 }
 scenePlay.hidden=!published;
 scenePlay.addEventListener('click',()=>{if(scenePlaying){pauseScenePlayback();return}if(coverState||chapterLocked)return;scenePlaying=true;sceneRestId=null;scenePlay.setAttribute('aria-pressed','true');scenePlay.setAttribute('aria-label','Pause journey playback');scenePlay.title='Pause journey playback';scenePlaybackTick()});
