@@ -2,7 +2,7 @@ import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
 import {researchPlaces as baseResearchPlaces,researchRoutes as baseResearchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
 import {vietnamDepthPlaces,vietnamWomenPatch,vietnamOrientation} from './vietnam-visitor-depth.js?v=20261228-vietnamDepth';
-import {usaIsraelPlaces,usaIsraelRoutes,usaIsraelOrientation} from './usa-israel-depth.js?v=20261228-usaIsrael';
+import {usaIsraelPlaces,usaIsraelRoutes,usaIsraelOrientation} from './usa-israel-depth.js?v=20261228-nyDepth';
 // Assemble the reviewed city batch into the same canonical source projection; keep legacy IDs and licensed photographs.
 const vietnamPatches=new Map([...vietnamDepthPlaces,vietnamWomenPatch].map(p=>[p.id,p]));
 export const researchPlaces=[...baseResearchPlaces.map(p=>vietnamPatches.has(p.id)?{...p,...vietnamPatches.get(p.id),photos:p.photos||vietnamPatches.get(p.id).photos}:p),...vietnamDepthPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id)),...usaIsraelPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id))];

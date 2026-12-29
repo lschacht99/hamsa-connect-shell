@@ -197,9 +197,20 @@ assert.ok(details.vietnam.practical.some(x=>x.title==='Ninh Binh · Jewish trave
 console.log('Northern Vietnam: eight new linked research places, Women’s Museum pin and 13/13 first four route occurrences mapped.');
 
 const {usaIsraelPlaces,usaIsraelRoutes}=await import('./usa-israel-depth.js');
-assert.equal(usaIsraelPlaces.length,32);
+assert.equal(usaIsraelPlaces.length,46);
 for(const p of usaIsraelPlaces){assert.ok(Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.officialUrl.startsWith('https://'),p.id);assert.ok(p.type==='food'?researchFoodRefs[p.id]:researchGuideRefs[p.id],p.id);}
-for(const country of ['United States','Israel']){const g=guides.find(x=>x.title===country);assert.ok(g&&details[g.id].stops.length>=12);const routes=example.filter(x=>x.country===country&&x.suggestedRoute);assert.equal(routes.length,3);assert.ok(routes.flatMap(t=>Object.values(t.days).flat()).every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.catalogRef));}
-assert.equal(usaIsraelRoutes.length,6);
-assert.equal(usaIsraelPlaces.filter(p=>p.photos?.[0]?.credit?.license).length,7);
-console.log('USA and Israel country guides, 32 exact mapped places, six immersive routes and seven licensed photos passed.');
+for(const country of ['United States','Israel']){const g=guides.find(x=>x.title===country);assert.ok(g&&details[g.id].stops.length>=12);const routes=example.filter(x=>x.country===country&&x.suggestedRoute);assert.equal(routes.length,country==='United States'?6:3);assert.ok(routes.flatMap(t=>Object.values(t.days).flat()).every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.catalogRef));}
+assert.equal(usaIsraelRoutes.length,9);
+assert.equal(usaIsraelPlaces.filter(p=>p.photos?.[0]?.credit?.license).length,9);
+console.log('USA and Israel country guides, 46 exact mapped places, nine immersive routes and nine licensed photos passed.');
+
+const nyNew=usaIsraelPlaces.filter(p=>['usa-nyc-shearith-israel','usa-nyc-center-jewish-history','usa-nyc-central-synagogue','usa-nyc-bialystoker','usa-nyc-midtown-chabad','usa-nyc-chabad-westside','usa-nyc-mount-sinai','usa-nyc-ohel','usa-glen-cove-hmtc','usa-nyc-mendys-jcm','usa-nyc-chocolatte-jcm','usa-nyc-malka-uws','usa-nyc-ellis-island','usa-albany-market32-kosher'].includes(p.id));
+assert.equal(nyNew.length,14);
+assert(nyNew.every(p=>p.sources.some(s=>s.url===p.coordinateSource)));
+assert.match(nyNew.find(p=>p.id==='usa-albany-market32-kosher').kosher.supervision,/not the entire supermarket/);
+assert.match(nyNew.find(p=>p.id==='usa-nyc-malka-uws').kosher.supervision,/verify renewal/);
+assert(details['united-states'].practical.some(x=>x.title==='Brooklyn – Crown Heights · Jewish travel'));
+const nyNewRoutes=suggestions.filter(t=>['hamsa-route-us-nyc-midtown-shabbos-4','hamsa-route-us-nyc-neighborhoods-2','hamsa-route-us-nyc-long-island-reflection-2'].includes(t.id));
+assert.equal(nyNewRoutes.length,3);
+for(const route of nyNewRoutes){assert(journeyCoverage(route,routeLegs(route)).eligible);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef));}
+console.log('New York: 14 more reviewed locations, three mapped routes, current branch kosher sources, regional logistics.');
