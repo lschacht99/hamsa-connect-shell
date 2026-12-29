@@ -50,6 +50,15 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await open('#destination/new-zealand/guide');await exists('.guide-food-resources');
   assert.equal(await evalJS('document.querySelectorAll(".country-guide-page .food-guide-entry").length'),0);
   assert.equal(await evalJS('document.querySelector(".guide-food-resources .guide-small-action").getAttribute("href")'),'#destination/new-zealand/food');
+  await exists('.guide-floating-tools');
+  await evalJS('window.scrollTo({top:0,behavior:"instant"})');await pause(200);
+  assert.equal(await evalJS('getComputedStyle(document.querySelector(".guide-floating-tools")).visibility'),'hidden');
+  await evalJS('window.scrollTo({top:640,behavior:"instant"})');
+  await until(()=>evalJS('document.querySelector(".guide-floating-tools").classList.contains("guide-tools-visible")'),'guide controls appear on downward scroll');
+  await pause(240);
+  assert.ok(await evalJS('(()=>{const r=document.querySelector(".guide-floating-tools").getBoundingClientRect();return r.bottom<=innerHeight-8&&innerHeight-r.bottom<38&&r.left>=0&&r.right<=innerWidth})()'),'guide controls close to bottom, no extra floating gap');
+  await evalJS('window.scrollTo({top:320,behavior:"instant"})');
+  await until(()=>evalJS('getComputedStyle(document.querySelector(".guide-floating-tools")).visibility==="hidden"'),'guide controls hide on upward scroll');
   await click('.guide-food-resources a[href="#destination/new-zealand/food"]');await exists('.food-guide');
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}

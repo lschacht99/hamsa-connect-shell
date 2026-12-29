@@ -1,0 +1,13 @@
+/* The guide controls belong to deliberate downward browsing, not the reading area. */
+@media(max-width:799px){
+  #content .guide-floating-tools{
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px);
+    transition:opacity .18s ease,transform .18s ease,visibility 0s .18s
+  }
+  #content .guide-floating-tools.guide-tools-visible{
+    visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);
+    transition:opacity .18s ease,transform .18s ease,visibility 0s
+  }
+}
+@media(prefers-reduced-motion:reduce){#content .guide-floating-tools{transition:none!important;transform:none!important}}
