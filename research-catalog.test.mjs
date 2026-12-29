@@ -199,7 +199,7 @@ console.log('Northern Vietnam: eight new linked research places, Women’s Museu
 const {usaIsraelPlaces,usaIsraelRoutes}=await import('./usa-israel-depth.js');
 assert.equal(usaIsraelPlaces.length,46);
 for(const p of usaIsraelPlaces){assert.ok(Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.officialUrl.startsWith('https://'),p.id);assert.ok(p.type==='food'?researchFoodRefs[p.id]:researchGuideRefs[p.id],p.id);}
-for(const country of ['United States','Israel']){const g=guides.find(x=>x.title===country);assert.ok(g&&details[g.id].stops.length>=12);const routes=example.filter(x=>x.country===country&&x.suggestedRoute);assert.equal(routes.length,country==='United States'?6:3);assert.ok(routes.flatMap(t=>Object.values(t.days).flat()).every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.catalogRef));}
+for(const country of ['United States','Israel']){const g=guides.find(x=>x.title===country);assert.ok(g&&details[g.id].stops.length>=12);const routes=example.filter(x=>x.country===country&&x.suggestedRoute);assert(routes.length>=(country==='United States'?6:3));assert.ok(routes.flatMap(t=>Object.values(t.days).flat()).every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.catalogRef));}
 assert.equal(usaIsraelRoutes.length,9);
 assert.equal(usaIsraelPlaces.filter(p=>p.photos?.[0]?.credit?.license).length,9);
 console.log('USA and Israel country guides, 46 exact mapped places, nine immersive routes and nine licensed photos passed.');
@@ -226,3 +226,20 @@ const ratedFood=foodAsActivity(foodPlaces.find(p=>p.id==='food:usa-nyc-lox-bergs
 assert.match(activityDetailsMarkup(ratedFood,{inline:true}),/4.1 out of 5 from 34 Tripadvisor reviews/);
 assert.match(activityDetailsMarkup(ratedFood,{inline:true}),/restaurant-price/);
 console.log('Restaurant rating and price provenance, branch specificity, and compact detail signals passed.');
+
+const {brooklynDepthPlaces,brooklynDepthRoutes}=await import('./brooklyn-visitor-depth.js');
+assert.equal(brooklynDepthPlaces.length,23);
+assert.equal(new Set(brooklynDepthPlaces.map(p=>p.id)).size,23);
+for(const p of brooklynDepthPlaces){
+ assert(p.officialUrl.startsWith('https://')&&p.address&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.coordinateSource&&p.sources.some(s=>s.url===p.coordinateSource),p.id);
+ if(p.type==='food')assert(p.kosher?.supervision&&researchFoodRefs[p.id],p.id);
+ else if(p.type==='hotel')assert(researchHotels('United States').some(h=>h.id==='hotel:'+p.id&&h.website===p.officialUrl&&h.lat===p.lat),p.id);
+ else assert(researchGuideRefs[p.id],p.id);
+ for(const im of p.photos||[])assert(im.credit?.author&&im.credit?.license&&existsSync(im.localUrl.slice(2)),p.id);
+}
+assert.equal(brooklynDepthPlaces.filter(p=>p.photos?.length).length,6);
+assert.equal(brooklynDepthRoutes.length,3);
+for(const r of brooklynDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
+assert.match(mergedReviewed.find(p=>p.id==='usa-nyc-jcm').practical.hours,/Fri–Sat closed/);
+assert(details['united-states'].practical.some(x=>x.title==='Brooklyn – Borough Park · Jewish travel'));
+console.log('Brooklyn: 23 individually sourced mapped places including three hotels, six credited photos, three fully mapped routes and corrected museum schedule.');
