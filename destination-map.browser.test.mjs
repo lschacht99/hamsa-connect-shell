@@ -112,9 +112,9 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   assert.ok(await evalJS('!!document.querySelector("#join .planned-activity-detail .cc-detail-heading")&&!!document.querySelector("#join .planned-activity-detail .planned-status-line .cc-status")&&!!document.querySelector("#join .planned-activity-detail .cc-roster-heading")&&!!document.querySelector("#join .planned-activity-detail .compact-activity-actions .planned-locked-chat")'));
   await click('#join [data-action=journalClose]');
   await open('#discover');await exists('.discovery-filter>summary');await click('.discovery-filter>summary');await input('#discoveryDestinationQuery','Thailand');assert.ok(await evalJS('document.querySelector("#discoveryDestinationResults").innerText.includes("Thailand")'));
-  await click(`[data-action=socialDestination][data-id='["Thailand",""]']`);await exists('.discovery-active-destination');assert.ok(await evalJS('document.querySelector(".discovery-active-destination").innerText==="Thailand"'));
+  await click(`[data-action=socialDestination][data-id='["Thailand",""]']`);await exists('.discovery-active-destination');assert.ok(await evalJS('document.querySelector(".discovery-active-destination").textContent==="Thailand"'));
   await click('.discovery-filter>summary');await input('#discoveryDestinationQuery','Bangkok');assert.ok(await evalJS('document.querySelector("#discoveryDestinationResults").innerText.includes("Bangkok")'));
-  await click(`[data-action=socialDestination][data-id='["Thailand","Bangkok"]']`);assert.ok(await evalJS('document.querySelector(".discovery-active-destination").innerText==="Bangkok, Thailand"'));
+  await click(`[data-action=socialDestination][data-id='["Thailand","Bangkok"]']`);assert.ok(await evalJS('document.querySelector(".discovery-active-destination").textContent==="Bangkok, Thailand"'));
   await click('.discovery-filter>summary');await click(`[data-action=socialDestination][data-id='["",""]']`);assert.ok(await evalJS('!document.querySelector(".discovery-active-destination")'));
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}

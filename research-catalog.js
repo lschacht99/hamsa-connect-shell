@@ -1,6 +1,12 @@
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
-import {researchPlaces,researchRoutes,researchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
+import {researchPlaces as baseResearchPlaces,researchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261228-visitorDepth';
+import {vietnamDepthPlaces,vietnamWomenPatch,vietnamOrientation} from './vietnam-visitor-depth.js?v=20261228-vietnamDepth';
+// Assemble the reviewed city batch into the same canonical source projection; keep legacy IDs and licensed photographs.
+const vietnamPatches=new Map([...vietnamDepthPlaces,vietnamWomenPatch].map(p=>[p.id,p]));
+export const researchPlaces=[...baseResearchPlaces.map(p=>vietnamPatches.has(p.id)?{...p,...vietnamPatches.get(p.id),photos:p.photos||vietnamPatches.get(p.id).photos}:p),...vietnamDepthPlaces.filter(p=>!baseResearchPlaces.some(q=>q.id===p.id))];
+const researchOrientation={...baseResearchOrientation,Vietnam:vietnamOrientation};
+
 const key=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const countryKey=s=>({uk:'england','united kingdom':'england',london:'england','czech republic':'czechia',uae:'united arab emirates'}[key(s)]||key(s));
 const inactiveRecord=r=>(r.tags||[]).some(t=>/temporarily-closed|permanently-closed|merged-service/.test(t));
