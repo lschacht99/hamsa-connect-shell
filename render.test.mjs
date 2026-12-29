@@ -215,3 +215,7 @@ const tourMapEls={},tourMapGet=id=>tourMapEls[id]??(tourMapEls[id]={innerHTML:''
 return guideMapTrip(guides.find(g=>g.id==='thailand'),'samui');`)({getElementById:tourMapGet,addEventListener(){}},{addEventListener(){},scrollTo(){}},{hash:'#destination/thailand/guide/samui'},{getItem:()=>null,setItem(){}},structuredClone,{randomUUID:()=> 'demo'});
 const samuiPoints=Object.values(tourReviewMap.days).flat();if(tourReviewMap.guideCity!=='Koh Samui'||samuiPoints.some(p=>/Chabad Bangkok|Grand Palace|Chiang Mai/i.test(p.name)))throw Error('Selected city map must not pull in unrelated country pins');
 console.log('Samui exact-tour reviews and guide navigation render; contextual map excludes unrelated country locations.');
+
+const startGuide=run('#start',false);if(!startGuide.includes('New here? Welcome to Hamsa Connect.')||!startGuide.includes('Swipe between days')||!startGuide.includes('Your plans start private')||!startGuide.includes('#community')||!startGuide.includes('#pesach')||startGuide.includes('undefined'))throw Error('First time guide must describe real features, privacy, and direct navigation');
+if(!run('#explore',false).includes('href="#start"')||!run('#home',false).includes('href="#start"'))throw Error('First time guide must be reachable without a new navigation tab');
+console.log('First time user guide and entry points passed');

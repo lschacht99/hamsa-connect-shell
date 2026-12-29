@@ -11,7 +11,7 @@ export function tripAllowsCountry(trip,country,date=''){const token=countryToken
 const cityKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
 export function activityDayChoice(trip,activity){const days=Object.keys(trip?.days||{}).sort().map((d,i)=>({d,i})).filter(({d})=>tripAllowsCountry(trip,activity?.country,d));const city=cityKey(activity?.city||'');const matches=city?days.filter(({d})=>cityKey(String(trip.dayMeta?.[d]?.base||'').split(',')[0])===city):[];const matching=new Set(matches.map(x=>x.d));return {days:[...matches,...days.filter(x=>!matching.has(x.d))],selected:matches.length===1?matches[0].d:'',matching};}
 export const KEY='hn-portable-shell-review-v1';
-export const routes=['home','explore','discover','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','stays','programs','program','pesachplace','circle'];
+export const routes=['home','start','explore','discover','community','trips','retreats','quest','profile','inbox','pesach','read','edit','event','pages','destinations','destination','stays','programs','program','pesachplace','circle'];
 export const aliases={events:'retreats',guides:'explore',library:'trips'};
 export function route(hash=''){
  const [raw,id='']=hash.replace(/^#/,'').split('/');

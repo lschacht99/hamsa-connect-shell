@@ -27,6 +27,10 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   const input=async(sel,val)=>{await exists(sel);await evalJS('(()=>{let e=document.querySelector('+JSON.stringify(sel)+');e.value='+JSON.stringify(val)+';e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));})()');};
   const open=async hash=>{await send('Page.navigate',{url:((desktopOnly||rootMobile)?base.replace(/\/app\/$/,'/'):base)+hash});};
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
+  await open('#explore');await exists('.start-guide-link');await click('.start-guide-link');await exists('.start-guide-entry');
+  assert.equal(await evalJS('document.querySelectorAll(".start-guide-entry").length'),6);
+  assert.ok(await evalJS('document.documentElement.scrollWidth<=innerWidth+2&&!!document.querySelector(".start-guide a[href=\"#read/japan-tokyo-kansai\"]")'),'first-time guide is readable and linked at mobile width');
+  await click('.start-guide a[href="#read/japan-tokyo-kansai"]');await exists('[data-action=readerJourney]');
   await open('#destination/new-zealand');await exists('.destination-map-place-row');
   await click('.destination-map-locations summary');await exists('.destination-map-place-row .destination-place-thumb');
   let rows=await evalJS('Array.from(document.querySelectorAll(".destination-map-place-row")).map(e=>({id:e.dataset.id,action:e.dataset.action,name:e.querySelector(".destination-place-name").textContent,photo:!!e.querySelector("img"),icon:!!e.querySelector("svg")}))');

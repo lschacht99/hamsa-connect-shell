@@ -1,0 +1,32 @@
+/* An editorial field guide, not an onboarding checklist or a blocking modal. */
+#content .start-guide{max-width:670px;margin:0 auto;padding:9px 1px 28px;color:#20445a}
+#content .start-guide-header{margin:16px 0 18px;padding:6px 2px 19px;border-bottom:1px solid #dae4e5}
+#content .start-guide-header .eyebrow{color:#52736e;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px}
+#content .start-guide-header h1{font:400 clamp(33px,7.3vw,47px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0 0 10px;max-width:18ch}
+#content .start-guide-header>p:last-child{margin:0;max-width:40ch;color:#536b78;font:400 15px/1.5 system-ui}
+#content .start-guide-entries{display:grid;gap:0}
+#content .start-guide-entry{display:grid;grid-template-columns:43px minmax(0,1fr);gap:13px;padding:19px 0;border-bottom:1px solid #dde6e7;align-items:start}
+#content .start-guide-symbol{display:grid;place-items:center;width:43px;height:43px;color:#577c73;background:#edf3ef;border-radius:50%}
+#content .start-guide-symbol svg{width:25px;height:25px;stroke-width:1.5}
+#content .start-guide-number{font-size:10px;letter-spacing:.12em;color:#628176}
+#content .start-guide-copy h2{font:400 24px/1.13 Georgia,serif;margin:3px 0 8px;color:#214457}
+#content .start-guide-copy p{font-size:14px;line-height:1.53;margin:0 0 10px;color:#546d7b}
+#content .start-guide-copy .start-guide-note{font-size:12px;line-height:1.5;color:#61796f}
+#content .start-guide-action,#content .start-guide-secondary,#content .start-guide-gesture a{display:inline-flex;align-items:center;gap:5px;color:#2a665e;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin:4px 0}
+#content .start-guide-secondary{display:block;font-weight:500;margin-bottom:4px}
+#content .start-guide-gesture{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;padding:11px 0 7px;margin-bottom:4px;color:#305c59}
+#content .start-guide-gesture>span{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.3}
+#content .start-guide-gesture b{font-size:17px;letter-spacing:-.09em;white-space:nowrap}
+#content .start-guide-gesture small,#content .start-guide-gesture a{grid-column:1/-1}
+#content .start-guide-gesture small{font-size:12px;line-height:1.4;color:#60736c}
+#content .start-guide-footer{padding:22px 0 4px;max-width:420px}
+#content .start-guide-footer strong{font:400 26px Georgia,serif}
+#content .start-guide-footer p{margin:6px 0 14px;color:#536b78;font-size:14px;line-height:1.4}
+#content .start-guide-primary{display:inline-flex;align-items:center;gap:18px;color:#fff;background:#265c56;border:1px solid #265c56;border-radius:9px;font-size:14px;font-weight:650;padding:11px 15px;text-decoration:none}
+#content .start-guide-link{display:inline-flex;align-items:center;gap:5px;min-height:29px;color:#376c64;font-size:12px;font-weight:600;text-decoration:none;white-space:normal}
+#content .start-guide-link>span:first-child{display:grid;place-items:center;border:1px solid #8ca69b;border-radius:50%;width:17px;height:17px;font-size:11px}
+#content .start-guide-link:hover,#content .start-guide-link:focus-visible{text-decoration:underline}
+#content .start-guide-home-entry{padding:0 14px;margin:0 auto;max-width:460px}
+#content .start-guide-home-entry .start-guide-link{min-height:31px}
+@media(min-width:800px){#content .start-guide{padding:24px 10px 50px}#content .start-guide-entry{grid-template-columns:52px minmax(0,1fr);gap:18px;padding:23px 0}#content .start-guide-symbol{width:52px;height:52px}}
+@media(max-width:340px){#content .start-guide-entry{grid-template-columns:36px minmax(0,1fr);gap:9px}#content .start-guide-symbol{width:36px;height:36px}#content .start-guide-symbol svg{width:22px;height:22px}#content .start-guide-gesture{grid-template-columns:1fr}}
