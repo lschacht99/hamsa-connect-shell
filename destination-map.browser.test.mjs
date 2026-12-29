@@ -73,6 +73,14 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   assert.equal(await evalJS('document.querySelector("#guide-context-map h2").innerText'),'Koh Samui map');
   const samui=await evalJS('Array.from(document.querySelectorAll("#guide-context-map .destination-place-name")).map(e=>e.textContent)');
   assert.ok(samui.length<allThai.length&&!samui.some(n=>/Chabad Bangkok|Grand Palace|Chiang Mai/i.test(n)),JSON.stringify(samui));
+  await open('#stays/Thailand%7CKoh%20Samui');await exists('#lodgingMapPanel:not([hidden])');await exists('#lodgingMapToggle svg');
+  const stayGeometry=await evalJS('(()=>{const h=document.querySelector(".stays-heading"),r=h.getBoundingClientRect(),m=document.querySelector("#lodgingMapHost").getBoundingClientRect(),t=document.querySelector("#lodgingMapToggle").getBoundingClientRect();return {headerHeight:r.height,mapTop:m.top,mapHeight:m.height,closeInside:t.left>=m.left&&t.right<=m.right&&t.top>=m.top&&t.bottom<=m.bottom,overflow:document.documentElement.scrollWidth-innerWidth}})()');
+  assert.ok(stayGeometry.headerHeight<=45&&stayGeometry.mapHeight>=248&&stayGeometry.mapTop<310&&stayGeometry.closeInside&&stayGeometry.overflow<=2,JSON.stringify(stayGeometry));
+  assert.equal(await evalJS('document.querySelectorAll(".stay-map-legend button[aria-pressed=true]").length'),3);
+  await click('[data-action=lodgingLayer][data-id=hotel]');assert.equal(await evalJS('document.querySelector("[data-action=lodgingLayer][data-id=hotel]").getAttribute("aria-pressed")'),'false');
+  await click('[data-action=lodgingLayer][data-id=hotel]');assert.equal(await evalJS('document.querySelector("[data-action=lodgingLayer][data-id=hotel]").getAttribute("aria-pressed")'),'true');
+  await click('#lodgingMapToggle');await exists('#lodgingMapPanel[hidden]');assert.equal(await evalJS('document.querySelector("#lodgingMapToggle").getAttribute("aria-label")'),'Show map');
+  await click('#lodgingMapToggle');await exists('#lodgingMapPanel:not([hidden])');
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
 }

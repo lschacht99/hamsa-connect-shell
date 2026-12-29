@@ -90,3 +90,32 @@
 .stay-walk-source{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
 
 #lodgingMapSelection{flex-wrap:wrap}#lodgingMapSelection>.lodging-nearby{width:100%;flex-basis:100%}
+
+/* Stays puts the map and actual accommodation choices ahead of form chrome. */
+#content .stays-page{padding:.2rem 0 2rem}
+#content .stays-heading{position:static;display:flex;align-items:center;justify-content:flex-start;gap:10px;background:none;border:0;padding:0;margin:4px 0 12px}
+#content .stays-heading .cc-back{display:grid;place-items:center;width:36px;height:36px;flex:none;margin:0;padding:0;font-size:23px;font-weight:500;text-decoration:none}
+#content .stays-heading h1{font:400 32px/1.1 Georgia,serif;letter-spacing:-.025em;margin:0;flex:1}
+#content .stays-heading .lodging-custom{font-size:12px;min-height:34px;white-space:nowrap}
+#content .stay-search-strip{gap:7px;margin:0 0 10px}
+#content .stay-destination{padding:0 11px;border-color:#dce4e6;border-radius:8px}
+#content .stay-destination input{font-size:16px;height:42px;padding:0;min-height:0}
+#content .stay-date-fields summary,#content .stay-sort select{min-height:38px;height:38px;font-size:13px;line-height:1.15;border-color:#dce4e6;border-radius:8px;padding:7px 10px;box-sizing:border-box}
+#content .stay-date-fields summary span{overflow:hidden;text-overflow:ellipsis}
+#content .stay-map-top{margin:2px 0 6px;gap:0}
+#content .stay-map-legend{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#content .stay-map-legend button{display:inline-flex;align-items:center;gap:4px;font:500 12px/1.2 system-ui;background:none;border:0;border-radius:0;box-shadow:none;padding:4px 0;min-height:25px;white-space:nowrap;color:#466c78}
+#content .stay-map-legend button[data-id="jewish"]{color:#386b9a}
+#content .stay-map-legend button[data-id="food"]{color:#a8602d}
+#content .stay-map-legend button[aria-pressed="false"]{opacity:.42;text-decoration:line-through}
+#content .stay-map-legend button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#content .stay-map-wrap{position:relative}
+#content .stay-map-wrap .lodging-map-toggle{position:static;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;color:#25485b;font-size:12px;background:white;border:1px solid #dce5e8;border-radius:8px;text-decoration:none}
+#content .stay-map-wrap .lodging-map-toggle[aria-expanded="true"]{position:absolute;z-index:6;right:8px;top:8px;width:36px;height:36px;min-height:36px;padding:7px;border:1px solid #dce5e8;background:#fffdf9}
+#content .stay-map-wrap .lodging-map-toggle svg{width:19px;height:19px}
+#content .stays-page .lodging-map-host{height:clamp(248px,40vh,350px);border:1px solid #dce5e7;border-radius:10px;box-sizing:border-box;position:relative}
+#lodgingMapHost .vector-map-marker.hn-map-marker{width:28px;height:28px;min-width:28px;min-height:28px;padding:0;display:grid;place-items:center;border:1.5px solid #fff!important;box-shadow:0 1px 4px #193b4850}
+#lodgingMapHost .hn-map-marker.category-map-marker svg{width:14px;height:14px;flex:none}
+#lodgingMapHost .map-category-jewish{z-index:5}
+#content .stay-result-heading{margin:13px 0 4px}
+@media(max-width:340px){#content .stay-map-legend{gap:6px}#content .stay-map-legend button{font-size:11px}#content .stay-date-fields summary,#content .stay-sort select{font-size:12px;padding-inline:7px}}
