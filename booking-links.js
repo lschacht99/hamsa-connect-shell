@@ -12,6 +12,9 @@ const editorialHotelListings=Object.freeze({
   'hotel:usa-brooklyn-park-house':'https://www.booking.com/hotel/us/park-house-brooklyn.html',
  'hotel:usa-brooklyn-avenue-plaza':'https://www.booking.com/hotel/us/the-avenue-plaza.html',
  'hotel:usa-brooklyn-the-brooklyn':'https://www.booking.com/hotel/us/brooklyn-a.html',
+ 'hotel:usa-queens-fairfield':'https://www.booking.com/hotel/us/fairfield-inn-suites-by-marriott-new-york-queens-fresh-meadows.html',
+ 'hotel:usa-queens-hyatt':'https://www.booking.com/hotel/us/hyatt-place-flushing-lga-airport.html',
+ 'hotel:usa-queens-hampton':'https://www.booking.com/hotel/us/hampton-inn-ny-jfk.html',
  'hotel:thai-bangkok':'https://www.booking.com/hotel/th/rambuttri-village-plaza.html',
   'hotel:thai-chiangmai':'https://www.booking.com/hotel/th/royal-princess-chiang-mai.html',
   'hotel:thai-samui':'https://www.booking.com/hotel/th/ibis-bophut-samui.html',
@@ -151,7 +154,7 @@ export function cityHotelBookingLink(cityId,name,referrals){
 
 // Only verified property/brand website hosts are exposed as hotel information.
 // Unknown hosts remain research-only until validated; never send traffic to other booking affiliates.
-const hotelWebsiteHosts=new Set(['sarrosahotel.com','castlepeakhotel.net','mezzohotel.com','villadelsolpr.com','hyatt.com','samuigreenhotel.com','reservation.burirasa.com','minorhotels.com','bananafansea.com','thelibrarysamui.com','samuiresotel.com','all.accor.com','movenpick.accor.com','lunarpatong.com','hilton.com','anterahotel.com','hoteloblitasplazadearmascusco.com','costadelsolperu.com','tierravivahoteles.com','pestana.com','vilabicuda.com','sarovarhotels.com','eighty2onm.com','newmarkhotels.com','thehydehotel.com','empresshotels.com','shangri-la.com','hotelmets.jp','ent-terrace.com','khaosan-hotels.com','dusit.com','cinnamonhotels.com','ellaflowergardenresort.com','hamilton.co.kr','keahotels.is','floracollection.is','parkhousehotelbrooklyn.com','theavenueplaza.com','brooklynhotel-nyc.com']);
+const hotelWebsiteHosts=new Set(['sarrosahotel.com','castlepeakhotel.net','mezzohotel.com','villadelsolpr.com','hyatt.com','samuigreenhotel.com','reservation.burirasa.com','minorhotels.com','bananafansea.com','thelibrarysamui.com','samuiresotel.com','all.accor.com','movenpick.accor.com','lunarpatong.com','hilton.com','anterahotel.com','hoteloblitasplazadearmascusco.com','costadelsolperu.com','tierravivahoteles.com','pestana.com','vilabicuda.com','sarovarhotels.com','eighty2onm.com','newmarkhotels.com','thehydehotel.com','empresshotels.com','shangri-la.com','hotelmets.jp','ent-terrace.com','khaosan-hotels.com','dusit.com','cinnamonhotels.com','ellaflowergardenresort.com','hamilton.co.kr','keahotels.is','floracollection.is','parkhousehotelbrooklyn.com','theavenueplaza.com','brooklynhotel-nyc.com','marriott.com']);
 export function officialHotelWebsite(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.port||u.username||u.password||!hotelWebsiteHosts.has(u.hostname.toLowerCase().replace(/^www\./,'')))return '';u.search='';u.hash='';return u.href;}catch{return '';}}
 export function namedBookingSearch(name,city,country){
  if(!name||!city||!country)return null;

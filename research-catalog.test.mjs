@@ -243,3 +243,18 @@ for(const r of brooklynDepthRoutes){const route=example.find(t=>t.id==='hamsa-ro
 assert.match(mergedReviewed.find(p=>p.id==='usa-nyc-jcm').practical.hours,/Fri–Sat closed/);
 assert(details['united-states'].practical.some(x=>x.title==='Brooklyn – Borough Park · Jewish travel'));
 console.log('Brooklyn: 23 individually sourced mapped places including three hotels, six credited photos, three fully mapped routes and corrected museum schedule.');
+const {queensDepthPlaces,queensDepthRoutes}=await import('./queens-visitor-depth.js');
+assert.equal(queensDepthPlaces.length,23);
+for(const p of queensDepthPlaces){
+ assert(p.officialUrl.startsWith('https://')&&p.address&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sources.some(s=>s.url===p.coordinateSource),p.id);
+ if(p.type==='food')assert(p.kosher?.supervision&&researchFoodRefs[p.id],p.id);
+ else if(p.type==='hotel')assert(researchHotels('United States').some(h=>h.id==='hotel:'+p.id&&h.website===p.officialUrl&&h.lat===p.lat),p.id);
+ else assert(researchGuideRefs[p.id],p.id);
+ for(const im of p.photos||[])assert(im.credit?.author&&im.credit?.license&&existsSync(im.localUrl.slice(2)),p.id);
+ for(const t of p.travelerTips||[])assert(t.url&&t.by&&t.text);
+}
+assert.equal(queensDepthPlaces.filter(p=>p.photos?.length).length,7);
+assert.equal(queensDepthRoutes.length,3);
+for(const r of queensDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
+assert(details['united-states'].practical.some(x=>x.title==='Queens – Forest Hills and Rego Park · Jewish travel'));
+console.log('Queens: 23 exact mapped places, six religious institutions, six attractions, eight food venues, three hotels and three mapped routes.');
