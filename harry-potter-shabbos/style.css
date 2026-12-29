@@ -124,3 +124,10 @@ body{padding-bottom:calc(var(--mobile-bar) + env(safe-area-inset-bottom));}
 .mail-scene.opening .opening-envelope{transform-origin:50% 91%;animation:open-flap .38s ease-out both}
 @keyframes open-flap{0%{clip-path:inset(35% 0 0 0);transform:scaleY(.79)}100%{clip-path:inset(0);transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.mail-scene.opening .opening-envelope{animation:none!important}}
+
+/* Keep the seal and lettering registered as the flap opens. */
+.mail-scene.opening .seal-mark{transform:translate(-50%,-8%)}
+.mail-scene.opening .envelope-label{transform:translateX(-50%)}
+.mail-scene.opening .opening-envelope{transform-origin:50% 91%;animation:open-flap-aligned .4s ease-out both}
+@keyframes open-flap-aligned{0%{clip-path:inset(35% 0 0 0);transform:translateY(-7%) scaleX(1.17) scaleY(.79)}100%{clip-path:inset(0);transform:translateY(-7%) scaleX(1.17) scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.mail-scene.opening .opening-envelope{animation:none!important}}
