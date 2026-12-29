@@ -90,3 +90,24 @@ assert.equal(canonical.price,'');assert(canonical.visitNotes.some(x=>x.label==='
 assert(modeCode.includes('published-visit-facts')&&modeCode.includes('published-visit-notes')&&modeCode.includes('single-photo')&&modeCode.includes('Sources & photo credits'));
 assert(html.includes('#storyDialog .published-gallery.single-photo img')&&html.includes('#richMemory:has(.published-memory)>.close'));
 console.log('Immersive visitor facts, community reservations, omitted unknowns, and compact gallery controls passed.');
+
+// Story moments only use personal images or explicitly labeled fictional examples.
+// The day-level photo is never relabeled as a photo of the current place.
+const start=modeCode.indexOf('const storyPreview=s=>'),end=modeCode.indexOf('window.JourneyMemoryJournal={',start);
+assert(start>=0&&end>start);
+const makeStoryPreview=data=>new Function('data','images','traveler','safeImage',modeCode.slice(start,end)+';return storyPreview')(data,s=>s.photos||[],p=>/traveler/i.test(p.origin)&&!/example/i.test(p.origin),s=>s);
+const preview=makeStoryPreview({author:'Leah'});
+const personal={url:'/personal.jpg',origin:'Traveler photo',author:'Leah',alt:'Our visit'};
+const official={url:'/place.jpg',origin:'Place photo'};
+const example={url:'/example.jpg',origin:'Example photo · stock',author:'Sample'};
+assert.deepEqual(preview({name:'A',photos:[official,example]}).photos,[]);
+assert.deepEqual(preview({name:'A',photos:[official,personal]}).photos,[{url:'/personal.jpg',alt:'Our visit',author:'Leah',example:false,day:null}]);
+assert.equal(preview({name:'A',photos:[personal,{...personal,url:'/second.jpg',author:'Moshé'}]}).photos[1].author,'Moshé');
+assert.equal(makeStoryPreview({author:'Example traveler',demoKind:'fictional'})({name:'A',photos:[example]}).photos[0].example,true);
+const day={day:2,photos:[{...personal,origin:'Day photo · traveler'}],entries:[{author:'Leah',text:'Day reflection'}]};
+assert.equal(preview({name:'A',dayJournal:day}).photos[0].day,2);
+assert.equal(preview({name:'A',dayJournal:day}).dayEntry,true);
+assert.deepEqual(preview({name:'A',dayJournal:day,entries:[{author:'Moshé',text:'Stop note'}]}).photos,[]);
+assert.equal(preview({name:'A',dayJournal:day,entries:[{author:'Moshé',text:'Stop note'}]}).entry.author,'Moshé');
+assert(html.includes('id="storyPhotoNext"')&&html.includes('story-moment')&&html.includes('prefers-reduced-motion'));
+console.log('Personal photo story: attributed multi-author, fictional example labels, day vs. stop distinction, ordinary place fallback passed.');
