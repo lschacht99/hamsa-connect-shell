@@ -297,3 +297,19 @@ assert.equal(hudsonDepthRoutes.length,4);
 for(const r of hudsonDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
 assert(details['united-states'].practical.some(x=>x.title==='Kingston – Shabbos and kosher food · Jewish travel'));
 console.log('Hudson Valley: 28 mapped records, four routes, eight food sources, three lodging pins, and six exact-site images.');
+
+const {njDepthPlaces,njDepthRoutes}=await import('./nj-shore-visitor-depth.js');
+assert.equal(njDepthPlaces.length,29);
+for(const p of njDepthPlaces){
+ assert(p.address&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sources.some(s=>s.url===p.coordinateSource),p.id);
+ if(p.type==='food')assert(p.kosher?.supervision&&researchFoodRefs[p.id],p.id);
+ else if(p.type==='hotel')assert(researchHotels('United States').some(h=>h.id==='hotel:'+p.id&&h.website===p.officialUrl&&h.lat===p.lat),p.id);
+ else assert(researchGuideRefs[p.id],p.id);
+ for(const im of p.photos||[])assert(im.credit?.author&&im.credit?.license&&existsSync(im.localUrl.slice(2)),p.id);
+}
+assert.equal(njDepthRoutes.length,3);
+for(const r of njDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
+assert(details['united-states'].practical.some(x=>x.title==='Deal and Long Branch – Shabbos near the shore · Jewish travel'));
+assert(njDepthPlaces.find(p=>p.id==='usa-nj-wave').lat<40.305);
+assert.match(njDepthPlaces.find(p=>p.id==='usa-nj-beachliner').practical.logistics,/Dec 31 2026/);
+console.log('New Jersey: 29 individually mapped places, three mapped routes, four lodging records, four licensed photos.');
