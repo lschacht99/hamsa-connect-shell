@@ -9,6 +9,9 @@ export const bookingProviders=Object.freeze({
 });
 
 const editorialHotelListings=Object.freeze({
+  'hotel:usa-balt-tru':'https://www.booking.com/hotel/us/tru-by-hilton-baltimore-harbor-east.html',
+  'hotel:usa-balt-courtyard':'https://www.booking.com/hotel/us/courtyard-baltimore-downtown-inner-harbor.html',
+  'hotel:usa-balt-doubletree':'https://www.booking.com/hotel/us/hilton-pikesville.html',
   'hotel:usa-nj-wave':'https://www.booking.com/hotel/us/wave-resort.html',
   'hotel:usa-nj-residence-inn':'https://www.booking.com/hotel/us/residence-inn-by-marriott-ocean-township.html',
   'hotel:usa-nj-holiday-inn':'https://www.booking.com/hotel/us/holiday-inn-express-suites-west-long-branch.html',

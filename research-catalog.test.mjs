@@ -313,3 +313,19 @@ assert(details['united-states'].practical.some(x=>x.title==='Deal and Long Branc
 assert(njDepthPlaces.find(p=>p.id==='usa-nj-wave').lat<40.305);
 assert.match(njDepthPlaces.find(p=>p.id==='usa-nj-beachliner').practical.logistics,/Dec 31 2026/);
 console.log('New Jersey: 29 individually mapped places, three mapped routes, four lodging records, four licensed photos.');
+
+const {baltimoreDepthPlaces,baltimoreDepthRoutes}=await import('./baltimore-visitor-depth.js');
+assert.equal(baltimoreDepthPlaces.length,27);
+for(const p of baltimoreDepthPlaces){
+ assert(p.address&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.sources.some(s=>s.url===p.coordinateSource),p.id);
+ if(p.type==='food')assert(p.kosher?.supervision&&researchFoodRefs[p.id],p.id);
+ else if(p.type==='hotel')assert(researchHotels('United States').some(h=>h.id==='hotel:'+p.id&&h.website===p.officialUrl&&h.lat===p.lat),p.id);
+ else assert(researchGuideRefs[p.id],p.id);
+ for(const im of p.photos||[])assert(im.credit?.author&&im.credit?.license&&existsSync(im.localUrl.slice(2)),p.id);
+}
+assert.equal(baltimoreDepthRoutes.length,3);
+for(const r of baltimoreDepthRoutes){const route=example.find(t=>t.id==='hamsa-route-'+r.id);assert(route&&journeyCoverage(route,routeLegs(route)).eligible,r.id);assert(Object.values(route.days).flat().every(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.catalogRef),r.id);}
+assert(details['united-states'].practical.some(x=>x.title==='Baltimore – downtown Jewish heritage & Shabbos · Jewish travel'));
+assert.match(baltimoreDepthPlaces.find(p=>p.id==='usa-balt-doubletree').practical.logistics,/outside its eruv/);
+assert.match(baltimoreDepthPlaces.find(p=>p.id==='usa-balt-taam').kosher.supervision,/Apr 30 2027/);
+console.log('Baltimore: 27 individually mapped places, three mapped routes, four lodging records, five licensed photos.');
