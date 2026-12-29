@@ -29,6 +29,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://*','http://www.*']});await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
   await open('#explore');await exists('.start-guide-link');await click('.start-guide-link');await exists('.start-guide-entry');
   assert.equal(await evalJS('document.querySelectorAll(".start-guide-entry").length'),6);
+  assert.ok(await evalJS('(()=>{const h=document.querySelector(".start-guide-header"),title=h.querySelector("h1"),desc=h.querySelector("p:last-child");return getComputedStyle(h).display==="block"&&getComputedStyle(h).position==="static"&&desc.getBoundingClientRect().top>=title.getBoundingClientRect().bottom})()'),'guide intro stacks vertically');
   assert.ok(await evalJS('document.documentElement.scrollWidth<=innerWidth+2&&!!document.querySelector(".start-guide a[href=\"#read/japan-tokyo-kansai\"]")'),'first-time guide is readable and linked at mobile width');
   await click('.start-guide a[href="#read/japan-tokyo-kansai"]');await exists('[data-action=readerJourney]');
   await open('#destination/new-zealand');await exists('.destination-map-place-row');

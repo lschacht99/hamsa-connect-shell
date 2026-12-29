@@ -30,3 +30,8 @@
 #content .start-guide-home-entry .start-guide-link{min-height:31px}
 @media(min-width:800px){#content .start-guide{padding:24px 10px 50px}#content .start-guide-entry{grid-template-columns:52px minmax(0,1fr);gap:18px;padding:23px 0}#content .start-guide-symbol{width:52px;height:52px}}
 @media(max-width:340px){#content .start-guide-entry{grid-template-columns:36px minmax(0,1fr);gap:9px}#content .start-guide-symbol{width:36px;height:36px}#content .start-guide-symbol svg{width:22px;height:22px}#content .start-guide-gesture{grid-template-columns:1fr}}
+/* The shell's generic sticky flex header is only for navigation. */
+#content .start-guide-header{position:static;display:block;background:transparent;z-index:auto;min-width:0;}
+#content .start-guide-header>p{display:block;width:auto}
+.hn-app #content .start-guide-header h1{font-size:clamp(31px,8.5vw,38px);max-width:19ch}
+#content .start-guide-gesture small{font-weight:400;text-transform:none;letter-spacing:0}
