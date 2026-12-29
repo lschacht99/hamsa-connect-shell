@@ -60,6 +60,14 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await evalJS('window.scrollTo({top:320,behavior:"instant"})');
   await until(()=>evalJS('getComputedStyle(document.querySelector(".guide-floating-tools")).visibility==="hidden"'),'guide controls hide on upward scroll');
   await click('.guide-food-resources a[href="#destination/new-zealand/food"]');await exists('.food-guide');
+  await open('#destination/thailand/guide');await exists('#guide-context-map .destination-map-place-row');
+  assert.equal(await evalJS('document.querySelector("#guide-context-map h2").innerText'),'Thailand map');
+  const allThai=await evalJS('Array.from(document.querySelectorAll("#guide-context-map .destination-place-name")).map(e=>e.textContent)');
+  assert.ok(allThai.some(n=>/Bangkok|Grand Palace/i.test(n))&&allThai.some(n=>/Chiang Mai/i.test(n)),JSON.stringify(allThai));
+  await open('#destination/thailand/guide/samui');await exists('#guide-context-map .destination-map-place-row');
+  assert.equal(await evalJS('document.querySelector("#guide-context-map h2").innerText'),'Koh Samui map');
+  const samui=await evalJS('Array.from(document.querySelectorAll("#guide-context-map .destination-place-name")).map(e=>e.textContent)');
+  assert.ok(samui.length<allThai.length&&!samui.some(n=>/Chabad Bangkok|Grand Palace|Chiang Mai/i.test(n)),JSON.stringify(samui));
   console.log(label+' destination map controls, card geometry, thumbnail rows, details, filters and guide hierarchy PASS',JSON.stringify(geometry));
  }finally{ws?.close();p.kill();await pause(200);await rm(profile,{recursive:true,force:true}).catch(()=>{})}
 }
