@@ -178,7 +178,7 @@ const tenDestinations=["Canada","Australia","New Zealand","South Korea","Taiwan"
 const newReviewedPlaces=researchPlaces.filter(p=>tenDestinations.includes(p.country));
 assert.equal(newReviewedPlaces.length,198);
 for(const p of newReviewedPlaces){assert(Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.address&&p.coordinateSource&&p.mapsUrl,p.id);assert(p.sources.some(s=>s.url===p.coordinateSource),p.id+' coordinate evidence');assert(p.officialUrl.startsWith('https://')&&!/bookasher/.test(p.officialUrl),p.id);if(p.type==='food')assert(p.kosher&&researchFoodRefs[p.id],p.id+' diet & food projection');if(p.type==='activity'||p.type==='jewish')assert(researchGuideRefs[p.id],p.id+' guide projection');}
-const tenRoutes=suggestions.filter(t=>tenDestinations.includes(t.country));assert.equal(tenRoutes.length,29);assert.equal(tenRoutes.flatMap(t=>Object.values(t.days).flat()).length,319);assert(tenRoutes.every(t=>journeyCoverage(t,routeLegs(t)).eligible));for(const t of tenRoutes)for(const s of Object.values(t.days).flat())assert(Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.address&&s.coordinateSource,t.id+' '+s.name);
+const tenRoutes=suggestions.filter(t=>tenDestinations.includes(t.country));assert.equal(tenRoutes.length,29);assert.equal(tenRoutes.flatMap(t=>Object.values(t.days).flat()).length,301);assert(tenRoutes.every(t=>journeyCoverage(t,routeLegs(t)).eligible));for(const t of tenRoutes)for(const s of Object.values(t.days).flat())assert(Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.address&&s.coordinateSource,t.id+' '+s.name);
 for(const country of tenDestinations){const g=guides.find(g=>g.title===country);assert(g,country);assert(details[g.id]?.practical?.length>=3,country+' practical orientation');assert(details[g.id].stops.length>=10,country+' guide places');}
 for(const id of ['tw-taipei-ooh-cha-cha','tw-taipei-plants','ie-dublin-cornucopia','sc-edinburgh-holycow','mt-qawra-anurakti-healthy-hub']){assert.equal(foodPlaces.find(p=>p.id===researchFoodRefs[id]).diet,'vegan');assert(!reviewedCommunities.some(c=>c.researchId===id),id+' is not kosher/community');}
 const reykjavikFood=foodPlaces.find(p=>p.id===researchFoodRefs['is-reykjavik-beit-shvidler']);assert(reykjavikFood&&reykjavikFood.diet==='kosher'&&reykjavikFood.source==='https://www.jewishiceland.com/koshermeals');assert.equal(reykjavikFood.lat,64.146626);assert(researchGuideRefs['is-reykjavik-beit-shvidler']);assert(!foodPlaces.some(r=>r.country==='Malta'&&r.diet==='kosher'));
@@ -345,3 +345,16 @@ assert(details['united-states'].practical.some(x=>x.title==='Washington, DC – 
 assert.match(dcDepthPlaces.find(p=>p.id==='usa-dc-churchill').practical.logistics,/CHABAD/);
 assert.match(dcDepthPlaces.find(p=>p.id==='usa-dc-kesher').practical.logistics,/Sunday/);
 console.log('DC: 34 mapped places, four routes, six hotels and four licensed site photos.');
+
+const {chabadStopPurpose}=await import('./research-catalog.js');
+const house={category:'jewish',name:'Chabad of Test',researchSubtype:'chabad',description:'Advance kosher meal arrangements'};
+assert.equal(chabadStopPurpose(house,{weekday:'Monday',note:'Reserve meals'}).resourceOnly,true);
+assert.equal(chabadStopPurpose(house,{weekday:'Friday',note:'Collect kosher meals'}).resourceOnly,false);
+assert.match(chabadStopPurpose(house,{weekday:'Saturday'}).communityPurpose,/Shabbos davening/);
+assert.equal(chabadStopPurpose({...house,category:'food'},{weekday:'Monday'}),null);
+assert.equal(chabadStopPurpose({...house,researchSubtype:'heritage museum'},{weekday:'Monday'}),null);
+assert(suggestions.some(t=>Object.values(t.dayMeta).some(m=>m.description.includes('Contact ahead (not a scheduled visit)'))));
+assert(suggestions.flatMap(t=>Object.values(t.days).flat()).filter(s=>s.resourceOnly).every(s=>s.communityPurpose&&!s.suggestedPeriod));
+const pavee=mergedReviewed.find(p=>p.id==='fr-paris-synagogue-de-la-rue-pavee');assert(pavee.photos.some(x=>x.credit.author==='Mbzt'&&existsSync(x.localUrl.slice(2))));
+const paris=example.find(t=>t.title==='Paris through Jewish history and art');assert(paris&&Object.values(paris.days).flat().some(s=>/rue Pavée/.test(s.name)&&s.photo?.endsWith('paris-rue-pavee.webp')));
+console.log('Chabad practical purposes, conditional meal stops and Paris exact-site photo passed.');

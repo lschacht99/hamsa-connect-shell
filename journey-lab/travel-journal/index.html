@@ -298,6 +298,18 @@
 
 #shabbosCalendarLine{display:block;font:600 12px/1.45 system-ui,sans-serif;color:#735731;max-width:min(76vw,420px);margin:3px 0;text-shadow:0 1px 4px #fff9e4}#shabbosCalendarLine[hidden]{display:none}.published-shabbos-info{margin:9px 0;color:#735731;font-size:13px}.published-shabbos-info summary{cursor:pointer;font-weight:600}.published-shabbos-info p{font-size:12px;color:#536761;line-height:1.5;margin:6px 0}
 </style>
+
+<style id="compact-stop-photographs">
+.published-journey-mode .memory:not(.text-only-memory):not(.transit-memory){grid-template-columns:minmax(0,1fr) minmax(104px,29%);align-items:center;gap:12px;padding:12px 10px 12px 15px}
+.published-journey-mode .memory:not(.text-only-memory):not(.transit-memory) .memory-photo{grid-column:2;grid-row:1;aspect-ratio:4/3;max-height:120px;align-self:center;margin:0;position:relative;overflow:hidden;border-radius:4px}
+.published-journey-mode .memory:not(.text-only-memory):not(.transit-memory)>div:nth-child(2){grid-column:1;grid-row:1;min-width:0}
+.published-journey-mode .memory-photo img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
+.published-journey-mode .memory-photo .photo-index{display:none}
+.published-journey-mode .memory:not(.text-only-memory) h1{font-size:clamp(22px,5.6vw,29px)}
+.published-journey-mode .memory:not(.text-only-memory) blockquote{-webkit-line-clamp:2}
+@media(max-width:355px){.published-journey-mode .memory:not(.text-only-memory):not(.transit-memory){grid-template-columns:minmax(0,1fr) 90px;padding:10px;gap:9px}.published-journey-mode .memory:not(.text-only-memory) h1{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.published-journey-mode .memory-photo img.photo-reveal{animation:journeyPhotoReveal .32s ease both}@keyframes journeyPhotoReveal{from{opacity:0}to{opacity:1}}}
+</style>
 </head>
 <body>
 <main id="journey" tabindex="0" aria-label="Travel through Thailand one memory at a time. Swipe left or right to travel between stops; swipe up or down between days. Pinch with two fingers to zoom and move them together to pan the map."><div id="realMap" aria-hidden="true" data-attribution-external="true"></div>
@@ -329,7 +341,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="../v3/real-map.js?v=20261228-routeMapFix"></script><script src="../travel-journal/memory-journal.js?v=20261227-compactJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261228-journeyTour"></script>
+<script src="../travel-journal/published-mode.js?v=20261229-journeyPhotos"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
@@ -503,7 +515,7 @@ const author=$('#memoryAuthor'),entry=m.kind==='stop'&&m.s.note?(published?m.s.e
 if(m.kind==='stop'){
  const count=window.JourneyMemoryJournal?window.JourneyMemoryJournal.count(m.s,memoryPhoto(m.s),credits[m.s.photo]):(m.s.photo?1:0);
  memory.classList.toggle('text-only-memory',!count);const photo=memory.querySelector('.memory-photo');photo.hidden=!count;
- if(count){$('#memoryImage').src=window.JourneyMemoryJournal?.cover(m.s)||memoryPhoto(m.s);$('#memoryImage').alt=window.JourneyMemoryJournal?.coverAlt(m.s)||m.s.name;$('#memoryIndex').textContent=count+(count===1?' photo':' photos')}
+ if(count){const image=$('#memoryImage'),next=window.JourneyMemoryJournal?.cover(m.s)||memoryPhoto(m.s);if(image.getAttribute('src')!==next){image.classList.remove('photo-reveal');image.onload=()=>{if(image.getAttribute('src')===next)image.classList.add('photo-reveal')};image.onerror=()=>{if(image.getAttribute('src')===next){photo.hidden=true;memory.classList.add('text-only-memory')}};image.src=next;}image.alt=window.JourneyMemoryJournal?.coverAlt(m.s)||m.s.name;$('#memoryIndex').textContent=count+(count===1?' photo':' photos')}
  else{$('#memoryImage').removeAttribute('src');$('#memoryImage').alt='';$('#memoryIndex').textContent=''}
 }else{memory.classList.remove('text-only-memory');memory.querySelector('.memory-photo').hidden=true;$('#transportProgress').style.width='0%';$('#transportStatus').textContent='Departing '+m.c.from}
 }

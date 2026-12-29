@@ -1,4 +1,4 @@
-import {insertTimedMeal} from './food-catalog.js?v=20261229-dcDepth';
+import {insertTimedMeal} from './food-catalog.js?v=20261229-journeyPhotos';
 // Local review state only. No auth, remote account, mail or network writes.
 import {manualTravelWindows,normalizeHiddenTravelWindows} from './travel-windows.js?v=20261228-routeEditorial';
 import {countryFor} from './profile-options.js?v=20261223-profile';
@@ -154,7 +154,7 @@ export function sharedNotesStory(source,trip){
 
 /* Collaborative plan history is intentionally separate from private or published notes. */
 const sharedPlanKeys=['title','country','countries','days','dayMeta','stays','transport','preferences','jewish','cover'];
-const planStopKeys=['id','name','time','minutes','address','lat','lng','country','category','area','catalogRef','source','description','photo','photoAlt','credit','fee','currency','locked','meal','mealType','diet','kind','suggested','guidePlaceId','activityFacts','sourceQuest','sourceTip','routeLocked','packageId','shabbosWalk'];
+const planStopKeys=['id','name','time','minutes','address','lat','lng','country','category','area','catalogRef','source','description','photo','photoAlt','credit','fee','currency','locked','meal','mealType','communityPurpose','resourceOnly','diet','kind','suggested','guidePlaceId','activityFacts','sourceQuest','sourceTip','routeLocked','packageId','shabbosWalk'];
 const pickPlan=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj&&Object.hasOwn(obj,k)).map(k=>[k,structuredClone(obj[k])]));
 export function sharedCollabNotes(trip){const notes=trip?.sharedNotes||seededSharedNotes();return Object.entries(sharedNotePeople).flatMap(([id,author])=>{const n=notes[id];return n?.collab===true&&String(n.text||'').trim()?[{author,text:String(n.text).trim().slice(0,1200)}]:[];});}
 export function collabPlanSnapshot(trip){
