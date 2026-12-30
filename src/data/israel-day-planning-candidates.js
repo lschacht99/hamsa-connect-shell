@@ -55,9 +55,27 @@ export const israelDaySupplement=[
         "total": null,
         "taxesFees": null,
         "refundability": null,
-        "status": "unverified",
+        "status": "unverified-date-mismatch",
         "source": "https://www.kikarhotel.com/book-now-hotel-netanya",
-        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+        "note": "Official booking form returned URL Jan15–17 and 1 adult but visible date ribbon Jan14–16. Date conflict: sample staged, not comparable. No purchase.",
+        "observedCandidate": {
+          "url": "https://www.kikarhotel.com/rooms?checkIn=2027-01-15&checkOut=2027-01-17&adults=1&children=0",
+          "displayedDates": [
+            "2027-01-14",
+            "2027-01-16"
+          ],
+          "currency": "ILS",
+          "privateRoom": "Classic 18m²",
+          "adultCount": 1,
+          "serviceIncluded": true,
+          "eligibleTouristNonRefundable": 770,
+          "eligibleTouristPartiallyRefundable": 846,
+          "residentVat18PercentNonRefundable": 908,
+          "residentVat18PercentPartiallyRefundable": 998,
+          "terms": "Non-refundable has no contractual refund; statutory rights apply. Partial rate may incur fees, exact charges not displayed.",
+          "captured": "2026-12-30",
+          "doNotPublish": true
+        }
       }
     },
     "shabbos": {
@@ -117,6 +135,15 @@ export const israelDaySupplement=[
         "status": "unverified",
         "source": "https://www.isrotel.com/isrotel-hotels/negev-desert/daroma/",
         "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      },
+      "walkingEvidence": {
+        "status": "staged",
+        "anchor": "Chabad of Mitzpe Ramon, Nachal Mishar 7",
+        "anchorSources": [
+          "https://www.lubavitch.com/centers/118115",
+          "https://he.chabad.org/jewish-centers/118115/Mitzpe-Ramon/Synagogue/Chabad-of-Mizpeh-Ramon"
+        ],
+        "reason": "Named center address confirmed, independent exact coordinate not verified; no network route claimed."
       }
     },
     "shabbos": {
@@ -175,7 +202,16 @@ export const israelDaySupplement=[
         "refundability": null,
         "status": "unverified",
         "source": "https://jacobhotels.com/en/hotels/jacob-mitzpe-ramon/",
-        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+        "note": "Official property page verified, booking flow unavailable without consent widget; no dated rate obtained. No purchase."
+      },
+      "walkingEvidence": {
+        "status": "staged",
+        "anchor": "Chabad of Mitzpe Ramon, Nachal Mishar 7",
+        "anchorSources": [
+          "https://www.lubavitch.com/centers/118115",
+          "https://he.chabad.org/jewish-centers/118115/Mitzpe-Ramon/Synagogue/Chabad-of-Mizpeh-Ramon"
+        ],
+        "reason": "Named center address confirmed, independent exact coordinate not verified; no network route claimed."
       }
     },
     "shabbos": {
@@ -284,7 +320,7 @@ export const israelDaySupplement=[
       "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Namaste Restaurant",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Brown%20Seaside%20Ashdod%20(former%20West)%20Ashdod&destination=20%20HaTayelet%20Ashdod&travelmode=walking",
-      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "walkingDistance": "Network route staged; exact certifier and entrance pending.",
       "rateSample": {
         "checkin": "2027-01-15",
         "checkout": "2027-01-17",
@@ -299,6 +335,51 @@ export const israelDaySupplement=[
         "status": "unverified",
         "source": "https://brownhotels.com/brown-seaside-ashdod-hotel",
         "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      },
+      "walkingEvidence": {
+        "anchor": "Namaste",
+        "anchorId": "il-day-namaste-ashdod",
+        "anchorSources": [
+          "https://namaste-ashdod.co.il/",
+          "https://www.waze.com/live-map/directions/il/south-district/ashdod/namaste?navigate=yes&to=place.ChIJgeESVaajAhURqVNxVjshUMg"
+        ],
+        "provider": "Valhalla public demo / OpenStreetMap contributor graph",
+        "sourceUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2031.80951%2C%20%22lon%22%3A%2034.63963%7D%2C%20%7B%22lat%22%3A%2031.8111122%2C%20%22lon%22%3A%2034.6391336%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22kilometers%22%7D",
+        "providerDocs": "https://valhalla.github.io/valhalla/api/route/api-reference/",
+        "checked": "2026-12-30",
+        "mode": "pedestrian",
+        "inputCoordinates": [
+          [
+            31.80951,
+            34.63963
+          ],
+          [
+            31.8111122,
+            34.6391336
+          ]
+        ],
+        "snappedCoordinates": [
+          [
+            31.809153,
+            34.639663
+          ],
+          [
+            31.811035,
+            34.639408
+          ]
+        ],
+        "snapMeters": [
+          39.8,
+          27.3
+        ],
+        "routeMeters": 309,
+        "routeSeconds": 234.766,
+        "stairs": false,
+        "rough": true,
+        "allManeuversPedestrian": true,
+        "entranceVerified": false,
+        "status": "staged",
+        "note": "Hotel network snap 39.8m, restaurant 27.3m; rough walk; branch active certification agency requires confirmation. No verified food distance recommendation. No live access, closure, eruv, or accessibility guarantee. For review only."
       }
     },
     "shabbos": {
