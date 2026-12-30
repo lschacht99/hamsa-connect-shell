@@ -47,9 +47,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Netanya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdn.org.il/directory-kashrut/listing/%D7%A1%D7%99%D7%9E%D7%90%D7%A7%D7%99-%D7%A1%D7%95%D7%A9%D7%99-%D7%A8%D7%9E%D7%96/"
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/listing/%D7%A1%D7%99%D7%9E%D7%90%D7%A7%D7%99-%D7%A1%D7%95%D7%A9%D7%99-%D7%A8%D7%9E%D7%96/",
+      "supervision": "Netanya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Friday closing 15:00 per tourism; call. Arrange food separately for Shabbos when needed.",
@@ -91,9 +91,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/l-entrecote-netanya"
+      "certificateUrl": "https://www.mundokosher.app/en/places/l-entrecote-netanya",
+      "supervision": "Netanya religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -150,9 +150,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "pareve",
-      "certification": "Netanya religious council, ordinary rabbanut",
       "verification": "Official Council exact name and address; original valid certificate required on arrival.",
-      "certificateUrl": "https://mdn.org.il/directory-kashrut/"
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/",
+      "supervision": "Netanya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Published Friday closing 14:30; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
@@ -194,9 +194,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/sabichi"
+      "certificateUrl": "https://www.mundokosher.app/en/places/sabichi",
+      "supervision": "Netanya religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -243,9 +243,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky"
+      "certificateUrl": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky",
+      "supervision": "Netanya religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -307,9 +307,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Netanya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdn.org.il/directory-kashrut/"
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/",
+      "supervision": "Netanya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Directory lists Friday closing 16:00; confirm. Arrange food separately for Shabbos when needed.",
@@ -366,9 +366,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/nina-sushi-5"
+      "certificateUrl": "https://www.mundokosher.app/en/places/nina-sushi-5",
+      "supervision": "Netanya religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -420,9 +420,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/nini-deli"
+      "certificateUrl": "https://www.mundokosher.app/en/places/nini-deli",
+      "supervision": "Netanya religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -479,9 +479,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "dairy",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A4%D7%99%D7%A6%D7%94-%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A4%D7%99%D7%A6%D7%94-%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Council lists Friday closed; Saturday after Shabbos only, confirm time. Arrange food separately for Shabbos when needed.",
@@ -533,9 +533,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "dairy",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F-%D7%A1%D7%98%D7%99%D7%99%D7%9C/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F-%D7%A1%D7%98%D7%99%D7%99%D7%9C/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Council lists Friday 11–15:15; after Shabbos confirm reopening. Arrange food separately for Shabbos when needed.",
@@ -597,9 +597,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%92%D7%9E%D7%A1-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%92%D7%9E%D7%A1-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Council lists Sun–Thu and Motzei Shabbos, Friday not listed. Arrange food separately for Shabbos when needed.",
@@ -656,9 +656,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Council indexed listing shows Sun–Thu 08:00–18:00; commercial listing shows narrower hours. Friday/Saturday listed closed in independent directory; verify before arrival.",
@@ -710,9 +710,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A9%D7%A0%D7%99%D7%A6%D7%9C-%D7%A7%D7%95%D7%9E%D7%A4%D7%A0%D7%99/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A9%D7%A0%D7%99%D7%A6%D7%9C-%D7%A7%D7%95%D7%9E%D7%A4%D7%A0%D7%99/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Council lists Sun–Thu 11–16; Friday and Shabbos closed. Arrange food separately for Shabbos when needed.",
@@ -784,9 +784,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Herzliya religious council, ordinary rabbanut",
       "verification": "STAGED: local council list reports ordinary meat but conflicting certificate-directory report. Require valid current certificate and entrance confirmation.",
-      "certificateUrl": "https://mdh.org.il/directory-kashrut/"
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/",
+      "supervision": "Herzliya religious council, ordinary rabbanut"
     },
     "practical": {
       "logistics": "Friday hours unknown. Arrange food separately for Shabbos when needed.",
@@ -833,9 +833,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/new-deli-city-mall-ashdod"
+      "certificateUrl": "https://www.mundokosher.app/en/places/new-deli-city-mall-ashdod",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Published Friday closing 14:30; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
@@ -882,9 +882,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/weizman-ashdod"
+      "certificateUrl": "https://www.mundokosher.app/en/places/weizman-ashdod",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -931,9 +931,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/del-toro-ashdod"
+      "certificateUrl": "https://www.mundokosher.app/en/places/del-toro-ashdod",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -995,9 +995,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Rav Machfud Mehadrin (operator current branch page); local Ashdod council also reported",
       "verification": "Operator explicitly names supervision. Certificate document not viewed; ask to confirm current supervision.",
-      "certificateUrl": "https://rubenisrael.co.il/branches/ashdod/"
+      "certificateUrl": "https://rubenisrael.co.il/branches/ashdod/",
+      "supervision": "Rav Machfud Mehadrin (operator current branch page); local Ashdod council also reported"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -1049,9 +1049,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/mexicani-beashdod"
+      "certificateUrl": "https://www.mundokosher.app/en/places/mexicani-beashdod",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -1118,9 +1118,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Operator explicitly claims kosher; specific agency reported by independent directory; current original certificate not examined. Stage exact certifier.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/namaste-ashdod"
+      "certificateUrl": "https://www.mundokosher.app/en/places/namaste-ashdod",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -1172,9 +1172,9 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "unknown",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
       "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/san-sushi-noodles"
+      "certificateUrl": "https://www.mundokosher.app/en/places/san-sushi-noodles",
+      "supervision": "Asdod religious council (reported; not direct certificate inspection)"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -1635,7 +1635,7 @@ export const israelDayPlaces=[
       "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Chabad Netanya Merkaz",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Mizpe%20Yam%20Boutique%20Hotel%20Netanya&destination=13%20Smilansky%20St%2C%20Netanya&travelmode=walking",
-      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "walkingDistance": "Approx. 703m / 8 min on mapped pedestrian network, not entrance-to-entrance.",
       "rateSample": {
         "checkin": "2027-01-15",
         "checkout": "2027-01-17",
@@ -1650,6 +1650,52 @@ export const israelDayPlaces=[
         "status": "unverified",
         "source": "https://www.mizpe-yam.co.il/",
         "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      },
+      "walkingEvidence": {
+        "anchor": "Chabad of Netanya-Merkaz, 13 Smilansky",
+        "anchorId": null,
+        "anchorSources": [
+          "https://www.lubavitch.com/centers/middle-east/israel/netanya/",
+          "https://netanyalocal.com/listing/netanya-chabad-netanya-merkaz",
+          "https://www.openstreetmap.org/node/1252207712"
+        ],
+        "provider": "Valhalla public demo / OpenStreetMap contributor graph",
+        "sourceUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2032.32489%2C%20%22lon%22%3A%2034.85007%7D%2C%20%7B%22lat%22%3A%2032.3273861%2C%20%22lon%22%3A%2034.855316%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22kilometers%22%7D",
+        "providerDocs": "https://valhalla.github.io/valhalla/api/route/api-reference/",
+        "checked": "2026-12-30",
+        "mode": "pedestrian",
+        "inputCoordinates": [
+          [
+            32.32489,
+            34.85007
+          ],
+          [
+            32.3273861,
+            34.855316
+          ]
+        ],
+        "snappedCoordinates": [
+          [
+            32.324996,
+            34.850193
+          ],
+          [
+            32.327482,
+            34.855244
+          ]
+        ],
+        "snapMeters": [
+          16.5,
+          12.6
+        ],
+        "routeMeters": 703,
+        "routeSeconds": 504.114,
+        "stairs": false,
+        "rough": false,
+        "allManeuversPedestrian": true,
+        "entranceVerified": false,
+        "status": "routed-building-candidate",
+        "note": "Official center lists exact address; independent local named directory and OSM house-number pin match. Entrance and minyan booking not confirmed, and other travel directory point conflicts. Address-to-network route only. No live access, closure, eruv, or accessibility guarantee. For review only."
       }
     },
     "shabbos": {
@@ -1694,7 +1740,7 @@ export const israelDayPlaces=[
       "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Molino",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Benjamin%20Business%20Hotel%20Herzliya&destination=6%20Nordau%20St%2C%20Herzliya&travelmode=walking",
-      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "walkingDistance": "Approx. 715m / 10 min on mapped pedestrian network, not entrance-to-entrance.",
       "rateSample": {
         "checkin": "2027-01-15",
         "checkout": "2027-01-17",
@@ -1709,6 +1755,51 @@ export const israelDayPlaces=[
         "status": "unverified",
         "source": "https://benjamin-hotel.co.il/contact-us",
         "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      },
+      "walkingEvidence": {
+        "anchor": "Molino",
+        "anchorId": "il-day-molino",
+        "anchorSources": [
+          "https://hopa.tech/molino/",
+          "https://mdh.org.il/directory-kashrut/listing/%D7%A4%D7%99%D7%A6%D7%94-%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95/"
+        ],
+        "provider": "Valhalla public demo / OpenStreetMap contributor graph",
+        "sourceUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2032.16618%2C%20%22lon%22%3A%2034.81278%7D%2C%20%7B%22lat%22%3A%2032.1686402%2C%20%22lon%22%3A%2034.8156152%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22kilometers%22%7D",
+        "providerDocs": "https://valhalla.github.io/valhalla/api/route/api-reference/",
+        "checked": "2026-12-30",
+        "mode": "pedestrian",
+        "inputCoordinates": [
+          [
+            32.16618,
+            34.81278
+          ],
+          [
+            32.1686402,
+            34.8156152
+          ]
+        ],
+        "snappedCoordinates": [
+          [
+            32.166318,
+            34.812786
+          ],
+          [
+            32.168662,
+            34.81555
+          ]
+        ],
+        "snapMeters": [
+          15.4,
+          6.6
+        ],
+        "routeMeters": 715,
+        "routeSeconds": 573.316,
+        "stairs": true,
+        "rough": true,
+        "allManeuversPedestrian": true,
+        "entranceVerified": false,
+        "status": "routed-building-candidate",
+        "note": "Stairs and rough walkways; not an accessible route. Food branch current certificate required; Friday closed. No live access, closure, eruv, or accessibility guarantee. For review only."
       }
     },
     "shabbos": {
@@ -1753,7 +1844,7 @@ export const israelDayPlaces=[
       "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Jem's Yam",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Publica%20Isrotel%2C%20Autograph%20Collection%20Herzliya&destination=14%20Maskit%20St%2C%20Herzliya&travelmode=walking",
-      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "walkingDistance": "Approx. 550m / 7 min on mapped pedestrian network, not entrance-to-entrance.",
       "rateSample": {
         "checkin": "2027-01-15",
         "checkout": "2027-01-17",
@@ -1768,6 +1859,51 @@ export const israelDayPlaces=[
         "status": "unverified",
         "source": "https://www.marriott.com/en-us/hotels/tlvak-publica-isrotel-autograph-collection/overview/",
         "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      },
+      "walkingEvidence": {
+        "anchor": "Jem’s Yam",
+        "anchorId": "il-day-jem-s-yam",
+        "anchorSources": [
+          "https://www.jems.co.il/branches/herzliya/",
+          "https://www.waze.com/live-map/directions/%D7%92%D7%9E%D7%A1-jems-%D7%9E%D7%A9%D7%9B%D7%99%D7%AA-14-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94?to=place.w.22806850.228134032.448126"
+        ],
+        "provider": "Valhalla public demo / OpenStreetMap contributor graph",
+        "sourceUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2032.16257%2C%20%22lon%22%3A%2034.80838%7D%2C%20%7B%22lat%22%3A%2032.164717%2C%20%22lon%22%3A%2034.810652%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22kilometers%22%7D",
+        "providerDocs": "https://valhalla.github.io/valhalla/api/route/api-reference/",
+        "checked": "2026-12-30",
+        "mode": "pedestrian",
+        "inputCoordinates": [
+          [
+            32.16257,
+            34.80838
+          ],
+          [
+            32.164717,
+            34.810652
+          ]
+        ],
+        "snappedCoordinates": [
+          [
+            32.162329,
+            34.808204
+          ],
+          [
+            32.164795,
+            34.810675
+          ]
+        ],
+        "snapMeters": [
+          31.5,
+          8.9
+        ],
+        "routeMeters": 550,
+        "routeSeconds": 418.653,
+        "stairs": false,
+        "rough": true,
+        "allManeuversPedestrian": true,
+        "entranceVerified": false,
+        "status": "routed-building-candidate",
+        "note": "Hotel entrance/network snap 31.5m; rough walkway; not door-to-door, ask hotel for entrance. Hotel restaurant explicitly not kosher; Jem's is not a Shabbos meal anchor. No live access, closure, eruv, or accessibility guarantee. For review only."
       }
     },
     "shabbos": {
