@@ -20,6 +20,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/Simaki+Sushi/@32.3276691,34.8536227,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa83330c1d7:0x641c2b69f62376c0!8m2!3d32.3276691!4d34.8536227!16s%2Fg%2F1tc_yv44?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdn.org.il/directory-kashrut/listing/%D7%A1%D7%99%D7%9E%D7%90%D7%A7%D7%99-%D7%A1%D7%95%D7%A9%D7%99-%D7%A8%D7%9E%D7%96/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/simaki-sushi-city-center",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -42,12 +47,12 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/simaki-sushi-city-center"
+      "certification": "Netanya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/listing/%D7%A1%D7%99%D7%9E%D7%90%D7%A7%D7%99-%D7%A1%D7%95%D7%A9%D7%99-%D7%A8%D7%9E%D7%96/"
     },
     "practical": {
-      "logistics": "Published Friday closing 15:00; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Friday closing 15:00 per tourism; call. Arrange food separately for Shabbos when needed.",
       "phone": "+972 9-833-8882",
       "price": "Price not verified",
       "menuUrl": "https://simaki.co.il/branches/simaki_natania/"
@@ -260,6 +265,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/Beef+Bar/@32.275425,34.8625954,17z/data=!3m1!4b1!4m6!3m5!1s0x151d4082a656743d:0x80003c9313200d38!8m2!3d32.275425!4d34.8625954!16s%2Fg%2F11bvt5z026?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdn.org.il/directory-kashrut/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/beef-bar",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -282,12 +292,12 @@ export const israelDayPlaces=[
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/beef-bar"
+      "certification": "Netanya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/"
     },
     "practical": {
-      "logistics": "Published Friday closing 16:00; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Directory lists Friday closing 16:00; confirm. Arrange food separately for Shabbos when needed.",
       "phone": "+972 9-865-7772",
       "price": "Price not verified",
       "menuUrl": "https://beefbar.rest.co.il/"
@@ -426,6 +436,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95+Molino%E2%80%AD/@32.1686402,34.8156152,17z/data=!3m1!4b1!4m6!3m5!1s0x151d49000bbf63cd:0x85d94c22be84ae7b!8m2!3d32.1686402!4d34.8156152!16s%2Fg%2F11m6wdtv3q?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/listing/%D7%A4%D7%99%D7%A6%D7%94-%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/molino",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -442,13 +457,13 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/molino"
+      "type": "dairy",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A4%D7%99%D7%A6%D7%94-%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Council lists Friday closed; Saturday after Shabbos only, confirm time. Arrange food separately for Shabbos when needed.",
       "phone": "+972 54-774-0402",
       "price": "Price not verified",
       "menuUrl": "https://hopa.tech/molino/"
@@ -478,6 +493,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/26+%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F+%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94+%7C+26+NEAPOLITAN+STYLE%E2%80%AD/@32.1619042,34.8092567,17z/data=!3m1!4b1!4m6!3m5!1s0x151d497f46bcf369:0x2db0cb868d455849!8m2!3d32.1619042!4d34.8092567!16s%2Fg%2F11y__k05mx?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/listing/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F-%D7%A1%D7%98%D7%99%D7%99%D7%9C/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/26-neapolitan",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -489,13 +509,13 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/26-neapolitan"
+      "type": "dairy",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F-%D7%A1%D7%98%D7%99%D7%99%D7%9C/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Council lists Friday 11–15:15; after Shabbos confirm reopening. Arrange food separately for Shabbos when needed.",
       "phone": "+972 55-995-1949",
       "price": "Price not verified",
       "menuUrl": null
@@ -525,6 +545,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jem's%20Yam%20Maskit%20St%2014%2C%20Herzliya%2C%20Israel",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/listing/%D7%92%D7%9E%D7%A1-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/jem-s-yam",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -536,13 +561,13 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/jem-s-yam"
+      "type": "meat",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%92%D7%9E%D7%A1-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Council lists Sun–Thu and Motzei Shabbos, Friday not listed. Arrange food separately for Shabbos when needed.",
       "phone": "+972 9-794-3311",
       "price": "Price not verified",
       "menuUrl": "https://www.jems.co.il/branches/herzliya/"
@@ -572,19 +597,24 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Tzipora%20Grill%20Abba%20Eban%20Blvd%2018%2C%20Herzliya%2C%204672536%2C%20Israel",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill"
+      "type": "meat",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Friday hours unknown. Arrange food separately for Shabbos when needed.",
       "phone": "+972 54-949-6368",
       "price": "Price not verified",
       "menuUrl": null
@@ -614,6 +644,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/Schnitzel+Company+Herzliya/@32.1607728,34.8078892,17z/data=!3m1!4b1!4m6!3m5!1s0x151d48f287bee251:0xa36eaeea4cd4382e!8m2!3d32.1607728!4d34.8078892!16s%2Fg%2F1tsw59r2?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/listing/%D7%A9%D7%A0%D7%99%D7%A6%D7%9C-%D7%A7%D7%95%D7%9E%D7%A4%D7%A0%D7%99/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/schnitzel-company-herzliya",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -625,13 +660,13 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/schnitzel-company-herzliya"
+      "type": "meat",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/listing/%D7%A9%D7%A0%D7%99%D7%A6%D7%9C-%D7%A7%D7%95%D7%9E%D7%A4%D7%A0%D7%99/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Council lists Sun–Thu 11–16; Friday and Shabbos closed. Arrange food separately for Shabbos when needed.",
       "phone": null,
       "price": "Price not verified",
       "menuUrl": null
@@ -661,6 +696,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bo%20Nochal%20Wingate%20St%2042%2C%20Herzliya%2C%204675238%2C%20Israel",
     "sources": [
       {
+        "url": "https://mdh.org.il/directory-kashrut/",
+        "kind": "certifying-authority",
+        "claim": "Official local religious council list matches branch name/address, ordinary supervision and meat/dairy category."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/bo-nochal",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -672,13 +712,13 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/bo-nochal"
+      "type": "meat",
+      "certification": "Herzliya religious council, ordinary rabbanut",
+      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "certificateUrl": "https://mdh.org.il/directory-kashrut/"
     },
     "practical": {
-      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "logistics": "Friday hours unknown. Arrange food separately for Shabbos when needed.",
       "phone": "+972 9-958-7961",
       "price": "Price not verified",
       "menuUrl": "https://www.10bis.co.il/Restaurant/%D7%91%D7%95%D7%90%20%D7%A0%D7%90%D7%9B%D7%9C?ResId=2394"
