@@ -225,7 +225,7 @@ export const israelDaySupplement=[
       "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "On-site synagogue",
       "walkingDirectionsUrl": null,
-      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "walkingDistance": "On-site synagogue per operator; actual minyan and step-free route unconfirmed.",
       "rateSample": {
         "checkin": "2027-01-15",
         "checkout": "2027-01-17",
