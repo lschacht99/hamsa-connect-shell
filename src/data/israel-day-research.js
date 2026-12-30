@@ -1,0 +1,1568 @@
+// Israel daytime research 2026-12-30: standalone candidate module, review only.
+// Candidate facts not certified by Hamsa; no route generation, no invented rates.
+export const israelDayPlaces=[
+  {
+    "id": "il-day-simaki-sushi-city-center",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Simaki Sushi (City Center)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "David Remez St 13, Netanya, Israel",
+    "lat": 32.3276691,
+    "lng": 34.8536227,
+    "officialUrl": "https://simaki.co.il/branches/simaki_natania/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/simaki-sushi-city-center",
+    "coordinateSource": "https://www.google.com/maps/place/Simaki+Sushi/@32.3276691,34.8536227,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa83330c1d7:0x641c2b69f62376c0!8m2!3d32.3276691!4d34.8536227!16s%2Fg%2F1tc_yv44?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Central sushi stop; operator branch lists local rabbanut. Friday closes 15:00 per tourism listing.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/Simaki+Sushi/@32.3276691,34.8536227,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa83330c1d7:0x641c2b69f62376c0!8m2!3d32.3276691!4d34.8536227!16s%2Fg%2F1tc_yv44?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/simaki-sushi-city-center",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://simaki.co.il/branches/simaki_natania/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.enjoyingisrael.com/restaurants/42852/simaki-sushi",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      },
+      {
+        "url": "https://www.google.com/maps/place/Simaki+Sushi/@32.3276691,34.8536227,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa83330c1d7:0x641c2b69f62376c0!8m2!3d32.3276691!4d34.8536227!16s%2Fg%2F1tc_yv44?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/simaki-sushi-city-center"
+    },
+    "practical": {
+      "logistics": "Published Friday closing 15:00; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-833-8882",
+      "price": "Price not verified",
+      "menuUrl": "https://simaki.co.il/branches/simaki_natania/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-l-entrecote-netanya",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "L'Entrecote (Netanya)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "HaRav Kuk St 1, Netanya, 4240402, Israel",
+    "lat": 32.3302727,
+    "lng": 34.8529167,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/l-entrecote-netanya",
+    "coordinateSource": "https://www.mundokosher.app/en/places/l-entrecote-netanya",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=L'Entrecote%20(Netanya)%20HaRav%20Kuk%20St%201%2C%20Netanya%2C%204240402%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/l-entrecote-netanya",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/l-entrecote-netanya"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 52-754-9274",
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-uzi-chumus-ful-shaar-haemek-netanya",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Uzi Chumus Ful (Shaar HaEmek, Netanya)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Sha'ar ha-Emek St 2, Netanya, Israel",
+    "lat": 32.3289137,
+    "lng": 34.8571569,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/uzi-chumus-ful-shaar-haemek-netanya",
+    "coordinateSource": "https://www.google.com/maps/place/Uzi+Humus+Ful/@32.3289137,34.8571569,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aabd1579171:0xf75c56f3d3882cf9!8m2!3d32.3289137!4d34.8571569!16s%2Fg%2F1v7hxdkf?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/Uzi+Humus+Ful/@32.3289137,34.8571569,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aabd1579171:0xf75c56f3d3882cf9!8m2!3d32.3289137!4d34.8571569!16s%2Fg%2F1v7hxdkf?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/uzi-chumus-ful-shaar-haemek-netanya",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://israelbusinessguide.com/catalog/netaniya/uzi_humus_ful/",
+        "kind": "directory",
+        "claim": "Branch listing/menu"
+      },
+      {
+        "url": "https://www.google.com/maps/place/Uzi+Humus+Ful/@32.3289137,34.8571569,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aabd1579171:0xf75c56f3d3882cf9!8m2!3d32.3289137!4d34.8571569!16s%2Fg%2F1v7hxdkf?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/uzi-chumus-ful-shaar-haemek-netanya"
+    },
+    "practical": {
+      "logistics": "Published Friday closing 14:30; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-861-6182",
+      "price": "Price not verified",
+      "menuUrl": "https://israelbusinessguide.com/catalog/netaniya/uzi_humus_ful/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-sabichi",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Sabichi",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Sderot Binyamin 7, Netanya, 4235217, Israel",
+    "lat": 32.3269378,
+    "lng": 34.8579441,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/sabichi",
+    "coordinateSource": "https://www.mundokosher.app/en/places/sabichi",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sabichi%20Sderot%20Binyamin%207%2C%20Netanya%2C%204235217%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/sabichi",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/sabichi"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": null,
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-haschnitzel-shel-kushi-smilansky",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "HaSchnitzel shel Kushi (Smilansky)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Smilanski St 1, Netanya, Israel",
+    "lat": 32.3281955,
+    "lng": 34.8564166,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky",
+    "coordinateSource": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Central schnitzel takeaway; directory reports regular certificate to 19 April 2027.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=HaSchnitzel%20shel%20Kushi%20(Smilansky)%20Smilanski%20St%201%2C%20Netanya%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://israelbusinessguide.com/catalog/netaniya/schnitzel_kushi/",
+        "kind": "directory",
+        "claim": "Branch listing/menu"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/haschnitzel-shel-kushi-smilansky"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-835-3428",
+      "price": "Price not verified",
+      "menuUrl": "https://israelbusinessguide.com/catalog/netaniya/schnitzel_kushi/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-beef-bar",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Beef Bar",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Beni Ga'on St 8, Netanya, 4250804, Israel",
+    "lat": 32.275425,
+    "lng": 34.8625954,
+    "officialUrl": "https://beefbar.rest.co.il/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/beef-bar",
+    "coordinateSource": "https://www.google.com/maps/place/Beef+Bar/@32.275425,34.8625954,17z/data=!3m1!4b1!4m6!3m5!1s0x151d4082a656743d:0x80003c9313200d38!8m2!3d32.275425!4d34.8625954!16s%2Fg%2F11bvt5z026?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Steakhouse in the industrial area; reserve ahead. Directory reports regular certificate through 19 April 2027.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/Beef+Bar/@32.275425,34.8625954,17z/data=!3m1!4b1!4m6!3m5!1s0x151d4082a656743d:0x80003c9313200d38!8m2!3d32.275425!4d34.8625954!16s%2Fg%2F11bvt5z026?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/beef-bar",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://beefbar.rest.co.il/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://ontopo.com/en/il/page/18587393",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      },
+      {
+        "url": "https://www.google.com/maps/place/Beef+Bar/@32.275425,34.8625954,17z/data=!3m1!4b1!4m6!3m5!1s0x151d4082a656743d:0x80003c9313200d38!8m2!3d32.275425!4d34.8625954!16s%2Fg%2F11bvt5z026?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/beef-bar"
+    },
+    "practical": {
+      "logistics": "Published Friday closing 16:00; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-865-7772",
+      "price": "Price not verified",
+      "menuUrl": "https://beefbar.rest.co.il/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-nina-sushi-5",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Nina Sushi",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Kikar HaAtsmaut 9, Netanya, Israel",
+    "lat": 32.3306732,
+    "lng": 34.8522758,
+    "officialUrl": "https://www.ninasushi.co.il/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/nina-sushi-5",
+    "coordinateSource": "https://www.google.com/maps/place/NinaSushi/@32.3306732,34.8522758,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa885f44b59:0xa20e9e9084fe7588!8m2!3d32.3306732!4d34.8522758!16s%2Fg%2F11g8v3kp29?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Sushi at Independence Square; Friday hours differ across published listings, call before leaving.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/NinaSushi/@32.3306732,34.8522758,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa885f44b59:0xa20e9e9084fe7588!8m2!3d32.3306732!4d34.8522758!16s%2Fg%2F11g8v3kp29?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/nina-sushi-5",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.ninasushi.co.il/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.israel.com/businesses/netanya/restaurants/nina-sushi",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      },
+      {
+        "url": "https://www.google.com/maps/place/NinaSushi/@32.3306732,34.8522758,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aa885f44b59:0xa20e9e9084fe7588!8m2!3d32.3306732!4d34.8522758!16s%2Fg%2F11g8v3kp29?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/nina-sushi-5"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 72-271-2288",
+      "price": "Price not verified",
+      "menuUrl": "https://www.ninasushi.co.il/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-nini-deli",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Nini Deli",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Ha-Trufa St 14, Netanya, Israel",
+    "lat": 32.2827294,
+    "lng": 34.8642495,
+    "officialUrl": "https://order.plweb.online/wl/626855#!/rest/626855/menu",
+    "directoryUrl": "https://www.mundokosher.app/en/places/nini-deli",
+    "coordinateSource": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%A0%D7%99+%D7%93%D7%9C%D7%99+Nini+deli%E2%80%AD/@32.2827294,34.8642495,17z/data=!3m1!4b1!4m6!3m5!1s0x151d41e517021ee3:0x9317b2a4f3d302ee!8m2!3d32.2827294!4d34.8642495!16s%2Fg%2F11srmbfq30?authuser=0&hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Deli takeaway / order page; directory reports certificate through 19 April 2027.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%A0%D7%99+%D7%93%D7%9C%D7%99+Nini+deli%E2%80%AD/@32.2827294,34.8642495,17z/data=!3m1!4b1!4m6!3m5!1s0x151d41e517021ee3:0x9317b2a4f3d302ee!8m2!3d32.2827294!4d34.8642495!16s%2Fg%2F11srmbfq30?authuser=0&hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/nini-deli",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://order.plweb.online/wl/626855#!/rest/626855/menu",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%A0%D7%99+%D7%93%D7%9C%D7%99+Nini+deli%E2%80%AD/@32.2827294,34.8642495,17z/data=!3m1!4b1!4m6!3m5!1s0x151d41e517021ee3:0x9317b2a4f3d302ee!8m2!3d32.2827294!4d34.8642495!16s%2Fg%2F11srmbfq30?authuser=0&hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Netanya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/nini-deli"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 55-961-4517",
+      "price": "Price not verified",
+      "menuUrl": "https://order.plweb.online/wl/626855#!/rest/626855/menu"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-molino",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Molino",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Nordau St 6, Herzliya, Israel",
+    "lat": 32.1686402,
+    "lng": 34.8156152,
+    "officialUrl": "https://hopa.tech/molino/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/molino",
+    "coordinateSource": "https://www.google.com/maps/place/%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95+Molino%E2%80%AD/@32.1686402,34.8156152,17z/data=!3m1!4b1!4m6!3m5!1s0x151d49000bbf63cd:0x85d94c22be84ae7b!8m2!3d32.1686402!4d34.8156152!16s%2Fg%2F11m6wdtv3q?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Restaurant with branch ordering page. Local certification reported; verify dairy/meat category.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95+Molino%E2%80%AD/@32.1686402,34.8156152,17z/data=!3m1!4b1!4m6!3m5!1s0x151d49000bbf63cd:0x85d94c22be84ae7b!8m2!3d32.1686402!4d34.8156152!16s%2Fg%2F11m6wdtv3q?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/molino",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://hopa.tech/molino/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.google.com/maps/place/%D7%9E%D7%95%D7%9C%D7%99%D7%A0%D7%95+Molino%E2%80%AD/@32.1686402,34.8156152,17z/data=!3m1!4b1!4m6!3m5!1s0x151d49000bbf63cd:0x85d94c22be84ae7b!8m2!3d32.1686402!4d34.8156152!16s%2Fg%2F11m6wdtv3q?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/molino"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 54-774-0402",
+      "price": "Price not verified",
+      "menuUrl": "https://hopa.tech/molino/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-26-neapolitan",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "26 Neapolitan",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Abba Eban Blvd 5, Herzliya, 46746, Israel",
+    "lat": 32.1619042,
+    "lng": 34.8092567,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/26-neapolitan",
+    "coordinateSource": "https://www.google.com/maps/place/26+%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F+%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94+%7C+26+NEAPOLITAN+STYLE%E2%80%AD/@32.1619042,34.8092567,17z/data=!3m1!4b1!4m6!3m5!1s0x151d497f46bcf369:0x2db0cb868d455849!8m2!3d32.1619042!4d34.8092567!16s%2Fg%2F11y__k05mx?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/26+%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F+%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94+%7C+26+NEAPOLITAN+STYLE%E2%80%AD/@32.1619042,34.8092567,17z/data=!3m1!4b1!4m6!3m5!1s0x151d497f46bcf369:0x2db0cb868d455849!8m2!3d32.1619042!4d34.8092567!16s%2Fg%2F11y__k05mx?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/26-neapolitan",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.google.com/maps/place/26+%D7%A0%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%9F+%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94+%7C+26+NEAPOLITAN+STYLE%E2%80%AD/@32.1619042,34.8092567,17z/data=!3m1!4b1!4m6!3m5!1s0x151d497f46bcf369:0x2db0cb868d455849!8m2!3d32.1619042!4d34.8092567!16s%2Fg%2F11y__k05mx?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/26-neapolitan"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 55-995-1949",
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-jem-s-yam",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Jem's Yam",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Maskit St 14, Herzliya, Israel",
+    "lat": 32.1646461,
+    "lng": 34.8106651,
+    "officialUrl": "https://www.jems.co.il/branches/herzliya/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/jem-s-yam",
+    "coordinateSource": "https://www.mundokosher.app/en/places/jem-s-yam",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Brewpub with food in Herzliya business district; verify kitchen and beer supervision individually.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jem's%20Yam%20Maskit%20St%2014%2C%20Herzliya%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/jem-s-yam",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.jems.co.il/branches/herzliya/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/jem-s-yam"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-794-3311",
+      "price": "Price not verified",
+      "menuUrl": "https://www.jems.co.il/branches/herzliya/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-shawarma-tzipora-grill",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Shawarma Tzipora Grill",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Abba Eban Blvd 18, Herzliya, 4672536, Israel",
+    "lat": 32.162678,
+    "lng": 34.8067698,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
+    "coordinateSource": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Tzipora%20Grill%20Abba%20Eban%20Blvd%2018%2C%20Herzliya%2C%204672536%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 54-949-6368",
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-schnitzel-company-herzliya",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Schnitzel Company (Herzliya)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Ha-Menofim St 9, Herzliya, Israel",
+    "lat": 32.1607728,
+    "lng": 34.8078892,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/schnitzel-company-herzliya",
+    "coordinateSource": "https://www.google.com/maps/place/Schnitzel+Company+Herzliya/@32.1607728,34.8078892,17z/data=!3m1!4b1!4m6!3m5!1s0x151d48f287bee251:0xa36eaeea4cd4382e!8m2!3d32.1607728!4d34.8078892!16s%2Fg%2F1tsw59r2?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/Schnitzel+Company+Herzliya/@32.1607728,34.8078892,17z/data=!3m1!4b1!4m6!3m5!1s0x151d48f287bee251:0xa36eaeea4cd4382e!8m2!3d32.1607728!4d34.8078892!16s%2Fg%2F1tsw59r2?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/schnitzel-company-herzliya",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.google.com/maps/place/Schnitzel+Company+Herzliya/@32.1607728,34.8078892,17z/data=!3m1!4b1!4m6!3m5!1s0x151d48f287bee251:0xa36eaeea4cd4382e!8m2!3d32.1607728!4d34.8078892!16s%2Fg%2F1tsw59r2?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/schnitzel-company-herzliya"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": null,
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-bo-nochal",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Bo Nochal",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Wingate St 42, Herzliya, 4675238, Israel",
+    "lat": 32.1787363,
+    "lng": 34.8054046,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/bo-nochal",
+    "coordinateSource": "https://www.mundokosher.app/en/places/bo-nochal",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bo%20Nochal%20Wingate%20St%2042%2C%20Herzliya%2C%204675238%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/bo-nochal",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.10bis.co.il/Restaurant/%D7%91%D7%95%D7%90%20%D7%A0%D7%90%D7%9B%D7%9C?ResId=2394",
+        "kind": "directory",
+        "claim": "Branch listing/menu"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Herzliya religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/bo-nochal"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 9-958-7961",
+      "price": "Price not verified",
+      "menuUrl": "https://www.10bis.co.il/Restaurant/%D7%91%D7%95%D7%90%20%D7%A0%D7%90%D7%9B%D7%9C?ResId=2394"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-new-deli-city-mall-ashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "New Deli (City Mall, Ashdod)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "קניון הסיטי, Menachem Begin Blvd 1, Ashdod, Israel",
+    "lat": 31.7909793,
+    "lng": 34.6394111,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/new-deli-city-mall-ashdod",
+    "coordinateSource": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%95%D7%93%D7%9C%D7%99+Newdeli%E2%80%AD/@31.7909793,34.6394111,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a2f89f70139d:0xce600e07a4a6aa50!8m2!3d31.7909793!4d34.6394111!16s%2Fg%2F11hzsvsz7s?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%95%D7%93%D7%9C%D7%99+Newdeli%E2%80%AD/@31.7909793,34.6394111,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a2f89f70139d:0xce600e07a4a6aa50!8m2!3d31.7909793!4d34.6394111!16s%2Fg%2F11hzsvsz7s?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/new-deli-city-mall-ashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.google.com/maps/place/%D7%A0%D7%99%D7%95%D7%93%D7%9C%D7%99+Newdeli%E2%80%AD/@31.7909793,34.6394111,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a2f89f70139d:0xce600e07a4a6aa50!8m2!3d31.7909793!4d34.6394111!16s%2Fg%2F11hzsvsz7s?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/new-deli-city-mall-ashdod"
+    },
+    "practical": {
+      "logistics": "Published Friday closing 14:30; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 8-670-6394",
+      "price": "Price not verified",
+      "menuUrl": null
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-weizman-ashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "Weizman (Ashdod)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "HaBana'im St 9, Ashdod, Israel",
+    "lat": 31.8148796,
+    "lng": 34.6583482,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/weizman-ashdod",
+    "coordinateSource": "https://www.mundokosher.app/en/places/weizman-ashdod",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Weizman%20(Ashdod)%20HaBana'im%20St%209%2C%20Ashdod%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/weizman-ashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.ashdodmenu.co.il/restaurants/%D7%95%D7%99%D7%A6%D7%9E%D7%9F-%D7%90%D7%A9%D7%93%D7%95%D7%93/",
+        "kind": "directory",
+        "claim": "Branch listing/menu"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/weizman-ashdod"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 8-852-2593",
+      "price": "Price not verified",
+      "menuUrl": "https://www.ashdodmenu.co.il/restaurants/%D7%95%D7%99%D7%A6%D7%9E%D7%9F-%D7%90%D7%A9%D7%93%D7%95%D7%93/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-del-toro-ashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "Del Toro (Ashdod)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "HaBana'im St 3, Ashdod, Israel",
+    "lat": 31.8132752,
+    "lng": 34.6585868,
+    "officialUrl": null,
+    "directoryUrl": "https://www.mundokosher.app/en/places/del-toro-ashdod",
+    "coordinateSource": "https://www.mundokosher.app/en/places/del-toro-ashdod",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Branch-specific food option; certification and service details should be checked before visiting.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Del%20Toro%20(Ashdod)%20HaBana'im%20St%203%2C%20Ashdod%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/del-toro-ashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.ashdodmenu.co.il/restaurants/%D7%93%D7%9C-%D7%98%D7%95%D7%A8%D7%95-%D7%90%D7%A9%D7%93%D7%95%D7%93/",
+        "kind": "directory",
+        "claim": "Branch listing/menu"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/del-toro-ashdod"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 50-808-6329",
+      "price": "Price not verified",
+      "menuUrl": "https://www.ashdodmenu.co.il/restaurants/%D7%93%D7%9C-%D7%98%D7%95%D7%A8%D7%95-%D7%90%D7%A9%D7%93%D7%95%D7%93/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-ruben-star-center-ashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "Ruben (Star Center, Ashdod)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Jabotinski St 43, Ashdod, Israel",
+    "lat": 31.8084655,
+    "lng": 34.6578795,
+    "officialUrl": "https://www.rubenisrael.co.il/branches/ashdod",
+    "directoryUrl": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
+    "coordinateSource": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Star Center branch. Branch ordering lists Harav Mahfood supervision in addition to directory's local council listing; ask to see certificate for current branch.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ruben%20(Star%20Center%2C%20Ashdod)%20Jabotinski%20St%2043%2C%20Ashdod%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.rubenisrael.co.il/branches/ashdod",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://wolt.com/en/isr/ashdod-and-lachish-area/restaurant/ruben-ashdod",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 8-930-5055",
+      "price": "Price not verified",
+      "menuUrl": "https://www.rubenisrael.co.il/branches/ashdod"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-mexicani-beashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "Mexicani BeAshdod",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Gedud HaIvri 5, Ashdod",
+    "lat": 31.7915274,
+    "lng": 34.6386213,
+    "officialUrl": "https://www.mexicani.co.il/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/mexicani-beashdod",
+    "coordinateSource": "https://www.mundokosher.app/en/places/mexicani-beashdod",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Mexican-style meat meals near City Mall; local council listing and tourism source identify branch.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mexicani%20BeAshdod%20Ha-Gdud%20ha-Ivri%20St%2C%20Ashdod%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/mexicani-beashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://www.mexicani.co.il/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.enjoyingisrael.com/restaurants/45958/mexicani-ashdod",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/mexicani-beashdod"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 50-808-6257",
+      "price": "Price not verified",
+      "menuUrl": "https://www.mexicani.co.il/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-namaste-ashdod",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "Namaste (Ashdod)",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "HaTayelet 20, Ashdod, 7749217, Israel",
+    "lat": 31.8112285,
+    "lng": 34.6391272,
+    "officialUrl": "https://namaste-ashdod.co.il/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/namaste-ashdod",
+    "coordinateSource": "https://www.mundokosher.app/en/places/namaste-ashdod",
+    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "description": "Indian restaurant close to the seafront; tourism and other listings describe kosher meals.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20(Ashdod)%20HaTayelet%2020%2C%20Ashdod%2C%207749217%2C%20Israel",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/namaste-ashdod",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://namaste-ashdod.co.il/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.enjoyingisrael.com/restaurants/38539/namaste",
+        "kind": "branch-detail",
+        "claim": "Branch menu, tourism or hours corroboration"
+      }
+    ],
+    "kosher": {
+      "type": "meat",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/namaste-ashdod"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 8-856-2437",
+      "price": "Price not verified",
+      "menuUrl": "https://namaste-ashdod.co.il/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-san-sushi-noodles",
+    "country": "Israel",
+    "city": "Asdod",
+    "name": "San Sushi & Noodles",
+    "type": "food",
+    "subtype": "restaurant",
+    "address": "Ha-Gdud ha-Ivri St, Ashdod, Israel",
+    "lat": 31.7911777,
+    "lng": 34.6397285,
+    "officialUrl": "https://sunsushiashdod.co.il/",
+    "directoryUrl": "https://www.mundokosher.app/en/places/san-sushi-noodles",
+    "coordinateSource": "https://www.google.com/maps/place/San+Sushi+Ashdod/@31.7911777,34.6397285,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a255d97da3dd:0x3ae57dca73573542!8m2!3d31.7911777!4d34.6397285!16s%2Fg%2F11dymqdpyc?hl=es&entry=ttu",
+    "coordinateAccuracy": "named restaurant map pin",
+    "description": "Sushi/noodle takeaway in City Mall; confirm Friday ordering and certificate.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/place/San+Sushi+Ashdod/@31.7911777,34.6397285,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a255d97da3dd:0x3ae57dca73573542!8m2!3d31.7911777!4d34.6397285!16s%2Fg%2F11dymqdpyc?hl=es&entry=ttu",
+    "sources": [
+      {
+        "url": "https://www.mundokosher.app/en/places/san-sushi-noodles",
+        "kind": "directory",
+        "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://sunsushiashdod.co.il/",
+        "kind": "operator",
+        "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.google.com/maps/place/San+Sushi+Ashdod/@31.7911777,34.6397285,17z/data=!3m1!4b1!4m6!3m5!1s0x1502a255d97da3dd:0x3ae57dca73573542!8m2!3d31.7911777!4d34.6397285!16s%2Fg%2F11dymqdpyc?hl=es&entry=ttu",
+        "kind": "map",
+        "claim": "Named branch location"
+      }
+    ],
+    "kosher": {
+      "type": "unknown",
+      "certification": "Asdod religious council (reported; not direct certificate inspection)",
+      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "certificateUrl": "https://www.mundokosher.app/en/places/san-sushi-noodles"
+    },
+    "practical": {
+      "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
+      "phone": "+972 8-930-1255",
+      "price": "Price not verified",
+      "menuUrl": "https://sunsushiashdod.co.il/"
+    },
+    "tags": [
+      "food",
+      "kosher-certificate-reported"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-apollonia",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Apollonia National Park",
+    "type": "activity",
+    "subtype": "heritage",
+    "address": "Herzliya, Israel",
+    "lat": 32.19504,
+    "lng": 34.80652,
+    "officialUrl": "https://en.parks.org.il/reserve-park/apollonia-national-park-tel-arsuf",
+    "coordinateSource": "https://mapcarta.com/12932486",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Coastal ruins and archaeology, circular paths. Cliff edges: use marked trails and check access.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.19504%2C34.80652",
+    "sources": [
+      {
+        "url": "https://en.parks.org.il/reserve-park/apollonia-national-park-tel-arsuf",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/12932486",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "heritage"
+    ],
+    "practical": {
+      "logistics": "Coastal ruins and archaeology, circular paths. Cliff edges: use marked trails and check access. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-ashdod-yam",
+    "country": "Israel",
+    "city": "Ashdod",
+    "name": "Ashdod Yam Park",
+    "type": "activity",
+    "subtype": "park",
+    "address": "Ashdod, Israel",
+    "lat": 31.79649,
+    "lng": 34.6351,
+    "officialUrl": "https://www.ashdod.muni.il/en-us/%D7%90%D7%AA%D7%A8-%D7%94%D7%A2%D7%99%D7%A8/general/tourism-and-leisure/",
+    "coordinateSource": "https://mapcarta.com/35147960",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Open-air urban park with pathways and recreation; use municipal guidance for events and hours.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.79649%2C34.6351",
+    "sources": [
+      {
+        "url": "https://www.ashdod.muni.il/en-us/%D7%90%D7%AA%D7%A8-%D7%94%D7%A2%D7%99%D7%A8/general/tourism-and-leisure/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/35147960",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "park"
+    ],
+    "practical": {
+      "logistics": "Open-air urban park with pathways and recreation; use municipal guidance for events and hours. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-philistine-museum",
+    "country": "Israel",
+    "city": "Ashdod",
+    "name": "Museum of Philistine Culture",
+    "type": "activity",
+    "subtype": "museum",
+    "address": "Ashdod, Israel",
+    "lat": 31.79898,
+    "lng": 34.64036,
+    "officialUrl": "https://ashdodfund.org/en/projects/museum-en/",
+    "coordinateSource": "https://mapcarta.com/el/W236735359",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Archaeology museum dedicated to the region's ancient material culture; verify current visitor hours.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.79898%2C34.64036",
+    "sources": [
+      {
+        "url": "https://ashdodfund.org/en/projects/museum-en/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/el/W236735359",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "museum"
+    ],
+    "practical": {
+      "logistics": "Archaeology museum dedicated to the region's ancient material culture; verify current visitor hours. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-ramon-visitor",
+    "country": "Israel",
+    "city": "Mitzpe Ramon",
+    "name": "Ramon Crater Visitor Center",
+    "type": "activity",
+    "subtype": "museum",
+    "address": "Mitzpe Ramon, Israel",
+    "lat": 30.60821,
+    "lng": 34.80668,
+    "officialUrl": "https://en.parks.org.il/reserve-park/makhtesh-ramon-nature-reserve-and-visitors-center/",
+    "coordinateSource": "https://mapcarta.com/W93479751",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Interpretive visitor center and geological panorama; separate from crater hiking. Check booking and admission.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.60821%2C34.80668",
+    "sources": [
+      {
+        "url": "https://en.parks.org.il/reserve-park/makhtesh-ramon-nature-reserve-and-visitors-center/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/W93479751",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "museum"
+    ],
+    "practical": {
+      "logistics": "Interpretive visitor center and geological panorama; separate from crater hiking. Check booking and admission. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-avdat",
+    "country": "Israel",
+    "city": "Mitzpe Ramon",
+    "name": "Avdat National Park",
+    "type": "activity",
+    "subtype": "heritage",
+    "address": "Mitzpe Ramon, Israel",
+    "lat": 30.794,
+    "lng": 34.773,
+    "officialUrl": "https://en.parks.org.il/reserve-park/avdat-national-park",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Avdat",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Nabataean archaeological plateau. Named site point, not ticket entrance; heat and access restrictions apply.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.794%2C34.773",
+    "sources": [
+      {
+        "url": "https://en.parks.org.il/reserve-park/avdat-national-park",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Avdat",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "heritage"
+    ],
+    "practical": {
+      "logistics": "Nabataean archaeological plateau. Named site point, not ticket entrance; heat and access restrictions apply. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-en-avdat",
+    "country": "Israel",
+    "city": "Sde Boker",
+    "name": "En Avdat National Park",
+    "type": "activity",
+    "subtype": "nature",
+    "address": "Sde Boker, Israel",
+    "lat": 30.82638889,
+    "lng": 34.76666667,
+    "officialUrl": "https://en.parks.org.il/reserve-park/en-avdat-national-park-2/",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Ein_Avdat",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Desert canyon; check trail direction, access, water and flash-flood closure alerts, never enter a closed route.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.82638889%2C34.76666667",
+    "sources": [
+      {
+        "url": "https://en.parks.org.il/reserve-park/en-avdat-national-park-2/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ein_Avdat",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "nature"
+    ],
+    "practical": {
+      "logistics": "Desert canyon; check trail direction, access, water and flash-flood closure alerts, never enter a closed route. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-tel-dor",
+    "country": "Israel",
+    "city": "Dor",
+    "name": "Tel Dor National Park",
+    "type": "activity",
+    "subtype": "heritage",
+    "address": "Dor, Israel",
+    "lat": 32.6175,
+    "lng": 34.9175,
+    "officialUrl": "https://en.parks.org.il/reserve-park/teldor/",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Tel_Dor",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Coastal archaeology and outlook; check marked paths and current park guidance.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.6175%2C34.9175",
+    "sources": [
+      {
+        "url": "https://en.parks.org.il/reserve-park/teldor/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Tel_Dor",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "heritage"
+    ],
+    "practical": {
+      "logistics": "Coastal archaeology and outlook; check marked paths and current park guidance. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-ramat-hanadiv",
+    "country": "Israel",
+    "city": "Zichron Yaakov",
+    "name": "Ramat HaNadiv",
+    "type": "activity",
+    "subtype": "garden",
+    "address": "Zichron Yaakov, Israel",
+    "lat": 32.55308,
+    "lng": 34.94598,
+    "officialUrl": "https://www.ramat-hanadiv.org.il/en/",
+    "coordinateSource": "https://mapcarta.com/12933246",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Formal memorial gardens and nature park; check garden hours, accessibility and trail closures.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.55308%2C34.94598",
+    "sources": [
+      {
+        "url": "https://www.ramat-hanadiv.org.il/en/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/12933246",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "garden"
+    ],
+    "practical": {
+      "logistics": "Formal memorial gardens and nature park; check garden hours, accessibility and trail closures. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-nili",
+    "country": "Israel",
+    "city": "Zichron Yaakov",
+    "name": "Nili Museum",
+    "type": "activity",
+    "subtype": "museum",
+    "address": "Zichron Yaakov, Israel",
+    "lat": 32.57236,
+    "lng": 34.95421,
+    "officialUrl": "https://nili-museum.org.il/nili-centenary/",
+    "coordinateSource": "https://mapcarta.com/N1944643394",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Historic house museum; closed Saturdays and holidays per operator information.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.57236%2C34.95421",
+    "sources": [
+      {
+        "url": "https://nili-museum.org.il/nili-centenary/",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/N1944643394",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "museum"
+    ],
+    "practical": {
+      "logistics": "Historic house museum; closed Saturdays and holidays per operator information. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-iris-reserve",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Iris Nature Reserve",
+    "type": "activity",
+    "subtype": "nature",
+    "address": "Netanya, Israel",
+    "lat": 32.28374,
+    "lng": 34.83967,
+    "officialUrl": "https://www.netanya.muni.il/en/Pages/PAR.aspx",
+    "coordinateSource": "https://mapcarta.com/32735924",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Protected coastal plants; iris bloom usually February–March, no guarantee. Remain on paths.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.28374%2C34.83967",
+    "sources": [
+      {
+        "url": "https://www.netanya.muni.il/en/Pages/PAR.aspx",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/32735924",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "nature"
+    ],
+    "practical": {
+      "logistics": "Protected coastal plants; iris bloom usually February–March, no guarantee. Remain on paths. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-dora-pond",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Dora Winter Pond",
+    "type": "activity",
+    "subtype": "park",
+    "address": "Netanya, Israel",
+    "lat": 32.29097,
+    "lng": 34.84692,
+    "officialUrl": "https://www.netanya.muni.il/en/Pages/PAR.aspx",
+    "coordinateSource": "https://mapcarta.com/32735916",
+    "coordinateAccuracy": "Named public venue or site area, not entrance",
+    "description": "Seasonal freshwater pond and urban nature. Water levels vary; no swimming promise.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.29097%2C34.84692",
+    "sources": [
+      {
+        "url": "https://www.netanya.muni.il/en/Pages/PAR.aspx",
+        "kind": "official",
+        "claim": "Visitor information"
+      },
+      {
+        "url": "https://mapcarta.com/32735916",
+        "kind": "map",
+        "claim": "Named public site coordinates"
+      }
+    ],
+    "tags": [
+      "park"
+    ],
+    "practical": {
+      "logistics": "Seasonal freshwater pond and urban nature. Water levels vary; no swimming promise. Verify current opening, tickets, and official access alerts."
+    },
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-mizpe-yam",
+    "country": "Israel",
+    "city": "Netanya",
+    "name": "Mizpe Yam Boutique Hotel",
+    "type": "hotel",
+    "subtype": "hotel",
+    "lat": 32.32489,
+    "lng": 34.85007,
+    "address": "4 Karlibach St",
+    "officialUrl": "https://www.mizpe-yam.co.il/",
+    "coordinateSource": "https://mapcarta.com/N453275316",
+    "coordinateAccuracy": "Named hotel property",
+    "description": "35-room independent property. Ask about Shabbos meals and mechanical keys; price not verified.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.32489%2C34.85007",
+    "sources": [
+      {
+        "url": "https://www.mizpe-yam.co.il/",
+        "kind": "official",
+        "claim": "Operator details"
+      },
+      {
+        "url": "https://mapcarta.com/N453275316",
+        "kind": "map",
+        "claim": "Named property"
+      }
+    ],
+    "practical": {
+      "logistics": "35-room independent property. Ask about Shabbos meals and mechanical keys; price not verified.",
+      "price": "Nightly rate unknown; no dated quote.",
+      "walkingAnchor": "Chabad Netanya Merkaz",
+      "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Mizpe%20Yam%20Boutique%20Hotel%20Netanya&destination=13%20Smilansky%20St%2C%20Netanya&travelmode=walking",
+      "walkingDistance": "Not route-verified; link for evaluation."
+    },
+    "shabbos": {
+      "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
+    },
+    "tags": [
+      "accommodation-candidate"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-benjamin",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Benjamin Business Hotel",
+    "type": "hotel",
+    "subtype": "hotel",
+    "lat": 32.16618,
+    "lng": 34.81278,
+    "address": "4 Hamada St",
+    "officialUrl": "https://benjamin-hotel.co.il/contact-us",
+    "coordinateSource": "https://mapcarta.com/32812952",
+    "coordinateAccuracy": "Named hotel property",
+    "description": "Business hotel; breakfast kashrut unverified. Ask current cert, price, late checkout and locks.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.16618%2C34.81278",
+    "sources": [
+      {
+        "url": "https://benjamin-hotel.co.il/contact-us",
+        "kind": "official",
+        "claim": "Operator details"
+      },
+      {
+        "url": "https://mapcarta.com/32812952",
+        "kind": "map",
+        "claim": "Named property"
+      }
+    ],
+    "practical": {
+      "logistics": "Business hotel; breakfast kashrut unverified. Ask current cert, price, late checkout and locks.",
+      "price": "Nightly rate unknown; no dated quote.",
+      "walkingAnchor": "Molino",
+      "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Benjamin%20Business%20Hotel%20Herzliya&destination=6%20Nordau%20St%2C%20Herzliya&travelmode=walking",
+      "walkingDistance": "Not route-verified; link for evaluation."
+    },
+    "shabbos": {
+      "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
+    },
+    "tags": [
+      "accommodation-candidate"
+    ],
+    "travelerTips": []
+  },
+  {
+    "id": "il-day-publica",
+    "country": "Israel",
+    "city": "Herzliya",
+    "name": "Publica Isrotel, Autograph Collection",
+    "type": "hotel",
+    "subtype": "hotel",
+    "lat": 32.16257,
+    "lng": 34.80838,
+    "address": "9 Abba Eban Blvd",
+    "officialUrl": "https://www.marriott.com/en-us/hotels/tlvak-publica-isrotel-autograph-collection/overview/",
+    "coordinateSource": "https://mapcarta.com/W171611689",
+    "coordinateAccuracy": "Named hotel property",
+    "description": "Operator says hotel restaurant is nonkosher. Outside food plan required; price unverified. Not an affordability recommendation.",
+    "checked": "2026-12-30",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.16257%2C34.80838",
+    "sources": [
+      {
+        "url": "https://www.marriott.com/en-us/hotels/tlvak-publica-isrotel-autograph-collection/overview/",
+        "kind": "official",
+        "claim": "Operator details"
+      },
+      {
+        "url": "https://mapcarta.com/W171611689",
+        "kind": "map",
+        "claim": "Named property"
+      }
+    ],
+    "practical": {
+      "logistics": "Operator says hotel restaurant is nonkosher. Outside food plan required; price unverified. Not an affordability recommendation.",
+      "price": "Nightly rate unknown; no dated quote.",
+      "walkingAnchor": "Jem's Yam",
+      "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Publica%20Isrotel%2C%20Autograph%20Collection%20Herzliya&destination=14%20Maskit%20St%2C%20Herzliya&travelmode=walking",
+      "walkingDistance": "Not route-verified; link for evaluation."
+    },
+    "shabbos": {
+      "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
+    },
+    "tags": [
+      "accommodation-candidate"
+    ],
+    "travelerTips": []
+  }
+];
+export const israelDayRoutes=[];
+export const israelDayOrientationCities=["Netanya","Herzliya","Asdod","Ashdod","Mitzpe Ramon","Sde Boker","Dor","Zichron Yaakov"];
