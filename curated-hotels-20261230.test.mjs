@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {curatedHotelCandidates as rows,heldHotelCandidates as held} from './curated-hotels-20261230.js';
+import {hotelPlaces} from './hotel-catalog.js';
+import {lodgingRecommendation} from './lodging-search.js';
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+test('twelve unique matched properties and six per country',()=>{assert.equal(rows.length,12);assert.equal(new Set(rows.map(r=>r.id)).size,12);for(const country of ['United States','Israel'])assert.equal(rows.filter(r=>r.country===country).length,6);const existing=hotelPlaces([]);assert(!rows.some(r=>existing.some(e=>e.id===r.id||e.country===r.country&&norm(e.name)===norm(r.name))));});
+test('every candidate has independently sourced pin, exact direct booking link, and named anchor',()=>{for(const r of rows){assert(r.address && r.city && Number.isFinite(r.lat)&&Number.isFinite(r.lng));assert(r.coordinateSource!==r.website);assert.equal(new URL(r.bookingUrl).hostname,'www.booking.com');assert.match(new URL(r.bookingUrl).pathname,/^\/hotel\/(us|il)\//);assert(!new URL(r.bookingUrl).searchParams.has('aid'));assert(r.anchor.name && r.anchor.source);assert(r.anchor.minutes>0||r.anchor.meters>0);assert(r.practical.logistics);assert(!r.price&&!r.recommendations);}});
+test('USA source labels distinguish listed from endorsed; Israel research neutral',()=>{for(const r of rows){const rec=lodgingRecommendation(r);if(r.country==='United States')assert(['Community-listed','Listed by Chabad'].includes(rec?.label));else{assert.equal(rec,null);assert(r.features.some(f=>/synagogue/i.test(f)));}}});
+test('stale or low quality accommodation is not promoted',()=>{assert.equal(held.length,4);assert(held.every(h=>!rows.some(r=>norm(r.name)===norm(h.name))));});
