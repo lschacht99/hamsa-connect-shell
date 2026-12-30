@@ -137,7 +137,7 @@ console.log('Cinematic playback: full geographic segment, same-pin dissolve, pau
 
 // Film captions never invent traveler notes, and the clock never adds exact times to broad labels.
 const capStart=html.indexOf('function scenePhase('),capEnd=html.indexOf('function hideSceneFilm(',capStart);
-const film=new Function('published',html.slice(capStart,capEnd)+';return {sceneTime,sceneTimeLabel,sceneCaptionFor,sceneExcerpt}')({author:'Leah',demoKind:'fictional'});
+const film=new Function('published',html.slice(capStart,capEnd)+';return {sceneTime,sceneTimeLabel,sceneCaptionFor,sceneExcerpt,sceneDuplicateText}')({author:'Leah',demoKind:'fictional'});
 assert.equal(film.sceneTimeLabel(film.sceneTime('Morning · 9 am')),'Morning · 9:00 AM');
 assert.equal(film.sceneTimeLabel(film.sceneTime('14:35')),'Afternoon · 2:35 PM');
 assert.equal(film.sceneTimeLabel(film.sceneTime('Afternoon')),'Afternoon');
@@ -148,6 +148,10 @@ assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{entries:[{author
 assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{travelerTips:[{text:'Reserve ahead for the morning slot.',url:'https://example.com',by:'Traveler journal'}]}}).credit,'Traveler journal');
 assert.equal(film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{travelerTips:[{text:'This should not be published.',url:'javascript:bad()'}]}}),null);
 assert(film.sceneExcerpt('A'.repeat(200))==='');
+const incomingJournal='We wandered down a beautiful winding path before stopping for coffee. The rain cleared just as we got there.';
+const incomingCaption=film.sceneCaptionFor(null,{kind:'stop',name:'A',s:{entries:[{text:incomingJournal}],about:'A hillside café'}});
+assert(film.sceneDuplicateText(incomingJournal,incomingCaption));assert(film.sceneDuplicateText(incomingCaption.text,incomingCaption));assert(!film.sceneDuplicateText('The terrace had a beautiful view.',incomingCaption));assert(!film.sceneDuplicateText(incomingJournal,null));
+assert(html.includes('sceneDisplayedCaptions.set(span.to.id,cap)')&&html.includes('.filter(e=>!sceneDuplicateText(e.text,shownCaption))'),'Only already displayed incoming excerpts are omitted from stop playback');
 assert(html.includes('sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id))'));
 assert(html.includes('if(chapterLocked){if(!sceneAdvancing)')&&html.includes('if(!next){pauseScenePlayback();showEnd();return}'));
 assert(html.includes('syncSceneFilm(span,t)')&&html.includes('#sceneNarration{position:absolute;z-index:10'));

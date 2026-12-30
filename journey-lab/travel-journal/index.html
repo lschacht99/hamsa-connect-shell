@@ -387,6 +387,7 @@
 #sceneNarrationText{font:400 clamp(17px,4.3vw,23px)/1.22 Georgia,serif;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
 #sceneNarrationCredit{font:500 10px/1.3 system-ui;color:#526e64;display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sceneNarrationCredit[hidden]{display:none}
+#memoryNote:empty{display:none!important}
 #sceneClock{margin-top:7px;display:flex;align-items:center;gap:6px;font:600 10px/1.2 system-ui;color:#395e53;width:max-content;max-width:100%;letter-spacing:.025em;pointer-events:none}
 #sceneClock svg{width:25px;height:25px;flex:none;overflow:visible}
 #sceneClockHand{transform-origin:14px 14px;transition:transform .28s linear}
@@ -632,6 +633,8 @@ function animateTransport(m){
 function formatJourneyDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return date||'';try{return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}catch{return date}}
 function updateShabbosCalendar(c){const node=$('#shabbosCalendarLine'),v=c?.shabbosCalendar;node.hidden=!v;node.textContent=v?String(v.label||'')+' · '+String(v.city||'')+' local':'';node.title=v?String(v.assumptions||'')+' · '+String(v.tzid||''):'';}
 let storyMomentId=null,storyMomentPhotos=[],storyMomentIndex=0,storyMomentEntries=[],storyEntryIndex=0;
+// Captions actually visible on incoming legs are not replayed at their destination.
+const sceneDisplayedCaptions=new Map();
 function showStoryPhoto(){
  const image=$('#memoryImage'),photo=memory.querySelector('.memory-photo'),next=storyMomentPhotos[storyMomentIndex],button=$('#storyPhotoNext');
  if(!next)return;
@@ -659,7 +662,11 @@ const author=$('#memoryAuthor'),entry=m.kind==='stop'&&m.s.note?(published?m.s.e
 const moment=published&&m.kind==='stop'?window.JourneyMemoryJournal?.storyPreview?.(m.s):null;
 const sameMoment=storyMomentId===m.id,storyPhotos=published&&m.kind==='stop'?(window.JourneyMemoryJournal?.playbackPhotos?.(m.s)||moment?.photos||[]):[];
 if(!sameMoment){storyMomentId=m.id;storyMomentIndex=0;storyEntryIndex=0;memory.classList.remove('story-arrival');void memory.offsetWidth;memory.classList.add('story-arrival')}
-storyMomentPhotos=storyPhotos;storyMomentEntries=published&&m.kind==='stop'?(window.JourneyMemoryJournal?.playbackEntries?.(m.s)||[]):[];memory.classList.toggle('story-moment',storyPhotos.length>0);memory.classList.toggle('story-note',storyMomentEntries.length>0);
+storyMomentPhotos=storyPhotos;
+const shownCaption=published&&m.kind==='stop'?sceneDisplayedCaptions.get(m.id):null;
+storyMomentEntries=published&&m.kind==='stop'?(window.JourneyMemoryJournal?.playbackEntries?.(m.s)||[]).filter(e=>!sceneDuplicateText(e.text,shownCaption)):[];
+if(shownCaption){const fallback=[m.s.note,m.s.about,m.s.dayNote].find(v=>v&&!sceneDuplicateText(v,shownCaption));$('#memoryNote').textContent=fallback?(fallback===m.s.note?'“'+fallback+'”':fallback):'';if(!fallback||fallback!==m.s.note){author.textContent='';author.hidden=true}}
+memory.classList.toggle('story-moment',storyPhotos.length>0);memory.classList.toggle('story-note',storyMomentEntries.length>0);
 if(published){const indicator=memory.querySelector('.open-indicator');if(indicator?.firstChild?.nodeType===Node.TEXT_NODE)indicator.firstChild.nodeValue=(moment?.entry||storyPhotos.some(p=>p.kind!=='place')?'Journal':'Details')+' ';}
 if(storyMomentEntries.length)showStoryEntry();
 if(m.kind==='stop'){
@@ -719,7 +726,7 @@ function closeGestureIntro(){const dialog=$('#gestureIntro');if(dialog.open)dial
 $('#gestureIntro').addEventListener('click',closeGestureIntro);$('#gestureIntro').addEventListener('cancel',e=>{e.preventDefault();closeGestureIntro()});
 let coverTransitionTimer=0;
 function finishOpening(){if(coverState!=='transition')return;clearTimeout(coverTransitionTimer);cancelAnimationFrame(frame);frame=0;const cover=$('#journeyCover');cover.hidden=true;cover.classList.remove('cover-entering');coverState=null;setTrail(anchor[0]);journey.focus({preventScroll:true})}
-function beginJourney(){if(coverState!=='intro'&&coverState!=='end')return;resetDayArrival(memories[0].day);coverState='transition';renderDayCue(null);const cover=$('#journeyCover');journey.classList.remove('cover-active');cover.classList.add('cover-entering');current=0;presented=0;updateStory(memories[0]);stopTrail();trailProgress=anchor[0];if(reduced){finishOpening();return}coverTransitionTimer=setTimeout(finishOpening,1300);animateCamera(cityCamera(memories[0]),1050,finishOpening)}
+function beginJourney(){if(coverState!=='intro'&&coverState!=='end')return;sceneDisplayedCaptions.clear();resetDayArrival(memories[0].day);coverState='transition';renderDayCue(null);const cover=$('#journeyCover');journey.classList.remove('cover-active');cover.classList.add('cover-entering');current=0;presented=0;updateStory(memories[0]);stopTrail();trailProgress=anchor[0];if(reduced){finishOpening();return}coverTransitionTimer=setTimeout(finishOpening,1300);animateCamera(cityCamera(memories[0]),1050,finishOpening)}
 $('#coverButton').addEventListener('click',beginJourney);
 
 function memoryPresentation(alpha=1,offset=0){memoryZone.style.transition='none';memoryZone.style.opacity=String(alpha);memoryZone.style.transform='translate3d(0,'+offset+'px,0)'}
@@ -913,6 +920,14 @@ function sceneExcerpt(value,max=125){
  const first=sentences[0].trim();if(first.length<=max)return first.length>=12?first:'';
  const index=first.lastIndexOf(' ',max-1);return index>55?first.slice(0,index).replace(/[,;:]$/,'')+'…':'';
 }
+function sceneTextKey(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
+function sceneDuplicateText(value,caption){
+ if(!caption)return false;const raw=sceneTextKey(value),full=sceneTextKey(caption.sourceText),preview=sceneTextKey(caption.text);if(!raw)return false;
+ // Match the exact or substantial shared excerpt, not merely a short phrase.
+ if(raw===full||raw===preview)return true;
+ const first=sceneTextKey(sceneExcerpt(value,125));
+ return Boolean(preview.length>=36&&(first===preview||raw.startsWith(preview+' ')));
+}
 function sceneCaptionFor(from,to){
  if(!to||to.kind!=='stop')return null;
  const s=to.s||{},name=s.displayName||to.name,entry=(s.entries||[]).find(e=>e&&sceneExcerpt(e.text));
@@ -921,13 +936,13 @@ function sceneCaptionFor(from,to){
  const visit=(s.visitNotes||[]).find(v=>v&&/access|reserve|book|timing|transport|shabbos|kosher|bring|hours|season/i.test(v.label||'')&&sceneExcerpt(v.value));
  // User-authored memories win, followed by practical verified information.
  const list=[
-  entry&&{label:'Journal · '+name,text:sceneExcerpt(entry.text),credit:(entry.author||published?.author||'Traveler')+(entry.demo||published?.demoKind==='fictional'?' · example':'')},
-  s.tip&&{label:'Before you arrive · '+name,text:sceneExcerpt(s.tip),credit:''},
-  tip&&{label:'Traveler tip · '+name,text:sceneExcerpt(tip.text),credit:tip.by||'Travel blog'},
-  visit&&{label:visit.label+' · '+name,text:sceneExcerpt(visit.value),credit:''},
-  dayEntry&&{label:'Day journal',text:sceneExcerpt(dayEntry.text),credit:(dayEntry.author||published?.author||'Traveler')+(dayEntry.demo||published?.demoKind==='fictional'?' · example':'')},
-  s.about&&{label:'Coming up · '+name,text:sceneExcerpt(s.about),credit:''},
-  s.dayNote&&{label:'Today',text:sceneExcerpt(s.dayNote),credit:''}
+  entry&&{label:'Journal · '+name,text:sceneExcerpt(entry.text),sourceText:entry.text,credit:(entry.author||published?.author||'Traveler')+(entry.demo||published?.demoKind==='fictional'?' · example':'')},
+  s.tip&&{label:'Before you arrive · '+name,text:sceneExcerpt(s.tip),sourceText:s.tip,credit:''},
+  tip&&{label:'Traveler tip · '+name,text:sceneExcerpt(tip.text),sourceText:tip.text,credit:tip.by||'Travel blog'},
+  visit&&{label:visit.label+' · '+name,text:sceneExcerpt(visit.value),sourceText:visit.value,credit:''},
+  dayEntry&&{label:'Day journal',text:sceneExcerpt(dayEntry.text),sourceText:dayEntry.text,credit:(dayEntry.author||published?.author||'Traveler')+(dayEntry.demo||published?.demoKind==='fictional'?' · example':'')},
+  s.about&&{label:'Coming up · '+name,text:sceneExcerpt(s.about),sourceText:s.about,credit:''},
+  s.dayNote&&{label:'Today',text:sceneExcerpt(s.dayNote),sourceText:s.dayNote,credit:''}
  ].filter(x=>x&&x.text);
  return list[0]||null;
 }
@@ -947,7 +962,8 @@ function syncSceneFilm(span,t){
  if(!sceneCaptionCache.has(key))sceneCaptionCache.set(key,sceneCaptionFor(span.from,span.to));
  const cap=sceneCaptionCache.get(key);if(!cap){el.hidden=true;return}
  if(sceneNarrationKey!==key){sceneNarrationKey=key;$('#sceneNarrationKicker').textContent=cap.label;$('#sceneNarrationText').textContent=cap.text;$('#sceneNarrationCredit').textContent=cap.credit;$('#sceneNarrationCredit').hidden=!cap.credit}
- el.hidden=false;el.style.opacity=String(Math.max(0,Math.min(1,(t-.07)/.13,(.92-t)/.14)));el.style.transform=reduced?'none':'translateX('+Math.round(-9+18*t)+'px)';
+ el.hidden=false;el.style.opacity=String(Math.max(0,Math.min(1,(t-.07)/.13,(.92-t)/.14)));
+ if(t>=.22&&t<=.78)sceneDisplayedCaptions.set(span.to.id,cap);el.style.transform=reduced?'none':'translateX('+Math.round(-9+18*t)+'px)';
 }
 // A real geographic segment gets a sustained, nearly linear travel shot.
 // Same-location activities dissolve; missing map anchors never create fake routes.
