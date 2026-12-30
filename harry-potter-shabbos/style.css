@@ -140,3 +140,6 @@ body{padding-bottom:calc(var(--mobile-bar) + env(safe-area-inset-bottom));}
 
 /* Wide composition keeps castle and all three mascots outside the envelope. */
 @media(min-width:901px) and (min-aspect-ratio:5/4){.arrival,.invitation-stage{background-image:url("assets/hogwarts-lulab-wide.webp");background-position:center center;background-size:cover}}
+
+/* The revealed heading receives programmatic focus for screen readers, not a visual control. Keep all interactive keyboard focus indicators. */
+#invitationTitle:focus{outline:none!important;-webkit-tap-highlight-color:transparent}
