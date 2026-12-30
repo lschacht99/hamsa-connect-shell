@@ -137,3 +137,6 @@ body{padding-bottom:calc(var(--mobile-bar) + env(safe-area-inset-bottom));}
 .arrival .forest-shade{background:linear-gradient(180deg,#10223c88 0%,#1527372b 42%,#10223c0d 100%)}
 .invitation-stage .forest-shade{background:#13294345}
 @media(max-width:650px){.arrival,.invitation-stage{background-size:100% auto;background-position:center bottom;background-repeat:no-repeat}.arrival .forest-shade{background:linear-gradient(180deg,#10223c33 0%,#1527371c 38%,#10223c00 100%)}}
+
+/* Wide composition keeps castle and all three mascots outside the envelope. */
+@media(min-width:901px) and (min-aspect-ratio:5/4){.arrival,.invitation-stage{background-image:url("assets/hogwarts-lulab-wide.webp");background-position:center center;background-size:cover}}
