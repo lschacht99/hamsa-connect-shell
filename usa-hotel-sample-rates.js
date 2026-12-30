@@ -1,4 +1,4 @@
-// Dated comparison-only examples, not guaranteed rates or booking offers.
+// Exact-date comparison examples only, not guaranteed rates. No room reserved.
 export const usaHotelSampleRates = [
   {
     "checkIn": "2027-01-15",
@@ -20,7 +20,8 @@ export const usaHotelSampleRates = [
     "freeCancellationBefore": "2027-01-13",
     "extraRefundableOption": null,
     "note": "Optional parking separate; verify property's Urban Fee included in quoted total",
-    "status": "observed"
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   },
   {
     "checkIn": "2027-01-15",
@@ -42,7 +43,8 @@ export const usaHotelSampleRates = [
     "freeCancellationBefore": null,
     "extraRefundableOption": 77,
     "note": "Selected nonrefundable; refundable before Jan 13 option showed +$77 per stay but updated total not captured; do not compare its computed amount as observed",
-    "status": "observed"
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   },
   {
     "checkIn": "2027-01-15",
@@ -64,7 +66,8 @@ export const usaHotelSampleRates = [
     "freeCancellationBefore": "2027-01-10",
     "extraRefundableOption": null,
     "note": "Selected refundable rate; nonrefundable same room $555 displayed; parking included",
-    "status": "observed"
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   },
   {
     "checkIn": "2027-01-15",
@@ -86,7 +89,8 @@ export const usaHotelSampleRates = [
     "freeCancellationBefore": "2027-01-08",
     "extraRefundableOption": null,
     "note": "Parking included; longer refundable window available for extra charge",
-    "status": "observed"
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   },
   {
     "checkIn": "2027-01-15",
@@ -108,7 +112,31 @@ export const usaHotelSampleRates = [
     "freeCancellationBefore": "2027-01-14",
     "extraRefundableOption": null,
     "note": "King was $352 refundable; parking included",
-    "status": "observed"
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
+  },
+  {
+    "checkIn": "2027-01-15",
+    "checkOut": "2027-01-17",
+    "adults": 1,
+    "rooms": 1,
+    "children": 0,
+    "currency": "USD",
+    "checked": "2026-12-30",
+    "source": "Expedia public visible room offer",
+    "taxesAndFeesIncluded": null,
+    "availabilityNotGuaranteed": true,
+    "placeId": "us-day-tx-hiexpress",
+    "url": "https://www.expedia.com/Dallas-Hotels-Holiday-Inn-Express-Suites-North-Dallas-At-Preston.h2840564.Hotel-Information?chkin=2027-01-15&chkout=2027-01-17&useRewards=false&rm1=a1&top_cur=USD",
+    "roomType": null,
+    "total": null,
+    "nightlyTotal": null,
+    "refundable": null,
+    "freeCancellationBefore": null,
+    "extraRefundableOption": null,
+    "note": "Exact hotel displayed date/occupancy, but no property-specific room offers; similar property prices excluded",
+    "status": "unverified",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   },
   {
     "checkIn": "2027-01-15",
@@ -121,15 +149,37 @@ export const usaHotelSampleRates = [
     "source": "Expedia public visible room offer",
     "taxesAndFeesIncluded": true,
     "availabilityNotGuaranteed": true,
-    "placeId": "us-day-tx-hiexpress",
-    "url": "https://www.expedia.com/Dallas-Hotels-Holiday-Inn-Express-Suites-North-Dallas-At-Preston.h2840564.Hotel-Information?chkin=2027-01-15&chkout=2027-01-17&useRewards=false&rm1=a1&top_cur=USD",
-    "roomType": null,
-    "total": null,
-    "nightlyTotal": null,
-    "refundable": null,
-    "freeCancellationBefore": null,
-    "extraRefundableOption": null,
-    "note": "Exact hotel displayed date/occupancy, but no property-specific room offers; similar property prices excluded",
-    "status": "unverified"
+    "placeId": "us-ma-courtyard",
+    "url": "https://www.expedia.com/Boston-Hotels-Courtyard-By-Marriott-Boston-Brookline.h910178.Hotel-Information?chkin=2027-01-15&chkout=2027-01-17&useRewards=false&rm1=a1&top_cur=USD",
+    "roomType": "Room, 1 King Bed with Sofa bed",
+    "total": 378,
+    "nightlyTotal": 189,
+    "refundable": true,
+    "freeCancellationBefore": "2027-01-13",
+    "note": "Nonrefundable same room was $333. Optional self parking $50/day per listing.",
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
+  },
+  {
+    "checkIn": "2027-01-15",
+    "checkOut": "2027-01-17",
+    "adults": 1,
+    "rooms": 1,
+    "children": 0,
+    "currency": "USD",
+    "checked": "2026-12-30",
+    "source": "Expedia public visible room offer",
+    "taxesAndFeesIncluded": true,
+    "availabilityNotGuaranteed": true,
+    "placeId": "us-ma-homewood",
+    "url": "https://www.expedia.com/Boston-Hotels-Homewood-Suites-By-Hilton-Boston-Brookline-Longwood-Medical.h14632264.Hotel-Information?chkin=2027-01-15&chkout=2027-01-17&useRewards=false&rm1=a1&top_cur=USD",
+    "roomType": "Studio Suite, 1 King Bed with Sofa bed, Kitchen",
+    "total": 347,
+    "nightlyTotal": 173.5,
+    "refundable": true,
+    "freeCancellationBefore": "2027-01-10",
+    "note": "Nonrefundable same room was $321. Optional self parking $42/day per listing; kitchenette helps meal logistics but utensils and hotel meals not assumed kosher.",
+    "status": "observed",
+    "shabbosCaveat": "Friday early check-in must be agreed directly before booking; weekday hotel check-in may be after local candle lighting. Compare a Thursday–Sunday three-night stay if Friday early access cannot be confirmed. Rate does not include optional parking/extras; recheck exact cancellation terms, any mandatory property fees and room access before purchase."
   }
 ];
