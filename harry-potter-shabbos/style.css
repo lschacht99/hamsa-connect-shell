@@ -2,7 +2,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:var(--sans);line-height:1.55}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid #eebc62;outline-offset:5px}button{font:inherit;cursor:pointer}a{color:inherit}h1,h2,h3,p{margin:0}img{max-width:100%;display:block}[hidden]{display:none!important}
 .site-header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);background:#fff9ed;position:relative;z-index:3;border-bottom:1px solid #e9d9b9}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#202f3d;font:700 13px/1.02 var(--sans);letter-spacing:.12em}.brand img{width:34px;height:34px;object-fit:contain}.brand span span{display:block;letter-spacing:.16em;font-size:10px;margin-top:3px}.edition{font:650 10px var(--sans);letter-spacing:.18em;color:#78694c}
-.arrival,.invitation-stage{position:relative;background:#283c58 url("assets/winter-lodge-illustration.webp") center center/cover no-repeat;color:#fff8e8;isolation:isolate;text-align:center;overflow:hidden}
+.arrival,.invitation-stage{position:relative;background:#283c58 url("assets/hogwarts-lulab-night.webp") center center/cover no-repeat;color:#fff8e8;isolation:isolate;text-align:center;overflow:hidden}
 .arrival{min-height:min(810px,calc(100svh - 70px));display:grid;place-items:center;padding:38px 16px 42px}
 .forest-shade{position:absolute;inset:0;background:linear-gradient(180deg,#13283bc9,#24334b52 44%,#152737d9 100%);z-index:-1}
 .mail-content{width:min(740px,100%);position:relative;z-index:2;animation:fade-in .8s both}
@@ -131,3 +131,9 @@ body{padding-bottom:calc(var(--mobile-bar) + env(safe-area-inset-bottom));}
 .mail-scene.opening .opening-envelope{transform-origin:50% 91%;animation:open-flap-aligned .4s ease-out both}
 @keyframes open-flap-aligned{0%{clip-path:inset(35% 0 0 0);transform:translateY(-7%) scaleX(1.17) scaleY(.79)}100%{clip-path:inset(0);transform:translateY(-7%) scaleX(1.17) scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.mail-scene.opening .opening-envelope{animation:none!important}}
+
+/* Lulab wizard world: keep the full character trio in view on narrow phones. */
+.arrival,.invitation-stage{background-color:#102b49;background-position:center 72%;background-size:cover}
+.arrival .forest-shade{background:linear-gradient(180deg,#10223c88 0%,#1527372b 42%,#10223c0d 100%)}
+.invitation-stage .forest-shade{background:#13294345}
+@media(max-width:650px){.arrival,.invitation-stage{background-size:100% auto;background-position:center bottom;background-repeat:no-repeat}.arrival .forest-shade{background:linear-gradient(180deg,#10223c33 0%,#1527371c 38%,#10223c00 100%)}}
