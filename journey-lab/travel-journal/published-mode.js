@@ -62,7 +62,19 @@
    const dayPhoto=!real.length&&!example.length&&!entry&&!!(dayReal.length||dayExample.length),chosen=real.length?real:example.length?example:dayPhoto?(dayReal.length?dayReal:dayExample):[];
    return {photos:chosen.map(p=>({url:safeImage(p.url),alt:p.alt||s.name,author:p.author||data.author,example:/example/i.test(p.origin),day:dayPhoto?day.day:null})),entry:entry||dayEntry||null,dayEntry:!!dayEntry};
  };
- window.JourneyMemoryJournal={count:s=>previewImages(s).length,cover:s=>safeImage(previewImages(s)[0]?.url),coverAlt:s=>previewImages(s)[0]?.alt||s.name,storyPreview,render};
+ // A stop's film includes its own shared memories first, then verified place photos.
+ // Day photographs are separately labeled and never attributed to a venue.
+ const playbackPhotos=s=>{
+   const personal=storyPreview(s).photos.map(p=>({...p,kind:p.example?'example':'traveler'}));
+   const place=images(s).filter(p=>!traveler(p)&&!/example/i.test(p.origin)&&p.credit?.source&&p.credit?.license).map(p=>({url:safeImage(p.url),alt:p.alt||s.name,author:null,example:false,day:null,kind:'place'}));
+   return [...new Map([...personal,...place].filter(p=>p.url).map(p=>[p.url,p])).values()];
+ };
+ const playbackEntries=s=>{
+   const entries=(s.entries||[]).filter(e=>typeof e.text==='string'&&e.text.trim());
+   const day=!entries.length?(s.dayJournal?.entries||[]).filter(e=>typeof e.text==='string'&&e.text.trim()):[];
+   return [...entries.map(e=>({...e,dayEntry:false})),...day.map(e=>({...e,dayEntry:true}))];
+ };
+ window.JourneyMemoryJournal={playbackPhotos,playbackEntries,count:s=>previewImages(s).length,cover:s=>safeImage(previewImages(s)[0]?.url),coverAlt:s=>previewImages(s)[0]?.alt||s.name,storyPreview,render};
  if(data.chapters.some(c=>c.stops.some(s=>String(s.coordinateCredit||'').includes('CartoCiudad')))){const attribution=document.querySelector('#realMapAttribution');if(attribution){const link=document.createElement('a');link.href='https://www.scne.es/productos.html#CartoCiudad';link.target='_blank';link.rel='noopener noreferrer';link.textContent='CartoCiudad · CC BY 4.0';attribution.append(document.createTextNode(' · '),link)}}
  window.JourneyPublished={data,returnURL:returnURL.href,copy(){if(tourDemo)return;try{sessionStorage.setItem(copyKey,data.id)}catch{}location.href=returnURL.href}};
  document.title=data.title+' · Hamsa Nomads';

@@ -335,12 +335,13 @@
 <style id="cinematic-arrival-design">
 /* The map is the journey; the photograph is the arrival. Show a single large
    unframed scene, not a small card floating next to a map label. */
-.published-journey-mode #journey .memory-zone:not(.day-chapter-moment){width:min(525px,calc(100vw - 44px));--scene-photo-height:clamp(138px,25svh,238px)}
+.published-journey-mode #journey .memory-zone:not(.day-chapter-moment){width:min(525px,calc(100vw - 44px));--scene-photo-height:clamp(154px,32svh,300px)}
 .published-journey-mode #journey .memory:not(.transit-memory){display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;isolation:isolate;overflow:visible}
 .published-journey-mode #journey .memory:not(.transit-memory)::before{display:none}
 .published-journey-mode #journey .memory:not(.transit-memory) .memory-photo:not([hidden]){display:block;position:relative;inset:auto;grid-area:auto;order:0;width:100%;height:min(var(--scene-photo-height),var(--scene-room,999px));max-height:none;aspect-ratio:auto;border:0;border-radius:0;margin:0;box-shadow:none;transform:none;overflow:hidden;background:transparent;flex:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 93%,transparent 100%)}
 .published-journey-mode #journey .memory:not(.transit-memory) .memory-photo img{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block}
 .published-journey-mode #journey .memory.story-moment:not(.transit-memory) .memory-photo img{object-fit:contain;object-position:center center}
+.published-journey-mode #journey .memory[data-photo-kind=place] .memory-photo img{object-fit:cover}
 .published-journey-mode #journey .memory:not(.story-moment):not(.transit-memory) .memory-photo:not([hidden]){width:min(100%,470px);height:min(clamp(117px,20svh,190px),var(--scene-room,999px))}
 .published-journey-mode #journey .memory .memory-photo .photo-index{display:none!important}
 .published-journey-mode #journey .memory:not(.transit-memory)>div:nth-child(2){position:relative;z-index:1;order:1;padding:9px 8px 5px;min-width:0;isolation:isolate}
@@ -350,14 +351,15 @@
 .published-journey-mode #journey .memory:not(.transit-memory) blockquote{display:none}
 .published-journey-mode #journey .memory.story-note:not(.transit-memory) blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font:400 clamp(16px,4.2vw,19px)/1.23 JourneyJournal,Georgia,serif;color:#365954;margin:4px 0 0;overflow:hidden}
 .published-journey-mode #journey .memory:not(.transit-memory) .memory-author{display:none!important}
+.published-journey-mode #journey .memory.story-note:not(.transit-memory) .memory-author:not([hidden]){display:block!important;font-size:10px;color:#58746b;margin-top:4px}
 .published-journey-mode #journey .memory:not(.transit-memory) .memory-bottom{margin-top:6px;gap:5px}
 .published-journey-mode #journey .memory:not(.transit-memory) .open-indicator{font:500 italic 13px/1.25 Georgia,serif;color:#3d6c60}
 .published-journey-mode #journey .memory:not(.transit-memory) .memory-position{font-size:10px;color:#59756a}
 .published-journey-mode #journey .story-photo-next{inset:auto 5px auto auto;top:calc(min(var(--scene-photo-height),var(--scene-room,999px)) - 49px);width:45px;min-width:45px;height:45px;border-radius:50%;padding:0;box-shadow:none;background:#1b3f3ac4}
-.published-journey-mode #journey .story-photo-next #storyPhotoCounter{display:none}
+.published-journey-mode #journey .story-photo-next #storyPhotoCounter{display:inline;font-size:10px;font-weight:600}.published-journey-mode #journey .story-photo-next{width:62px;min-width:62px;border-radius:24px}
 .published-journey-mode #journey .story-photo-next svg{width:20px;height:20px}
 @media(max-width:650px){
- .published-journey-mode #journey .memory-zone:not(.day-chapter-moment){left:12px;width:calc(100% - 24px);--scene-photo-height:clamp(140px,30svh,236px)}
+ .published-journey-mode #journey .memory-zone:not(.day-chapter-moment){left:12px;width:calc(100% - 24px);--scene-photo-height:clamp(144px,36svh,290px)}
  .published-journey-mode #journey .memory:not(.transit-memory) .memory-photo:not([hidden]){width:100%}
  .published-journey-mode #journey .memory:not(.story-moment):not(.transit-memory) .memory-photo:not([hidden]){height:min(clamp(112px,19svh,168px),var(--scene-room,999px))}
  .published-journey-mode #journey .memory:not(.transit-memory)>div:nth-child(2){padding:6px 9px 4px}
@@ -379,7 +381,7 @@
 
 /* Playback narration lives in the margin, not over the moving map marker. */
 #sceneNarration{position:absolute;z-index:10;left:max(20px,env(safe-area-inset-left));bottom:calc(max(19px,env(safe-area-inset-bottom)) + 26px);width:min(330px,calc(100vw - 52px));padding:10px 14px 9px 7px;pointer-events:none;opacity:0;color:#24443e;isolation:isolate}
-#sceneNarration::before{content:"";position:absolute;inset:-9px -24px -8px -10px;z-index:-1;background:radial-gradient(ellipse at 23% 70%,#fffdf3ed 0%,#fffdf3d9 45%,#fffdf37d 70%,transparent 100%);filter:blur(5px)}
+#sceneNarration::before{content:"";position:absolute;inset:-25px -35px -27px -24px;z-index:-1;background:radial-gradient(ellipse at 35% 60%,#fffdf3d9 0%,#fffdf3b0 34%,#fffdf348 68%,transparent 100%);filter:blur(14px)}
 #sceneNarration[hidden],#sceneClock[hidden]{display:none}
 #sceneNarrationKicker{font:650 10px/1.3 system-ui;letter-spacing:.08em;color:#4a6b5e;display:block;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sceneNarrationText{font:400 clamp(17px,4.3vw,23px)/1.22 Georgia,serif;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
@@ -389,7 +391,7 @@
 #sceneClock svg{width:25px;height:25px;flex:none;overflow:visible}
 #sceneClockHand{transform-origin:14px 14px;transition:transform .28s linear}
 #sceneClock[data-phase="Evening"] svg{color:#bb784b}#sceneClock[data-phase="Night"] svg{color:#667c87}
-@media(max-width:650px){#sceneNarration{left:13px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 32px);width:min(275px,calc(100vw - 46px));padding:8px 12px 7px 7px}#sceneClock{margin-top:5px}#sceneClock svg{width:23px;height:23px}}
+@media(max-width:650px){#sceneNarration{left:13px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 32px);width:min(340px,calc(100vw - 40px));padding:8px 12px 7px 7px}#sceneClock{margin-top:5px}#sceneClock svg{width:23px;height:23px}}
 @media(orientation:landscape) and (max-height:500px){#sceneNarration{width:min(255px,43vw);bottom:23px}#sceneNarrationText{font-size:17px}#sceneClock{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){#sceneClockHand{transition:none}}
 .published-journey-mode #scenePlay{border:0;background:transparent;color:#315f58;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
@@ -431,7 +433,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="../v3/real-map.js?v=20261228-routeMapFix"></script><script src="../travel-journal/memory-journal.js?v=20261227-compactJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261229-storyMoments"></script>
+<script src="../travel-journal/published-mode.js?v=20261229-stopFilm"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
@@ -585,7 +587,7 @@ function positionStoryPhoto(active,point){
   if(published&&innerWidth<=650&&!coverState&&!localSegment&&!transportPosition){
     const root=journey.getBoundingClientRect(),copy=memory.children[1]?.getBoundingClientRect(),bottom=parseFloat(getComputedStyle(memoryZone).bottom)||35;
     const pinY=Number.isFinite(point?.y)?point.y:root.height*.42;
-    const room=Math.max(72,Math.floor(root.height-pinY-24-bottom-(copy?.height||70)));
+    const room=Math.max(85,Math.min(Math.floor(root.height*.42),Math.floor(root.height-pinY+52-bottom-(copy?.height||70))));
     if(memoryZone.style.getPropertyValue('--scene-room')!==room+'px')memoryZone.style.setProperty('--scene-room',room+'px');
   }else memoryZone.style.removeProperty('--scene-room');
   return;
@@ -629,17 +631,23 @@ function animateTransport(m){
 }
 function formatJourneyDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return date||'';try{return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}catch{return date}}
 function updateShabbosCalendar(c){const node=$('#shabbosCalendarLine'),v=c?.shabbosCalendar;node.hidden=!v;node.textContent=v?String(v.label||'')+' · '+String(v.city||'')+' local':'';node.title=v?String(v.assumptions||'')+' · '+String(v.tzid||''):'';}
-let storyMomentId=null,storyMomentPhotos=[],storyMomentIndex=0;
+let storyMomentId=null,storyMomentPhotos=[],storyMomentIndex=0,storyMomentEntries=[],storyEntryIndex=0;
 function showStoryPhoto(){
  const image=$('#memoryImage'),photo=memory.querySelector('.memory-photo'),next=storyMomentPhotos[storyMomentIndex],button=$('#storyPhotoNext');
  if(!next)return;
  image.classList.remove('photo-reveal');image.onload=()=>{if(image.getAttribute('src')===next.url)image.classList.add('photo-reveal')};
- image.onerror=()=>{if(image.getAttribute('src')!==next.url)return;photo.hidden=true;button.hidden=true;memory.classList.remove('story-moment');memory.classList.add('text-only-memory')};
- image.src=next.url;image.alt=next.alt;photo.hidden=false;
- const credit=(next.day?'Day '+next.day+' · ':'')+(next.example?'Example photo':'Traveler photo')+(next.author?' · '+next.author:'');$('#memoryIndex').textContent=credit;$('#memoryIndex').title=credit;
+ image.onerror=()=>{if(image.getAttribute('src')!==next.url)return;storyMomentPhotos=storyMomentPhotos.filter(p=>p.url!==next.url);if(storyMomentPhotos.length){storyMomentIndex=Math.min(storyMomentIndex,storyMomentPhotos.length-1);showStoryPhoto();return}photo.hidden=true;button.hidden=true;memory.classList.remove('story-moment');memory.classList.add('text-only-memory')};
+ image.src=next.url;image.alt=next.alt||'';photo.hidden=false;memory.dataset.photoKind=next.kind||'traveler';
+ if(image.complete&&image.naturalWidth)image.classList.add('photo-reveal');
+ const credit=(next.day?'Day '+next.day+' · ':'')+(next.kind==='place'?'Place photo':next.example?'Example photo':'Traveler photo')+(next.author?' · '+next.author:'');$('#memoryIndex').textContent=credit;$('#memoryIndex').title=credit;
  $('#storyPhotoCounter').textContent=(storyMomentIndex+1)+' / '+storyMomentPhotos.length;
  button.hidden=storyMomentPhotos.length<2;
  button.setAttribute('aria-label','Next journal photo, '+(storyMomentIndex+1)+' of '+storyMomentPhotos.length);
+}
+function showStoryEntry(){
+ const e=storyMomentEntries[storyEntryIndex];if(!e)return;
+ $('#memoryNote').textContent='“'+(sceneExcerpt(e.text,150)||e.text.slice(0,145).trimEnd()+(e.text.length>145?'…':''))+'”';
+ const author=$('#memoryAuthor');author.textContent=(e.dayEntry?'Day journal · ':'')+(e.author||published?.author||'Traveler')+(e.demo||published?.demoKind==='fictional'?' · example':'');author.hidden=false;
 }
 const storyNext=$('#storyPhotoNext');
 storyNext.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -649,11 +657,11 @@ memory.classList.toggle('transit-memory',m.kind==='transfer');memory.setAttribut
 $('#memoryMeta').textContent=m.kind==='stop'?[m.s.category==='hotel'?'Hotel':m.s.category==='food'?'Food':m.s.category==='destination'?'Arrival':'',m.s.time].filter(Boolean).join(' · '):m.c.mode;$('#memoryTitle').textContent=m.kind==='stop'?(m.s.displayName||m.name):m.c.title;$('#memoryNote').textContent=m.kind==='stop'?(m.s.note?'“'+m.s.note+'”':published?(m.s.about||m.s.dayNote||''):''):m.c.quote;
 const author=$('#memoryAuthor'),entry=m.kind==='stop'&&m.s.note?(published?m.s.entries?.[0]:null):null,previewName=m.kind==='stop'&&m.s.note?(entry?entry.author+(entry.demo?' · example':''):!published?window.JourneyMemoryJournal?.previewAuthor?.(m.s):''):'';author.textContent=previewName||'';author.hidden=!previewName;$('#memoryPosition').textContent=m.kind==='stop'?(m.index+1)+' / '+m.total:'';$('#memoryPosition').setAttribute('aria-label',m.kind==='stop'?'Moment '+(m.index+1)+' of '+m.total:'');
 const moment=published&&m.kind==='stop'?window.JourneyMemoryJournal?.storyPreview?.(m.s):null;
-const sameMoment=storyMomentId===m.id,storyPhotos=moment?.photos||[];
-if(!sameMoment){storyMomentId=m.id;storyMomentIndex=0;memory.classList.remove('story-arrival');void memory.offsetWidth;memory.classList.add('story-arrival')}
-storyMomentPhotos=storyPhotos;memory.classList.toggle('story-moment',storyPhotos.length>0);memory.classList.toggle('story-note',!!moment?.entry);
-if(published){const indicator=memory.querySelector('.open-indicator');if(indicator?.firstChild?.nodeType===Node.TEXT_NODE)indicator.firstChild.nodeValue=(moment?.entry||storyPhotos.length?'Journal':'Details')+' ';}
-if(moment?.entry){const e=moment.entry;$('#memoryNote').textContent='“'+e.text+'”';author.textContent=(moment.dayEntry?'Day journal · ':'')+(e.author||published.author)+(e.demo||published.demoKind==='fictional'?' · example':'');author.hidden=false}
+const sameMoment=storyMomentId===m.id,storyPhotos=published&&m.kind==='stop'?(window.JourneyMemoryJournal?.playbackPhotos?.(m.s)||moment?.photos||[]):[];
+if(!sameMoment){storyMomentId=m.id;storyMomentIndex=0;storyEntryIndex=0;memory.classList.remove('story-arrival');void memory.offsetWidth;memory.classList.add('story-arrival')}
+storyMomentPhotos=storyPhotos;storyMomentEntries=published&&m.kind==='stop'?(window.JourneyMemoryJournal?.playbackEntries?.(m.s)||[]):[];memory.classList.toggle('story-moment',storyPhotos.length>0);memory.classList.toggle('story-note',storyMomentEntries.length>0);
+if(published){const indicator=memory.querySelector('.open-indicator');if(indicator?.firstChild?.nodeType===Node.TEXT_NODE)indicator.firstChild.nodeValue=(moment?.entry||storyPhotos.some(p=>p.kind!=='place')?'Journal':'Details')+' ';}
+if(storyMomentEntries.length)showStoryEntry();
 if(m.kind==='stop'){
  if(storyPhotos.length){memory.classList.remove('text-only-memory');if(storyPhotos[0].day)$('#memoryMeta').textContent=['Day '+storyPhotos[0].day+' journal',$('#memoryMeta').textContent].filter(Boolean).join(' · ');if(!sameMoment||$('#memoryImage').getAttribute('src')!==storyPhotos[storyMomentIndex]?.url)showStoryPhoto();else storyNext.hidden=storyPhotos.length<2;return}
  storyNext.hidden=true;
@@ -939,7 +947,7 @@ function syncSceneFilm(span,t){
  if(!sceneCaptionCache.has(key))sceneCaptionCache.set(key,sceneCaptionFor(span.from,span.to));
  const cap=sceneCaptionCache.get(key);if(!cap){el.hidden=true;return}
  if(sceneNarrationKey!==key){sceneNarrationKey=key;$('#sceneNarrationKicker').textContent=cap.label;$('#sceneNarrationText').textContent=cap.text;$('#sceneNarrationCredit').textContent=cap.credit;$('#sceneNarrationCredit').hidden=!cap.credit}
- el.hidden=false;el.style.opacity=String(Math.max(0,Math.min(1,(t-.07)/.13,(.92-t)/.14)));
+ el.hidden=false;el.style.opacity=String(Math.max(0,Math.min(1,(t-.07)/.13,(.92-t)/.14)));el.style.transform=reduced?'none':'translateX('+Math.round(-9+18*t)+'px)';
 }
 // A real geographic segment gets a sustained, nearly linear travel shot.
 // Same-location activities dissolve; missing map anchors never create fake routes.
@@ -960,6 +968,12 @@ function glideSceneTo(target){
  animateTrail(end,duration,()=>{sceneGliding=false;horizontalTravel=null;sceneRestId=null},{ease:t=>t,explicitPlayback:true});
 }
 function pauseScenePlayback(){scenePlaying=false;sceneAdvancing=false;hideSceneFilm();clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
+function sceneStopBeat(elapsed,photos,entries,startPhoto=0){
+ const photoCount=Math.max(0,photos),entryCount=Math.max(0,entries);
+ const dwell=Math.max(photoCount?photoCount*2600:2000,entryCount?entryCount*3400:0);
+ return {dwell,photo:photoCount?(startPhoto+Math.min(photoCount-1,Math.floor(Math.max(0,elapsed)/2600)))%photoCount:0,entry:entryCount?Math.min(entryCount-1,Math.floor(Math.max(0,elapsed)/3400)):0};
+}
+let sceneStartPhoto=0;
 function scenePlaybackTick(){
  if(!scenePlaying)return;
  if(coverState||document.hidden||document.querySelector('dialog[open]')){pauseScenePlayback();return;}
@@ -970,10 +984,13 @@ function scenePlaybackTick(){
  if(here.kind==='travel'){glideSceneTo(here.to.id);scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  if(horizontalTravel){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  const m=memories[current],next=memories[current+1];
- if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestSince=performance.now()}
+ if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestSince=performance.now();sceneStartPhoto=storyMomentIndex;storyEntryIndex=0;if(storyMomentEntries.length)showStoryEntry()}
  syncSceneFilm(here,.5);
- const dwell=memory.classList.contains('story-moment')?4200:memory.classList.contains('text-only-memory')?2000:3200;
- if(performance.now()-sceneRestSince>=dwell){
+ const elapsed=performance.now()-sceneRestSince,beat=sceneStopBeat(elapsed,storyMomentPhotos.length,storyMomentEntries.length,sceneStartPhoto);
+ if(storyMomentPhotos.length&&beat.photo!==storyMomentIndex){storyMomentIndex=beat.photo;showStoryPhoto()}
+ if(storyMomentEntries.length&&beat.entry!==storyEntryIndex){storyEntryIndex=beat.entry;showStoryEntry()}
+ const dwell=Math.max(beat.dwell,memory.classList.contains('text-only-memory')?2000:3200);
+ if(elapsed>=dwell){
   if(!next){pauseScenePlayback();showEnd();return}
   if(next.day!==m.day){sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id)){pauseScenePlayback();return}}
   else glideSceneTo(next.id);

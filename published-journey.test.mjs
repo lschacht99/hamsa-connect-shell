@@ -152,3 +152,23 @@ assert(html.includes('sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!j
 assert(html.includes('if(chapterLocked){if(!sceneAdvancing)')&&html.includes('if(!next){pauseScenePlayback();showEnd();return}'));
 assert(html.includes('syncSceneFilm(span,t)')&&html.includes('#sceneNarration{position:absolute;z-index:10'));
 console.log('Film narration: published source provenance, safe tip URLs, scheduled/qualitative time, chapter continuation and finish passed.');
+
+/* Multi-photo stops use the actual photo order and scale their dwell time to the content. */
+const beatStart=html.indexOf('function sceneStopBeat('),beatEnd=html.indexOf('let sceneStartPhoto=',beatStart);
+const stopBeat=new Function(html.slice(beatStart,beatEnd)+';return sceneStopBeat')();
+assert.deepEqual(stopBeat(0,3,0),{dwell:7800,photo:0,entry:0});
+assert.equal(stopBeat(2700,3,0).photo,1);
+assert.equal(stopBeat(5300,3,0).photo,2);
+assert.equal(stopBeat(2700,3,0,2).photo,0);
+assert.equal(stopBeat(3500,0,3).entry,1);
+assert.equal(stopBeat(3500,0,3).dwell,10200);
+const playbackStart=modeCode.indexOf('const playbackPhotos=s=>'),playbackEnd=modeCode.indexOf(' window.JourneyMemoryJournal={',playbackStart);
+const makePlayback=new Function('storyPreview','images','traveler','safeImage',modeCode.slice(playbackStart,playbackEnd)+';return {playbackPhotos,playbackEntries}');
+const playback=makePlayback(preview,s=>s.photos||[],p=>/traveler/i.test(p.origin)&&!/example/i.test(p.origin),s=>s);
+const licensed={...official,credit:{source:'https://example.com/photo',license:'CC BY'}};
+assert.deepEqual(playback.playbackPhotos({name:'A',photos:[licensed,personal,example]}).map(p=>p.kind),['traveler','place']);
+assert.equal(playback.playbackPhotos({name:'A',photos:[official,example]}).length,0);
+assert.equal(playback.playbackEntries({name:'A',entries:[{text:'Stop memory'}],dayJournal:day})[0].dayEntry,false);
+assert.equal(playback.playbackEntries({name:'A',dayJournal:day})[0].dayEntry,true);
+assert(html.includes("if(storyMomentPhotos.length&&beat.photo!==storyMomentIndex)")&&html.includes("if(storyMomentEntries.length&&beat.entry!==storyEntryIndex)"));
+console.log('Immersive stop scheduling: every eligible photo and entry has dwell time, personal photos first, licensed place fallback; day context separate.');
