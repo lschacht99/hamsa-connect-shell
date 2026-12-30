@@ -358,3 +358,29 @@ assert(suggestions.flatMap(t=>Object.values(t.days).flat()).filter(s=>s.resource
 const pavee=mergedReviewed.find(p=>p.id==='fr-paris-synagogue-de-la-rue-pavee');assert(pavee.photos.some(x=>x.credit.author==='Mbzt'&&existsSync(x.localUrl.slice(2))));
 const paris=example.find(t=>t.title==='Paris through Jewish history and art');assert(paris&&Object.values(paris.days).flat().some(s=>/rue Pavée/.test(s.name)&&s.photo?.endsWith('paris-rue-pavee.webp')));
 console.log('Chabad practical purposes, conditional meal stops and Paris exact-site photo passed.');
+
+// Overnight USA/Israel additions must be resolvable, mapped, sourced and fully attributable.
+{
+ const {usaOvernightPlaces,usaOvernightRoutes}=await import('./usa-overnight-depth.js');
+ const {israelOvernightPlaces,israelOvernightRoutes}=await import('./israel-overnight-depth.js');
+ const {researchPlaces:merged}=await import('./research-catalog.js');
+ const {existsSync,statSync}=await import('node:fs');
+ const newIds=new Set([...usaOvernightPlaces,...israelOvernightPlaces].map(p=>p.id));
+ const routeIds=new Set([...usaOvernightRoutes,...israelOvernightRoutes].map(r=>'hamsa-route-'+r.id));
+ const places=merged.filter(p=>newIds.has(p.id)),routes=example.filter(r=>routeIds.has(r.id));
+ assert.equal(places.length,117);assert.equal(newIds.size,117);
+ assert.equal(places.filter(p=>p.country==='United States').length,71);
+ assert.equal(places.filter(p=>p.country==='Israel').length,46);
+ assert.equal(places.filter(p=>p.type==='food').length,50);
+ assert.equal(places.filter(p=>p.practical?.menuUrl).length,24);
+ for(const p of places){
+  assert(Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.coordinateSource&&p.address&&p.officialUrl.startsWith('https://')&&p.sources.length>=2,p.id);
+  if(p.type==='food')assert(p.kosher?.supervision,p.id);
+  for(const img of p.photos||[]){assert(existsSync(new URL(img.localUrl,import.meta.url))&&statSync(new URL(img.localUrl,import.meta.url)).size<200000&&img.credit.author&&img.credit.source&&img.credit.license,p.id);}
+ }
+ assert.equal(places.filter(p=>p.photos?.length).length,35);
+ assert.equal(routes.length,9);assert(routes.every(r=>r.photo&&r.photoCredit&&journeyCoverage(r,routeLegs(r)).eligible));
+ assert.equal(routes.flatMap(pinnedStops).length,54);
+ assert(activityDetailsMarkup({title:'Menu test',practical:{menuUrl:'https://example.org/menu'}}).includes('Menu ↗'));
+ console.log('Overnight expansion: 117 mapped records, 50 kosher listings, 24 menu links, 9 route covers, 54 mapped stops, 35 credited photos.');
+}

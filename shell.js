@@ -16,15 +16,15 @@ import {circleScope,circlePrefsKey,circleNormalizeRanges,circleMonthRange,circle
 import {withEditorialPerspectives} from './editorial-perspectives.js?v=20261229-travelerPhotos';
 import {tourBookableFacts} from './tour-cards.js?v=20261227-bookings';
 import {tourReviewKey,submitTourReview,withdrawTourReview,tourReviewMarkup,guideCityMatches,verifiedGuidePin} from './guide-experiences.js?v=20261228-guideExperiences';
-import {tourBookingLink,cityTourBookingLink,hotelBookingLink,cityHotelBookingLink,officialHotelWebsite,namedBookingSearch} from './booking-links.js?v=20261229-journeyPhotos';
-import {foodPlaces,foodKinds,foodLabels,foodRows,foodMapUrl,foodMapCsv,foodAsPlace,foodAsActivity,filterDayFood,localDayFood,insertTimedMeal,nearbyFood,foodShortlists,foodProposal,withEditorialMeals} from './food-catalog.js?v=20261229-journeyPhotos';
-import {communitiesForCity,communityStatus,communityTravelInfo} from './community-records.js?v=20261229-journeyPhotos';
+import {tourBookingLink,cityTourBookingLink,hotelBookingLink,cityHotelBookingLink,officialHotelWebsite,namedBookingSearch} from './booking-links.js?v=20261230-overnight';
+import {foodPlaces,foodKinds,foodLabels,foodRows,foodMapUrl,foodMapCsv,foodAsPlace,foodAsActivity,filterDayFood,localDayFood,insertTimedMeal,nearbyFood,foodShortlists,foodProposal,withEditorialMeals} from './food-catalog.js?v=20261230-overnight';
+import {communitiesForCity,communityStatus,communityTravelInfo} from './community-records.js?v=20261230-overnight';
 import {pesachHotelCatalog,pesachHotelRecommendations,pesachHotelKey,hotelShareRecord,hotelSharing,removeHotelSharing,hotelPeople,hotelCounts,pesachRoute,pesachOutingResearch,addPesachRoute,destinationInterestRecord,destinationInterest,removeDestinationInterest,destinationPeople} from './pesach-coordination.js?v=20261227-mexicoPhotoLibrary';
 import {flexActors,flexRegions,flexBudgets,flexShabbos,flexKosher,flexDefaults,normalizeFlex,flexDateLabel,flexCandidates,flexConnectionsFor,flexRequest,flexWithdraw,flexRespond,flexThreadId} from './flex-travel.js?v=20261227-contactSafety';
 import {countries,countryFor,countryLabel,selectedCountries,splitTags,tagOptions,activityTags,travelStyleTags,visitedFlagsMarkup} from './profile-options.js?v=20261225-profileFlags';
 import {programPublicFields} from './program-public-fields.js?v=20261222-finalparity';
 import {inboxView,inboxMessage} from './review-inbox.js?v=20261228-notifications';
-import {activityDetailsMarkup,activityVisitInformationMarkup,activityFactSignals,googleMapsUrl,activityOffers,isOpenUpcomingOffer,activityDeckRows,activityDestinationResults,filteredActivities,savedActivityRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,setJoinAttendanceVisibility,withdrawJoinRequest,withdrawPendingJoinRequest,isOpenUpcomingLeg,activityOfferMatchesDates,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg,travelMatchRequest,withdrawTravelMatchRequest,canViewUpcoming,hasAcceptedPlanParticipation,upcomingFollowerUpdates,markUpcomingSeen,setDateMatch,unpublishLivingPlan} from './social-discovery.js?v=20261229-journeyPhotos';
+import {activityDetailsMarkup,activityVisitInformationMarkup,activityFactSignals,googleMapsUrl,activityOffers,isOpenUpcomingOffer,activityDeckRows,activityDestinationResults,filteredActivities,savedActivityRows,dispatchSocial,resumeSocial,cancelSocial,socialState,socialDiscoveryPage,mountSocialSwipe,publishUpcoming,revokeUpcoming,requestJoinActivity,setJoinAttendanceVisibility,withdrawJoinRequest,withdrawPendingJoinRequest,isOpenUpcomingLeg,activityOfferMatchesDates,respondJoin,inboxProjection,mutualOverlap,followUpcoming,requestJoinLeg,travelMatchRequest,withdrawTravelMatchRequest,canViewUpcoming,hasAcceptedPlanParticipation,upcomingFollowerUpdates,markUpcomingSeen,setDateMatch,unpublishLivingPlan} from './social-discovery.js?v=20261230-overnight';
 import {demoMatchSession,matchCards,matchDemoMarkup,matchEntryMarkup} from './travel-matches.js?v=20261228-visitorDepth';
 import {journalView,journalQuickNoteMarkup,journalNotePreviewMarkup,journalPrefs,journalLocked,journalBase,wireJournalDrag,formatTime12,dayRouteLinks} from './planner-journal.js?v=20261229-stopJournal';
 import {publicHome} from './public-home.js?v=20261224-retreats1';
@@ -53,11 +53,11 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261229-journeyPhotos';
-import {hotelPlaces,findStayHotel,researchHotels} from './hotel-catalog.js?v=20261229-journeyPhotos';
+import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261230-overnight';
+import {hotelPlaces,findStayHotel,researchHotels} from './hotel-catalog.js?v=20261230-overnight';
 import {lodgingPublicAnchors,lodgingAnchorDistance,lodgingDestinationChoice,lodgingBookingSearch,lodgingDatedBooking,lodgingNearby,lodgingDistanceLabel,lodgingDirections,lodgingCatalog,lodgingRank,validStayDates,lodgingMapPoints} from './lodging-search.js?v=20261229-journeyPhotos';
 import {verifiedHotelLocations} from './verified-map-locations.js?v=20261228-research';
-import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261229-journeyPhotos';
+import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261230-overnight';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
 import {mapDayColor,mapModel,mapPinCategory,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261229-stayLocation';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';
