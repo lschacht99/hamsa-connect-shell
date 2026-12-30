@@ -1,0 +1,266 @@
+[
+  {
+    "hotelId": "us-day-la-carlyle",
+    "hotel": "Carlyle Inn",
+    "anchorId": "us-day-la-yicc",
+    "anchor": "Young Israel of Century City",
+    "origin": [
+      -118.383869,
+      34.056527
+    ],
+    "destination": [
+      -118.393414,
+      34.055421
+    ],
+    "mode": "walk",
+    "distanceMeters": 1078.3,
+    "minutes": 14.4,
+    "maxSnapMeters": 4.8,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-118.383869,34.056527;-118.393414,34.055421?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-la-carlyle",
+    "hotel": "Carlyle Inn",
+    "anchorId": "us-day-la-gotkosher",
+    "anchor": "Got Kosher Bakery",
+    "origin": [
+      -118.383869,
+      34.056527
+    ],
+    "destination": [
+      -118.382934,
+      34.054451
+    ],
+    "mode": "walk",
+    "distanceMeters": 295.5,
+    "minutes": 3.9,
+    "maxSnapMeters": 5.2,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-118.383869,34.056527;-118.382934,34.054451?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-la-burton",
+    "hotel": "Burton House Beverly Hills",
+    "anchorId": "us-day-la-yicc",
+    "anchor": "Young Israel of Century City",
+    "origin": [
+      -118.396041,
+      34.055921
+    ],
+    "destination": [
+      -118.393414,
+      34.055421
+    ],
+    "mode": "walk",
+    "distanceMeters": 298.3,
+    "minutes": 4.0,
+    "maxSnapMeters": 5.9,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-118.396041,34.055921;-118.393414,34.055421?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-la-burton",
+    "hotel": "Burton House Beverly Hills",
+    "anchorId": "us-day-la-shalomgrill",
+    "anchor": "Shalom Grill",
+    "origin": [
+      -118.396041,
+      34.055921
+    ],
+    "destination": [
+      -118.394083,
+      34.054886
+    ],
+    "mode": "walk",
+    "distanceMeters": 282.3,
+    "minutes": 3.8,
+    "maxSnapMeters": 8.4,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-118.396041,34.055921;-118.394083,34.054886?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-az-hampton",
+    "hotel": "Hampton Inn & Suites Phoenix/Scottsdale on Shea Boulevard",
+    "anchorId": "us-day-az-chabad",
+    "anchor": "Chabad of Scottsdale",
+    "origin": [
+      -111.925326,
+      33.577095
+    ],
+    "destination": [
+      -111.924861,
+      33.578661
+    ],
+    "mode": "walk",
+    "distanceMeters": 281.2,
+    "minutes": 3.8,
+    "maxSnapMeters": 19.0,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-111.925326,33.577095;-111.924861,33.578661?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-az-hampton",
+    "hotel": "Hampton Inn & Suites Phoenix/Scottsdale on Shea Boulevard",
+    "anchorId": "us-day-az-milkhoney",
+    "anchor": "Milk + Honey",
+    "origin": [
+      -111.925326,
+      33.577095
+    ],
+    "destination": [
+      -111.924806,
+      33.602777
+    ],
+    "mode": "walk",
+    "distanceMeters": 2927.8,
+    "minutes": 39.0,
+    "maxSnapMeters": 44.8,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-111.925326,33.577095;-111.924806,33.602777?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-az-hiexpress",
+    "hotel": "Holiday Inn Express Scottsdale North",
+    "anchorId": "us-day-az-chabad",
+    "anchor": "Chabad of Scottsdale",
+    "origin": [
+      -111.923337,
+      33.579037
+    ],
+    "destination": [
+      -111.924861,
+      33.578661
+    ],
+    "mode": "walk",
+    "distanceMeters": 178.5,
+    "minutes": 2.4,
+    "maxSnapMeters": 23.3,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-111.923337,33.579037;-111.924861,33.578661?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-az-hiexpress",
+    "hotel": "Holiday Inn Express Scottsdale North",
+    "anchorId": "us-day-az-milkhoney",
+    "anchor": "Milk + Honey",
+    "origin": [
+      -111.923337,
+      33.579037
+    ],
+    "destination": [
+      -111.924806,
+      33.602777
+    ],
+    "mode": "walk",
+    "distanceMeters": 3011.6,
+    "minutes": 40.1,
+    "maxSnapMeters": 44.8,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-111.923337,33.579037;-111.924806,33.602777?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-tx-cooper",
+    "hotel": "Cooper Hotel",
+    "anchorId": "us-day-tx-shaare",
+    "anchor": "Congregation Shaare Tefilla",
+    "origin": [
+      -96.802522,
+      32.915537
+    ],
+    "destination": [
+      -96.80065,
+      32.917505
+    ],
+    "mode": "walk",
+    "distanceMeters": 506.2,
+    "minutes": 6.8,
+    "maxSnapMeters": 90.0,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-96.802522,32.915537;-96.80065,32.917505?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "hold; endpoint snap >75m"
+  },
+  {
+    "hotelId": "us-day-tx-cooper",
+    "hotel": "Cooper Hotel",
+    "anchorId": "us-day-tx-aderet",
+    "anchor": "Aderet",
+    "origin": [
+      -96.802522,
+      32.915537
+    ],
+    "destination": [
+      -96.803055,
+      32.930204
+    ],
+    "mode": "walk",
+    "distanceMeters": 1693.5,
+    "minutes": 22.6,
+    "maxSnapMeters": 90.0,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-96.802522,32.915537;-96.803055,32.930204?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "hold; endpoint snap >75m"
+  },
+  {
+    "hotelId": "us-day-tx-hiexpress",
+    "hotel": "Holiday Inn Express North Dallas at Preston",
+    "anchorId": "us-day-tx-shaare",
+    "anchor": "Congregation Shaare Tefilla",
+    "origin": [
+      -96.801606,
+      32.926574
+    ],
+    "destination": [
+      -96.80065,
+      32.917505
+    ],
+    "mode": "walk",
+    "distanceMeters": 1649,
+    "minutes": 22.0,
+    "maxSnapMeters": 36.4,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-96.801606,32.926574;-96.80065,32.917505?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  },
+  {
+    "hotelId": "us-day-tx-hiexpress",
+    "hotel": "Holiday Inn Express North Dallas at Preston",
+    "anchorId": "us-day-tx-aderet",
+    "anchor": "Aderet",
+    "origin": [
+      -96.801606,
+      32.926574
+    ],
+    "destination": [
+      -96.803055,
+      32.930204
+    ],
+    "mode": "walk",
+    "distanceMeters": 640.1,
+    "minutes": 8.5,
+    "maxSnapMeters": 20.1,
+    "source": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/-96.801606,32.926574;-96.803055,32.930204?overview=false&steps=false",
+    "basis": "routed",
+    "checked": "2026-12-30",
+    "status": "routed estimate; verify entrance and conditions"
+  }
+]
