@@ -9,6 +9,9 @@ export const bookingProviders=Object.freeze({
 });
 
 const editorialHotelListings=Object.freeze({
+  'hotel:il-jerusalem-ibis-city':'https://www.booking.com/hotel/il/ibis-jerusalem-city-center.html',
+  'hotel:il-jerusalem-ibis-styles':'https://www.booking.com/hotel/il/ibis-styles-jerusalem-city-center.html',
+  'hotel:il-jerusalem-prima-palace':'https://www.booking.com/hotel/il/prima-palace.html',
   'hotel:usa-dc-doubletree':'https://www.booking.com/hotel/us/washington-dc-silver-spring.html',
   'hotel:usa-dc-courtyard':'https://www.booking.com/hotel/us/courtyard-silver-spring-downtown.html',
   'hotel:usa-dc-hyatt':'https://www.booking.com/hotel/us/grand-hyatt-washington-washington.html',
@@ -164,7 +167,7 @@ const cityHotelCanonicalIds=Object.freeze({
 });
 export function hotelBookingLink(id,referrals){
   const city=cityHotelCanonicalIds[id];if(city)return cityHotelBookingLink(...city,referrals);
-  return resolveBookingLink({key:id+':booking',provider:'booking',scope:'exact',directUrl:editorialHotelListings[id],checkedOn},referrals);
+  return resolveBookingLink({key:id+':booking',provider:'booking',scope:'exact',directUrl:editorialHotelListings[id],checkedOn:id?.startsWith('hotel:il-jerusalem-')?'2026-12-30':checkedOn},referrals);
 }
 export function cityHotelBookingLink(cityId,name,referrals){
   const id=cityId+'|'+pesachHotelKey(name);

@@ -95,3 +95,22 @@ export function lodgingMapPoints(rows,limit=12,publicPlaces=[],city=null){
  for(const {p} of nearby)add({...p,...(p.category==='food'?{foodPin:true}:{})});
  return out;
 }
+
+// Only exact, mapped stays can be featured or saved. A community listing is not
+// an endorsement unless its source explicitly says so. Neutral stay notes do
+// not imply positive recommendations; repeated verified independent reports may.
+export function lodgingRecommendation(h){
+ if(!h?.id||!hasPin(h)||!h.address)return null;
+ const local=h.researchSources?.find(s=>s.kind==='official'&&/^https:\/\//.test(s.url||'')&&/chabad (?:lists|hotel listing|visitor|recommended|in visitor)|listed by chabad|local chabad (?:lists|visitor|recommended)|community[- ]recommended hotels|community recommends|community lists/i.test(s.claim||''));
+ if(local)return {label:/recommend/i.test(local.claim)?'Community recommended':/chabad/i.test(local.claim)?'Listed by Chabad':'Community-listed',url:local.url,rank:3};
+ const source=h.source;
+ if(typeof source==='string'&&/^https:\/\/(?:www\.)?(?:chabadthailand\.co\.il|chabadplaya\.org|chabadjapan\.org|jewishthailand\.com|chabadhousecapetown\.com)\//i.test(source))return {label:'Listed by Chabad',url:source,rank:3};
+ const reports=(h.recommendations||[]).filter(r=>r.verified===true&&r.kind==='traveler'&&r.recommended===true&&r.sourceId&&/^https:\/\//.test(r.url||''));
+ if(new Set(reports.map(r=>r.sourceId)).size>=2)return {label:'Recommended by travelers',url:reports[0].url,rank:2};
+ return null;
+}
+export function lodgingCurated(rows,sort='recommended',anchor=null){
+ const candidates=rows.filter(h=>h.id&&hasPin(h)&&h.address).map(h=>({...h,recommendation:lodgingRecommendation(h)}));
+ const ranked=lodgingRank(candidates,sort,anchor);
+ return sort==='recommended'&&!anchor?[...ranked].sort((a,b)=>(b.recommendation?.rank||0)-(a.recommendation?.rank||0)):ranked;
+}
