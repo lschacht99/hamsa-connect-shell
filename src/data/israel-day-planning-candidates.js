@@ -12,8 +12,8 @@ export const israelDaySupplement=[
     "address": "Kikar Ha'Atzmaut, official booking 9; official contact page 4 (confirm entrance)",
     "officialUrl": "https://www.kikarhotel.com/book-now-hotel-netanya",
     "coordinateSource": "https://www.hotelprio.com/en/hotel/israel-il/547075-kikar-boutique-hotel-netanya/",
-    "coordinateAccuracy": "Named property; Kikar arrival address requires clarification",
-    "description": "Compact central boutique rooms, fridge/kettle. Operator pages differ on street number; confirm exact arrival entrance. No rate quote.",
+    "coordinateAccuracy": "Named property map point; conflicting operator contact/booking street number, confirm arrival entrance",
+    "description": "Independent boutique hotel. Operator confirms mechanical keys, Shabbos elevator, hot plates and hot-water urn; no kitchen or meals. Advance-confirmed Shabbos late checkout ₪250 subject to availability, not room rate. Operator pages differ on number; confirm arrival entrance.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.33027%2C34.851637",
     "sources": [
@@ -26,22 +26,48 @@ export const israelDaySupplement=[
         "url": "https://www.hotelprio.com/en/hotel/israel-il/547075-kikar-boutique-hotel-netanya/",
         "kind": "map",
         "claim": "Named property coordinates"
+      },
+      {
+        "url": "https://www.kikarhotel.com/hotel-cacher-netanya",
+        "kind": "official",
+        "claim": "Mechanical keys, Shabbos hot plates and urn, no meals."
+      },
+      {
+        "url": "https://www.kikarhotel.com/hotel-shabbat-netanya",
+        "kind": "official",
+        "claim": "Shabbos amenities and late checkout fee; unnamed synagogues nearby, not an independently measured route."
       }
     ],
     "practical": {
       "logistics": "Compact central boutique rooms, fridge/kettle. Operator pages differ on street number; confirm exact arrival entrance. No rate quote.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Nina Sushi",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Kikar%20Boutique%20Hotel%20Netanya&destination=Kikar%20HaAtsmaut%209%20Netanya&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://www.kikarhotel.com/book-now-hotel-netanya",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
-      "details": "Compact central boutique rooms, fridge/kettle. Operator pages differ on street number; confirm exact arrival entrance. No rate quote."
+      "details": "Independent boutique hotel. Operator confirms mechanical keys, Shabbos elevator, hot plates and hot-water urn; no kitchen or meals. Advance-confirmed Shabbos late checkout ₪250 subject to availability, not room rate. Operator pages differ on number; confirm arrival entrance."
     },
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged"
   },
   {
     "id": "il-day-daroma",
@@ -55,7 +81,7 @@ export const israelDaySupplement=[
     "address": "1 Ein Akev St",
     "officialUrl": "https://www.isrotel.com/isrotel-hotels/negev-desert/daroma/",
     "coordinateSource": "https://mapcarta.com/W119101644",
-    "coordinateAccuracy": "Named property; Kikar arrival address requires clarification",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
     "description": "Operator offers services for observant Jews on advance request. Confirm supervision, meals, access, key and minyan. Current room rate unverified.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.61085%2C34.80073",
@@ -73,10 +99,25 @@ export const israelDaySupplement=[
     ],
     "practical": {
       "logistics": "Operator offers services for observant Jews on advance request. Confirm supervision, meals, access, key and minyan. Current room rate unverified.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Chabad of Mitzpe Ramon",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Daroma%20Hotel%20(formerly%20Ramon%20Inn)%20Mitzpe%20Ramon&destination=Nachal%20Mishar%207%20Mitzpe%20Ramon&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://www.isrotel.com/isrotel-hotels/negev-desert/daroma/",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "Operator offers services for observant Jews on advance request. Confirm supervision, meals, access, key and minyan. Current room rate unverified."
@@ -84,7 +125,8 @@ export const israelDaySupplement=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-jacob",
@@ -98,7 +140,7 @@ export const israelDaySupplement=[
     "address": "4 Har Boker Street",
     "officialUrl": "https://jacobhotels.com/en/hotels/jacob-mitzpe-ramon/",
     "coordinateSource": "https://www.israel.com/businesses/mitzpe-ramon/hotels/jacob-mitzpe-ramon",
-    "coordinateAccuracy": "Named property; Kikar arrival address requires clarification",
+    "coordinateAccuracy": "Named property government address coordinates, cited by independent listing; not room entrance",
     "description": "Glamping/shared bathroom or private family-room categories; directory cites local rabbinate regular supervision and operator kosher statement. Confirm certificate, Friday meals and room type.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=30.620389%2C34.800507",
@@ -116,10 +158,25 @@ export const israelDaySupplement=[
     ],
     "practical": {
       "logistics": "Glamping/shared bathroom or private family-room categories; directory cites local rabbinate regular supervision and operator kosher statement. Confirm certificate, Friday meals and room type.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Chabad of Mitzpe Ramon",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Jacob%20Mitzpe%20Ramon%20Mitzpe%20Ramon&destination=Nachal%20Mishar%207%20Mitzpe%20Ramon&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://jacobhotels.com/en/hotels/jacob-mitzpe-ramon/",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "Glamping/shared bathroom or private family-room categories; directory cites local rabbinate regular supervision and operator kosher statement. Confirm certificate, Friday meals and room type."
@@ -127,7 +184,8 @@ export const israelDaySupplement=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-leonardo-ashdod",
@@ -141,7 +199,7 @@ export const israelDaySupplement=[
     "address": "1 Sderot HaYam HaTichon",
     "officialUrl": "https://www.leonardo-hotels.com/ashdod/leonardo-plaza-hotel-ashdod",
     "coordinateSource": "https://mapcarta.com/W238281900",
-    "coordinateAccuracy": "Named property; Kikar arrival address requires clarification",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
     "description": "Full-service property, hotel explicitly supervised by Ashdod Rabbinate. Fattal Hebrew page lists mechanical key, Shabbos timer/elevator and on-site synagogue. Ask about actual minyan and meal inclusion. Late checkout fee ₪250 subject to availability (not nightly rate).",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.77083%2C34.62129",
@@ -164,10 +222,25 @@ export const israelDaySupplement=[
     ],
     "practical": {
       "logistics": "Full-service property, hotel explicitly supervised by Ashdod Rabbinate. Fattal Hebrew page lists mechanical key, Shabbos timer/elevator and on-site synagogue. Ask about actual minyan and meal inclusion. Late checkout fee ₪250 subject to availability (not nightly rate).",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "On-site synagogue",
       "walkingDirectionsUrl": null,
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://www.leonardo-hotels.com/ashdod/leonardo-plaza-hotel-ashdod",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "Full-service property, hotel explicitly supervised by Ashdod Rabbinate. Fattal Hebrew page lists mechanical key, Shabbos timer/elevator and on-site synagogue. Ask about actual minyan and meal inclusion. Late checkout fee ₪250 subject to availability (not nightly rate)."
@@ -175,7 +248,8 @@ export const israelDaySupplement=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-brown-seaside",
@@ -189,7 +263,7 @@ export const israelDaySupplement=[
     "address": "21 HaTayelet",
     "officialUrl": "https://brownhotels.com/brown-seaside-ashdod-hotel",
     "coordinateSource": "https://mapcarta.com/W321354658",
-    "coordinateAccuracy": "Named property; Kikar arrival address requires clarification",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
     "description": "Suite hotel close to named food anchor. Operator describes kosher restaurant but supervising agency not verified; no price quote; not recommended as budget.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=31.80951%2C34.63963",
@@ -207,10 +281,25 @@ export const israelDaySupplement=[
     ],
     "practical": {
       "logistics": "Suite hotel close to named food anchor. Operator describes kosher restaurant but supervising agency not verified; no price quote; not recommended as budget.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Namaste Restaurant",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Brown%20Seaside%20Ashdod%20(former%20West)%20Ashdod&destination=20%20HaTayelet%20Ashdod&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://brownhotels.com/brown-seaside-ashdod-hotel",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "Suite hotel close to named food anchor. Operator describes kosher restaurant but supervising agency not verified; no price quote; not recommended as budget."
@@ -218,7 +307,8 @@ export const israelDaySupplement=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-chai-ramon",
@@ -254,7 +344,8 @@ export const israelDaySupplement=[
     "practical": {
       "logistics": "Small desert wildlife venue; advance booking and current access required; good family candidate. Verify current opening, tickets and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-taninim",
@@ -290,7 +381,8 @@ export const israelDaySupplement=[
     "practical": {
       "logistics": "Wetland and historical waterworks; named protected area rather than entry point. Confirm route and conditions. Verify current opening, tickets and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-ein-gedi-synagogue",
@@ -326,7 +418,8 @@ export const israelDaySupplement=[
     "practical": {
       "logistics": "Archaeological synagogue mosaic; heritage visit, not working prayer congregation. Verify site access. Verify current opening, tickets and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   }
 ];
 export const israelDayCandidateClusters=[
