@@ -61,7 +61,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-l-entrecote-netanya",
@@ -103,7 +105,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-uzi-chumus-ful-shaar-haemek-netanya",
@@ -124,6 +128,11 @@ export const israelDayPlaces=[
     "mapsUrl": "https://www.google.com/maps/place/Uzi+Humus+Ful/@32.3289137,34.8571569,17z/data=!3m1!4b1!4m6!3m5!1s0x151d6aabd1579171:0xf75c56f3d3882cf9!8m2!3d32.3289137!4d34.8571569!16s%2Fg%2F1v7hxdkf?hl=es&entry=ttu",
     "sources": [
       {
+        "url": "https://mdn.org.il/directory-kashrut/",
+        "kind": "certifying-authority",
+        "claim": "Uzi Chumus Ful Shaar HaEmek, 2 Shaar HaEmek, ordinary pareve."
+      },
+      {
         "url": "https://www.mundokosher.app/en/places/uzi-chumus-ful-shaar-haemek-netanya",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
@@ -140,10 +149,10 @@ export const israelDayPlaces=[
       }
     ],
     "kosher": {
-      "type": "unknown",
-      "certification": "Netanya religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/uzi-chumus-ful-shaar-haemek-netanya"
+      "type": "pareve",
+      "certification": "Netanya religious council, ordinary rabbanut",
+      "verification": "Official Council exact name and address; original valid certificate required on arrival.",
+      "certificateUrl": "https://mdn.org.il/directory-kashrut/"
     },
     "practical": {
       "logistics": "Published Friday closing 14:30; confirm before going. Do not assume Shabbos meals; arrange advance food separately.",
@@ -155,7 +164,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-sabichi",
@@ -197,7 +208,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-haschnitzel-shel-kushi-smilansky",
@@ -244,7 +257,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-beef-bar",
@@ -306,7 +321,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-nina-sushi-5",
@@ -363,7 +380,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-nini-deli",
@@ -415,7 +434,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-molino",
@@ -472,7 +493,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-26-neapolitan",
@@ -524,7 +547,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-jem-s-yam",
@@ -534,15 +559,15 @@ export const israelDayPlaces=[
     "type": "food",
     "subtype": "restaurant",
     "address": "Maskit St 14, Herzliya, Israel",
-    "lat": 32.1646461,
-    "lng": 34.8106651,
+    "lat": 32.164717,
+    "lng": 34.810652,
     "officialUrl": "https://www.jems.co.il/branches/herzliya/",
     "directoryUrl": "https://www.mundokosher.app/en/places/jem-s-yam",
-    "coordinateSource": "https://www.mundokosher.app/en/places/jem-s-yam",
-    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "coordinateSource": "https://www.waze.com/live-map/directions/%D7%92%D7%9E%D7%A1-jems-%D7%9E%D7%A9%D7%9B%D7%99%D7%AA-14-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94?to=place.w.22806850.228134032.448126",
+    "coordinateAccuracy": "Named Waze branch; coordinate corroborated by exact building, not storefront entrance",
     "description": "Brewpub with food in Herzliya business district; verify kitchen and beer supervision individually.",
     "checked": "2026-12-30",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Jem's%20Yam%20Maskit%20St%2014%2C%20Herzliya%2C%20Israel",
+    "mapsUrl": "https://www.waze.com/live-map/directions/%D7%92%D7%9E%D7%A1-jems-%D7%9E%D7%A9%D7%9B%D7%99%D7%AA-14-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94?to=place.w.22806850.228134032.448126",
     "sources": [
       {
         "url": "https://mdh.org.il/directory-kashrut/listing/%D7%92%D7%9E%D7%A1-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
@@ -558,6 +583,16 @@ export const israelDayPlaces=[
         "url": "https://www.jems.co.il/branches/herzliya/",
         "kind": "operator",
         "claim": "Operator or branch order information"
+      },
+      {
+        "url": "https://www.waze.com/live-map/directions/%D7%92%D7%9E%D7%A1-jems-%D7%9E%D7%A9%D7%9B%D7%99%D7%AA-14-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94?to=place.w.22806850.228134032.448126",
+        "kind": "map",
+        "claim": "Named Waze branch; coordinate corroborated by exact building, not storefront entrance"
+      },
+      {
+        "url": "https://yandex.com/maps/108938/herzliya/house/Z00YfgZgT0AFQF1ofX13dXtiYw%3D%3D/",
+        "kind": "map",
+        "claim": "Building coordinates 32.164717,34.810652"
       }
     ],
     "kosher": {
@@ -576,7 +611,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-shawarma-tzipora-grill",
@@ -586,15 +623,15 @@ export const israelDayPlaces=[
     "type": "food",
     "subtype": "restaurant",
     "address": "Abba Eban Blvd 18, Herzliya, 4672536, Israel",
-    "lat": 32.162678,
-    "lng": 34.8067698,
+    "lat": 32.162585,
+    "lng": 34.806807,
     "officialUrl": null,
     "directoryUrl": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
-    "coordinateSource": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
-    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "coordinateSource": "https://yandex.com/maps/108938/herzliya/house/Z00YfgdmQUUAQF1ofX13c3lrYQ%3D%3D/",
+    "coordinateAccuracy": "Exact building address, not storefront entrance",
     "description": "Branch-specific food option; certification and service details should be checked before visiting.",
     "checked": "2026-12-30",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shawarma%20Tzipora%20Grill%20Abba%20Eban%20Blvd%2018%2C%20Herzliya%2C%204672536%2C%20Israel",
+    "mapsUrl": "https://yandex.com/maps/108938/herzliya/house/Z00YfgdmQUUAQF1ofX13c3lrYQ%3D%3D/",
     "sources": [
       {
         "url": "https://mdh.org.il/directory-kashrut/",
@@ -605,6 +642,16 @@ export const israelDayPlaces=[
         "url": "https://www.mundokosher.app/en/places/shawarma-tzipora-grill",
         "kind": "directory",
         "claim": "Branch-specific local religious council certificate reported by directory; not a certificate personally examined."
+      },
+      {
+        "url": "https://yandex.com/maps/108938/herzliya/house/Z00YfgdmQUUAQF1ofX13c3lrYQ%3D%3D/",
+        "kind": "map",
+        "claim": "Exact building address, not storefront entrance"
+      },
+      {
+        "url": "https://easy.co.il/page/10164374",
+        "kind": "branch-detail",
+        "claim": "Named branch at 18 Abba Eban with local rabbinate claim and current business listing"
       }
     ],
     "kosher": {
@@ -614,7 +661,7 @@ export const israelDayPlaces=[
       "certificateUrl": "https://mdh.org.il/directory-kashrut/"
     },
     "practical": {
-      "logistics": "Friday hours unknown. Arrange food separately for Shabbos when needed.",
+      "logistics": "Council indexed listing shows Sun–Thu 08:00–18:00; commercial listing shows narrower hours. Friday/Saturday listed closed in independent directory; verify before arrival.",
       "phone": "+972 54-949-6368",
       "price": "Price not verified",
       "menuUrl": null
@@ -623,7 +670,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-schnitzel-company-herzliya",
@@ -675,7 +724,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-bo-nochal",
@@ -685,15 +736,15 @@ export const israelDayPlaces=[
     "type": "food",
     "subtype": "restaurant",
     "address": "Wingate St 42, Herzliya, 4675238, Israel",
-    "lat": 32.1787363,
-    "lng": 34.8054046,
+    "lat": 32.1787001,
+    "lng": 34.8055361,
     "officialUrl": null,
     "directoryUrl": "https://www.mundokosher.app/en/places/bo-nochal",
-    "coordinateSource": "https://www.mundokosher.app/en/places/bo-nochal",
-    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "coordinateSource": "https://yandex.com/maps/org/let_eat/154409810192/",
+    "coordinateAccuracy": "Named map business in 42 Wingate building; address conflict with commercial directory headline (40) pending",
     "description": "Branch-specific food option; certification and service details should be checked before visiting.",
     "checked": "2026-12-30",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bo%20Nochal%20Wingate%20St%2042%2C%20Herzliya%2C%204675238%2C%20Israel",
+    "mapsUrl": "https://yandex.com/maps/org/let_eat/154409810192/",
     "sources": [
       {
         "url": "https://mdh.org.il/directory-kashrut/",
@@ -709,12 +760,32 @@ export const israelDayPlaces=[
         "url": "https://www.10bis.co.il/Restaurant/%D7%91%D7%95%D7%90%20%D7%A0%D7%90%D7%9B%D7%9C?ResId=2394",
         "kind": "directory",
         "claim": "Branch listing/menu"
+      },
+      {
+        "url": "https://yandex.com/maps/org/let_eat/154409810192/",
+        "kind": "map",
+        "claim": "Named map business in 42 Wingate building; address conflict with commercial directory headline (40) pending"
+      },
+      {
+        "url": "https://www.israel.com/businesses/herzliya/restaurants/bo-nochal",
+        "kind": "map",
+        "claim": "Public branch page coordinates"
+      },
+      {
+        "url": "https://esek.koshers.net/business/168009",
+        "kind": "conflicting-evidence",
+        "claim": "Current certificate not found in this directory; Council list is not certificate proof."
+      },
+      {
+        "url": "https://easy.co.il/page/8834359",
+        "kind": "conflicting-evidence",
+        "claim": "Header 40 Wingate, description 42; confirm entrance."
       }
     ],
     "kosher": {
       "type": "meat",
       "certification": "Herzliya religious council, ordinary rabbanut",
-      "verification": "Exact public local religious council listing matches branch address. Only original in-date certificate is proof; check on arrival.",
+      "verification": "STAGED: local council list reports ordinary meat but conflicting certificate-directory report. Require valid current certificate and entrance confirmation.",
       "certificateUrl": "https://mdh.org.il/directory-kashrut/"
     },
     "practical": {
@@ -727,7 +798,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-new-deli-city-mall-ashdod",
@@ -774,7 +847,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-weizman-ashdod",
@@ -821,7 +896,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-del-toro-ashdod",
@@ -868,7 +945,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-ruben-star-center-ashdod",
@@ -882,11 +961,11 @@ export const israelDayPlaces=[
     "lng": 34.6578795,
     "officialUrl": "https://www.rubenisrael.co.il/branches/ashdod",
     "directoryUrl": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
-    "coordinateSource": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
-    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "coordinateSource": "https://www.israel.com/businesses/ashdod/restaurants/ruben-ashdod-star-center",
+    "coordinateAccuracy": "Named branch coordinates from operator branch map, cited by location listing",
     "description": "Star Center branch. Branch ordering lists Harav Mahfood supervision in addition to directory's local council listing; ask to see certificate for current branch.",
     "checked": "2026-12-30",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ruben%20(Star%20Center%2C%20Ashdod)%20Jabotinski%20St%2043%2C%20Ashdod%2C%20Israel",
+    "mapsUrl": "https://www.israel.com/businesses/ashdod/restaurants/ruben-ashdod-star-center",
     "sources": [
       {
         "url": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod",
@@ -902,13 +981,23 @@ export const israelDayPlaces=[
         "url": "https://wolt.com/en/isr/ashdod-and-lachish-area/restaurant/ruben-ashdod",
         "kind": "branch-detail",
         "claim": "Branch menu, tourism or hours corroboration"
+      },
+      {
+        "url": "https://www.israel.com/businesses/ashdod/restaurants/ruben-ashdod-star-center",
+        "kind": "map",
+        "claim": "Named branch coordinates from operator branch map, cited by location listing"
+      },
+      {
+        "url": "https://rubenisrael.co.il/branches/ashdod/",
+        "kind": "operator",
+        "claim": "Specific Star Center branch lists Mehadrin Rav Machfud; prior version says Ashdod Rabbinate, confirm certificate."
       }
     ],
     "kosher": {
       "type": "meat",
-      "certification": "Asdod religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
-      "certificateUrl": "https://www.mundokosher.app/en/places/ruben-star-center-ashdod"
+      "certification": "Rav Machfud Mehadrin (operator current branch page); local Ashdod council also reported",
+      "verification": "Operator explicitly names supervision. Certificate document not viewed; ask to confirm current supervision.",
+      "certificateUrl": "https://rubenisrael.co.il/branches/ashdod/"
     },
     "practical": {
       "logistics": "Friday hours not confirmed. Do not assume Shabbos meals; arrange advance food separately.",
@@ -920,7 +1009,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-evidence-candidate",
+    "reviewBasis": "Branch-specific named certifier and independent map/branch coordinate source; current certificate still requires in-person check."
   },
   {
     "id": "il-day-mexicani-beashdod",
@@ -972,7 +1063,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-namaste-ashdod",
@@ -982,15 +1075,15 @@ export const israelDayPlaces=[
     "type": "food",
     "subtype": "restaurant",
     "address": "HaTayelet 20, Ashdod, 7749217, Israel",
-    "lat": 31.8112285,
-    "lng": 34.6391272,
+    "lat": 31.8111122,
+    "lng": 34.6391336,
     "officialUrl": "https://namaste-ashdod.co.il/",
     "directoryUrl": "https://www.mundokosher.app/en/places/namaste-ashdod",
-    "coordinateSource": "https://www.mundokosher.app/en/places/namaste-ashdod",
-    "coordinateAccuracy": "named directory coordinate; independent map check pending",
+    "coordinateSource": "https://www.waze.com/live-map/directions/il/south-district/ashdod/namaste?navigate=yes&to=place.ChIJgeESVaajAhURqVNxVjshUMg",
+    "coordinateAccuracy": "Named branch Waze and coordinates reported from operator's linked Waze point",
     "description": "Indian restaurant close to the seafront; tourism and other listings describe kosher meals.",
     "checked": "2026-12-30",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Namaste%20(Ashdod)%20HaTayelet%2020%2C%20Ashdod%2C%207749217%2C%20Israel",
+    "mapsUrl": "https://www.waze.com/live-map/directions/il/south-district/ashdod/namaste?navigate=yes&to=place.ChIJgeESVaajAhURqVNxVjshUMg",
     "sources": [
       {
         "url": "https://www.mundokosher.app/en/places/namaste-ashdod",
@@ -1006,12 +1099,27 @@ export const israelDayPlaces=[
         "url": "https://www.enjoyingisrael.com/restaurants/38539/namaste",
         "kind": "branch-detail",
         "claim": "Branch menu, tourism or hours corroboration"
+      },
+      {
+        "url": "https://www.waze.com/live-map/directions/il/south-district/ashdod/namaste?navigate=yes&to=place.ChIJgeESVaajAhURqVNxVjshUMg",
+        "kind": "map",
+        "claim": "Named branch Waze and coordinates reported from operator's linked Waze point"
+      },
+      {
+        "url": "https://www.israel.com/businesses/ashdod/restaurants/namaste-ashdod",
+        "kind": "map",
+        "claim": "Operator-linked coordinates"
+      },
+      {
+        "url": "https://namaste-ashdod.co.il/",
+        "kind": "operator",
+        "claim": "Names kosher restaurant and address"
       }
     ],
     "kosher": {
       "type": "meat",
       "certification": "Asdod religious council (reported; not direct certificate inspection)",
-      "verification": "Directory reports Ministry of Religious Services data, checked Oct 2026; ask branch for valid certificate. Meat/dairy/pareve unknown unless explicitly identified.",
+      "verification": "Operator explicitly claims kosher; specific agency reported by independent directory; current original certificate not examined. Stage exact certifier.",
       "certificateUrl": "https://www.mundokosher.app/en/places/namaste-ashdod"
     },
     "practical": {
@@ -1024,7 +1132,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-san-sushi-noodles",
@@ -1076,7 +1186,9 @@ export const israelDayPlaces=[
       "food",
       "kosher-certificate-reported"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "staged",
+    "reviewBasis": "Missing independent location or exact branch authority/operator certifier, or conflicting evidence; do not include in verified count."
   },
   {
     "id": "il-day-apollonia",
@@ -1112,7 +1224,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Coastal ruins and archaeology, circular paths. Cliff edges: use marked trails and check access. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-ashdod-yam",
@@ -1148,7 +1261,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Open-air urban park with pathways and recreation; use municipal guidance for events and hours. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-philistine-museum",
@@ -1184,7 +1298,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Archaeology museum dedicated to the region's ancient material culture; verify current visitor hours. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-ramon-visitor",
@@ -1220,7 +1335,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Interpretive visitor center and geological panorama; separate from crater hiking. Check booking and admission. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-avdat",
@@ -1256,7 +1372,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Nabataean archaeological plateau. Named site point, not ticket entrance; heat and access restrictions apply. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-en-avdat",
@@ -1292,7 +1409,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Desert canyon; check trail direction, access, water and flash-flood closure alerts, never enter a closed route. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-tel-dor",
@@ -1328,7 +1446,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Coastal archaeology and outlook; check marked paths and current park guidance. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-ramat-hanadiv",
@@ -1364,7 +1483,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Formal memorial gardens and nature park; check garden hours, accessibility and trail closures. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-nili",
@@ -1400,7 +1520,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Historic house museum; closed Saturdays and holidays per operator information. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-iris-reserve",
@@ -1436,7 +1557,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Protected coastal plants; iris bloom usually February–March, no guarantee. Remain on paths. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-dora-pond",
@@ -1472,7 +1594,8 @@ export const israelDayPlaces=[
     "practical": {
       "logistics": "Seasonal freshwater pond and urban nature. Water levels vary; no swimming promise. Verify current opening, tickets, and official access alerts."
     },
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-source-and-map-candidate"
   },
   {
     "id": "il-day-mizpe-yam",
@@ -1486,8 +1609,8 @@ export const israelDayPlaces=[
     "address": "4 Karlibach St",
     "officialUrl": "https://www.mizpe-yam.co.il/",
     "coordinateSource": "https://mapcarta.com/N453275316",
-    "coordinateAccuracy": "Named hotel property",
-    "description": "35-room independent property. Ask about Shabbos meals and mechanical keys; price not verified.",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
+    "description": "35-room independent hotel. Operator states kitchen has Netanya Rabbinate kosher certificate, Shabbos event meals available for advance arrangement; ask for current certificate and mechanical keys. No rate quote.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.32489%2C34.85007",
     "sources": [
@@ -1500,22 +1623,43 @@ export const israelDayPlaces=[
         "url": "https://mapcarta.com/N453275316",
         "kind": "map",
         "claim": "Named property"
+      },
+      {
+        "url": "https://www.mizpe-yam.co.il/",
+        "kind": "official",
+        "claim": "Netanya Rabbinate kitchen certificate and Shabbat Hatan events."
       }
     ],
     "practical": {
       "logistics": "35-room independent property. Ask about Shabbos meals and mechanical keys; price not verified.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Chabad Netanya Merkaz",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Mizpe%20Yam%20Boutique%20Hotel%20Netanya&destination=13%20Smilansky%20St%2C%20Netanya&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://www.mizpe-yam.co.il/",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
-      "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
+      "details": "35-room independent hotel. Operator states kitchen has Netanya Rabbinate kosher certificate, Shabbos event meals available for advance arrangement; ask for current certificate and mechanical keys. No rate quote."
     },
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-benjamin",
@@ -1529,7 +1673,7 @@ export const israelDayPlaces=[
     "address": "4 Hamada St",
     "officialUrl": "https://benjamin-hotel.co.il/contact-us",
     "coordinateSource": "https://mapcarta.com/32812952",
-    "coordinateAccuracy": "Named hotel property",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
     "description": "Business hotel; breakfast kashrut unverified. Ask current cert, price, late checkout and locks.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.16618%2C34.81278",
@@ -1547,10 +1691,25 @@ export const israelDayPlaces=[
     ],
     "practical": {
       "logistics": "Business hotel; breakfast kashrut unverified. Ask current cert, price, late checkout and locks.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Molino",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Benjamin%20Business%20Hotel%20Herzliya&destination=6%20Nordau%20St%2C%20Herzliya&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://benjamin-hotel.co.il/contact-us",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
@@ -1558,7 +1717,8 @@ export const israelDayPlaces=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   },
   {
     "id": "il-day-publica",
@@ -1572,7 +1732,7 @@ export const israelDayPlaces=[
     "address": "9 Abba Eban Blvd",
     "officialUrl": "https://www.marriott.com/en-us/hotels/tlvak-publica-isrotel-autograph-collection/overview/",
     "coordinateSource": "https://mapcarta.com/W171611689",
-    "coordinateAccuracy": "Named hotel property",
+    "coordinateAccuracy": "Named hotel property/building; entrance not independently confirmed",
     "description": "Operator says hotel restaurant is nonkosher. Outside food plan required; price unverified. Not an affordability recommendation.",
     "checked": "2026-12-30",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=32.16257%2C34.80838",
@@ -1590,10 +1750,25 @@ export const israelDayPlaces=[
     ],
     "practical": {
       "logistics": "Operator says hotel restaurant is nonkosher. Outside food plan required; price unverified. Not an affordability recommendation.",
-      "price": "Nightly rate unknown; no dated quote.",
+      "price": "Unverified for sample Jan 15–17 2027 (1 adult, private room). No displayed inclusive total/cancellation terms available. No budget claim.",
       "walkingAnchor": "Jem's Yam",
       "walkingDirectionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Publica%20Isrotel%2C%20Autograph%20Collection%20Herzliya&destination=14%20Maskit%20St%2C%20Herzliya&travelmode=walking",
-      "walkingDistance": "Not route-verified; link for evaluation."
+      "walkingDistance": "Directions only, routed walking distance/time not verified.",
+      "rateSample": {
+        "checkin": "2027-01-15",
+        "checkout": "2027-01-17",
+        "adults": 1,
+        "rooms": 1,
+        "privateRoom": true,
+        "checked": "2026-12-30",
+        "currency": null,
+        "total": null,
+        "taxesFees": null,
+        "refundability": null,
+        "status": "unverified",
+        "source": "https://www.marriott.com/en-us/hotels/tlvak-publica-isrotel-autograph-collection/overview/",
+        "note": "Official pages publicly accessible but no complete date/party/room total and terms observed. Two dated OTA links returned bot check; no bypass attempted."
+      }
     },
     "shabbos": {
       "details": "No claim of mechanical keys, eruv or Shabbos food. Confirm before booking."
@@ -1601,7 +1776,8 @@ export const israelDayPlaces=[
     "tags": [
       "accommodation-candidate"
     ],
-    "travelerTips": []
+    "travelerTips": [],
+    "reviewStatus": "verified-property-candidate"
   }
 ];
 export const israelDayRoutes=[];
