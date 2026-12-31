@@ -80,7 +80,7 @@ console.log('Optional, sanitized social profile links and privacy gates passed')
 
 const displayNameAPI=await import('./state.js');assert.equal(displayNameAPI.travelerDisplayName({name:'Example Person',nameFormat:'full'}),'Example Person');assert.equal(displayNameAPI.travelerDisplayName({name:'Example Person',nameFormat:'initial'}),'Example P.');assert.equal(displayNameAPI.publicTravelerProfile({name:'Example Person',showOnStories:true,nameFormat:'initial'}).name,'Example P.');assert.equal(displayNameAPI.publicTravelerProfile({name:'Example Person',showOnStories:true,nameFormat:'full'}).name,'Example Person');console.log('Full display name and surname-initial privacy passed');
 
-const picked={...other,id:'picked',editorialPick:true},popular={...other,id:'popular',helpfulCount:3};assert.equal(displayNameAPI.rankSharedTrips([other,picked],[])[0].id,'picked');assert.equal(displayNameAPI.rankSharedTrips([picked,popular],[])[0].id,'popular');
+const picked={...other,id:'picked',editorialPick:true},popular={...other,id:'popular',helpfulCount:3};assert.equal(displayNameAPI.rankSharedTrips([other,picked],[])[0].id,'picked');assert.equal(displayNameAPI.rankSharedTrips([picked,popular],[])[0].id,'popular');assert.equal(displayNameAPI.rankSharedTrips([picked,popular],[],'popular')[0].id,'popular');
 
 const {tripNotebookRows,saveTripNotebookNote,sharePreview:notebookSharePreview}=await import('./state.js');
 let nt={id:'notebook',title:'Test private notes',days:{'2027-01-01':[{id:'s',name:'Temple',note:'old reminder'}]},dayNotes:{'2027-01-01':'old day'}};
