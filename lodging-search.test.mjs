@@ -10,16 +10,16 @@ test('optional map only includes verified visible hotel candidates and public re
 test('source checked Samui and Paris pins share canonical records and exact booking targets',async()=>{
  const {hotelPlaces,researchHotels}=await import('./hotel-catalog.js');
  const {cityResearch}=await import('./travel-research-data.js');
- const {hotelBookingLink,cityHotelBookingLink,officialHotelWebsite}=await import('./booking-links.js');
+ const {hotelBookingLink,cityHotelBookingLink,officialHotelWebsite,namedBookingSearch}=await import('./booking-links.js');
  const hotels=hotelPlaces([]),samui=lodgingCatalog({id:'samui',name:'Koh Samui',country:'Thailand'},cityResearch.samui,hotels),paris=researchHotels('France');
  assert.equal(samui.length,6);assert.equal(lodgingMapPoints(samui).length,5);
  for(const h of [...samui.filter(h=>h.id),...paris]){
   assert(h.coordinateSource&&Number.isFinite(h.lat)&&Number.isFinite(h.lng));
   assert(h.id?.startsWith('hotel:')&&officialHotelWebsite(h.website));
-  const booking=hotelBookingLink(h.id);assert(booking?.scope==='exact'&&!booking.tracked);
+  const booking=hotelBookingLink(h.id);if(h.id.startsWith('hotel:fr-overnight-')){assert.equal(booking,null,'Unverified exact booking listing must not be invented');const fallback=namedBookingSearch(h.name,h.city,h.country);assert(fallback.scope==='search'&&!fallback.tracked&&new URL(fallback.url).searchParams.get('ss').includes(h.name));}else assert(booking?.scope==='exact'&&!booking.tracked);
   if(h.country==='Thailand')assert.equal(booking.url,cityHotelBookingLink('samui',h.name).url);
  }
- assert.equal(paris.length,3);assert.equal(lodgingRank(paris,'budget').length,3);
+ const originalParis=paris.filter(h=>h.id.startsWith('hotel:fr-paris-ibis'));assert.equal(originalParis.length,3);assert.equal(lodgingRank(originalParis,'budget').length,3);assert.equal(paris.filter(h=>h.id.startsWith('hotel:fr-overnight-')).length,7);
  assert(samui.find(h=>h.name==='Samui Green Hotel').budgetSource);
 });
 
