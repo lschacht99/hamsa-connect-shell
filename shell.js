@@ -56,11 +56,11 @@ const icons = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
   };
-import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261231-placeGuide';
+import {example,events,links,topics,publicActivityFacts,publicActivityCoordinates} from './public-content.js?v=20261231-photos';
 import {hotelPlaces,findStayHotel,researchHotels} from './hotel-catalog.js?v=20261231-trangAn';
 import {lodgingPublicAnchors,lodgingAnchorDistance,lodgingDestinationChoice,lodgingDestinationSuggestions,lodgingBookingSearch,lodgingDatedBooking,lodgingNearby,lodgingDistanceLabel,lodgingDirections,lodgingCatalog,lodgingRank,validStayDates,lodgingMapPoints,lodgingCurated,lodgingRecommendation,plannerStayDay,plannerStayRange,plannerLodgingDestination,plannerStayDatesAllowed} from './lodging-search.js?v=20261231-trangAn';
 import {verifiedHotelLocations} from './verified-map-locations.js?v=20261228-research';
-import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261231-placeGuide';
+import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261231-photos';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
 import {mapDayColor,mapModel,mapPinCategory,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261229-stayLocation';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';

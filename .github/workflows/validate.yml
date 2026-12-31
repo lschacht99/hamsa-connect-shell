@@ -32,6 +32,7 @@ jobs:
           node planner-activity-picker.test.mjs
           node lodging-search.test.mjs
           node visitor-info-review.test.mjs
+          node place-photo-depth.test.mjs
           node travel-windows.test.mjs
           node version-safety.test.mjs
           node unified-pending.test.mjs
