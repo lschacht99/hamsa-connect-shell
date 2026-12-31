@@ -94,3 +94,9 @@ if(temporaryBethVenue){Object.assign(temporaryBethVenue,{"address":"La Maison 22
 example.push(...projectResearchRoutes(researchGuideRefs,researchFoodRefs,guides,details,foodPlaces));
 
 for(const route of example){for(const stay of route.stays||[])if(verifiedHotelLocations[stay.id])Object.assign(stay,verifiedHotelLocations[stay.id]);for(const stop of Object.values(route.days||{}).flat()){const country=route.country.toLowerCase().replaceAll(' ','-');const pin=guideCommunityPin(country,stop);if(pin)Object.assign(stop,pin);}}
+
+// This is the itinerary's explicitly described, conditional station-to-station option,
+// not a live schedule, confirmed booking or an invented transit line.
+const coastalRail=example.find(t=>t.id==='sri-lanka-coast-highlands')?.days?.['2027-06-08'];
+const railStop=coastalRail?.find((r,i)=>r.name==='Weligama Railway Station'&&coastalRail[i-1]?.name==='Colombo Fort railway station');
+if(railStop)railStop.arriveBy='train';

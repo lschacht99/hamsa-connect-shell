@@ -2090,3 +2090,39 @@ body:has(#join[open] .cc-group-dialog) #content,body:has(#join[open] .cc-group-d
 #content .discovery-destination-option[aria-pressed=true]{font-weight:700;color:#245c53}
 .discovery-destination-empty{font:400 12px/1.35 system-ui;color:#627b88}
 .discovery-active-destination{display:block;text-align:center;font:600 11px/1.35 system-ui;color:#54758a;margin-top:2px}
+
+/* Discover is a deck, not an article. The three short, non-interactive stack
+   layers expose the next card while the top card follows a fingertip. */
+#content .discovery-simple .sd-stack{position:relative;isolation:isolate;width:calc(100% - 12px);margin:0 auto 19px;padding:0 0 10px;overflow:visible}
+#content .discovery-simple .sd-stack::before,#content .discovery-simple .sd-stack::after{content:'';position:absolute;z-index:-1;background:#e4edf2;border:1px solid #cbdce5;border-radius:21px;pointer-events:none;left:12px;right:12px;top:8px;bottom:1px;transform:translateY(calc(var(--deck-displacement,0) * -5px));transition:transform .16s ease}
+#content .discovery-simple .sd-stack::before{left:24px;right:24px;bottom:-6px;background:#d4e3ea}
+#content .discovery-simple .sd-card{border:1px solid #d8e3e9;border-radius:20px!important;box-shadow:0 8px 22px #18364b1d;background:#fff;overflow:hidden;cursor:grab;touch-action:pan-y;transform-origin:50% 82%;animation:none}
+#content .discovery-simple .sd-card:focus-visible{outline:3px solid #315e7c;outline-offset:3px}
+#content .discovery-simple .sd-card .e7image{height:clamp(226px,34dvh,318px);border-radius:19px 19px 0 0;touch-action:pan-y;overflow:hidden}
+#content .discovery-simple .sd-card .e7image img{object-fit:cover;pointer-events:none}
+#content .discovery-simple .sd-card .e7description{padding:12px 15px;min-height:42px}
+#content .discovery-simple .sd-card .e7description>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.45}
+#content .discovery-simple .sd-card.sd-drag{cursor:grabbing;will-change:transform;transition:none!important}
+#content .discovery-simple .sd-card.sd-return{transition:transform .3s cubic-bezier(.18,.86,.28,1.18);animation:none}
+#content .discovery-simple .sd-card.sd-exit{transition:transform .23s cubic-bezier(.18,.65,.5,1),opacity .23s ease-in;animation:none;pointer-events:none}
+#content .discovery-simple{overflow-x:clip;overflow-y:visible}
+#content .discovery-simple .discovery-instruction{font-size:13px;margin:6px 4px 10px;min-height:31px}
+#content .discovery-simple .discovery-instruction>span:first-child{flex:1;display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+.sd-direction-pass{color:#a1493c}.sd-direction-save{color:#23735e}.sd-direction-center{color:#647b89;font-size:12px}
+#content .discovery-simple .discovery-active-destination{flex-basis:100%;text-align:center}
+#content .discovery-simple .e7actions{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:9px;margin:0 6px 12px;padding:0}
+#content .discovery-simple .e7actions .e7action{min-width:0;min-height:56px;width:100%;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:15px;font-size:15px;line-height:1.15;font-weight:750;border:1.5px solid #d5e1e7;background:#f7fbfc;color:#21435a}
+#content .discovery-simple .e7actions .e7action .circle{height:31px;width:31px;min-width:31px;padding:4px;color:inherit;background:transparent;border:none;box-shadow:none}
+#content .discovery-simple .e7actions .e7action .circle svg{width:25px;height:25px}
+#content .discovery-simple .e7actions .e7pass{background:#fff5f1;color:#a1493c;border-color:#ecc4ba}
+#content .discovery-simple .e7actions .e7save{background:#226e5a;color:white;border-color:#226e5a}
+#content .discovery-simple .e7actions .e7details{font-size:12px;gap:2px;min-height:48px;padding:5px;background:transparent;border-color:transparent}
+#content .discovery-simple .e7actions .e7action:focus-visible{outline:3px solid #315e7c;outline-offset:2px}
+#content .discovery-simple .sd-stamp.is-save{color:#17604c;background:#edf9f2;box-shadow:0 2px 12px #163d3429}
+#content .discovery-simple .sd-stamp.is-pass{color:#a1493c;background:#fff4ef;box-shadow:0 2px 12px #5b2a2329}
+.sd-tutorial[hidden]{display:none!important}.sd-tutorial{position:absolute;z-index:6;top:clamp(62px,11dvh,94px);left:50%;transform:translateX(-50%);width:min(200px,82%);display:grid;justify-items:center;gap:4px;padding:10px 12px 12px;color:#18364b;text-align:center;background:rgba(255,255,255,.96);border-radius:15px;box-shadow:0 6px 28px #1429383d;pointer-events:none}
+.sd-tutorial-card{display:flex;align-items:center;gap:14px;color:#2e6372;animation:sd-teach-swipe 2.7s ease-in-out both}
+.sd-tutorial-card svg{width:31px;height:31px}.sd-tutorial-card span{font-size:22px;font-weight:750}.sd-tutorial strong{font-size:15px}.sd-tutorial small{font-size:12px;color:#506575}
+@keyframes sd-teach-swipe{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-18px) rotate(-7deg)}65%{transform:translateX(18px) rotate(7deg)}}
+@media(max-width:350px){#content .discovery-simple .e7actions{gap:5px}#content .discovery-simple .e7actions .e7action{padding:6px;font-size:13px}#content .discovery-simple .e7actions .e7details{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#content .discovery-simple .sd-card,#content .discovery-simple .sd-card.sd-return,#content .discovery-simple .sd-card.sd-exit,.sd-tutorial-card{animation:none!important;transition:none!important}}

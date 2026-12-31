@@ -1,3 +1,4 @@
+import {directionMode,normalizeTravelMode,journeyModeLabel} from './transport-modes.js?v=20261231-journey';
 import {shabbosDayMarkup} from './shabbos-calendar.js?v=20261228-shabbosCalendar';
 import {tripAllowsCountry} from './state.js?v=20261228-thailandGuide';
 // Source-derived local adapter of exact Vercel planner.js journalView (raw SHA-1 3c81cb8e00c3ea05ea39814a9647947212685c2f).
@@ -58,21 +59,22 @@ export function dayRouteStops(t,date){
  const morning=stays.filter(s=>s.checkin<date&&s.checkout>=date),evening=stays.filter(s=>s.checkin<=date&&s.checkout>date);
  const start=choose(morning),end=choose(evening),base=journalBase(t,date);
  const place=(s,kind,loc)=>({name:s.name,kind,query:jp(s)&&s.locationStatus?s.lat+','+s.lng:namedRouteQuery(s.name,s.address||s.base||loc,t.country),located:jp(s)||!!s.address||!s.locationStatus&&!!s.name&&!!loc,lat:s.lat,lng:s.lng});
- const items=(t.days[date]||[]).filter(r=>String(r.name||'').trim()).map(r=>({name:r.name,kind:r.category==='food'?(r.mealType||'Meal'):'Activity',query:namedRouteQuery(r.name,r.address||r.activityFacts?.place||r.place||r.city||base,r.country||t.country),located:(!r.country||tripAllowsCountry(t,r.country,date))&&(jp(r)||!!String(r.address||'').trim()||!!r.catalogRef&&!!r.activityFacts?.place),lat:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lat,lng:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lng,time:formatTime12(r.time),minutes:r.minutes}));
+ const items=(t.days[date]||[]).filter(r=>String(r.name||'').trim()).map(r=>({name:r.name,kind:r.category==='food'?(r.mealType||'Meal'):'Activity',arriveBy:normalizeTravelMode(r.arriveBy||r.transport),query:namedRouteQuery(r.name,r.address||r.activityFacts?.place||r.place||r.city||base,r.country||t.country),located:(!r.country||tripAllowsCountry(t,r.country,date))&&(jp(r)||!!String(r.address||'').trim()||!!r.catalogRef&&!!r.activityFacts?.place),lat:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lat,lng:r.country&&!tripAllowsCountry(t,r.country,date)?null:r.lng,time:formatTime12(r.time),minutes:r.minutes}));
  if(start)items.unshift(place(start,'Start at accommodation',journalBase(t,start.checkin)));
  if(end)items.push(place(end,'Return to accommodation',journalBase(t,end.checkin)));
  return {items,ambiguous:(!start&&morning.length>1)||(!end&&evening.length>1)};
 }
 export function dayRouteLinks(t,date){
- const {items,ambiguous}=dayRouteStops(t,date),mode=restrictedDay(date,t)?'walking':({Driving:'driving',Walking:'walking',Transit:'transit',Cycling:'bicycling'}[t.preferences?.transport]||'driving');
- const build=segment=>{const p=new URLSearchParams({api:'1',travelmode:mode,origin:segment[0].query,destination:segment.at(-1).query});if(segment.length>2)p.set('waypoints',segment.slice(1,-1).map(r=>r.query).join('|'));return 'https://www.google.com/maps/dir/?'+p;};
- // Consumer Directions supports 9 destinations including the last; use 8 intermediate stops.
- // Mobile browser URLs support 3 intermediate stops. Public transit is pairwise.
- const routable=items.filter(r=>r.located),unlocated=items.length-routable.length;const segments=limit=>{const output=[];for(let i=0;i<routable.length-1;){let end=Math.min(i+limit-1,routable.length-1);while(end>i+1&&build(routable.slice(i,end+1)).length>2048)end--;const segment=routable.slice(i,end+1);output.push({url:build(segment),items:segment});i=end;}return output;};
- const noTravel=!(t.days[date]||[]).length&&(mode==='walking'||items.length===2&&items[0].query===items[1].query);const links=noTravel?[]:segments(mode==='transit'?2:5),appLinks=noTravel?[]:segments(mode==='transit'?2:10);
+ const {items,ambiguous}=dayRouteStops(t,date),restricted=restrictedDay(date,t),preferred=t.preferences?.transport;
+ const modeFor=r=>restricted?'walking':directionMode(r.arriveBy,preferred);
+ const build=(segment,mode)=>{const p=new URLSearchParams({api:'1',travelmode:mode,origin:segment[0].query,destination:segment.at(-1).query});if(segment.length>2)p.set('waypoints',segment.slice(1,-1).map(r=>r.query).join('|'));return 'https://www.google.com/maps/dir/?'+p;};
+ // Directions for a selected train/bus use transit mode; no claimed live rail/bus service.
+ const routable=items.filter(r=>r.located),unlocated=items.length-routable.length;
+ const segments=limit=>{const output=[];for(let i=0;i<routable.length-1;){const mode=modeFor(routable[i+1]);if(!mode){i++;continue}let end=i+1;while(mode!=='transit'&&end<routable.length-1&&end-i+1<limit&&modeFor(routable[end+1])===mode&&build(routable.slice(i,end+2),mode).length<=2048)end++;const segment=routable.slice(i,end+1);output.push({url:build(segment,mode),items:segment});i=end;}return output;};
+ const noTravel=!(t.days[date]||[]).length&&(restricted||directionMode('unknown',preferred)==='walking'||items.length===2&&items[0].query===items[1].query);const links=noTravel?[]:segments(5),appLinks=noTravel?[]:segments(10);
  return {items,links,appLinks,ambiguous,unlocated};
 }
-export function dayLeg(a,b,t,date){if(!a||!b||a.query===b.query||!(a.located||jp(a))||!(b.located||jp(b)))return null;const mode=restrictedDay(date,t)?'walking':({Driving:'driving',Walking:'walking',Transit:'transit',Cycling:'bicycling'}[t.preferences?.transport]||'driving');const km=journalDistance(a,b),miles=km===null||km<.01?null:km*0.621371,p=new URLSearchParams({api:'1',origin:a.query,destination:b.query,travelmode:mode});return {url:'https://www.google.com/maps/dir/?'+p,miles,from:a.name,to:b.name};}
+export function dayLeg(a,b,t,date){if(!a||!b||a.query===b.query||!(a.located||jp(a))||!(b.located||jp(b)))return null;const restricted=restrictedDay(date,t),mode=restricted?'walking':directionMode(b.arriveBy,t.preferences?.transport);if(!mode)return null;const km=journalDistance(a,b),miles=km===null||km<.01?null:km*0.621371,p=new URLSearchParams({api:'1',origin:a.query,destination:b.query,travelmode:mode});return {url:'https://www.google.com/maps/dir/?'+p,miles,from:a.name,to:b.name};}
 const journalDuration=n=>n>=60?Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':''):n+'m';
 export function journalNotePreviewMarkup(date,id,value,esc){const key=date+'|'+id,note=String(value||'').trim(),first=note.split(/\r?\n/)[0].slice(0,100);return '<button type="button" class="journal-note-preview" data-action="quickVisitNoteOpen" data-id="'+esc(key)+'" data-visit-note-snippet="'+esc(key)+'" '+(note?'':'hidden')+' aria-label="Open private note">'+esc(first)+'</button>';}
 export function journalQuickNoteMarkup(date,id,value,esc){const key=date+'|'+id,note=String(value||'');return '<button type="button" class="journal-quick-note" data-action="quickVisitNoteOpen" data-id="'+esc(key)+'" data-visit-note="'+esc(key)+'" aria-label="Open stop journal" title="Open stop journal">'+'<span>Journal</span></button>';}

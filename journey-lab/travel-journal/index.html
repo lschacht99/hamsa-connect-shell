@@ -402,6 +402,13 @@
 #scenePlay[aria-pressed="true"] .scene-play-pause{display:block}
 #scenePlay:focus-visible{outline:2px solid #315f58}
 @media(max-width:355px){.published-journey-mode #scenePlay{width:30px;height:36px}}
+.published-journey-mode #sceneSpeed{min-height:39px;min-width:43px;border:1px solid #b4cfc7;background:#fafcf2d9;color:#315f58;border-radius:12px;font:750 14px/1 system-ui;cursor:pointer;flex:none;padding:0 7px}
+.published-journey-mode #sceneSpeed[aria-pressed="true"],.published-journey-mode #sceneSpeed[data-boost="true"]{background:#315f58;color:white;border-color:#315f58}
+.published-journey-mode #sceneSpeed[hidden],#sceneSpeedHint[hidden]{display:none}
+#sceneSpeed:focus-visible{outline:2px solid #315f58;outline-offset:2px}
+#sceneSpeedHint{position:absolute;z-index:14;top:calc(max(14px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);display:grid;place-items:center;text-align:center;padding:9px 15px;color:#fff;background:#244f47eb;border-radius:20px;box-shadow:0 3px 14px #223b3c26;font:700 13px/1.3 system-ui;pointer-events:none;white-space:nowrap}
+@media(max-width:355px){.published-journey-mode #sceneSpeed{min-width:39px;min-height:36px;padding:0 5px}.published-journey-mode .journey-tools{gap:3px}}
+
 </style>
 </head>
 <body>
@@ -417,10 +424,10 @@
 <g id="countryBase"></g><g id="cityDetails"></g><g id="countryLabels" class="country-labels"></g><g id="countryTransfers"></g><g id="dayRoutes"></g>
 </svg>
 <div class="vignette"></div><div id="shabbosGlow" aria-hidden="true"></div><div id="shabbosMoment" hidden aria-hidden="true"><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg><span>Shabbos</span></div><div id="dayLight" aria-hidden="true"><div class="day-light-layer" id="dayLightDusk"></div><div class="day-light-layer" id="dayLightMorning"></div><div class="day-sun day-sun-set" id="daySunSet"></div><div class="day-sun day-sun-rise" id="daySunRise"></div></div><div id="markers"></div><svg id="motionTrail" hidden aria-hidden="true"><path id="motionHalo" fill="none" stroke="#fffdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path id="motionTrace" fill="none" stroke="#326f69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="vehicle" id="vehicle" role="img" hidden></div><span id="travelModeLabel" hidden></span>
-<div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="scene-play" id="scenePlay" aria-label="Play this day" title="Play this day" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="scene-play-triangle" d="m9 5 11 7-11 7z"/><path class="scene-play-pause" d="M9 5v14m6-14v14"/></svg></button><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
+<div class="topbar"><div class="identity"><img src="../../logo.webp" alt=""><div><div class="title">A week in Thailand</div><div class="byline">Miri &amp; Tamar’s travel journal</div></div></div><div class="journey-tools"><button type="button" class="scene-play" id="scenePlay" aria-label="Play this day" title="Play this day" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="scene-play-triangle" d="m9 5 11 7-11 7z"/><path class="scene-play-pause" d="M9 5v14m6-14v14"/></svg></button><button type="button" id="sceneSpeed" aria-label="Playback speed 1×; switch to 2×" title="Playback speed" aria-pressed="false" hidden>1×</button><button type="button" class="gesture-help" id="gestureHelpButton" aria-label="How to explore the journey" title="Journey gestures"><span aria-hidden="true">?</span></button><button class="overview-btn" id="overviewButton" aria-label="View the whole journey"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></button></div></div>
 <div class="location" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="dayBadge"><i aria-hidden="true"></i><span id="dayLabel">Day 1 of 7</span><span id="dayTotal"></span></div><div id="shabbosMarker" hidden><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg><span>Shabbos</span></div><strong id="cityLabel">Bangkok</strong><span class="chapter-title" id="chapterTitle">A city that wakes you up</span><span id="shabbosCalendarLine" hidden></span><div class="progress" id="routeLabel">1 of 5 moments</div><div class="progress-line"><span id="progressLine"></span></div><div id="sceneClock" hidden aria-label="Time of day"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-opacity=".65"/><path d="M14 3v3m11 8h-3M14 25v-3M3 14h3" stroke="currentColor" stroke-linecap="round"/><g id="sceneClockHand"><path d="M14 14V6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="14" r="1.4" fill="currentColor"/></g></svg><span id="sceneClockText"></span></div></div>
 <div class="map-compass" aria-hidden="true">N<svg viewBox="0 0 24 30"><path d="M12 2V28M2 15h20m-10-13-4 13 4-3 4 3z" fill="#729b90" stroke="#729b90"/><path d="m12 28 4-13-4 3-4-3z"/></svg></div>
-<aside id="sceneNarration" hidden aria-live="polite" aria-atomic="true"><span id="sceneNarrationKicker"></span><p id="sceneNarrationText"></p><span id="sceneNarrationCredit" hidden></span></aside><div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="memory-author" id="memoryAuthor" hidden></div><div class="memory-bottom"><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><span class="memory-position" id="memoryPosition" aria-label=""></span></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div><button type="button" class="story-photo-next" id="storyPhotoNext" aria-label="Next journal photo" hidden><span id="storyPhotoCounter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<div id="sceneSpeedHint" role="status" aria-live="polite" hidden></div><aside id="sceneNarration" hidden aria-live="polite" aria-atomic="true"><span id="sceneNarrationKicker"></span><p id="sceneNarrationText"></p><span id="sceneNarrationCredit" hidden></span></aside><div class="memory-zone" id="memoryZone"><div class="memory" id="memory" role="button" tabindex="0" aria-label="Open this journal entry"><div class="memory-photo"><img id="memoryImage" alt="" draggable="false"><span class="photo-index" id="memoryIndex"></span></div><div><div class="memory-meta" id="memoryMeta"></div><h1 id="memoryTitle"></h1><blockquote id="memoryNote"></blockquote><div class="memory-author" id="memoryAuthor" hidden></div><div class="memory-bottom"><div class="open-indicator">Open the journal <svg viewBox="0 0 16 16"><path d="M6 3h7v7m0-7L4 12"/></svg></div><span class="memory-position" id="memoryPosition" aria-label=""></span></div><div class="transit-trace"><span class="transport-progress"><i id="transportProgress"></i></span><span id="transportStatus">On the way</span></div></div></div><button type="button" class="story-photo-next" id="storyPhotoNext" aria-label="Next journal photo" hidden><span id="storyPhotoCounter"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <div class="memory-zone day-chapter-moment" id="dayChapterMoment" hidden aria-live="polite"><div class="chapter-moment-paper"><span id="dayChapterMomentLabel"></span><strong id="dayChapterMomentTitle"></strong></div></div><div id="verticalChapter" hidden role="status" aria-live="polite" aria-atomic="true"><div class="chapter-interlude"><div class="vertical-day-date" id="verticalDayDate" hidden></div><div id="verticalShabbosCandles" hidden aria-hidden="true"><svg viewBox="0 0 40 42" aria-hidden="true" fill="none"><path d="M9 18v18m22-18v18M5 36h8m14 0h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M9 3c4 7 5 9 0 13-5-4-4-6 0-13Zm22 0c4 7 5 9 0 13-5-4-4-6 0-13Z" fill="#F5CB7E" stroke="currentColor" stroke-width=".5"/></svg></div><div class="vertical-day-name" id="verticalDayName"></div><div class="vertical-day-city" id="verticalDayCity"></div><div class="vertical-day-title" id="verticalDayTitle"></div></div></div><div id="realMapAttribution" hidden><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="vectorMapCredits"> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a></span></div><div class="gesture-note" id="gestureNote"><span class="gesture-caption" role="status" aria-live="polite">Swipe along the journey · up to jump days</span><button type="button" class="day-cue-button" id="dayCueButton" hidden><svg class="day-cue-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span id="dayCueText"></span></button></div>
 <section id="journeyCover" class="journey-opening"><article><img src="../../photos/discovery/bangkok-river.webp" alt="Bangkok riverside" data-cover-ready="false"><small id="coverKicker">Miri &amp; Tamar’s travel journal · Thailand</small><h1 id="coverTitle">A week in Thailand</h1><p id="coverCopy">Seven days, a night train, mountain roads and an island escape. Come along for the little moments.</p><button id="coverButton">Begin journey <span aria-hidden="true">→</span></button></article></section></main>
 <dialog id="gestureIntro" aria-labelledby="gestureIntroTitle" aria-describedby="gestureIntroHelp">
@@ -685,12 +692,13 @@ function travelArt(mode,color){
  let art='';
  if(mode==='walk')art='<g class="travel-bob"><path d="M24 21q-7-4-10 2l2 12 8-1" fill="#c79b61"/><circle cx="34" cy="10" r="6" fill="#dfbc90"/><path d="M27 9q6-11 15 0l-1 3-13-1" fill="#2c504d"/><path d="M29 19q7-5 12 2l-2 18H25z" fill="'+color+'"/><path d="m38 21 8 9 7-5M28 21l-8 11 8 5" fill="none" stroke-width="3"/><path class="walker-leg" d="M30 38l-7 17-5 1" stroke-width="4" fill="none"/><path class="walker-leg" style="animation-direction:reverse" d="M36 38l7 16 6 1" stroke-width="4" fill="none"/><path d="M34 21l-8 13" stroke="#e6d1a8"/></g>';
  else if(mode==='car')art='<g class="travel-bob"><path d="M6 43V31q1-6 7-8l8-11h24q6 0 10 11l8 4 3 16z" fill="'+color+'"/><path d="m23 15-6 10h15V15zm14 0v10h15l-5-9z" fill="#dcebe7"/><path d="M7 35h58M25 13V8h22v5" fill="none"/><rect x="25" y="5" width="22" height="6" rx="2" fill="'+gold+'"/><circle class="travel-wheel" cx="19" cy="43" r="8" fill="'+ink+'"/><circle class="travel-wheel" cx="54" cy="43" r="8" fill="'+ink+'"/><circle cx="19" cy="43" r="3.5" fill="'+paper+'"/><circle cx="54" cy="43" r="3.5" fill="'+paper+'"/><path d="M65 29h-5" stroke="#f1d094" stroke-width="4"/></g>';
+ else if(mode==='bus')art='<g class="travel-bob"><rect x="4" y="11" width="62" height="36" rx="7" fill="'+color+'"/><path d="M10 16h40v13H10zm45 0h5v13h-5z" fill="#dcebe7"/><path d="M18 16v13m13-13v13m13-13v13M7 35h57M53 35v11" fill="none"/><circle class="travel-wheel" cx="18" cy="47" r="6.5" fill="'+ink+'"/><circle class="travel-wheel" cx="53" cy="47" r="6.5" fill="'+ink+'"/><circle cx="18" cy="47" r="2.5" fill="'+paper+'"/><circle cx="53" cy="47" r="2.5" fill="'+paper+'"/><path d="M61 33v6" stroke="'+gold+'" stroke-width="3"/></g>';
  else if(mode==='boat')art='<g class="travel-bob"><path d="M4 36h60l-10 15H16Z" fill="'+color+'"/><path d="M14 35l8-12h28l8 12" fill="'+paper+'"/><path d="M24 24v10m12-10v10m12-10v10M34 23V11" fill="none"/><path d="M35 11l13 5-13 5" fill="'+gold+'"/><path d="M7 55q8 4 14 0t14 0 14 0 14 0" fill="none" stroke="#6a9ca0"/></g>';
  else if(mode==='train')art='<g class="travel-bob"><path d="M4 15h45l13 14v18H4z" fill="'+color+'"/><path d="M10 19h13v13H10zm19 0h14v13H29zm20 1 9 10h-9z" fill="#dcebe7"/><path d="M5 38h55M5 51h58" fill="none"/><circle cx="17" cy="47" r="6" fill="'+ink+'"/><circle cx="47" cy="47" r="6" fill="'+ink+'"/><circle cx="17" cy="47" r="2.5" fill="'+paper+'"/><circle cx="47" cy="47" r="2.5" fill="'+paper+'"/></g>';
  if(!art)art='<circle cx="36" cy="32" r="9" fill="'+color+'" stroke="'+paper+'" stroke-width="3"/>';
  return '<svg viewBox="0 0 72 64" aria-hidden="true"><g stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
 }
-const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'On the night train',plane:'Above the clouds',bus:'By bus',bike:'Cycling',transit:'By transit',other:'On the way',unknown:'On the way'};
+const travelWords={walk:'On foot',car:'Along the road',boat:'Across the water',train:'By train',plane:'Above the clouds',bus:'By bus',bike:'Cycling',transit:'By transit',other:'On the way',unknown:'On the way'};
 function journeyDistanceKm(a,b){
  if(!a||!b||![a.lat,a.lng,b.lat,b.lng].every(Number.isFinite)||Math.abs(a.lat)>85||Math.abs(b.lat)>85||Math.abs(a.lng)>180||Math.abs(b.lng)>180)return null;
  const rad=Math.PI/180,dLat=(b.lat-a.lat)*rad,dLon=(b.lng-a.lng)*rad,q=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLon/2)**2;
@@ -702,7 +710,7 @@ function defaultJourneyMode(explicit,a,b){
  const d=journeyDistanceKm(a,b);return d===null?{mode:'unknown',inferred:false}:{mode:d<=1.6?'walk':d>=500?'plane':'car',inferred:true};
 }
 function memoryGeography(m){if(m?.kind!=='stop'||m.s?.unmapped)return null;if(Number.isFinite(m.s?.lat)&&Number.isFinite(m.s?.lng))return {lat:m.s.lat,lng:m.s.lng};const point=coordinates[m.name];return Array.isArray(point)?{lat:point[1],lng:point[0]}:null;}
-function flowLabel(seg){return seg.inferred?({walk:'Illustrative walk',car:'Illustrative drive',plane:'Illustrative flight'}[seg.mode]||'Illustrative travel'):(travelWords[seg.mode]||'On the way');}
+function flowLabel(seg){return seg.inferred?({walk:'Illustrative walk',car:'Illustrative drive',plane:'Illustrative flight'}[seg.mode]||'Illustrative travel'):(['train','bus'].includes(seg.mode)?travelWords[seg.mode]+' · illustrative route':(travelWords[seg.mode]||'On the way'));}
 function makeFlow(a,b,mode,color,bend=.23,inferred=false){
  if(!a||!b)return null;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<.005)return null;
  const side=(dx<0?-1:1),arc=Math.min(.33,bend)*side;
@@ -796,7 +804,7 @@ function jumpDayChapter(index){
  const m=memories[index],panel=$('#verticalChapter');chapterLocked=true;chapterTarget=index;chapterApplied=false;chapterTap=null;chapterTouch=null;
  stopMotion();interaction=false;panel.classList.toggle('shabbos-chapter',!!m.c.shabbos);$('#verticalShabbosCandles').hidden=!m.c.shabbos;$('#verticalDayName').textContent=m.c.shabbos?'Shabbos · Day '+m.day:'Day '+m.day;$('#verticalDayCity').textContent=m.c.city;$('#verticalDayTitle').textContent=m.c.title===m.c.city?'':m.c.title;$('#verticalDayDate').textContent=formatJourneyDate(m.c.date);$('#verticalDayDate').hidden=!m.c.date;
  panel.hidden=false;void panel.offsetWidth;panel.classList.add('is-visible');
- const later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay));
+ const chapterRate=scenePlaying?currentPlaybackRate():1,later=(fn,delay)=>chapterTimers.push(setTimeout(fn,delay/chapterRate));
  // Change map while the title is fully visible, then hold the chapter long enough to read.
  later(applyChapterArrival,reduced?180:205);
  later(()=>panel.classList.remove('is-visible'),700);
@@ -822,7 +830,7 @@ function setTrail(value){
  revealArrivalDay(chapterDay);syncDayChapter(span,chapterDay);renderDayCue(span.kind==='rest'?span.from:null);trailLast=span;$('#progressLine').style.width=(100*trailProgress/trailLength)+'%';syncSceneFilm(span,t);
 }
 function stopTrail(){cancelAnimationFrame(trailFrame);trailFrame=0;trailTarget=trailProgress}
-function animateTrail(target,duration=1100,onArrival,{ease=t=>1-Math.pow(1-t,3),explicitPlayback=false}={}){stopTrail();const start=trailProgress,begin=performance.now();trailTarget=Math.max(0,Math.min(trailLength,target));if((reduced&&!explicitPlayback)||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){const t=Math.min(1,(now-begin)/duration);setTrail(start+(trailTarget-start)*ease(t));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
+function animateTrail(target,duration=1100,onArrival,{ease=t=>1-Math.pow(1-t,3),explicitPlayback=false}={}){stopTrail();const start=trailProgress;let previous=performance.now(),elapsed=0;trailTarget=Math.max(0,Math.min(trailLength,target));if((reduced&&!explicitPlayback)||Math.abs(trailTarget-start)<.0001){setTrail(trailTarget);onArrival?.();return}function tick(now){elapsed+=Math.max(0,now-previous)*(explicitPlayback?currentPlaybackRate():1);previous=now;const t=Math.min(1,elapsed/duration);setTrail(start+(trailTarget-start)*ease(t));if(t<1)trailFrame=requestAnimationFrame(tick);else{trailFrame=0;onArrival?.()}}trailFrame=requestAnimationFrame(tick)}
 // An event may preview a single route but can only commit its neighboring memory.
 let horizontalTravel=null;
 function horizontalContext(start,existing=horizontalTravel){
@@ -900,8 +908,17 @@ function navigate(axis,delta){if(coverState||chapterLocked)return false;cancelWh
 function moveStop(delta){return navigate('x',delta)}
 function moveDay(delta){return navigate('y',delta)}
 // Optional full-journey film playback uses the same day-chapter transition.
-// Manual interaction always pauses playback.
-const scenePlay=$('#scenePlay');let scenePlaying=false,sceneGliding=false,sceneAdvancing=false,scenePlayTimer=0,sceneRestId=null,sceneRestSince=0;
+// Manual navigation pauses playback; a held finger temporarily boosts speed.
+const scenePlay=$('#scenePlay'),sceneSpeedButton=$('#sceneSpeed'),sceneSpeedHint=$('#sceneSpeedHint');
+let scenePlaying=false,sceneGliding=false,sceneAdvancing=false,scenePlayTimer=0,sceneRestId=null,sceneRestElapsed=0,sceneRestLast=0,sceneSpeed=1,sceneBoost=false,sceneHold=null,sceneHintTimer=0;
+const currentPlaybackRate=()=>sceneBoost?2:sceneSpeed;
+function updateSceneRestClock(now=performance.now()){if(sceneRestId!==null&&sceneRestLast){sceneRestElapsed+=Math.max(0,now-sceneRestLast)*currentPlaybackRate();sceneRestLast=now}return sceneRestElapsed}
+function speedMessage(text,temporary=false){clearTimeout(sceneHintTimer);sceneSpeedHint.textContent=text;sceneSpeedHint.hidden=!text;if(text&&!temporary)sceneHintTimer=setTimeout(()=>sceneSpeedHint.hidden=true,1400)}
+function updateSpeedControl(){const rate=currentPlaybackRate();sceneSpeedButton.textContent=rate+'×';sceneSpeedButton.dataset.boost=String(sceneBoost);sceneSpeedButton.setAttribute('aria-pressed',String(sceneSpeed===2));sceneSpeedButton.setAttribute('aria-label','Playback speed '+sceneSpeed+'×; switch to '+(sceneSpeed===1?2:1)+'×');journey.dataset.playbackRate=String(rate)}
+function setSceneSpeed(rate){updateSceneRestClock();sceneSpeed=rate===2?2:1;updateSpeedControl()}
+function setSceneBoost(value){updateSceneRestClock();sceneBoost=!!value;updateSpeedControl()}
+function releaseSceneHold(cancelled=false){const hold=sceneHold;if(!hold)return;sceneHold=null;clearTimeout(hold.timer);if(journey.hasPointerCapture?.(hold.id))try{journey.releasePointerCapture(hold.id)}catch{}if(sceneBoost)setSceneBoost(false);if(cancelled||!hold.boosted)speedMessage('');else if(hold.locked)speedMessage('2× locked');else speedMessage(sceneSpeed+'× speed');}
+
 let sceneNarrationKey='',sceneCaptionCache=new Map();
 function scenePhase(minutes){return minutes<360?'Night':minutes<720?'Morning':minutes<1020?'Afternoon':minutes<1260?'Evening':'Night'}
 function sceneTime(value){
@@ -975,15 +992,16 @@ function scenePlaybackDuration(spans,start,end){
  const fraction=travel/Math.max(.01,end-start);
  return Math.round(Math.min(9000,Math.max(4700,3650/Math.max(.33,fraction),4600+travel*1100)));
 }
+function explicitTransitBetween(start,end){return scrollSpans.some(s=>s.kind==='travel'&&s.end>start&&s.start<end&&s.seg&&!s.seg.inferred&&['train','bus'].includes(s.seg.mode))}
 function glideSceneTo(target){
- const from=spanAt(trailProgress).from;if(!memories[target]||memories[target].day!==from.day){pauseScenePlayback();return}
+ const from=spanAt(trailProgress).from;if(!memories[target]||(memories[target].day!==from.day&&!explicitTransitBetween(trailProgress,anchor[target]))){pauseScenePlayback();return}
  const end=anchor[target],duration=scenePlaybackDuration(scrollSpans,trailProgress,end);
  sceneGliding=true;sceneRestId=null;horizontalTravel={origin:from.id,target,routeTarget:target};
  // This is an explicitly requested animation. Unlike manual swipe settling, it
  // shows the actual moving marker and drawn path long enough to follow.
  animateTrail(end,duration,()=>{sceneGliding=false;horizontalTravel=null;sceneRestId=null},{ease:t=>t,explicitPlayback:true});
 }
-function pauseScenePlayback(){scenePlaying=false;sceneAdvancing=false;hideSceneFilm();clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestSince=0;scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
+function pauseScenePlayback(){scenePlaying=false;sceneAdvancing=false;hideSceneFilm();clearTimeout(scenePlayTimer);if(sceneGliding){stopTrail();horizontalTravel=null;sceneGliding=false}sceneRestId=null;sceneRestElapsed=sceneRestLast=0;releaseSceneHold(true);if(sceneBoost)setSceneBoost(false);speedMessage('');scenePlay.setAttribute('aria-pressed','false');scenePlay.setAttribute('aria-label','Play this day');scenePlay.title='Play this day'}
 function sceneStopBeat(elapsed,photos,entries,startPhoto=0){
  const photoCount=Math.max(0,photos),entryCount=Math.max(0,entries);
  const dwell=Math.max(photoCount?photoCount*2600:2000,entryCount?entryCount*3400:0);
@@ -1000,24 +1018,49 @@ function scenePlaybackTick(){
  if(here.kind==='travel'){glideSceneTo(here.to.id);scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  if(horizontalTravel){scenePlayTimer=setTimeout(scenePlaybackTick,150);return;}
  const m=memories[current],next=memories[current+1];
- if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestSince=performance.now();sceneStartPhoto=storyMomentIndex;storyEntryIndex=0;if(storyMomentEntries.length)showStoryEntry()}
+ if(sceneRestId!==m.id){sceneRestId=m.id;sceneRestElapsed=0;sceneRestLast=performance.now();sceneStartPhoto=storyMomentIndex;storyEntryIndex=0;if(storyMomentEntries.length)showStoryEntry()}
  syncSceneFilm(here,.5);
- const elapsed=performance.now()-sceneRestSince,beat=sceneStopBeat(elapsed,storyMomentPhotos.length,storyMomentEntries.length,sceneStartPhoto);
+ const elapsed=updateSceneRestClock(),beat=sceneStopBeat(elapsed,storyMomentPhotos.length,storyMomentEntries.length,sceneStartPhoto);
  if(storyMomentPhotos.length&&beat.photo!==storyMomentIndex){storyMomentIndex=beat.photo;showStoryPhoto()}
  if(storyMomentEntries.length&&beat.entry!==storyEntryIndex){storyEntryIndex=beat.entry;showStoryEntry()}
  const dwell=Math.max(beat.dwell,memory.classList.contains('text-only-memory')?2000:3200);
  if(elapsed>=dwell){
   if(!next){pauseScenePlayback();showEnd();return}
-  if(next.day!==m.day){sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id)){pauseScenePlayback();return}}
+  if(next.day!==m.day&&!explicitTransitBetween(trailProgress,anchor[next.id])){sceneAdvancing=true;sceneRestId=null;hideSceneFilm();if(!jumpDayChapter(next.id)){pauseScenePlayback();return}}
   else glideSceneTo(next.id);
  }
  scenePlayTimer=setTimeout(scenePlaybackTick,150)
 }
-scenePlay.hidden=!published;
+scenePlay.hidden=!published;sceneSpeedButton.hidden=!published;updateSpeedControl();
 scenePlay.addEventListener('click',()=>{if(scenePlaying){pauseScenePlayback();return}if(coverState||chapterLocked)return;scenePlaying=true;sceneRestId=null;scenePlay.setAttribute('aria-pressed','true');scenePlay.setAttribute('aria-label','Pause journey playback');scenePlay.title='Pause journey playback';scenePlaybackTick()});
-document.addEventListener('pointerdown',e=>{if(scenePlaying&&!e.target.closest('#scenePlay'))pauseScenePlayback()},true);
+sceneSpeedButton.addEventListener('click',()=>{setSceneSpeed(sceneSpeed===1?2:1);speedMessage(sceneSpeed+'× speed')});
+// Delay the gesture decision during playback. A quick tap pauses; early
+// movement becomes normal map navigation; sustained touch boosts the film.
+document.addEventListener('pointerdown',e=>{
+ if(!scenePlaying||e.target.closest?.('#scenePlay,#sceneSpeed'))return;
+ if(sceneHold){releaseSceneHold(true);pauseScenePlayback();e.stopPropagation();return}
+ const eligible=e.pointerType==='touch'&&e.button===0&&e.isPrimary!==false&&!coverState&&!chapterLocked&&journey.contains(e.target)&&!e.target.closest?.('button,a,input,select,textarea,dialog,[role="button"],.topbar,.marker,#realMapAttribution,.memory-zone');
+ if(!eligible){pauseScenePlayback();return}
+ e.stopPropagation();if(e.cancelable)e.preventDefault();
+ const hold={id:e.pointerId,x:e.clientX,y:e.clientY,boosted:false,locked:false,timer:0};sceneHold=hold;
+ try{journey.setPointerCapture(e.pointerId)}catch{}
+ hold.timer=setTimeout(()=>{if(sceneHold!==hold||!scenePlaying)return;hold.boosted=true;setSceneBoost(true);speedMessage(sceneSpeed===2?'2× locked':'2× · drag down to lock',true)},300);
+},true);
+document.addEventListener('pointermove',e=>{
+ const h=sceneHold;if(!h||h.id!==e.pointerId)return;
+ const dx=e.clientX-h.x,dy=e.clientY-h.y;
+ if(!h.boosted&&Math.hypot(dx,dy)>12){releaseSceneHold(true);pauseScenePlayback();beginJourneyPointer(e,h.x,h.y);return}
+ if(h.boosted&&!h.locked&&dy>65&&dy>Math.abs(dx)*1.15){h.locked=true;setSceneSpeed(2);setSceneBoost(false);speedMessage('2× locked',true)}
+ e.stopPropagation();if(e.cancelable)e.preventDefault();
+},true);
+document.addEventListener('pointerup',e=>{
+ const h=sceneHold;if(!h||h.id!==e.pointerId)return;
+ const tapped=!h.boosted;releaseSceneHold(false);if(tapped)pauseScenePlayback();blockClickUntil=performance.now()+350;e.stopPropagation();if(e.cancelable)e.preventDefault();
+},true);
+document.addEventListener('pointercancel',e=>{if(sceneHold?.id===e.pointerId){releaseSceneHold(true);pauseScenePlayback();e.stopPropagation()}},true);
+document.addEventListener('lostpointercapture',e=>{if(sceneHold?.id===e.pointerId){releaseSceneHold(true);pauseScenePlayback()}},true);
 document.addEventListener('wheel',()=>{if(scenePlaying)pauseScenePlayback()},true);
-document.addEventListener('keydown',e=>{if(scenePlaying&&!e.target.closest?.('#scenePlay'))pauseScenePlayback()},true);
+document.addEventListener('keydown',e=>{if(scenePlaying&&!e.target.closest?.('#scenePlay,#sceneSpeed'))pauseScenePlayback()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scenePlaying)pauseScenePlayback()});
 
 $('#dayCueButton').addEventListener('click',()=>{const cue=$('#dayCueButton');if(cue.hidden||coverState||chapterLocked||!journey.classList.contains('at-day-end'))return;if(cue.classList.contains('finish-cue'))showEnd();else moveDay(1)});
@@ -1043,7 +1086,8 @@ chapterPanel.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()
 function stopMotion(){stopTrail();if(frame)cancelAnimationFrame(frame);frame=0;if(transportFrame)cancelAnimationFrame(transportFrame);transportFrame=0;interaction=true}
 function midPointers(){let a=[...pointers.values()],v=a.length>1?[a[0],a[1]]:[a[0],a[0]];return {x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,dist:Math.hypot(v[1].x-v[0].x,v[1].y-v[0].y)}}
 function scrollScale(){return Math.max(300,Math.min(620,W*.85))}
-journey.addEventListener('pointerdown',e=>{if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){cancelWheelGesture();const interrupted=horizontalTravel;stopMotion();gesture={startX:e.clientX,startY:e.clientY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,horizontalCtx:pointerRouteContext(anchor,trailProgress,interrupted),interrupted}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}});
+function beginJourneyPointer(e,startX=e.clientX,startY=e.clientY){if(coverState||chapterLocked||e.button>0||e.target.closest('.topbar')||e.target.closest('.marker')||e.target.closest('#realMapAttribution'))return;pointers.set(e.pointerId,{x:startX,y:startY});if(pointers.size===1){cancelWheelGesture();const interrupted=horizontalTravel;stopMotion();gesture={startX,startY,startProgress:trailProgress,startCam:{...camera},moved:false,multi:false,axis:null,horizontalCtx:pointerRouteContext(anchor,trailProgress,interrupted),interrupted}}else if(pointers.size===2){let mid=midPointers();gesture={...gesture,startCam:{...camera},mid,moved:true,multi:true};stopMotion();try{journey.setPointerCapture(e.pointerId)}catch{}}}
+journey.addEventListener('pointerdown',beginJourneyPointer);
 journey.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY;if(!gesture.moved&&Math.hypot(dx,dy)<8)return;if(!gesture.moved){gesture.moved=true;gesture.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';try{journey.setPointerCapture(e.pointerId)}catch{}}
  if(gesture.multi&&pointers.size===2){let q=midPointers(),a=gesture.mid;let h=Math.max(2,Math.min(2600,gesture.startCam.h*(a.dist/Math.max(5,q.dist)))),scale=gesture.startCam.h/H;setCamera({x:gesture.startCam.x-(q.x-a.x)*scale,y:gesture.startCam.y-(q.y-a.y)*scale,h});return}
  if(gesture.multi)return;
