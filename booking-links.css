@@ -216,3 +216,34 @@
 #content .stay-shabbos-times small{font-size:10px;color:#64786d;letter-spacing:0;text-transform:none}
 #content .guide-hotel-entry{margin:8px 0 12px}
 @media(min-width:750px){#content .stay-search-strip{grid-template-columns:minmax(160px,1fr) minmax(125px,.8fr) minmax(125px,.8fr)}#content .stay-search-strip>.stay-destination{grid-column:auto}#content .stay-date-fields[open]{grid-column:2/4}}
+
+/* Planner lodging stays part of My Trips: context first, a useful local map,
+   then the short evidence-led list. The standalone Explore finder is unchanged. */
+#content .stays-planner-context{padding-top:9px;scroll-margin-top:72px}
+#content .stays-planner-context .stays-heading{position:relative;inset:auto;isolation:isolate;align-items:center;gap:8px;margin:0 0 13px}
+#content .stays-heading-copy{flex:1;min-width:0}
+#content .stays-heading-copy h1{margin:1px 0 0;font-size:25px}
+#content .stay-trip-back{display:block;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font:600 11px/1.4 system-ui;color:#527483;letter-spacing:.02em}
+#content .stay-trip-day{margin:4px 0 0;font-size:11px;line-height:1.25;color:#527483}
+#content .stays-planner-context .stays-heading .cc-back{min-width:44px;height:44px;border-radius:8px;color:#274c63}
+#content .stays-planner-context .stays-heading .lodging-custom{min-height:40px;border-radius:8px;white-space:normal;line-height:1.15;max-width:87px}
+#content .stays-planner-context .stay-destination input{height:40px;min-height:40px;font-size:16px}
+#content .stays-planner-context .stay-date-fields summary,#content .stays-planner-context .stay-sort select{min-height:40px;height:auto}
+#content .stay-city-empty{padding:12px 0 10px;}
+#content .stay-city-empty h2{font-size:22px;margin:0 0 7px}
+#content .stay-city-empty p{font:400 13px/1.5 system-ui;color:#5c7283;margin:0 0 12px}
+#content .stay-city-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#content .stay-city-options button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;min-width:0;text-align:left;font-size:12px;background:#f7faf9;border-color:#dce7e5}
+#content .stay-city-options button svg{width:17px;height:17px;flex:none}
+#content .stay-city-options button span{overflow-wrap:anywhere;min-width:0}
+#content .stay-city-tip{margin-top:12px}
+#content .stays-planner-context .stay-map-top{margin-top:10px}
+#content .stays-planner-context .stay-map-wrap{margin-bottom:9px}
+#content .stays-planner-context .lodging-map-host{height:clamp(250px,38vh,345px)}
+#content .stays-planner-context #lodgingMapSelection{border:1px solid #dce6ee;border-radius:9px;padding:8px 10px;margin:7px 0}
+#content .stays-planner-context #lodgingMapSelection>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#content .stays-planner-context #lodgingMapSelection .stay-map-add{background:#23485d;border-color:#23485d;color:white;min-height:36px;font-size:12px}
+#content .stays-planner-context .stay-add{min-height:36px}
+#content .stays-planner-context #staySearchLive[aria-disabled="true"]{opacity:.45;pointer-events:none}
+#content .stays-planner-context .stay-date-warning{display:block;padding:8px 10px;background:#f5f8fa;border-radius:6px;font:500 12px/1.4 system-ui;color:#435d6c;text-transform:none;letter-spacing:0}
+@media(max-width:350px){#content .stays-planner-context .stays-heading{gap:5px}#content .stays-heading-copy h1{font-size:23px}#content .stays-planner-context .stays-heading .cc-back{min-width:36px;width:36px}#content .stays-planner-context .stays-heading .lodging-custom{max-width:73px;font-size:11px;padding:4px 6px}}

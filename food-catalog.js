@@ -22,6 +22,60 @@ export function insertTimedMeal(rows,stop){const next=[...rows];const index=stop
 
 export function foodDistanceKm(a,b){if(![a?.lat,a?.lng,b?.lat,b?.lng].every(Number.isFinite))return null;const d=Math.PI/180,x=(b.lat-a.lat)*d,y=(b.lng-a.lng)*d;return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(x/2)**2+Math.cos(a.lat*d)*Math.cos(b.lat*d)*Math.sin(y/2)**2)));}
 export function nearbyFood(rows,anchor){return rows.map(r=>({...r,distanceKm:foodDistanceKm(r,anchor)})).sort((a,b)=>(a.distanceKm??Infinity)-(b.distanceKm??Infinity)||Number(b.id===anchor?.id)-Number(a.id===anchor?.id)||a.city.localeCompare(b.city));}
+// A meal picker is scoped to a city or an explicit search, never a national list.
+const mealPickerNorm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+export const mealPickerCityKey=r=>encodeURIComponent(r.country||'')+'|'+encodeURIComponent(r.city||'');
+const mealPickerVerifiedPin=p=>!!p?.coordinateSource&&Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180;
+export function mealPickerContext(eligible,trip,date,resolvePlace=()=>null){
+ const cities=[...new Map(eligible.filter(r=>r.city&&r.country).map(r=>[mealPickerCityKey(r),{key:mealPickerCityKey(r),city:r.city,country:r.country}])).values()].sort((a,b)=>a.city.localeCompare(b.city)||a.country.localeCompare(b.country));
+ const findCity=(value,country='')=>{
+  const parts=[mealPickerNorm(value),...String(value||'').split(/\s*(?:[,;\/]|→|↔|\s+[–—-]\s+)\s*/).map(mealPickerNorm)].filter(Boolean);
+  const candidates=cities.filter(c=>parts.includes(mealPickerNorm(c.city)));
+  const inCountry=candidates.filter(c=>mealPickerNorm(c.country)===mealPickerNorm(country));
+  return (country?inCountry:candidates).map(c=>c.key);
+ };
+ const dayKeys=new Set(),anchors=new Map(),meta=trip?.dayMeta?.[date]||{};
+ findCity(meta.base,meta.country).filter(Boolean).forEach(key=>dayKeys.add(key));
+ for(const stop of trip?.days?.[date]||[]){
+  const p=resolvePlace(stop.catalogRef||stop.guidePlaceId||'');
+  const keys=findCity(p?.city||stop.city||p?.area||stop.area,p?.country||stop.country);
+  keys.forEach(key=>dayKeys.add(key));
+  if(keys.length===1){const pin=mealPickerVerifiedPin(p)?p:mealPickerVerifiedPin(stop)?stop:null;if(pin)anchors.set(keys[0],pin)}
+ }
+ if(!dayKeys.size){
+  for(const stay of trip?.stays||[]){
+   if(stay.status!=='staying'||stay.checkin>date||stay.checkout<date)continue;
+   const p=resolvePlace(stay.hotelId||'');
+   const keys=findCity(p?.city||stay.city||stay.base,p?.country||stay.country);
+   keys.forEach(key=>dayKeys.add(key));
+   if(keys.length===1){const pin=mealPickerVerifiedPin(p)?p:mealPickerVerifiedPin(stay)?stay:null;if(pin)anchors.set(keys[0],pin)}
+  }
+ }
+ // Even if the country has only one catalogued city, it may not be the traveler's day.
+ const dayCities=[...dayKeys],selectedCity=dayCities.length===1?dayCities[0]:'';
+ return {cities,dayCities,selectedCity,anchors};
+}
+export function mealPickerResults(eligible,context,{city='',query='',pref='kosher',limit=6,savedIds=[]}={}){
+ const q=mealPickerNorm(query),words=q.split(/\s+/).filter(Boolean),allowed=foodPreferenceKinds(pref);
+ const selectedCity=context.cities.find(c=>c.key===city);
+ if(!selectedCity&&q.length<2)return {items:[],total:0,needsLocation:true};
+ const seen=new Set(),saved=new Set(savedIds),anchor=selectedCity&&context.anchors?.get(city);
+ const distance=r=>mealPickerVerifiedPin(anchor)&&mealPickerVerifiedPin(r)?foodDistanceKm(r,anchor):Infinity;
+ const nameScore=r=>!q?0:mealPickerNorm(r.name)===q?2:mealPickerNorm(r.name).startsWith(q)?1:0;
+ const rows=eligible.filter(r=>{
+  if(seen.has(r.id)||!allowed.includes(r.diet)||(selectedCity&&mealPickerCityKey(r)!==city))return false;
+  const hay=mealPickerNorm([r.name,r.city,r.service,r.diet,r.note,r.address].filter(Boolean).join(' '));
+  if(!words.every(w=>hay.includes(w)))return false;
+  seen.add(r.id);return true;
+ }).sort((a,b)=>nameScore(b)-nameScore(a)||Number(saved.has(b.id))-Number(saved.has(a.id))||foodKinds.indexOf(a.diet)-foodKinds.indexOf(b.diet)||(distance(a)-distance(b)||0)||a.name.localeCompare(b.name)||a.city.localeCompare(b.city));
+ const cap=Math.max(1,Math.min(18,Number(limit)||6));
+ return {items:rows.slice(0,cap),total:rows.length,needsLocation:false};
+}
+export function mealPickerEvidence(r){
+ if(r.diet!=='kosher')return 'Kosher certification not verified';
+ const supervision=String(r.activityFacts?.practical?.supervision||'').trim();
+ return supervision?'Listed supervision: '+supervision:'Kosher listing · confirm current supervision';
+}
 export function foodShortlists(rows){if(!rows.length||rows.some(r=>!r.googlePlaceId))return [];const ids=[...new Set(rows.map(r=>r.googlePlaceId))],out=[];for(let i=0;i<ids.length;i+=20)out.push({count:Math.min(20,ids.length-i),url:'https://www.google.com/maps/@?api=1&map_action=shortlist&place_ids='+ids.slice(i,i+20).map(encodeURIComponent).join(',')});return out;}
 export function foodProposal(fields,makeId,date){const name=String(fields.name||'').trim().slice(0,160),country=String(fields.country||'').trim(),city=String(fields.city||'').trim().slice(0,80),address=String(fields.address||'').trim().slice(0,220),source=String(fields.source||'').trim().slice(0,500),diet=fields.diet,note=String(fields.note||'').trim().slice(0,600);if(!name||!country||!city||!address||!source||!/^https:\/\//i.test(source)||!foodKinds.includes(diet))throw Error('Please enter a name, city, address, category and a public HTTPS source.');return {id:makeId(),name,country,city,address,source,diet,note,status:'pending-review',submittedAt:date};}
 

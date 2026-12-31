@@ -70,3 +70,30 @@ test('location form saves exact coordinates, city hotel identity and manually su
 test('curated stays preserve verified pins, community source and repeated independent positive traveler reports, never infer endorsement',()=>{const base={id:'hotel:verified',name:'Verified',address:'123 Main St',lat:1,lng:2,coordinateSource:'public'};const community={...base,researchSources:[{kind:'official',claim:'Community recommends downtown hotels near Woodside',url:'https://www.chabadsilverspring.com/visitors'}]};assert.equal(lodgingRecommendation(community).label,'Community recommended');assert.equal(lodgingRecommendation({...community,coordinateSource:''}),null);const neutral={...base,id:'hotel:neutral',researchSources:[{kind:'official',claim:'Hotel close to Chabad.',url:'https://hotel.example/'}]};assert.equal(lodgingRecommendation(neutral),null);const r={kind:'traveler',verified:true,recommended:true,sourceId:'a',url:'https://example.com/a'};assert.equal(lodgingRecommendation({...base,recommendations:[r,r]}),null);assert.equal(lodgingRecommendation({...base,recommendations:[r,{...r,sourceId:'b',url:'https://example.com/b'}]}).label,'Recommended by travelers');assert.deepEqual(lodgingCurated([neutral,{...base,id:'hotel:no-pin',coordinateSource:''},community]).map(h=>h.id),['hotel:verified','hotel:neutral']);});
 
 test('Jerusalem curated researched hotels have exact booking URLs, verified pins and source provenance',async()=>{const {researchHotels}=await import('./hotel-catalog.js');const {hotelBookingLink}=await import('./booking-links.js');const rows=researchHotels('Israel');assert(rows.length>=3);for(const h of rows.filter(h=>h.id.startsWith('hotel:il-jerusalem-'))){assert(h.address&&h.coordinateSource&&h.lat>31&&h.lng>35);assert.equal(hotelBookingLink(h.id)?.scope,'exact');assert.equal(lodgingRecommendation(h),null)}assert(rows.find(h=>h.name==='Prima Palace Hotel').practical.logistics.includes('Shabbos'));});
+
+test('country-only planner requires a city; city choices stay inside the selected country',async()=>{
+ const {plannerLodgingDestination}=await import('./lodging-search.js');
+ const choices=[{name:'United States',country:'United States'},{name:'Albany',country:'United States'},{name:'Paris',country:'France'}];
+ assert.equal(plannerLodgingDestination('United States',choices,'United States'),null);
+ assert.equal(plannerLodgingDestination('',choices,'United States'),null);
+ assert.equal(plannerLodgingDestination('Paris, France',choices,'United States'),null);
+ assert.deepEqual(plannerLodgingDestination('Albany, United States',choices,'United States'),choices[1]);
+ assert.deepEqual(plannerLodgingDestination('Philadelphia',choices,'United States'),{id:'',name:'Philadelphia',country:'United States'});
+});
+test('planner accommodation uses active city and continuous uncovered nights, not the first city in a country',async()=>{
+ const {plannerStayDay,plannerStayRange,plannerStayDatesAllowed}=await import('./lodging-search.js');
+ const days=Object.fromEntries(['2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08'].map(d=>[d,[]]));
+ const t={country:'United States',days,selectedDay:'2027-01-06',dayMeta:{'2027-01-04':{base:'Albany'},'2027-01-05':{base:'Albany'},'2027-01-06':{base:'Brooklyn'},'2027-01-07':{base:'Brooklyn'}}};
+ const range=plannerStayRange(t,d=>plannerStayDay(t,d));
+ assert.deepEqual(range,{country:'United States',city:'Brooklyn',date:'2027-01-06',end:'2027-01-08',planner:true});
+ assert.equal(plannerStayRange(t,d=>plannerStayDay(t,d),'2027-01-04').end,'2027-01-05');
+ assert.equal(plannerStayRange(t,d=>plannerStayDay(t,d),'2027-01-08').end,'');
+ assert.equal(plannerStayDatesAllowed({checkin:range.date,checkout:range.end},Object.keys(t.days)),true);
+ assert.equal(plannerStayDatesAllowed({checkin:'2027-01-08',checkout:'2027-01-09'},Object.keys(t.days)),false);
+ const loose={country:'United States',days,selectedDay:'2027-01-04'};
+ assert.equal(plannerStayRange(loose,d=>plannerStayDay(loose,d)).city,'');
+ assert.equal(plannerStayRange(loose,d=>plannerStayDay(loose,d)).end,'2027-01-08');
+ const inf={...loose,days:{...days,'2027-01-04':[{catalogRef:'albany-1'},{catalogRef:'albany-2'}]}};
+ assert.equal(plannerStayDay(inf,'2027-01-04',()=> 'Albany').city,'Albany');
+ assert.equal(plannerStayDay(inf,'2027-01-04',r=>r.catalogRef==='albany-1'?'Albany':'Baltimore').city,'');
+});
