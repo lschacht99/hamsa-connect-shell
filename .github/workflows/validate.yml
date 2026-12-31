@@ -83,6 +83,7 @@ jobs:
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 90s node trip-date-range.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 90s node stay-destination.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 70s node discover-map-drawer.browser.test.mjs
+          HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 60s node quest-experience.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" HN_QA_OFFLINE=1 timeout 90s node place-guide.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" HN_QA_OFFLINE=1 timeout 75s node explore-landing.browser.test.mjs
           HN_QA_URL=http://127.0.0.1:8765/app/ CHROME_BIN="$chrome" timeout 240s node browser.test.mjs
