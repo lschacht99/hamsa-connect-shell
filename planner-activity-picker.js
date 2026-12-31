@@ -25,14 +25,14 @@ export function pickerCategory(p){
 }
 export const pickerCategories=[['all','All types'],['jewish','Jewish life'],['culture','Museums & culture'],['outdoors','Outdoors'],['food','Food & markets'],['other','Other']];
 export function pickerContext(t,date,rows){
- const day=t?.days?.[date]||[],meta=t?.dayMeta?.[date]||{},country=token(meta.country||t?.country);
- const candidateCity=[meta.base,meta.city,...(t?.stays||[]).filter(s=>s.status==='staying'&&s.checkin<=date&&s.checkout>=date).flatMap(labels),...day.flatMap(labels),t?.city,t?.base].find(v=>token(v)&&token(v)!==country&&!['unassigned destination','multiple destinations'].includes(token(v)))||'';
+ const day=t?.days?.[date]||[],meta=t?.dayMeta?.[date]||{},country=token(meta.country||t?.country),countries=new Set([meta.country,t?.country,...(Array.isArray(t?.countries)?t.countries:[]),...rows.map(p=>p.country)].map(token).filter(Boolean));if(['usa','us','united states','united states of america'].some(c=>countries.has(c)))for(const c of ['usa','us','united states','united states of america'])countries.add(c);
+ const candidateCity=[meta.base,meta.city,...(t?.stays||[]).filter(s=>s.status==='staying'&&s.checkin<=date&&s.checkout>=date).flatMap(labels),...day.flatMap(labels),t?.city,t?.base].find(v=>token(v)&&!countries.has(token(v))&&!['unassigned destination','multiple destinations'].includes(token(v)))||'';
  const stays=(t?.stays||[]).filter(s=>s.status==='staying'&&s.checkin<=date&&s.checkout>=date&&pickerPoint(s)&&(!candidateCity||pickerCityMatch(s,candidateCity)||labels(s).length===0));
  const points=day.filter(p=>pickerPoint(p)&&token(p.name)!==country&&(!candidateCity||pickerCityMatch(p,candidateCity)||!labels(p).length));
  // Use the actual chosen stay or an actual planned stop, never a country centroid or suggested hotel.
  const anchor=stays.length===1?stays[0]:(points.length?points[0]:null);
  const city=candidateCity||(anchor&&labels(anchor)[0])||'';
- const cities=[...new Map(rows.flatMap(r=>labels(r).slice(0,1)).filter(c=>token(c)!==country&&!/^\d/.test(c)).map(c=>[token(c),c])).values()].sort((a,b)=>a.localeCompare(b));
+ const cities=[...new Map(rows.flatMap(r=>labels(r).slice(0,1)).filter(c=>!countries.has(token(c))&&!/^\d/.test(c)).map(c=>[token(c),c])).values()].sort((a,b)=>a.localeCompare(b));
  const defaultScope=city?'day':anchor?'near':'choose';
  return {city,anchor,cities,defaultScope};
 }

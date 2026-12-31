@@ -14,6 +14,7 @@ assert(pickerFilter(rows,ny,{scope:'city',city:distant.city},()=>false).some(p=>
 const named=initial.find(p=>p.name&&p.name.length>10);assert(pickerFilter(rows,ny,{query:named.name}).some(p=>p.id===named.id));
 assert(pickerFilter(rows,ny,{query:'not a real record abcxyz'}).length===0);
 assert(pickerFilter(rows,ny,{category:'culture'}).every(p=>pickerCategory(p)==='culture'));
+assert.equal(pickerContext({...t,country:'USA',dayMeta:{[date]:{base:'United States'}}},date,rows).defaultScope,'choose');
 const base={...t,dayMeta:{[date]:{}},days:{[date]:[]}};const noCity=pickerContext(base,date,rows);assert.equal(noCity.defaultScope,'choose');assert.deepEqual(pickerFilter(rows,noCity),[]);
 const actual={id:'actual',name:'Actual planned museum',city:'Brooklyn',lat:40.671,lng:-73.965};const trip={...base,days:{[date]:[actual]}};const local=pickerContext(trip,date,rows);assert.equal(local.anchor,actual);
 assert(pickerFilter(rows,local,{scope:'near'}).every(p=>pickerPoint(p)&&pickerMiles(p,actual)<=15));
