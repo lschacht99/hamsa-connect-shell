@@ -97,3 +97,17 @@ test('planner accommodation uses active city and continuous uncovered nights, no
  assert.equal(plannerStayDay(inf,'2027-01-04',()=> 'Albany').city,'Albany');
  assert.equal(plannerStayDay(inf,'2027-01-04',r=>r.catalogRef==='albany-1'?'Albany':'Baltimore').city,'');
 });
+
+test('destination autocomplete is city-scoped, accent insensitive, mapped only and searches hotel names',async()=>{
+ const {lodgingDestinationSuggestions}=await import('./lodging-search.js');
+ const pin={address:'Official address',lat:1,lng:2,coordinateSource:'verified'};
+ const choices=[{id:'paris',name:'Paris',country:'France'},{name:'Paris',country:'United States'},{name:'Montréal',country:'Canada'},{name:'Seaside Park',country:'United States'},{name:'United States',country:'United States'}];
+ const hotels=[{...pin,id:'a',city:'Paris',country:'France',name:'Hotel Bastille'},{...pin,id:'a',city:'Paris',country:'France',name:'Hotel Bastille'},{...pin,id:'b',city:'Paris',country:'United States',name:'Texas hotel'},{...pin,id:'c',city:'Montréal',country:'Canada',name:'Hotel du Parc'},{...pin,id:'bad',city:'Seaside Park',country:'United States',coordinateSource:''}];
+ assert.deepEqual(lodgingDestinationSuggestions('Par',choices,hotels,'France').map(x=>[x.name,x.country,x.count]),[['Paris','France',1]]);
+ assert.equal(lodgingDestinationSuggestions('Montreal',choices,hotels)[0].name,'Montréal');
+ assert.equal(lodgingDestinationSuggestions('Bastille',choices,hotels)[0].country,'France');
+ assert.equal(lodgingDestinationSuggestions('Paris, USA',choices,hotels)[0].country,'United States');
+ assert.equal(lodgingDestinationSuggestions('Seaside Park',choices,hotels,'United States').length,0);
+ assert.equal(lodgingDestinationSuggestions('France',choices,hotels,'United States').length,0);
+ assert.equal(lodgingDestinationSuggestions('',choices,hotels,'United States').length,1);
+});

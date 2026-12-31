@@ -1,6 +1,6 @@
 // No live inventory or availability in the review. Keep the user's search local
 // until they explicitly choose an external Booking.com link.
-import {foodDistanceKm} from './food-catalog.js?v=20261230-overnight-catalogDepth';
+import {foodDistanceKm} from './food-catalog.js?v=20261231-visitorSearch';
 import {pesachHotelKey} from './pesach-coordination.js';
 const norm=s=>String(s||'').trim().toLowerCase();
 const hasPin=p=>Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&p.lat>=-90&&p.lat<=90&&p.lng>=-180&&p.lng<=180&&!!p.coordinateSource;
@@ -16,6 +16,24 @@ export function lodgingDestinationChoice(value,choices=[],fallbackCountry=''){
  const [city,...countryParts]=text.split(',').map(x=>x.trim()),country=countryParts.join(', ');
  if(country&&choices.some(c=>norm(c.country)===norm(country)))return {id:'',name:city,country:choices.find(c=>norm(c.country)===norm(country)).country};
  return {id:'',name:text,country:fallbackCountry};
+}
+// Local typeahead uses only verified public hotel pins, never free text as a mapped result.
+const searchNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bu\.?s\.?a\.?\b|\bunited states of america\b|\bu\.s\./g,'united states').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+export function lodgingDestinationSuggestions(value,choices=[],hotels=[],country='',limit=7){
+ const cities=new Map(),countryKey=searchNorm(country);
+ const add=(name,cc,id='')=>{if(!name||!cc||searchNorm(name)===searchNorm(cc)||countryKey&&searchNorm(cc)!==countryKey)return;const key=searchNorm(name)+'|'+searchNorm(cc);if(!cities.has(key))cities.set(key,{name,country:cc,id,hotels:new Map()});else if(id)cities.get(key).id=id;return cities.get(key)};
+ for(const c of choices)add(c.name,c.country,c.id);
+ for(const h of hotels){if(!h.id||!h.address||!hasPin(h))continue;const city=add(h.city||h.base,h.country);if(city)city.hotels.set(h.id,h.name)}
+ const q=searchNorm(value),words=q.split(' ').filter(Boolean),results=[];
+ for(const row of cities.values()){
+  if(!row.hotels.size)continue;
+  const name=searchNorm(row.name),location=searchNorm(row.name+' '+row.country),names=[...row.hotels.values()].map(searchNorm);
+  const match=words.every(w=>location.includes(w)),hotelMatch=words.length&&names.some(n=>words.every(w=>n.includes(w)));
+  if(q&&!match&&!hotelMatch)continue;
+  const rank=!q?0:q===name||q===location?4:name.startsWith(q)?3:match?2:1;
+  results.push({name:row.name,country:row.country,id:row.id,count:row.hotels.size,rank});
+ }
+ return results.sort((a,b)=>b.rank-a.rank||b.count-a.count||a.name.localeCompare(b.name)||a.country.localeCompare(b.country)).slice(0,limit);
 }
 export function lodgingBookingSearch({destination,checkin='',checkout='',adults=2,rooms=1}={}){
  const ss=String(destination||'').trim().slice(0,160);

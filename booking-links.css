@@ -247,3 +247,21 @@
 #content .stays-planner-context #staySearchLive[aria-disabled="true"]{opacity:.45;pointer-events:none}
 #content .stays-planner-context .stay-date-warning{display:block;padding:8px 10px;background:#f5f8fa;border-radius:6px;font:500 12px/1.4 system-ui;color:#435d6c;text-transform:none;letter-spacing:0}
 @media(max-width:350px){#content .stays-planner-context .stays-heading{gap:5px}#content .stays-heading-copy h1{font-size:23px}#content .stays-planner-context .stays-heading .cc-back{min-width:36px;width:36px}#content .stays-planner-context .stays-heading .lodging-custom{max-width:73px;font-size:11px;padding:4px 6px}}
+
+/* Real, bounded local destination autocomplete, including mobile Safari. */
+#content .stay-destination{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0;min-width:0;z-index:3}
+#content .stay-destination-input{display:flex;align-items:center;min-width:0;gap:8px}
+#content .stay-destination input{appearance:none;-webkit-appearance:none;min-height:44px;font-size:16px}
+#content .stay-destination input::-webkit-search-cancel-button{display:none}
+#content .stay-search-clear{display:grid;place-items:center;height:44px;width:44px;border:0;background:transparent;color:#57727a;font-size:22px;cursor:pointer}
+#content .stay-suggestions{grid-column:1/-1;position:relative;min-width:0;max-height:min(245px,35vh);overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #dce5e1;border-radius:10px;padding:5px;box-shadow:0 6px 18px #153a4420}
+#content .stay-suggestions[hidden]{display:none}
+#content .stay-suggestion-heading{font-size:11px;color:#62787b;padding:7px 10px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+#content .stay-suggestion{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:48px;padding:7px 10px;border:0;border-radius:7px;color:#29495b;background:transparent;cursor:pointer}
+#content .stay-suggestion svg{width:18px;height:18px;flex:none}
+#content .stay-suggestion span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#content .stay-suggestion strong{font-size:14px;font-weight:650}
+#content .stay-suggestion small{font-size:12px;color:#657c80}
+#content .stay-suggestion[aria-selected=true],#content .stay-suggestion:hover{background:#edf4f2}
+#content .stay-suggestion-custom{border-top:1px solid #e3e9e6;border-radius:0;color:#255c64}
+#content .stay-suggestions p{padding:4px 10px;margin:0;font-size:13px;color:#657c80}
