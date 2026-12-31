@@ -1,5 +1,5 @@
 import {verifiedHotelLocations,guideCommunityPin} from './verified-map-locations.js?v=20261228-research';
-import {projectResearchRoutes,researchPracticalFacts} from './research-catalog.js?v=20261231-trangAn';
+import {projectResearchRoutes,researchPracticalFacts} from './research-catalog.js?v=20261231-placeGuide';
 import {vietnamDepthPlaces} from './vietnam-visitor-depth.js?v=20261231-trangAn';
 import {guides,details,researchGuideRefs} from './catalog-data.js?v=20261231-trangAn';
 import {foodPlaces,researchFoodRefs} from './food-catalog.js?v=20261231-trangAn';

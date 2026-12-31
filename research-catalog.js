@@ -1,4 +1,4 @@
-import {withVisitorInfoReview} from './visitor-info-review.js?v=20261231-hours';
+import {withVisitorInfoReview} from './visitor-info-review.js?v=20261231-placeGuide';
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
 import {researchPlaces as baseResearchPlaces,researchRoutes as baseResearchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261230-overnight';
