@@ -1084,3 +1084,10 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content #exploreJourneys .itinerary-gallery-grid .g-editorial-card>a>img{width:100%;aspect-ratio:1.7}
 #content #exploreJourneys .itinerary-gallery-grid .g-editorial-card h3{font-size:clamp(21px,5.6vw,25px)}
 @media(max-width:359px){#content #exploreJourneys .gallery-search{grid-template-columns:1fr;gap:6px}}
+
+/* Keep search with the itinerary shelf, not the page headline. */
+#content #exploreJourneys:not(.itinerary-gallery) .explore-title{padding-right:0;margin-bottom:12px}
+#content #exploreJourneys .explore-search-area{position:relative}
+#content #exploreJourneys .explore-search-area .explore-itineraries-heading{align-items:center;min-height:40px;margin:0 0 6px;padding-right:46px}
+#content #exploreJourneys .explore-search-area .explore-filter-panel>summary{top:0;right:-2px}
+#content #exploreJourneys .explore-search-area .explore-filter-panel[open]>.explore-filter-fields{padding-top:3px}
