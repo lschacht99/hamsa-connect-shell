@@ -31,6 +31,11 @@ export const israelNorthNegevPlaces = [
         "url": "https://www.prima-hotels-israel.com/prima-galil-tiberias-hotel-services",
         "kind": "official",
         "claim": "Dining, synagogue and breakfast service"
+      },
+      {
+        "kind": "map",
+        "url": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/35.53184,32.79381;35.5297637,32.7941836?overview=false&steps=false",
+        "claim": "OSM pedestrian routing, not surveyed entrance path"
       }
     ],
     "tags": [
@@ -38,8 +43,10 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Operator reports synagogue and Tiberias Rabbinate supervision. Ask about actual minyan, Shabbos access, Friday/Saturday meals and Sunday or after-Shabbos checkout; no nightly rate verified.",
-      "booking": "https://www.prima-hotels-israel.com/prima-galil-tiberias-hotel"
+      "logistics": "Operator reports synagogue and Tiberias Rabbinate supervision. Ask about actual minyan, Shabbos access, Friday/Saturday meals and Sunday or after-Shabbos checkout; no nightly rate verified. Pedestrian network to 7 Rashi Street Chabad: about 249 m; building anchors, not entrances or eruv verification. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
+      "booking": "https://www.prima-hotels-israel.com/prima-galil-tiberias-hotel",
+      "walkToChabadMeters": 249,
+      "walkToChabadMinutes": 3
     },
     "travelerTips": [],
     "shabbos": {
@@ -76,6 +83,11 @@ export const israelNorthNegevPlaces = [
         "url": "https://mapcarta.com/W981331389",
         "kind": "map",
         "claim": "Named site or building location"
+      },
+      {
+        "kind": "map",
+        "url": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/35.53167,32.79585;35.5297637,32.7941836?overview=false&steps=false",
+        "claim": "OSM pedestrian routing, not surveyed entrance path"
       }
     ],
     "tags": [
@@ -83,8 +95,10 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Operator reports Shabbos elevator, nearby synagogues and Tiberias Rabbinate supervision. Ask about mechanical keys, meals and prayer timings; pool seasonal. No nightly rate verified.",
-      "booking": "https://www.astoria.co.il/en/"
+      "logistics": "Operator reports Shabbos elevator, nearby synagogues and Tiberias Rabbinate supervision. Ask about mechanical keys, meals and prayer timings; pool seasonal. No nightly rate verified. Pedestrian network to 7 Rashi Street Chabad: about 542 m; building anchors, not entrances or eruv verification. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
+      "booking": "https://www.astoria.co.il/en/",
+      "walkToChabadMeters": 542,
+      "walkToChabadMinutes": 7
     },
     "travelerTips": [],
     "shabbos": {
@@ -128,7 +142,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Operator describes on-site synagogue and kosher restaurant. Confirm service times, Shabbos entrance and room rates. Do not assume walking access to central Tiberias.",
+      "logistics": "Operator describes on-site synagogue and kosher restaurant. Confirm service times, Shabbos entrance and room rates. Do not assume walking access to central Tiberias. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://eng.royalplaza.co.il/"
     },
     "travelerTips": [],
@@ -173,7 +187,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Hotel reports rabbinical supervision. Saturday checkout 16:00 is not necessarily after Shabbos; ask about later checkout, keys, nearby minyan and meals. No quoted nightly rate.",
+      "logistics": "Hotel reports rabbinical supervision. Saturday checkout 16:00 is not necessarily after Shabbos; ask about later checkout, keys, nearby minyan and meals. No quoted nightly rate. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://www.goldencrown-hotels.com/hotel/golden-crown-haifa"
     },
     "travelerTips": [],
@@ -228,7 +242,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "English official site says no synagogue; Hebrew Fattal site describes weekend synagogue. Treat prayer availability as unresolved. Restaurant reports Friday dinner service; confirm meal reservations, key arrangement and checkout. Current entrance arrangements may differ. No nightly rate verified.",
+      "logistics": "English official site says no synagogue; Hebrew Fattal site describes weekend synagogue. Treat prayer availability as unresolved. Restaurant reports Friday dinner service; confirm meal reservations, key arrangement and checkout. Current entrance arrangements may differ. No nightly rate verified. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://www.leonardo-hotels.com/beer-sheva/leonardo-hotel-negev"
     },
     "travelerTips": [],
@@ -278,7 +292,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Official pages report Eilat Rabbinate and synagogue on Shabbos and holidays. Confirm actual services, keys, arrangements for all meals and eruv boundaries. Not walkable to central Eilat for a typical Shabbos plan. No nightly rate verified.",
+      "logistics": "Official pages report Eilat Rabbinate and synagogue on Shabbos and holidays. Confirm actual services, keys, arrangements for all meals and eruv boundaries. Not walkable to central Eilat for a typical Shabbos plan. No nightly rate verified. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://www.prima-hotels-israel.com/prima-music-eilat-hotel"
     },
     "travelerTips": [],
@@ -328,7 +342,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Operator confirms Eilat Rabbinate, no Shabbos elevator and no parking on site; request low-floor room and check keys, meal plan and prayer times. No verified dated nightly rate.",
+      "logistics": "Operator confirms Eilat Rabbinate, no Shabbos elevator and no parking on site; request low-floor room and check keys, meal plan and prayer times. No verified dated nightly rate. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://jacobhotels.com/en/hotels/jacobeilat/"
     },
     "travelerTips": [],
@@ -828,7 +842,7 @@ export const israelNorthNegevPlaces = [
       "kosher-dining-anchor"
     ],
     "practical": {
-      "logistics": "Hotel group reports Eilat Rabbinate, synagogue open Shabbos and holidays. Confirm service times, keys and checkout; Saturday standard 14:00 is before Shabbos ends. Compare dates and full price; winter promotional from-price not a firm quote.",
+      "logistics": "Hotel group reports Eilat Rabbinate, synagogue open Shabbos and holidays. Confirm service times, keys and checkout; Saturday standard 14:00 is before Shabbos ends. Compare dates and full price; winter promotional from-price not a firm quote. Direct room-price comparison recommended: total including meals, taxes, occupancy and cancellation.",
       "booking": "https://new.astralhotels.co.il/Deal?lang=heb&ro=10137_1&s=31993"
     },
     "travelerTips": [],
