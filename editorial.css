@@ -1064,3 +1064,23 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content #exploreJourneys .explore-query-label{min-height:34px}
 #content #exploreJourneys .explore-query-label input,#content #exploreJourneys .explore-filter-fields select{min-height:34px!important;font-size:13px}
 #content #exploreJourneys .explore-search-actions button{min-height:32px;padding:4px 10px;font-size:12px}
+
+/* Editorial gallery: an independent, searchable shelf of published journeys. */
+#content #exploreJourneys .explore-itineraries-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+#content #exploreJourneys .explore-itineraries-heading h2{font:600 17px/1.25 Georgia,serif;color:#18364c;margin:0}
+#content #exploreJourneys .explore-itineraries-heading>a{flex:none;color:#315c7a;text-decoration:none;font:650 12px/1.5 system-ui}
+#content #exploreJourneys .explore-itineraries-heading>a span{font-size:16px;line-height:1}
+#content #exploreJourneys.itinerary-gallery{padding-top:5px}
+#content #exploreJourneys.itinerary-gallery .gallery-intro{margin:10px 0 14px}
+#content #exploreJourneys.itinerary-gallery .gallery-intro h1{font:600 clamp(29px,7.1vw,42px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0;color:#18364c}
+#content #exploreJourneys.itinerary-gallery .gallery-intro p{font:400 14px/1.5 system-ui;color:#617987;margin:5px 0 0}
+#content #exploreJourneys .gallery-search{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;margin:0 0 21px;align-items:center}
+#content #exploreJourneys .gallery-search label{min-width:0;margin:0}
+#content #exploreJourneys .gallery-search input,#content #exploreJourneys .gallery-search select{min-width:0;width:100%;font-size:13px;height:36px;min-height:36px}
+#content #exploreJourneys .gallery-search select{border:1px solid #dbe4eb;border-radius:8px;background:white;color:#33566a;padding:6px 8px;box-sizing:border-box}
+#content #exploreJourneys .gallery-search .explore-query-label{min-height:36px}
+#content #exploreJourneys .itinerary-gallery-grid .g-itinerary-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));align-items:start;gap:24px 18px;overflow:visible;padding:0;scroll-snap-type:none}
+#content #exploreJourneys .itinerary-gallery-grid .g-editorial-card{width:100%;max-width:none;min-width:0;scroll-snap-align:none}
+#content #exploreJourneys .itinerary-gallery-grid .g-editorial-card>a>img{width:100%;aspect-ratio:1.7}
+#content #exploreJourneys .itinerary-gallery-grid .g-editorial-card h3{font-size:clamp(21px,5.6vw,25px)}
+@media(max-width:359px){#content #exploreJourneys .gallery-search{grid-template-columns:1fr;gap:6px}}

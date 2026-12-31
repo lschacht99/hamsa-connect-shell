@@ -52,6 +52,12 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await open('#explore/hamsa-routes');await ready('Hamsa Routes');assert(!(await geometry()).open);
   await open('#explore');await ready('Find your next journey');
   await exists('.explore-quest-feature a[href="#quest"]');assert.equal(await evalJS('document.querySelectorAll(".explore-quest-teaser").length'),3);
+  await click('.explore-itineraries-heading a');await ready('Travel itineraries');await exists('.itinerary-gallery-grid .g-editorial-card');
+  assert(await evalJS('!document.querySelector(".explore-quest-feature,.hamsa-route-rail,.explore-destinations-feature,#journeySort,#exploreFilterStatus")'));
+  const galleryCount=await evalJS('document.querySelectorAll("#results .g-editorial-card").length');assert(galleryCount>1);
+  await input('#country','Vietnam');await input('#query','Old Quarter');assert(await evalJS('document.querySelectorAll("#results .g-editorial-card").length>0 && [...document.querySelectorAll("#results .g-editorial-card")].every(c=>c.innerText.includes("Vietnam"))'));
+  await input('#query','zzzz-no-such-itinerary');await ready('No matching itineraries');
+  await click('.itinerary-gallery > a.country-back');await ready('Find your next journey');assert(!(await geometry()).open);
   if(process.env.HN_QA_SCREENSHOT&&width===393){const img=await send('Page.captureScreenshot',{format:'png'});await import('node:fs/promises').then(fs=>fs.writeFile(process.env.HN_QA_SCREENSHOT,Buffer.from(img.data,'base64')))}
   assert.deepEqual(uncaught,[]);console.log('Explore '+width+'px PASS: always closed on reload/re-entry/route index, useful filters and clear, compact open fields ('+fieldHeight+'px), photos high, natural card height, no overflow');
  }finally{ws?.close();p.kill();await pause(150);await rm(profile,{recursive:true,force:true,maxRetries:8,retryDelay:200});}}
