@@ -36,6 +36,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   let g=await geometry();assert(!g.open&&g.fields===0&&g.photoTop<310,JSON.stringify(g));assert(g.cards.every(c=>c.gap<25),JSON.stringify(g.cards));assert.equal(g.scroll,g.viewport);
   assert(await evalJS('(()=>{const s=document.querySelector(".explore-filter-panel summary").getBoundingClientRect(),h=document.querySelector(".explore-itineraries-heading").getBoundingClientRect(),title=document.querySelector(".explore-title").getBoundingClientRect();return s.top>=title.bottom-1&&Math.abs(s.top-h.top)<2})()'));
   await click(panel+' summary');await exists('#query');assert(await evalJS('document.querySelector(".explore-filter-panel").open'));
+  await input('#query','Pa');await exists('#itinerarySearchTags [data-id="Paris"]');await click('#itinerarySearchTags [data-id="Paris"]');assert.equal(await evalJS('document.querySelector("#query").value'),'Paris');assert(await evalJS('document.querySelector("#results .g-editorial-card")!==null'));await click('[data-action=exploreResetFilters]');
   const fieldHeight=await evalJS('document.querySelector(".explore-filter-fields").getBoundingClientRect().height');assert(fieldHeight<150,fieldHeight);
   await input('#country','Vietnam');await input('#query','Old Quarter');
   assert.equal(await evalJS('document.querySelector("#country").value'), 'Vietnam');
@@ -56,6 +57,7 @@ async function withBrowser(width,height,label,desktopOnly=false,rootMobile=false
   await click('.explore-itineraries-heading a');await ready('Travel itineraries');await exists('.itinerary-gallery-grid .g-editorial-card');
   assert(await evalJS('!document.querySelector(".explore-quest-feature,.hamsa-route-rail,.explore-destinations-feature,#journeySort,#exploreFilterStatus")'));
   const galleryCount=await evalJS('document.querySelectorAll("#results .g-editorial-card").length');assert(galleryCount>1);
+  await input('#query','Jap');await exists('#itinerarySearchTags [data-id="Japan"]');await click('#itinerarySearchTags [data-id="Japan"]');assert(await evalJS('[...document.querySelectorAll("#results .g-editorial-card")].every(c=>c.innerText.includes("Japan"))'));await input('#query','');
   await input('#country','Vietnam');await input('#query','Old Quarter');assert(await evalJS('document.querySelectorAll("#results .g-editorial-card").length>0 && [...document.querySelectorAll("#results .g-editorial-card")].every(c=>c.innerText.includes("Vietnam"))'));
   await input('#query','zzzz-no-such-itinerary');await ready('No matching itineraries');
   await click('.itinerary-gallery > a.country-back');await ready('Find your next journey');assert(!(await geometry()).open);
