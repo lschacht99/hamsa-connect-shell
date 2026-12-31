@@ -409,6 +409,32 @@
 #sceneSpeedHint{position:absolute;z-index:14;top:calc(max(14px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);display:grid;place-items:center;text-align:center;padding:9px 15px;color:#fff;background:#244f47eb;border-radius:20px;box-shadow:0 3px 14px #223b3c26;font:700 13px/1.3 system-ui;pointer-events:none;white-space:nowrap}
 @media(max-width:355px){.published-journey-mode #sceneSpeed{min-width:39px;min-height:36px;padding:0 5px}.published-journey-mode .journey-tools{gap:3px}}
 
+
+/* Quiet journey chrome: a full title, then a single row of small intuitive controls. */
+.published-journey-mode #journey .topbar{gap:10px}
+.published-journey-mode #journey .journey-tools{gap:4px;align-items:center}
+.published-journey-mode #journey .journey-tools .published-list-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 4px;font:650 12px/1.15 system-ui;color:#315e57;white-space:nowrap}
+.published-journey-mode #journey .journey-tools .published-list-link::before{content:'←';font-size:15px;line-height:1}
+.published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed,#gestureHelpButton,#overviewButton){width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;box-shadow:none;color:#315f58;display:grid;place-items:center;flex:none}
+.published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed)[hidden]{display:none!important}
+.published-journey-mode #journey .journey-tools #sceneSpeed{font:700 14px/1 system-ui}
+.published-journey-mode #journey .journey-tools #sceneSpeed:is([aria-pressed=true],[data-boost=true]){background:#315f58;color:white;border-color:#315f58}
+.published-journey-mode #journey .journey-tools #overviewButton svg{width:22px;height:22px}
+.published-journey-mode #journey .journey-tools :is(button,a):focus-visible{outline:2px solid #52796e;outline-offset:1px}
+@media(max-width:650px) and (orientation:portrait){
+ .published-journey-mode #journey .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left));align-items:start}
+ .published-journey-mode #journey .topbar .identity{width:100%;align-items:flex-start;gap:9px}
+ .published-journey-mode #journey .identity img{width:29px;height:29px;align-self:center}
+ .published-journey-mode #journey .identity .title{font:500 clamp(18px,5.2vw,23px)/1.14 Georgia,serif;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+ .published-journey-mode #journey .identity .byline{margin-top:3px;font:600 11px/1.3 system-ui}
+ .published-journey-mode #journey .journey-tools{width:100%;gap:3px;justify-content:flex-end}
+ .published-journey-mode #journey .journey-tools .published-list-link{margin-right:auto}
+ .published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed,#gestureHelpButton,#overviewButton){width:44px;height:40px;min-width:44px}
+ .published-journey-mode #journey .location{top:calc(var(--journey-header-height,112px) + 7px)}
+ .published-journey-mode #journey #sceneSpeedHint{top:calc(var(--journey-header-height,112px) + 5px)}
+ .published-journey-mode #journey .map-compass{top:calc(var(--journey-header-height,112px) + 45px)}
+ .published-journey-mode #journey .vignette{background:linear-gradient(180deg,#f9fbf5e8 0,#f9fbf5a0 90px,#f9fbf500 200px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}
+}
 </style>
 </head>
 <body>
@@ -441,7 +467,7 @@
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
 <dialog id="overviewDialog" aria-labelledby="overviewTitle"><div class="overview-content"><button class="close" data-close="overviewDialog" aria-label="Close journey overview">×</button><h2 id="overviewTitle">The whole journey</h2><p>Seven days, three places, one path.</p><div id="overviewList"></div><details><summary>About this journal &amp; photo credits</summary><p>This fictional journal is not an actual trip or booking. The travelers and their contributions are fictional. Sample traveler uploads are AI-generated; real destination photos retain their original credits. This review uses local sample contributions, not live sharing. In the planned collaborative editor, each traveler manages and approves their own notes, tips and uploads; trip editors curate the journey without overwriting individual contributions. Routes are illustrative rather than navigation directions.</p><ul id="creditsList"></ul></details></div></dialog>
 <script src="../v3/real-map.js?v=20261228-routeMapFix"></script><script src="../travel-journal/memory-journal.js?v=20261227-compactJournal"></script><script type="module" src="../travel-journal/catalog-link.js?v=20261227-catalogLink"></script>
-<script src="../travel-journal/published-mode.js?v=20261229-stopFilm"></script>
+<script src="../travel-journal/published-mode.js?v=20261231-journeyHeader8"></script>
 <script>
 if(new URLSearchParams(location.search).has("published")&&!window.JourneyPublished?.data){if(!window.JourneyPublished?.invalid){const main=document.querySelector("#journey");main.textContent="This published journey needs to be opened from its itinerary.";const a=document.createElement("a");a.href=new URL("../../app/",location.href).href;a.textContent="Return to Hamsa itineraries";main.append(a)}}else{
 const published=window.JourneyPublished?.data||null;
