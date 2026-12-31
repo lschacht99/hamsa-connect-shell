@@ -1,5 +1,5 @@
 import {normalizeTravelMode} from './transport-modes.js?v=20261231-journey';
-import {insertTimedMeal} from './food-catalog.js?v=20261230-overnight';
+import {insertTimedMeal} from './food-catalog.js?v=20261230-overnight-catalogDepth';
 // Local review state only. No auth, remote account, mail or network writes.
 import {manualTravelWindows,normalizeHiddenTravelWindows} from './travel-windows.js?v=20261228-routeEditorial';
 import {countryFor} from './profile-options.js?v=20261223-profile';
