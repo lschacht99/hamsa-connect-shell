@@ -114,3 +114,47 @@ export function lodgingCurated(rows,sort='recommended',anchor=null){
  const ranked=lodgingRank(candidates,sort,anchor);
  return sort==='recommended'&&!anchor?[...ranked].sort((a,b)=>(b.recommendation?.rank||0)-(a.recommendation?.rank||0)):ranked;
 }
+
+// The planner has a real day context. Don't mistake an entire country for a city,
+// or assume an unassigned day is in the first city with a hotel in the catalog.
+export function plannerStayDay(trip,date,cityForStop=()=>'',sourceCity=''){
+ const meta=trip?.dayMeta?.[date]||{},stops=trip?.days?.[date]||[];
+ const explicitCountries=[...new Set(stops.map(r=>r.country).filter(Boolean))];
+ const country=typeof meta.country==='string'?meta.country:explicitCountries.length===1?explicitCountries[0]:trip?.country||'';
+ const isCity=v=>v&&norm(v)!==norm(country)&&!/^unassigned destination$/i.test(v);
+ const base=String(meta.base||'').trim();
+ if(isCity(base))return {country,city:base};
+ const cities=[...new Map(stops.filter(r=>!r.country||norm(r.country)===norm(country)).map(r=>String(r.city||cityForStop(r)||'').trim()).filter(isCity).map(v=>[norm(v),v])).values()];
+ return {country,city:cities.length===1?cities[0]:cities.length===0&&isCity(sourceCity)?sourceCity:''};
+}
+export function plannerStayRange(trip,dayFor,requestedDay=''){
+ const days=Object.keys(trip?.days||{}).sort();if(!days.length)return null;
+ const uncovered=d=>!(trip.stays||[]).some(s=>s.checkin<=d&&s.checkout>d);
+ const selected=requestedDay||trip.selectedDay;
+ // A deliberate single-day action may browse but must not manufacture an
+ // overnight outside the itinerary. Otherwise favor the active day.
+ const date=days.includes(selected)&& (requestedDay||days.indexOf(selected)<days.length-1)?selected:days.find((d,i)=>i<days.length-1&&uncovered(d))||days[0];
+ const index=days.indexOf(date),base=dayFor(date)||{},first=trip?.days?.[date];
+ if(!first)return null;
+ let i=index+1;
+ if(!requestedDay&&base.city&&uncovered(date))while(i<days.length-1&&uncovered(days[i])){
+   const next=dayFor(days[i]);if(norm(next?.country)!==norm(base.country)||norm(next?.city)!==norm(base.city))break;i++;
+ }
+ // An unassigned-city trip starts with its date range for searching only. The
+ // traveler can choose the intended nights explicitly before saving.
+ if(!requestedDay&&!base.city&&index===0&&uncovered(date))while(i<days.length-1&&uncovered(days[i])&&!dayFor(days[i])?.city&&norm(dayFor(days[i])?.country)===norm(base.country))i++;
+ return {...base,date,end:days[i]||'',planner:true};
+}
+export function plannerLodgingDestination(value,choices,country){
+ const v=String(value||'').trim();if(!v||norm(v)===norm(country))return null;
+ const parts=v.split(',').map(x=>x.trim()),last=parts.at(-1);
+ if(parts.length>1&&norm(last)!==norm(country)&&choices.some(c=>norm(c.country)===norm(last)))return null;
+ const local=choices.filter(c=>norm(c.country)===norm(country)&&norm(c.name)!==norm(country));
+ const full=local.find(c=>norm(c.name+', '+c.country)===norm(v)||norm(c.name)===norm(v));
+ if(full)return full;
+ const city=parts.length>1&&norm(last)===norm(country)?parts.slice(0,-1).join(', '):v;
+ return city&&norm(city)!==norm(country)?{id:'',name:city,country}:null;
+}
+export function plannerStayDatesAllowed(criteria,days=[]){
+ return validStayDates(criteria.checkin,criteria.checkout)&&days.includes(criteria.checkin)&&days.includes(criteria.checkout);
+}

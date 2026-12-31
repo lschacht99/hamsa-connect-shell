@@ -220,3 +220,14 @@ console.log('Samui exact-tour reviews and guide navigation render; contextual ma
 const startGuide=run('#start',false);if(!startGuide.includes('Take a quick tour')||!startGuide.includes('id="startTourButton"')||startGuide.includes('start-guide-entry'))throw Error('Start must launch the walkthrough, not a static reading article');
 if(!run('#explore',false).includes('href="#start"')||!run('#home',false).includes('href="#start"'))throw Error('Guided tour must be reachable without a new navigation tab');
 console.log('Guided-tour launch and entry points passed');
+
+// Restoring the planner stay route must be context-aware, with a city gate
+// rather than nationwide listings, and the local map before the card list.
+const stayPlannerDays={'2027-01-04':[],'2027-01-05':[],'2027-01-06':[]};
+const stayPlannerSeed={trips:[{id:'stay-context-demo',title:'USA trip',country:'United States',days:stayPlannerDays,visibility:'private',selectedDay:'2027-01-04'}]};
+const stayPlannerPath=(city,country='United States',date='2027-01-04',end='2027-01-06')=>'#stays/'+encodeURIComponent([country,city,'stay-context-demo',date,end].join('|'));
+const stayPlannerEmpty=run(stayPlannerPath(''),true,stayPlannerSeed);
+if(!stayPlannerEmpty.includes('stays-planner-context')||!stayPlannerEmpty.includes('Where will you sleep?')||stayPlannerEmpty.includes('Allegria Hotel')||stayPlannerEmpty.includes('class="stay-card"')||!stayPlannerEmpty.includes('data-action="lodgingPickCity"')||!stayPlannerEmpty.includes('href="#edit/stay-context-demo"'))throw Error('Country-only planner stay search must choose a city with a direct trip return, not list nationwide hotels.');
+const stayPlannerLocal=run(stayPlannerPath('Long Island'),true,stayPlannerSeed);
+if(!stayPlannerLocal.includes('Allegria Hotel')||!stayPlannerLocal.includes('id="lodgingMapPanel" >')||stayPlannerLocal.indexOf('id="lodgingMapHost"')>stayPlannerLocal.indexOf('class="stay-card-main"')||!stayPlannerLocal.includes('data-action="journalHotelPick"')||!stayPlannerLocal.includes('stay-trip-back'))throw Error('Planner city route must default to the verified local map with explicit trip context and add controls.');
+console.log('Planner stay city gate, location map, dates, and return path passed.');
