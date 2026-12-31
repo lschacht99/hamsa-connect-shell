@@ -194,7 +194,7 @@ for(const p of vietnamDepthPlaces){assert.ok(researchGuideRefs[p.id],p.id);asser
 const women=mergedReviewed.find(p=>p.id==='vn-hanoi-womens-museum');assert.ok(women.photos.length&&Number.isFinite(women.lat));
 const north=example.find(x=>x.id==='vietnam-north-central'),northFour=Object.values(north.days).slice(0,4).flat();assert.equal(northFour.length,13);assert.ok(northFour.every(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)||publicActivityCoordinates[p.name]));
 assert.ok(details.vietnam.practical.some(x=>x.title==='Ninh Binh · Jewish travel'));
-console.log('Northern Vietnam: eight new linked research places, Women’s Museum pin and 13/13 first four route occurrences mapped.');
+console.log('Northern Vietnam: nine linked research places, Women’s Museum pin and 13/13 first four route occurrences mapped.');
 
 const {usaIsraelPlaces,usaIsraelRoutes}=await import('./usa-israel-depth.js');
 assert.equal(usaIsraelPlaces.length,46);

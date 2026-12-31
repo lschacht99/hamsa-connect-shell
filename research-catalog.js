@@ -2,7 +2,7 @@ import {withVisitorInfoReview} from './visitor-info-review.js?v=20261231-hours';
 import {guidePlaceRef} from './place-index.js?v=20261228-research';
 /* Import reviewed source-backed records into the existing catalog, not a parallel directory. */
 import {researchPlaces as baseResearchPlaces,researchRoutes as baseResearchRoutes,researchOrientation as baseResearchOrientation} from './research-catalog-data.js?v=20261230-overnight';
-import {vietnamDepthPlaces,vietnamWomenPatch,vietnamOrientation} from './vietnam-visitor-depth.js?v=20261228-vietnamDepth';
+import {vietnamDepthPlaces,vietnamWomenPatch,vietnamOrientation} from './vietnam-visitor-depth.js?v=20261231-trangAn';
 import {usaIsraelPlaces,usaIsraelRoutes,usaIsraelOrientation} from './usa-israel-depth.js?v=20261229-journeyPhotos';
 import {brooklynDepthPlaces,brooklynDepthRoutes,brooklynOrientationCities} from './brooklyn-visitor-depth.js?v=20261229-journeyPhotos';
 import {queensDepthPlaces,queensDepthRoutes,queensOrientationCities} from "./queens-visitor-depth.js?v=20261229-journeyPhotos";

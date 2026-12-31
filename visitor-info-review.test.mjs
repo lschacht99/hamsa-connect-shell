@@ -32,3 +32,17 @@ test('mapped Art Institute facts project through actual guide into both detail v
  const blank={...a,price:'',hours:''};
  assert.match(activityDetailsMarkup(blank),/Check current admission/);assert.match(activityDetailsMarkup(blank),/Check current hours/);
 });
+test('Trang An activity is the boat ride, with original guide ID and verified departure pin',async()=>{
+ const {publicActivityFacts,example}=await import('./public-content.js');
+ const {details,researchGuideRefs}=await import('./catalog-data.js');
+ const row=researchPlaces.find(p=>p.id==='vn-ninh-binh-trang-an-boat');
+ assert.equal(researchGuideRefs[row.id],'guide:vietnam:4');
+ assert.equal(details.vietnam.stops.filter(p=>/Trang An Boat Ride/.test(p.name)).length,1);
+ assert.equal(row.lat,20.25273);assert.equal(row.lng,105.91808);
+ const fact=publicActivityFacts[row.name];assert.match(fact.price,/300,000/);
+ assert.match(fact.practical.ticket,/ticket counter/);
+ assert.match(fact.practical.logistics,/life jacket/);
+ assert.equal(fact.practical.visitorInfo.admissionChecked,'2026-12-31');
+ const route=example.find(t=>t.id==='vietnam-north-central');const stops=Object.values(route.days).flat().filter(r=>r.name===row.name);
+ assert.equal(stops.length,2);assert(stops.every(r=>r.lat===row.lat&&r.lng===row.lng));
+});
