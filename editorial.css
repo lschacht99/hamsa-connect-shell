@@ -1098,3 +1098,7 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 #content #exploreJourneys .itinerary-search-tags>button{display:inline-flex;align-items:center;gap:5px;border:1px solid #dce6eb;background:#f5f9fa;color:#2c5368;border-radius:999px;padding:5px 9px;min-height:30px;font:600 12px/1.25 system-ui;box-shadow:none;max-width:100%;white-space:normal;text-align:left}
 #content #exploreJourneys .itinerary-search-tags>button small{font:400 10px/1.2 system-ui;color:#607986}
 #content #exploreJourneys .itinerary-search-tags>button:hover,#content #exploreJourneys .itinerary-search-tags>button:focus-visible{border-color:#7ca3ad;background:#e7f0f3}
+
+/* The Explore landing page has no search controls: each shelf links to its own directory. */
+#content #exploreJourneys .explore-search-area:not(.has-search) .explore-itineraries-heading{min-height:24px;padding-right:0;margin:0 0 8px}
+#content #exploreJourneys .explore-destinations-feature .explore-country-heading{padding-right:0}
