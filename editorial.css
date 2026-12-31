@@ -1102,3 +1102,10 @@ body.guide-v2{background:#ffffff;color:#1d3d55}
 /* The Explore landing page has no search controls: each shelf links to its own directory. */
 #content #exploreJourneys .explore-search-area:not(.has-search) .explore-itineraries-heading{min-height:24px;padding-right:0;margin:0 0 8px}
 #content #exploreJourneys .explore-destinations-feature .explore-country-heading{padding-right:0}
+
+/* Keep a quiet caret and existing field border, rather than a heavy focus ring on editable text. */
+#content :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):is(:focus,:focus-visible){outline:none;box-shadow:none;caret-color:#18364c}
+#content #exploreJourneys .explore-query-label:focus-within{border-color:#829fad;box-shadow:none;outline:none}
+#content #exploreJourneys .gallery-result-heading{font:600 20px/1.3 Georgia,serif;color:#18364c;margin:0 0 8px}
+#content #exploreJourneys .gallery-result-note{font:400 13px/1.45 system-ui;color:#617987;margin:0 0 13px}
+#content #exploreJourneys .gallery-curated-results{margin-top:16px}
