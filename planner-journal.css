@@ -719,3 +719,18 @@
 #join #journalActivityMapDetail:not(:empty){padding:8px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;font:13px/1.4 system-ui}
 #join #journalActivityMapDetail strong{width:100%}
 #join #journalActivityMapDetail button,#join #journalActivityMapDetail a{min-height:44px;display:inline-flex;align-items:center}
+/* Trip accommodation layer: map plus itinerary-order stay cards. */
+.planner-map-switch [data-action="lodgingPlannerMap"][aria-pressed="true"]{background:white;color:#173c56;box-shadow:0 1px 4px #12344b20;border-radius:8px}
+.trip-stay-overview{margin:14px 0 4px;border-top:1px solid #dce6eb;padding:14px 0 0}
+.trip-stay-overview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.trip-stay-overview-head h3{font-size:17px;margin:0 0 3px}
+.trip-stay-overview-head small,.trip-stay-overview-copy small,.trip-stay-overview-copy span{font-size:12px;color:#56717d;line-height:1.35}
+.trip-stay-overview-head button,.trip-stay-overview-actions button{min-height:44px;border:1px solid #dce6eb;border-radius:8px;background:white;color:#28546a;padding:6px 10px;font-size:12px;white-space:nowrap}
+.trip-stay-overview-list{display:grid;gap:8px}
+.trip-stay-overview-card{display:flex;align-items:center;gap:9px;background:#f7fafb;border:1px solid #dce6eb;border-radius:12px;padding:10px}
+.trip-stay-overview-card.is-current-day{border-color:#5f8899;background:#eff7f7}
+.trip-stay-overview-icon{color:#466c78;width:24px;flex:none}.trip-stay-overview-icon svg{width:22px;height:22px}
+.trip-stay-overview-copy{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+.trip-stay-overview-copy strong{font-size:15px;color:#173c56}
+.trip-stay-overview-actions{display:flex;gap:4px;flex:none}.trip-stay-overview-actions button{padding:6px 9px}.trip-stay-overview-actions svg{width:18px;height:18px}
+@media(max-width:360px){.trip-stay-overview-icon{display:none}.trip-stay-overview-card{padding:8px;gap:6px}.trip-stay-overview-actions{flex-direction:column;gap:3px}}
