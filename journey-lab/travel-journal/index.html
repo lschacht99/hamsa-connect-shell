@@ -410,30 +410,25 @@
 @media(max-width:355px){.published-journey-mode #sceneSpeed{min-width:39px;min-height:36px;padding:0 5px}.published-journey-mode .journey-tools{gap:3px}}
 
 
-/* Quiet journey chrome: a full title, then a single row of small intuitive controls. */
-.published-journey-mode #journey .topbar{gap:10px}
-.published-journey-mode #journey .journey-tools{gap:4px;align-items:center}
-.published-journey-mode #journey .journey-tools .published-list-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 4px;font:650 12px/1.15 system-ui;color:#315e57;white-space:nowrap}
+/* Minimal map chrome. The cover and journal keep the full title and author. */
+.published-journey-mode #journey .topbar{display:flex;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left))}
+.published-journey-mode #journey .identity{flex:0 0 auto;gap:0}
+.published-journey-mode #journey .identity img{width:29px;height:29px}
+.published-journey-mode #journey .identity>div{display:none}
+.published-journey-mode #journey .journey-tools{gap:0;align-items:center;justify-content:flex-end}
+.published-journey-mode #journey .journey-tools .published-list-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 6px;font:650 12px/1.15 system-ui;color:#315e57;white-space:nowrap}
 .published-journey-mode #journey .journey-tools .published-list-link::before{content:'←';font-size:15px;line-height:1}
-.published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed,#gestureHelpButton,#overviewButton){width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;box-shadow:none;color:#315f58;display:grid;place-items:center;flex:none}
+.published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed,#gestureHelpButton,#overviewButton){width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#315f58;display:grid;place-items:center;flex:none}
 .published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed)[hidden]{display:none!important}
-.published-journey-mode #journey .journey-tools #sceneSpeed{font:700 14px/1 system-ui}
-.published-journey-mode #journey .journey-tools #sceneSpeed:is([aria-pressed=true],[data-boost=true]){background:#315f58;color:white;border-color:#315f58}
-.published-journey-mode #journey .journey-tools #overviewButton svg{width:22px;height:22px}
-.published-journey-mode #journey .journey-tools :is(button,a):focus-visible{outline:2px solid #52796e;outline-offset:1px}
+.published-journey-mode #journey .journey-tools #sceneSpeed{font:650 12px/1 system-ui;letter-spacing:-.02em}
+.published-journey-mode #journey .journey-tools #sceneSpeed:is([aria-pressed=true],[data-boost=true]){background:transparent;color:#215a4c;text-decoration:underline;text-underline-offset:4px}
+.published-journey-mode #journey .journey-tools #overviewButton svg{width:20px;height:20px}
+.published-journey-mode #journey .journey-tools :is(button,a):focus-visible{outline:2px solid #52796e;outline-offset:-3px;border-radius:6px}
+.published-journey-mode #journey .location{top:calc(var(--journey-header-height,56px) + 7px)}
+.published-journey-mode #journey #sceneSpeedHint{top:calc(var(--journey-header-height,56px) + 5px)}
+.published-journey-mode #journey .map-compass{top:calc(var(--journey-header-height,56px) + 45px)}
 @media(max-width:650px) and (orientation:portrait){
- .published-journey-mode #journey .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left));align-items:start}
- .published-journey-mode #journey .topbar .identity{width:100%;align-items:flex-start;gap:9px}
- .published-journey-mode #journey .identity img{width:29px;height:29px;align-self:center}
- .published-journey-mode #journey .identity .title{font:500 clamp(18px,5.2vw,23px)/1.14 Georgia,serif;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
- .published-journey-mode #journey .identity .byline{margin-top:3px;font:600 11px/1.3 system-ui}
- .published-journey-mode #journey .journey-tools{width:100%;gap:3px;justify-content:flex-end}
- .published-journey-mode #journey .journey-tools .published-list-link{margin-right:auto}
- .published-journey-mode #journey .journey-tools :is(#scenePlay,#sceneSpeed,#gestureHelpButton,#overviewButton){width:44px;height:40px;min-width:44px}
- .published-journey-mode #journey .location{top:calc(var(--journey-header-height,112px) + 7px)}
- .published-journey-mode #journey #sceneSpeedHint{top:calc(var(--journey-header-height,112px) + 5px)}
- .published-journey-mode #journey .map-compass{top:calc(var(--journey-header-height,112px) + 45px)}
- .published-journey-mode #journey .vignette{background:linear-gradient(180deg,#f9fbf5e8 0,#f9fbf5a0 90px,#f9fbf500 200px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}
+ .published-journey-mode #journey .vignette{background:linear-gradient(180deg,#f9fbf5d9 0,#f9fbf57a 56px,#f9fbf500 130px),linear-gradient(0deg,#f4f8ec5b 0%,transparent 25%)}
 }
 </style>
 </head>
@@ -461,7 +456,7 @@
   <div class="gi-kicker">A new way to travel</div><h2 id="gestureIntroTitle">Follow the journey.</h2>
   <div class="gi-row"><svg class="gi-horizontal" viewBox="0 0 260 72" aria-hidden="true"><path class="gi-echo" d="M239 42Q183 13 121 31T21 41 M28 16L10 40l22 17 M219 21l25 21-22 17"/><path class="gi-ink" d="M245 37C180 9 126 54 20 35 M37 13L13 35l23 22 M222 15l24 22-27 20"/></svg><b>Swipe left or right</b><span>Follow the journey, stop by stop</span></div>
   <div class="gi-row"><svg class="gi-vertical" viewBox="0 0 85 80" aria-hidden="true"><path class="gi-echo" d="M39 72Q55 46 42 7 M20 27l21-20 22 17"/><path class="gi-ink" d="M45 70Q29 47 45 10 M20 34l25-26 24 26"/></svg><b>Swipe up or down</b><span>Jump between days</span></div>
-  <p class="gi-zoom-note">Pinch to zoom the map</p><button class="gi-dismiss" type="button" id="gestureIntroHelp">Tap anywhere to begin</button>
+  <p class="gi-zoom-note">Pinch to zoom the map</p><p class="gi-zoom-note published-speed-help" hidden>While playing, hold the map for 2× and drag down to lock. Tap the speed label to cycle 1×, 2× and 3×.</p><button class="gi-dismiss" type="button" id="gestureIntroHelp">Tap anywhere to begin</button>
  </div>
 </dialog>
 <dialog id="storyDialog" aria-labelledby="storyTitle"><div id="richMemory" hidden></div><div class="dialog-image"><img id="storyImage" alt=""><button class="close" data-close="storyDialog" aria-label="Close memory">×</button></div><div class="dialog-copy"><div class="meta" id="storyMeta"></div><h2 id="storyTitle"></h2><blockquote id="storyNote"></blockquote><p id="storyAbout"></p><div class="credit" id="storyCredit"></div></div></dialog>
@@ -937,13 +932,14 @@ function moveDay(delta){return navigate('y',delta)}
 // Manual navigation pauses playback; a held finger temporarily boosts speed.
 const scenePlay=$('#scenePlay'),sceneSpeedButton=$('#sceneSpeed'),sceneSpeedHint=$('#sceneSpeedHint');
 let scenePlaying=false,sceneGliding=false,sceneAdvancing=false,scenePlayTimer=0,sceneRestId=null,sceneRestElapsed=0,sceneRestLast=0,sceneSpeed=1,sceneBoost=false,sceneHold=null,sceneHintTimer=0;
-const currentPlaybackRate=()=>sceneBoost?2:sceneSpeed;
+const currentPlaybackRate=()=>sceneBoost?Math.max(2,sceneSpeed):sceneSpeed;
+const nextSceneSpeed=()=>sceneSpeed===3?1:sceneSpeed+1;
 function updateSceneRestClock(now=performance.now()){if(sceneRestId!==null&&sceneRestLast){sceneRestElapsed+=Math.max(0,now-sceneRestLast)*currentPlaybackRate();sceneRestLast=now}return sceneRestElapsed}
 function speedMessage(text,temporary=false){clearTimeout(sceneHintTimer);sceneSpeedHint.textContent=text;sceneSpeedHint.hidden=!text;if(text&&!temporary)sceneHintTimer=setTimeout(()=>sceneSpeedHint.hidden=true,1400)}
-function updateSpeedControl(){const rate=currentPlaybackRate();sceneSpeedButton.textContent=rate+'×';sceneSpeedButton.dataset.boost=String(sceneBoost);sceneSpeedButton.setAttribute('aria-pressed',String(sceneSpeed===2));sceneSpeedButton.setAttribute('aria-label','Playback speed '+sceneSpeed+'×; switch to '+(sceneSpeed===1?2:1)+'×');journey.dataset.playbackRate=String(rate)}
-function setSceneSpeed(rate){updateSceneRestClock();sceneSpeed=rate===2?2:1;updateSpeedControl()}
+function updateSpeedControl(){const rate=currentPlaybackRate();sceneSpeedButton.textContent=rate+'×';sceneSpeedButton.dataset.boost=String(sceneBoost);sceneSpeedButton.setAttribute('aria-pressed',String(sceneSpeed>1));sceneSpeedButton.setAttribute('aria-label','Playback speed '+sceneSpeed+'×; switch to '+nextSceneSpeed()+'×');journey.dataset.playbackRate=String(rate)}
+function setSceneSpeed(rate){updateSceneRestClock();sceneSpeed=[1,2,3].includes(rate)?rate:1;updateSpeedControl()}
 function setSceneBoost(value){updateSceneRestClock();sceneBoost=!!value;updateSpeedControl()}
-function releaseSceneHold(cancelled=false){const hold=sceneHold;if(!hold)return;sceneHold=null;clearTimeout(hold.timer);if(journey.hasPointerCapture?.(hold.id))try{journey.releasePointerCapture(hold.id)}catch{}if(sceneBoost)setSceneBoost(false);if(cancelled||!hold.boosted)speedMessage('');else if(hold.locked)speedMessage('2× locked');else speedMessage(sceneSpeed+'× speed');}
+function releaseSceneHold(cancelled=false){const hold=sceneHold;if(!hold)return;sceneHold=null;clearTimeout(hold.timer);if(journey.hasPointerCapture?.(hold.id))try{journey.releasePointerCapture(hold.id)}catch{}if(sceneBoost)setSceneBoost(false);if(cancelled||!hold.boosted)speedMessage('');else if(hold.locked)speedMessage(sceneSpeed+'× locked');else speedMessage(sceneSpeed+'× speed');}
 
 let sceneNarrationKey='',sceneCaptionCache=new Map();
 function scenePhase(minutes){return minutes<360?'Night':minutes<720?'Morning':minutes<1020?'Afternoon':minutes<1260?'Evening':'Night'}
@@ -1057,9 +1053,9 @@ function scenePlaybackTick(){
  }
  scenePlayTimer=setTimeout(scenePlaybackTick,150)
 }
-scenePlay.hidden=!published;sceneSpeedButton.hidden=!published;updateSpeedControl();
+scenePlay.hidden=!published;sceneSpeedButton.hidden=!published;$('.published-speed-help').hidden=!published;updateSpeedControl();
 scenePlay.addEventListener('click',()=>{if(scenePlaying){pauseScenePlayback();return}if(coverState||chapterLocked)return;scenePlaying=true;sceneRestId=null;scenePlay.setAttribute('aria-pressed','true');scenePlay.setAttribute('aria-label','Pause journey playback');scenePlay.title='Pause journey playback';scenePlaybackTick()});
-sceneSpeedButton.addEventListener('click',()=>{setSceneSpeed(sceneSpeed===1?2:1);speedMessage(sceneSpeed+'× speed')});
+sceneSpeedButton.addEventListener('click',()=>{setSceneSpeed(nextSceneSpeed());speedMessage(sceneSpeed+'× speed')});
 // Delay the gesture decision during playback. A quick tap pauses; early
 // movement becomes normal map navigation; sustained touch boosts the film.
 document.addEventListener('pointerdown',e=>{
@@ -1070,13 +1066,13 @@ document.addEventListener('pointerdown',e=>{
  e.stopPropagation();if(e.cancelable)e.preventDefault();
  const hold={id:e.pointerId,x:e.clientX,y:e.clientY,boosted:false,locked:false,timer:0};sceneHold=hold;
  try{journey.setPointerCapture(e.pointerId)}catch{}
- hold.timer=setTimeout(()=>{if(sceneHold!==hold||!scenePlaying)return;hold.boosted=true;setSceneBoost(true);speedMessage(sceneSpeed===2?'2× locked':'2× · drag down to lock',true)},300);
+ hold.timer=setTimeout(()=>{if(sceneHold!==hold||!scenePlaying)return;hold.boosted=true;setSceneBoost(true);speedMessage(sceneSpeed>=2?sceneSpeed+'× speed':'2× · drag down to lock',true)},300);
 },true);
 document.addEventListener('pointermove',e=>{
  const h=sceneHold;if(!h||h.id!==e.pointerId)return;
  const dx=e.clientX-h.x,dy=e.clientY-h.y;
  if(!h.boosted&&Math.hypot(dx,dy)>12){releaseSceneHold(true);pauseScenePlayback();beginJourneyPointer(e,h.x,h.y);return}
- if(h.boosted&&!h.locked&&dy>65&&dy>Math.abs(dx)*1.15){h.locked=true;setSceneSpeed(2);setSceneBoost(false);speedMessage('2× locked',true)}
+ if(h.boosted&&!h.locked&&dy>65&&dy>Math.abs(dx)*1.15){h.locked=true;setSceneSpeed(Math.max(2,sceneSpeed));setSceneBoost(false);speedMessage(sceneSpeed+'× locked',true)}
  e.stopPropagation();if(e.cancelable)e.preventDefault();
 },true);
 document.addEventListener('pointerup',e=>{
@@ -1131,7 +1127,7 @@ function pointerDone(e){
 }
 journey.addEventListener('pointerup',pointerDone);
 journey.addEventListener('pointercancel',()=>{pointers.clear();gesture=null;interaction=false;stopTrail();if(pointerAnchorAt(anchor,trailProgress)>=0)horizontalTravel=null});
-journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
+journey.addEventListener('click',e=>{if(performance.now()<blockClickUntil&&!e.target.closest('.journey-tools')){e.preventDefault();e.stopPropagation()}},true);
 let wheelGesture=null,wheelTimer=0,lastWheelNav=-1000;function cancelWheelGesture(){clearTimeout(wheelTimer);wheelGesture=null}journey.addEventListener('wheel',e=>{if(coverState)return;e.preventDefault();if(chapterLocked)return;if(e.ctrlKey){cancelWheelGesture();stopMotion();let h=Math.max(2,Math.min(2600,camera.h*Math.exp(e.deltaY*.006)));setCamera({...camera,h});interaction=false;return}
  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey,d=e.shiftKey&&Math.abs(e.deltaX)<Math.abs(e.deltaY)?e.deltaY:e.deltaX;
  if(horizontal){
