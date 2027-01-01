@@ -62,7 +62,7 @@ import {lodgingPublicAnchors,lodgingAnchorDistance,lodgingDestinationChoice,lodg
 import {verifiedHotelLocations} from './verified-map-locations.js?v=20261228-research';
 import {guides,programs,independent,details,researchGuideRefs} from './catalog-data.js?v=20261231-photos';
 import {programContacts,cityResearch,cityTourResearch,cityGuideResearch} from './travel-research-data.js?v=20261226-outingResearch';
-import {mapDayColor,mapModel,mapPinCategory,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20261229-stayLocation';
+import {mapDayColor,mapModel,mapPinCategory,mountRealMap,readerMapTrip,enrichGuideStops,routeLegs} from './map-view.js?v=20270101-tripStays10';
 import {countryOverviews} from './country-overviews.js?v=20261222-maps3';
 import {kosherShoppingFor} from './kosher-shopping.js?v=20261228-thailandGuide';
 import {questsCatalog} from './quest-catalog.js?v=20261222-chrome1';
@@ -1559,7 +1559,7 @@ if(a==='lodgingReaderStay'){const [country,city]=id.split('|').map(decodeURIComp
 if(a==='lodgingCitySearch'){const city=independent.find(c=>c.id===id);if(city)openLodgingSearch({country:city.country,city:city.name});return}
 if(a==='plannerStayFinder'&&state.member){const t=selectedTrip(),range=t&&!collabViewer(t)&&plannerStaySearchRange(t);if(range)openLodgingSearch(range);return}
 if(a==='lodgingPlannerMap'&&state.member){const t=selectedTrip();if(!t)return;if(plannerStayMapModes.has(t.id))plannerStayMapModes.delete(t.id);else plannerStayMapModes.set(t.id,plannerScope(t)!=='all'?plannerScope(t):'');render();return}
- if(a==='tripStayPin'){const p=activeMapModel?.points.find(p=>p.stayPin&&p.id===id);if(p){renderMapStop(p);$('mapDetail')?.scrollIntoView({block:'nearest',behavior:'smooth'});}return}
+ if(a==='tripStayPin'){const p=activeMapModel?.points.find(p=>p.stayPin&&p.id===id);if(p){activeMap?.focus(p);renderMapStop(p);$('mapDetail')?.scrollIntoView({block:'nearest',behavior:'smooth'});}return}
  if(a==='journalHotel'&&state.member){const t=selectedTrip();if(!t?.days[id]||collabViewer(t))return;const range=plannerStaySearchRange(t,id);if(range)openLodgingSearch(range);return}
 if(a==='lodgingPickCity'){commitStayDestination(id);$('staySearchDest')?.blur();return}
 if(a==='lodgingClearCity'){commitStayDestination('');$('staySearchDest')?.focus();showStaySuggestions('');return}
